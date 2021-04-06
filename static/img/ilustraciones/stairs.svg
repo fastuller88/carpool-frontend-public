@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="82px" height="90px" viewBox="0 0 82 90" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 43.2 (39069) - http://www.bohemiancoding.com/sketch -->
+    <title>Group 12</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Seats-Futura---Selected-Planta-Baja" transform="translate(-553.000000, -571.000000)">
+            <g id="Group-2" transform="translate(145.000000, 481.000000)">
+                <g id="Group-12" transform="translate(449.000000, 135.000000) rotate(-90.000000) translate(-449.000000, -135.000000) translate(404.000000, 94.000000)">
+                    <rect id="Rectangle-24-Copy-2" fill="#D8D8D8" x="0" y="0" width="90" height="1"></rect>
+                    <path d="M70.1085714,35.2816327 L70.1085714,35.6016327 L70.4285714,35.6016327 L83.3170646,35.6016327 C86.3186081,35.6016327 88.7514286,38.0405274 88.7514286,41.0511784 L88.7514286,75.9937196 C88.7514286,79.0047345 86.32024,81.4432653 83.3170646,81.4432653 L56.2817823,81.4432653 L24.762228,81.4432653 C21.7559911,81.4432653 19.32,79.0107004 19.32,76.0081901 L19.32,25.7550752 C19.32,22.7554895 21.7601997,20.32 24.762228,20.32 L64.6663435,20.32 C67.6725803,20.32 70.1085714,22.7525649 70.1085714,25.7550752 L70.1085714,35.2816327 Z" id="Combined-Shape" stroke="#D7D7D7" stroke-width="0.64"></path>
+                    <path d="M19,35 L69.8223195,35" id="Line" stroke="#D8D8D8" stroke-width="0.64" stroke-linecap="square"></path>
+                    <path d="M20,50 L89.2454104,50" id="Line-Copy" stroke="#D8D8D8" stroke-width="0.64" stroke-linecap="square"></path>
+                    <path d="M20,65 L89.2454104,65" id="Line-Copy-2" stroke="#D8D8D8" stroke-width="0.64" stroke-linecap="square"></path>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

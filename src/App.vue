@@ -1,0 +1,133 @@
+<template>
+  <v-app class="white">
+    <Loader :visible="loading" />
+    <MainMenu class="menu mb-5 pb-3" :move="move"></MainMenu>
+    <!-- <transition name="fade" @after-leave="$root.$emit('scrollBeforeEnter')"> -->
+    <!-- <transition enter-active-class="animated fadeIn" leave-active-class="animated fadeOut" mode="out-in" :duration="200" @after-leave="$root.$emit('scrollBeforeEnter')"> -->
+    <transition name="fade-down" mode="out-in" appear @after-leave="$root.$emit('scrollBeforeEnter')">
+      <router-view>
+      </router-view>
+    </transition>
+  </v-app>
+</template>
+<script>
+import MainMenu from './components/Menu'
+import { mapState } from "vuex";
+import Loader from "./components/Loader"
+import {
+  APIENDPOINT,
+} from './app.config';
+
+
+let vh = window.innerHeight * 0.01;
+document.documentElement.style.setProperty('--vh', `${vh}px`);
+// let socket = '';
+export default {
+  components: { MainMenu, Loader },
+  name: 'app',
+  data() {
+    return {
+      move: false,
+      companyId: '',
+
+    }
+  },
+  computed: {
+    ...mapState("loader", ["loading"])
+  },
+  watch: {},
+
+  methods: {
+    onScroll(e) {
+      var scrollPos = window.scrollY
+      this.move = scrollPos !== 0;
+    },
+    refresh() {
+    }
+  },
+  created() {
+    window.addEventListener('scroll', this.onScroll);
+    this.$store.dispatch('tryAutoLogin').then(() => {
+      this.$root.$emit('refreshMenu', 'reload');
+    }).catch(err => {
+      console.log(err)
+    })
+  },
+  destroyed: function() {
+    window.removeEventListener('scroll', this.onScroll);
+  },
+  // configNotifications() {
+  //   if ('serviceWorker' in navigator && 'PushManager' in window) {
+  //     console.log('Service Worker and Push is supported');
+  //     navigator.serviceWorker.register('sw.js')
+  //       .then(function(swReg) {
+  //         console.log('Service Worker is registered', swReg);
+  //         swRegistration = swReg;
+  //       })
+  //       .catch(function(error) {
+  //         console.error('Service Worker Error', error);
+  //       });
+  //   } else {
+  //     console.warn('Push messaging is not supported');
+  //     pushButton.textContent = 'Push Not Supported';
+  //   }
+  // },
+
+
+  mounted() {
+    // this.configNotifications();
+
+  }
+};
+
+</script>
+<style>
+.application {
+  font-family: 'Ubuntu', sans-serif ! important;
+}
+
+.body .subehading .title .headline .display-1 .display-2 .display-3 .display-4 .display-5 .title {
+  font-family: 'Ubuntu', sans-serif ! important;
+}
+
+.application--wrap {
+  min-height: calc(var(--vh, 1vh) * 100) ! important;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0.05;
+    transform: translate3d(0, -60px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fadeOutUp {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+
+  to {
+    opacity: 0.05;
+    transform: translate3d(0, -60px, 0);
+  }
+}
+
+.fade-down-enter-active {
+  min-height: calc(100% - 65px) ! important;
+  animation-name: fadeInDown;
+  animation-duration: 0.5s;
+}
+
+.fade-down-leave-active {
+  min-height: calc(100% - 65px) ! important;
+  animation-name: fadeOutUp;
+  animation-duration: 0.3s;
+}
+
+</style>
