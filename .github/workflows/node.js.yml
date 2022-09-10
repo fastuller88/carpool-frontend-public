@@ -27,4 +27,4 @@ jobs:
     - run: npm install
     - run: npm run build
     - run: mv /home/ec2-user/frontend/_work/dist /usr/share/nginx/
-    - run: sudo chowm -R root:root /usr/share/nginx/dist
+    - run: sudo chown -R root:root /usr/share/nginx/dist
