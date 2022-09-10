@@ -7,9 +7,9 @@ let url
 let server
 
 if (process.env.NODE_ENV === 'production') {
-  endpoint = 'https://vayallevando.com/api/'
-  url = 'https://vayallevando.com/'
-  server = 'https://vayallevando.com/'
+  endpoint = 'http://ec2-54-86-1-93.compute-1.amazonaws.com/api/'
+  url = 'http://ec2-54-86-1-93.compute-1.amazonaws.com/'
+  server = 'http://ec2-54-86-1-93.compute-1.amazonaws.com/'
 } else {
   endpoint = 'http://localhost:3000/lomodeboa/'
   url = 'http://localhost:8080/'
