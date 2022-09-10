@@ -9,7 +9,7 @@
     "start": "npm run dev",
     "lint": "eslint --ext .js,.vue src",
     "build": "node build/build.js",
-    "build:prod": "rimraf ./dist && node build/build.js && mv ./dist /usr/share/nginx/ && chown -R root:root /usr/share/nginx/dist"
+    "build:prod": "rimraf ./dist && node build/build.js && sudo mv ./dist /usr/share/nginx/"
   },
   "dependencies": {
     "@casl/ability": "^3.0.1",
