@@ -24,7 +24,7 @@ jobs:
       with:
         node-version: ${{ matrix.node-version }}
         cache: 'npm'
-    - run: npm ci
-    - run: npm run build
+    #- run: npm ci
+    #- run: npm run build
     - run: mv /home/ec2-user/frontend/_work/dist /usr/share/nginx/
     - run: sudo chown -R root:root /usr/share/nginx/dist
