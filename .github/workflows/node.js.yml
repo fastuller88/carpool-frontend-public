@@ -14,7 +14,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [10.24.1]
+        node-version: [14.17.0]
         # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
 
     steps:
@@ -25,4 +25,6 @@ jobs:
         node-version: ${{ matrix.node-version }}
         cache: 'npm'
     - run: npm install
-    - run: npm build
+    - run: npm run build
+    - run: mv /home/ec2-user/frontend/_work/dist /usr/share/nginx/
+    - run: sudo chowm -R root:root /usr/share/nginx/dist
