@@ -18,7 +18,8 @@
                       </div>
                     </v-flex>
                     <v-flex xs12>
-                      <places v-model="route.arrival.search.name" ref="lugares" placeholder="P. Ej. Quito" @change="handleChangePlace" :options="{language: 'es', countries: ['ec'],  type: 'city', apiKey: 'EXAMPLE_CREDENTIAL_FFD62AC7_NOT_VALID', appId: 'plPDIG46ZYXW'}">
+                      <places v-model="route.arrival.search.name" ref="lugares" placeholder="P. Ej. Quito" @change="handleChangePlace" :options="{language: 'es', countries: ['ec'],  type: 'city'}">
+
                       </places>
                     </v-flex>
                     <v-flex xs12 text-xs-center hidden-sm-and-down v-if="showNext" mt-5>
@@ -203,7 +204,7 @@ export default {
     setMeetingPlace(latlng) {
       let place = {}
       const actionScope = `loader`;
-      var places = algoliasearch.initPlaces(PLACES_ALGOLIA_API_ID, PLACES_ALGOLIA_TOKEN);
+      var places = algoliasearch.initPlaces(null, null);
       places.reverse({
         aroundLatLng: latlng.lat + ',' + latlng.lng,
         hitsPerPage: 1

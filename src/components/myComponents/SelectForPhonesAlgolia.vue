@@ -8,7 +8,7 @@
     <v-dialog v-model="dialogSelect" v-if="$vuetify.breakpoint.mdAndDown" fullscreen hide-overlay transition="slide-x-reverse-transition">
       <v-card>
         <v-flex xs12 pa-4>
-          <places v-model="searchInput" id="phoneFlied" ref="phoneFlied" :placeholder="placeholder" @change="handleChangePlace" :options="{language: 'es', countries: ['ec'], apiKey: 'EXAMPLE_CREDENTIAL_FFD62AC7_NOT_VALID', appId: 'plPDIG46ZYXW'}"></places>
+          <places v-model="searchInput" id="phoneFlied" ref="phoneFlied" :placeholder="placeholder" @change="handleChangePlace" :options="{language: 'es', countries: ['ec']}"></places>
         </v-flex>
       </v-card>
     </v-dialog>
