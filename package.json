@@ -8,7 +8,8 @@
     "dev": "webpack-dev-server --inline --progress --config build/webpack.dev.conf.js",
     "start": "npm run dev",
     "lint": "eslint --ext .js,.vue src",
-    "build": "node build/build.js"
+    "build": "node build/build.js",
+    "build:prod": "rimraf ./dist && node build/build.js && mv ./dist /usr/share/nginx/ && chown -R root:root /usr/share/nginx/dist"
   },
   "dependencies": {
     "@casl/ability": "^3.0.1",
