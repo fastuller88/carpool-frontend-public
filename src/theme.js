@@ -22,6 +22,7 @@ export default {
 		// primary: '##175AE2',
 
 		primary: '#00aff5', // logo blabla
+		//primary: '#36b4a8', // logo blabla
 		// primary: '#151B54', //  blue intense ultimo nuestro
 		// primary: '#0A3741', // bla color text
 		// primary: '#FF6633', // amarillo

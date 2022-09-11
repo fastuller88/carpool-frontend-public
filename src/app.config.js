@@ -39,7 +39,7 @@ export const APIENDPOINT = endpoint
 
 export const VALOR_SERVICIO = 1.20
 
-export const APP_NAME = 'Vaya llevando'
+export const APP_NAME = 'Kombi'
 
 export const TIEMPO_CADUCA = 60
 

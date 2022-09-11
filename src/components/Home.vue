@@ -13,7 +13,7 @@
                         <v-flex xs12>
                           <v-card hover class="white radius-15">
                             <v-img
-                              src="static/img/background/image.jpg"
+                              src="static/img/background/b3.gif"
                               height="200px"
                             >
                               <v-container fill-height fluid>
@@ -22,9 +22,9 @@
                                     <v-layout justify-center row wrap>
                                       <v-flex xs12 px-2>
                                         <h1 class="h1  white--text text-xs-left font-weight-black general-font"
-                                        >¡Vaya llevando!</h1>
+                                        >Kombi</h1>
                                         <h3 class="white--text text-xs-left font-weight-bold general-font"
-                                        >Es tu viaje. Tú eliges.
+                                        >La libertad de viajar
                                         </h3>
                                       </v-flex>
                                       <v-flex xs12 px2 text-xs-right mt-4>

@@ -6,7 +6,9 @@
           <router-link :to="pathHome" @click.native="gotoHome">
             <v-layout row wrap align-center>
               <!-- <Logo size="36px" :fillColor="mainColor"></Logo> -->
-              <img src="../../static/img/logos/logowebthin.svg" height="55" /><br />
+              <img src="../../static/img/logos/kombilogo.jpeg" height="35" /><br />
+                    <span class="ml-2 title font-weight-bold
+                      secondary--text">Kombi</span>
               <vimg </v-layout> </router-link> </v-toolbar-title> <v-spacer>
                 </v-spacer>
                 <div class="px-3">

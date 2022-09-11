@@ -14,8 +14,9 @@
           <v-layout row wrap align-center>
             <!-- <Logo size="32px" :fillColor="mainColor"></Logo> -->
             <img
-              @click="gotoHome"
-              src="../../static/img/logos/logofill.svg"
+                @click="gotoHome"
+
+                src="../../static/img/logos/kombilogo.jpeg"
               height="30"
             /><br />
           </v-layout>
@@ -105,7 +106,7 @@
       <v-toolbar-title>
         <v-layout @click="gotoHome" row wrap align-center>
           <!-- <Logo size="32px" :fillColor="mainColor"></Logo> -->
-          <img src="../../static/img/logos/logofill.svg" height="30" /><br />
+          <img src="../../static/img/logos/kombilogo.jpeg" height="30" /><br />
         </v-layout>
       </v-toolbar-title>
       <v-spacer></v-spacer>
