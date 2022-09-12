@@ -10,7 +10,10 @@
             <span class="text-why textpres3--text font-weight-thin">
               <!-- Ser generosos, contaminar y consumir menos, son esfuerzos que hacen que el mundo sea un mejor lugar para vivir. Por ello, vimos necesario crear un grupo que nos permita ofrecer espacios en nuestros vehículos, en nuestro próximo viaje. A todos, de seguro, nos hace falta un poco de compañía, y a otros ahorrarnos unas horas de viaje.
  -->
-              Compartir un lugar en tu vehículo, hace de tu viaje algo extraordinario y enriquecedor. Muchas personas interesantes están esperando acompañarte en tu próxima salida. Viajar mientras haces amigos, es viajar con ¡Vaya llevando!
+              Compartir un lugar en tu vehículo, hace de tu viaje algo
+              extraordinario y enriquecedor. Muchas personas interesantes están
+              esperando acompañarte en tu próxima salida. Viajar mientras haces
+              amigos, es viajar con Kombi 
             </span>
           </v-flex>
         </v-layout>
@@ -148,7 +151,7 @@
           <v-flex xs12 sm6 mt-5>
             <router-link to="/search/car/passanger">
               <h2 class="bluelight--text">
-                <v-icon color="primary">fas fa-search</v-icon> ¡Vaya llevando!
+                <v-icon color="primary">fas fa-search</v-icon> Kombi
               </h2>
             </router-link>
             <br /><br />

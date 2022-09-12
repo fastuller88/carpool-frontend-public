@@ -10,7 +10,10 @@
             <span class="text-why textpres3--text font-weight-thin">
               <!-- Ser generosos, contaminar y consumir menos, son esfuerzos que hacen que el mundo sea un mejor lugar para vivir. Por ello, vimos necesario crear un grupo que nos permita ofrecer espacios en nuestros vehículos, en nuestro próximo viaje. A todos, de seguro, nos hace falta un poco de compañía, y a otros ahorrarnos unas horas de viaje.
  -->
-              Compartir un lugar en tu vehículo, hace de tu viaje algo extraordinario y enriquecedor. Muchas personas interesantes están esperando acompañarte en tu próxima salida. Viajar mientras haces amigos, es viajar con ¡Vaya llevando!
+              Compartir un lugar en tu vehículo, hace de tu viaje algo
+              extraordinario y enriquecedor. Muchas personas interesantes están
+              esperando acompañarte en tu próxima salida. Viajar mientras haces
+              amigos, es viajar con Kombi 
             </span>
           </v-flex>
         </v-layout>
@@ -136,7 +139,7 @@
           <v-flex xs12 sm6 mt-5>
             <router-link :to="linkPublishTrip">
               <h2 class="bluelight--text">
-                <v-icon size="30" color="primary">add_circle_outline</v-icon> ¡Voy llevando!
+                <v-icon size="30" color="primary">add_circle_outline</v-icon> !Te llevo!
               </h2 </router-link> <br /><br />
             </router-link>
             <span class="text-why textpres3--text">Si ofreces espacios para viajar, publica tu viaje y el número de asientos disponibles.<br /><br />
@@ -148,7 +151,7 @@
           <v-flex xs12 sm6 mt-5>
             <router-link to="/search/car/passanger">
               <h2 class="bluelight--text">
-                <v-icon color="primary">fas fa-search</v-icon> ¡Vaya llevando!
+                <v-icon color="primary">fas fa-search</v-icon> ¿Me llevas?
               </h2>
             </router-link>
             <br /><br />
@@ -166,7 +169,7 @@
           <v-flex xs12 sm6 mt-5>
             <router-link to="/search/car/package">
               <h2 class="bluelight--text">
-                <v-icon color="primary">far fa-envelope</v-icon> Encomiendas
+                <v-icon color="primary">far fa-envelope</v-icon> ¿Me das llevando?
               </h2>
             </router-link> <br /><br />
             <span class="text-why textpres3--text">{{APP_NAME}} también lleva tus sobres y paquetes.<br /><br />
@@ -178,6 +181,7 @@
         </v-layout>
       </div>
     </section>
+<!-- 
     <section>
       <div :class="styleBlock">
         <v-layout row wrap full-width justify-left class="pt-5">
@@ -226,6 +230,7 @@
         </v-layout>
       </div>
     </section>
+    -->
     <section>
       <div :class="styleBlock">
         <v-layout row wrap full-width justify-center class="pt-5">

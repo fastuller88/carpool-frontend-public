@@ -6,7 +6,7 @@
           <v-container fill-height>
             <v-layout row wrap full-width justify-center>
               <v-flex xs12 pt-5 class="text-xs-center">
-                <h1 class="textpres2--text font-weight-black">Viajar mientras haces amigos, <br />es viajar con ¡Vaya llevando!</h1><br />
+                <h1 class="textpres2--text font-weight-black">Viajar libremente, <br />es viajar con Kombi</h1><br />
                 <!-- <span class="headline spa textpres3--text font-weight-thin">Proveer una platorma para facilitar los viajes</span><br />                 -->
               </v-flex>
             </v-layout>

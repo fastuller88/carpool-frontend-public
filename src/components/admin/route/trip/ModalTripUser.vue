@@ -12,7 +12,7 @@
                       <v-card max-width="580" class="transparent" flat>
                         <v-layout row wrap>
                           <v-flex xs12 class="text-xs-center subhead" mt-3>
-                            <h1 class="textpres2--text font-weight-bold">Vaya llevando</h1><br />
+                            <h1 class="textpres2--text font-weight-bold">Necesito</h1><br />
                           </v-flex>
                           <v-flex xs12>
                             <v-list two-line>
@@ -20,7 +20,7 @@
                                 <v-list-tile @click="submit('passangers-user')">
                                   <v-list-tile-content class="text-xs-left">
                                     <v-list-tile-title class="textpres2--text text-xs-left">
-                                      <h4>Viajeros</h4>
+                                      <h4>Puestos</h4>
                                     </v-list-tile-title>
                                   </v-list-tile-content>
                                   <v-list-tile-action>
@@ -30,7 +30,7 @@
                                 <v-list-tile @click="submit('packages-user')">
                                   <v-list-tile-content class="text-xs-left">
                                     <v-list-tile-title class="textpres2--text text-xs-left">
-                                      <h4>Encomiendas</h4>
+                                      <h4>Enviar encomienda</h4>
                                     </v-list-tile-title>
                                   </v-list-tile-content>
                                   <v-list-tile-action>

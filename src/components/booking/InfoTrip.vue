@@ -11,8 +11,8 @@
                     <v-card width="630" class="transparent" flat>
                       <v-layout row wrap>
                         <v-flex xs12 mt-4>
-                          <h2 class="textpres--text" v-if="isDriver">Voy llevando</h2>
-                          <h2 class="textpres--text" v-else="isDriver">Vaya llevando</h2>
+                          <h2 class="textpres--text" v-if="isDriver">Te llevo</h2>
+                          <h2 class="textpres--text" v-else="isDriver">¿Me llevas?</h2>
                         </v-flex>                        
                         <v-flex xs12 mt-1>
                           <h2 class="textpres--text">{{convertDate(tour.date)}}</h2>

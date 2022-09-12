@@ -16,7 +16,7 @@
                           </div>
                         </v-flex>
                         <v-flex xs12 mt-2>
-                          <h2 style="color: rgb(5, 71, 82);" :class="tour.modal_tour.includes('-user') ? 'textpres2--text' : 'textpres2--text'">{{!tour.modal_tour.includes('-user') ? '¡Voy llevando!' : (tour.modal_tour == 'passangers-user' ? '¡Vaya llevando!' : '¡De llevando!')}}
+                          <h2 style="color: rgb(5, 71, 82);" :class="tour.modal_tour.includes('-user') ? 'textpres2--text' : 'textpres2--text'">{{!tour.modal_tour.includes('-user') ? '!Te llevo!' : (tour.modal_tour == 'passangers-user' ? '¿Me llevas?' : '¿Me das llevando?')}}
                           </h2>
                         </v-flex>
                         <v-flex xs12 v-if="tour.cancelled">

@@ -78,9 +78,9 @@ export default {
   },
   computed: {
     getPlaceHolderComment() {
-      let textDriver = '¡Voy llevando! Viajo en un vehículo con asientos muy cómodos acompañado de mi perro Firulais. Ser puntuales por favor. (No escribas números de teléfonos)';
-      let textUserPassanger = '¡Vayan llevando! Estoy dispuesto a colaborar con los gastos del viaje. Además llevo un pastel para compartir. La fecha y la hora pueden ser flexibles.'
-      let textUserPackages = '¡Den llevando! Envío algunos comestibles a mi familia. La caja no es muy grande, mide mas o menos 50x40x20cm. Estoy dispuesto a colaborar por la ayuda. La fecha y la hora pueden ser flexibles.'
+      let textDriver = '¡Te llevo! Viajo en un vehículo con asientos muy cómodos acompañado de mi perro Firulais. Ser puntuales por favor. (No escribas números de teléfonos)';
+      let textUserPassanger = '¿Me llevas? Estoy dispuesto a colaborar con los gastos del viaje. Además llevo un pastel para compartir. La fecha y la hora pueden ser flexibles.'
+      let textUserPackages = '¿Me das llevando? Envío algunos comestibles a mi familia. La caja no es muy grande, mide mas o menos 50x40x20cm. Estoy dispuesto a colaborar por la ayuda. La fecha y la hora pueden ser flexibles.'
       let result = ''
       switch (this.route.modalTour) {
         case 'passangers-user':

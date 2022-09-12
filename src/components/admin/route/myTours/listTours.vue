@@ -19,7 +19,7 @@
                               <h2 class="textpres--text">{{convertDate(tour.date)}} a las {{tour.departure}}</h2>
                             </v-flex>
                             <v-flex xs6 text-xs-right>
-                              <h3 style="color: rgb(5, 71, 82);" :class="tour.modal_tour.includes('-user') ? 'textpres2--text' : 'textpres2--text'">{{!tour.modal_tour.includes('-user') ? '¡Voy llevando!' : (tour.modal_tour == 'passangers-user' ? '¡Vaya llevando!' : '¡De llevando!')}}
+                              <h3 style="color: rgb(5, 71, 82);" :class="tour.modal_tour.includes('-user') ? 'textpres2--text' : 'textpres2--text'">{{!tour.modal_tour.includes('-user') ? '!Te llevo!' : (tour.modal_tour == 'passangers-user' ? '¿Me llevas?' : '¿Me das llevando?')}}
                               </h3>
                             </v-flex>                            
                             <v-flex xs12>

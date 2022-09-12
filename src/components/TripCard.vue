@@ -12,7 +12,7 @@
                     <h3 style="color: rgb(5, 71, 82);" class="kirk-itineraryLocation-label-text">{{formattedDate(tour.shortdate)}}</h3>
                   </v-flex>
                   <v-flex xs6 text-xs-right mb-2>
-                    <h3 style="color: rgb(5, 71, 82);" :class="isDriver ? 'textpres2--text' : 'textpres2--text'">{{isDriver ? '¡Voy llevando!' : (tour.modal_tour == 'passangers-user' ? '¡Vaya llevando!' : '¡De llevando!')}}
+                    <h3 style="color: rgb(5, 71, 82);" :class="isDriver ? 'textpres2--text' : 'textpres2--text'">{{isDriver ? '¡Te llevo!' : (tour.modal_tour == 'passangers-user' ? '¿Me llevas?' : '¿Me das llevando?')}}
                     </h3>
                     <h3 class="textgreen--text font-weight-regular" v-if="!isDriver">{{isPackage ? getDesPackageReq(amountFree) : getDesPassengerReq(amountFree)}}</h3>
                   </v-flex>
