@@ -46,8 +46,8 @@
             <span class="subheading highlighted textpres--text ">Contacto</span>
             <ul class="mt-4">
               <li>
-                <a href="mailto:vayallevando.notificaciones@gmail.com">
-                  <span class="primary--text highlighted">Contactar vayallevando.info@gmail.com</span>
+                <a href="mailto:kombi.notificaciones@gmail.com">
+                  <span class="primary--text highlighted">Contactar kombi.info@gmail.com</span>
                 </a><br />
                 <!-- <span>+593983802060</span><br /> -->
                 <!-- <span>Gualaquiza, Ecuador</span> -->

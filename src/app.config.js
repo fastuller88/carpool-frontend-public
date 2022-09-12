@@ -2,21 +2,21 @@ import axios from 'axios'
 
 // Environment configuration
 
+const urlapp = 'http://ec2-54-86-1-93.compute-1.amazonaws.com/';
+
+
 var endpoint
 let url
 let server
 
 if (process.env.NODE_ENV === 'production') {
-  endpoint = 'http://ec2-54-86-1-93.compute-1.amazonaws.com/api/'
-  url = 'http://ec2-54-86-1-93.compute-1.amazonaws.com/'
-  server = 'http://ec2-54-86-1-93.compute-1.amazonaws.com/'
+  endpoint = `${urlapp}api/`
+  url = urlapp; 
+  server = urlapp; 
 } else {
   endpoint = 'http://localhost:3000/lomodeboa/'
   url = 'http://localhost:8080/'
   server = 'http://localhost:3000'
-  // endpoint = 'https://vayallevando.com/api/'
-  // url = 'https://vayallevando.com/'
-  // server = 'https://vayallevando.com/'
 }
 
 export const URLWEB = url
@@ -40,6 +40,8 @@ export const APIENDPOINT = endpoint
 export const VALOR_SERVICIO = 1.20
 
 export const APP_NAME = 'Kombi'
+
+export const APP_URL_HOME = 'www.kombi.app'
 
 export const TIEMPO_CADUCA = 60
 
@@ -67,7 +69,6 @@ export const KEY_TIMEZONEDB = 'EXAMPLE_CREDENTIAL_DBFDADEC_NOT_VALID'
 export const URL_TIMEZINEDB = 'https://api.timezonedb.com/'
 
 
-
 let optionsPlaces = {
   countries: ['ec'],
   apiKey: PLACES_ALGOLIA_TOKEN,
@@ -75,8 +76,8 @@ let optionsPlaces = {
   appId: PLACES_ALGOLIA_API_ID
 }
 
-//Este token se configura craendo una cuenta de vayallevando y cambiando el rol a global
-export const TOKEN_VAYA_LLEVANDO = 'EXAMPLE_CREDENTIAL_3830C086_NOT_VALID'
+//Este token se configura craendo una cuenta de carpool y cambiando el rol a global
+export const TOKEN_CARPOOL = 'EXAMPLE_CREDENTIAL_3830C086_NOT_VALID'
 
 export const ID_FB_DEV =  'EXAMPLE_CREDENTIAL_3D730D32_NOT_VALID'
 // export const ID_FB_DEV =  '232219678141465'

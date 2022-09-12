@@ -153,13 +153,14 @@
 <script>
 require('../../../static/css/style.css')
 import app_footer from '../Footer'
-import { APP_NAME } from "../../app.config"
+import { APP_NAME, APP_URL_HOME } from "../../app.config"
 
 export default {
   components: { app_footer },
   data() {
     return {
       APP_NAME: APP_NAME,
+      APP_URL_HOME: APP_URL_HOME,
     }
   },
 };

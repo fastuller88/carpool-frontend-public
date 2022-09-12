@@ -1,3 +1,5 @@
+import { APP_URL_HOME } from "../app.config"
+
 console.log("Service Worker Loaded...");
 
 self.addEventListener("push", e => {
@@ -31,7 +33,7 @@ self.addEventListener('notificationclick', function(event) {
   console.log('[Service Worker] Notification click Received.');
   event.notification.close();
   event.waitUntil(
-    clients.openWindow('https://vayallevando.com/nobody/admin/messages/list')
+    clients.openWindow(`${APP_URL_HOME}/nobody/admin/messages/list`)
   );
 });
 
