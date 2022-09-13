@@ -73,8 +73,8 @@
                   <!-- <v-icon size='40' color="textpres3"> sentiment_very_dissatisfied</v-icon> -->
                 </v-flex>
                 <v-flex xs12 text-xs-center mt-4 style="max-width:300px">
-                  <!-- <h3 class="textpres3--text">Lo sentimos, no hay quien vaya llevando para estos datos de viaje.</h3> -->
-                  <h1 class="textpres--text">Aún no hay quien vaya llevando para el {{computedDateFormattedMomentjs}} entre estas ciudades</h1><br />
+                  <!-- <h3 class="textpres3--text">Lo sentimos, no hay quien te pueda llevar para estos datos de viaje.</h3> -->
+                  <h1 class="textpres--text">Aún no hay quien te pueda llevar para el {{computedDateFormattedMomentjs}} entre estas ciudades</h1><br />
                   <div class="kirk-uneditableTextField-label kirk-uneditableTextField-label--ellipsis">
                     <p class="kirk-text kirk-text-body sc-ifAKCX cxprdv kirk-requestRecap-route" style="color: rgb(5, 71, 82);"><span class="sc-kjoXOD hpTAeq"><span class="textpres3--text">{{streetFrom}} {{seleccionado_lugar_desde.city}}</span><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="kirk-icon sc-bZQynM fUhqYW sc-cHGsZl hkFaxe" width="24" height="24" aria-hidden="true">
                           <g fill="none" stroke="#708C91" stroke-width="2" stroke-miterlimit="10" stroke-linejoin="round" stroke-linecap="round" transform="rotate(180 12 12)">

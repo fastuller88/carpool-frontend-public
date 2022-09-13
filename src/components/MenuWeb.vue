@@ -8,7 +8,7 @@
               <!-- <Logo size="36px" :fillColor="mainColor"></Logo> -->
               <img src="../../static/img/logos/kombilogo.jpeg" height="35" /><br />
                     <span class="ml-2 title font-weight-bold
-                      secondary--text">Kombi</span>
+                      secondary--text">Kombicar</span>
               <vimg </v-layout> </router-link> </v-toolbar-title> <v-spacer>
                 </v-spacer>
                 <div class="px-3">

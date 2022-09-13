@@ -47,7 +47,7 @@
             <ul class="mt-4">
               <li>
                 <a href="mailto:kombi.notificaciones@gmail.com">
-                  <span class="primary--text highlighted">Contactar kombi.info@gmail.com</span>
+                  <span class="primary--text highlighted">Contactar 0967646557</span>
                 </a><br />
                 <!-- <span>+593983802060</span><br /> -->
                 <!-- <span>Gualaquiza, Ecuador</span> -->

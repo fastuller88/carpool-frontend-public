@@ -12,7 +12,7 @@
           <v-flex xs12 sm6 lg8 md7 xl8 hidden-xs-only pt-5 pl-2 pr-3 text-xs-center>
             <div class="mt-3 pt-5 radius">
               <h1 class="display-3 white--text  text-xs-center font-weight-black
-              general-font">¡Kombi!</h1>
+              general-font">¡Kombicar!</h1>
               <h1 class="headline white--text text-xs-center font-weight-thin general-font">Tú eliges con quién viajar</h1>
             </div>
           </v-flex>

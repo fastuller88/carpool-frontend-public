@@ -13,7 +13,7 @@
               Compartir un lugar en tu vehículo, hace de tu viaje algo
               extraordinario y enriquecedor. Muchas personas interesantes están
               esperando acompañarte en tu próxima salida. Viajar mientras haces
-              amigos, es viajar con Kombi 
+              amigos, es viajar con Kombicar
             </span>
           </v-flex>
         </v-layout>
@@ -217,7 +217,7 @@
           <v-flex xs12 md4 text-xs-left>
             <v-layout row wrap>
               <v-flex xs12 text-xs-left>
-                <h2 class="primary--text">Busca quien te vaya llevando</h2>
+                <h2 class="primary--text">Busca quien te te pueda llevar</h2>
               </v-flex>
               <v-flex xs12>
                 <h3 class="textpres3--text font-weight-regular">Mira como reservar un viaje<br />y elegir al mejor anfitrión de tu aventón</h3>

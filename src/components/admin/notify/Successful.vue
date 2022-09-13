@@ -44,7 +44,7 @@ export default {
         break;
 
       case 'createtripoffer':
-        this.notify = { title: '', body: '¡Tu viaje ha sido publicado! La comunidad de Vaya Llevando ya puede reservar contigo.<br/> <br/>Ahora ya puedes ofrecer tu viaje a los viajeros.', link: this.$route.query.req, img: '../../../../../static/img/ilustrations/undraw_celebration_0jvk.svg', button: 'Continuar' }
+        this.notify = { title: '', body: '¡Tu viaje ha sido publicado! La comunidad de Kombicar ya puede reservar contigo.<br/> <br/>Ahora ya puedes ofrecer tu viaje a los viajeros.', link: this.$route.query.req, img: '../../../../../static/img/ilustrations/undraw_celebration_0jvk.svg', button: 'Continuar' }
         break;
 
       case 'newoffer':

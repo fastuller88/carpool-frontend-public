@@ -6,8 +6,8 @@
           <img src="../../../../../static/img/ilustrations/undraw_celebration_0jvk.svg" width="100%" /><br />
         </v-flex>
         <v-flex xs12 md7 text-xs-center>
-          <span v-if="isDriver" class="highlighted white--text" style="font-size:28px">¡Tu viaje ha sido publicado! La comunidad de Vaya Llevando ya puede reservar contigo.</span>
-          <span v-else class="highlighted white--text" style="font-size:28px">¡Tu solicitud ha sido publicada! La comunidad de Vaya Llevando ya puede enviarte invitaciones.</span><br/><br/>
+          <span v-if="isDriver" class="highlighted white--text" style="font-size:28px">¡Tu viaje ha sido publicado! La comunidad de Kombicar ya puede reservar contigo.</span>
+          <span v-else class="highlighted white--text" style="font-size:28px">¡Tu solicitud ha sido publicada! La comunidad de Kombicar ya puede enviarte invitaciones.</span><br/><br/>
 
           <h2 class="white--text" v-if="isDriver">Te avisaremos por email cuando tengas una reserva.</h2>
           <h2 class="white--text" v-else>Te avisaremos por email cuando tengas una invitación.</h2>

@@ -13,7 +13,7 @@
               Compartir un lugar en tu vehículo, hace de tu viaje algo
               extraordinario y enriquecedor. Muchas personas interesantes están
               esperando acompañarte en tu próxima salida. Viajar mientras haces
-              amigos, es viajar con Kombi 
+              amigos, es viajar con Kombicar
             </span>
           </v-flex>
         </v-layout>
@@ -139,7 +139,7 @@
           <v-flex xs12 sm6 mt-5>
             <router-link :to="linkPublishTrip">
               <h2 class="bluelight--text">
-                <v-icon size="30" color="primary">add_circle_outline</v-icon> ¡Voy llevando!
+                <v-icon size="30" color="primary">add_circle_outline</v-icon> ¡Te llevo!
               </h2 </router-link> <br /><br />
             </router-link>
             <span class="text-why textpres3--text">Si ofreces espacios para viajar, publica tu viaje y el número de asientos disponibles.<br /><br />
@@ -151,7 +151,7 @@
           <v-flex xs12 sm6 mt-5>
             <router-link to="/search/car/passanger">
               <h2 class="bluelight--text">
-                <v-icon color="primary">fas fa-search</v-icon> Kombi
+                <v-icon color="primary">fas fa-search</v-icon> Me llevas? 
               </h2>
             </router-link>
             <br /><br />
@@ -216,7 +216,7 @@
           <v-flex xs12 md4 text-xs-left>
             <v-layout row wrap>
               <v-flex xs12 text-xs-left>
-                <h2 class="primary--text">Busca quien te vaya llevando</h2>
+                <h2 class="primary--text">Busca quien te te pueda llevar</h2>
               </v-flex>
               <v-flex xs12>
                 <h3 class="textpres3--text font-weight-regular">Mira como reservar un viaje<br />y elegir al mejor anfitrión de tu aventón</h3>

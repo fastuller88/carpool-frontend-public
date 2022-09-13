@@ -39,9 +39,9 @@ export const APIENDPOINT = endpoint
 
 export const VALOR_SERVICIO = 1.20
 
-export const APP_NAME = 'Kombi'
+export const APP_NAME = 'Kombicar'
 
-export const APP_URL_HOME = 'www.kombi.app'
+export const APP_URL_HOME = 'www.kombicar.com'
 
 export const TIEMPO_CADUCA = 60
 
