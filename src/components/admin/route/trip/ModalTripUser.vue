@@ -20,7 +20,7 @@
                                 <v-list-tile @click="submit('passangers-user')">
                                   <v-list-tile-content class="text-xs-left">
                                     <v-list-tile-title class="textpres2--text text-xs-left">
-                                      <h4>Puestos</h4>
+                                      <h4>Asientos</h4>
                                     </v-list-tile-title>
                                   </v-list-tile-content>
                                   <v-list-tile-action>

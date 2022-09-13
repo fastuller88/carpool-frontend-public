@@ -326,7 +326,6 @@ export default {
             return promotion
           });
 
-
           this.promotions = _.filter(this.promotions, promotion => {
             return promotion.status == 'active'
           });

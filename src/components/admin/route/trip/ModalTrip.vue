@@ -12,7 +12,7 @@
                       <v-card max-width="580" class="transparent" flat>
                         <v-layout row wrap>
                           <v-flex xs12 class="text-xs-center subhead" mt-3>
-                            <h1 class="textpres2--text font-weight-bold">¿Qué vas llevando?</h1><br />
+                            <h1 class="textpres2--text font-weight-bold">¿Qué llevas?</h1><br />
                           </v-flex>
                           <v-flex xs12>
                             <v-list two-line>

@@ -2,7 +2,7 @@ import axios from 'axios'
 
 // Environment configuration
 
-const urlapp = 'http://ec2-54-86-1-93.compute-1.amazonaws.com/';
+const urlapp = 'https://kombicar.com/';
 
 
 var endpoint

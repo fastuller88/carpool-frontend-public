@@ -213,11 +213,11 @@ export default {
   },
   methods: {
     getDesPassenger(val) {
-      let res = val == 1 ? 'puesto libre' : 'puestos libres'
+      let res = val == 1 ? 'asiento libre' : 'asientos libres'
       return val + ' ' + res;
     },
     getDesPassengerReq(val) {
-      let res = val == 1 ? 'puesto' : 'puestos'
+      let res = val == 1 ? 'asiento' : 'asientos'
       return 'Necesito ' + val + ' ' + res;
     },
     getDesPackageReq(val) {

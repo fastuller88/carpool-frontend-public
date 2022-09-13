@@ -23,7 +23,7 @@
                                 <v-list-tile @click="submit('driver')">
                                   <v-list-tile-content class="text-xs-left">
                                     <v-list-tile-title class="textpres2--text text-xs-left">
-                                      <h3 class="primary--text">Soy el conductor</h3>
+                                      <h3 class="primary--text">Soy conductor</h3>
                                     </v-list-tile-title>
                                   </v-list-tile-content>
                                   <v-list-tile-action>
@@ -33,7 +33,7 @@
                                 <v-list-tile @click="submit('user')">
                                   <v-list-tile-content class="text-xs-left">
                                     <v-list-tile-title class="textpres2--text text-xs-left">
-                                      <h3 class="primary--text">Soy el viajero</h3>
+                                      <h3 class="primary--text">Soy viajero</h3>
                                     </v-list-tile-title>
                                   </v-list-tile-content>
                                   <v-list-tile-action>
