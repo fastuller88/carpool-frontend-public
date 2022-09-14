@@ -10,7 +10,6 @@ self.addEventListener("push", e => {
   self.registration.showNotification(data.title, {
     body: body,
     icon: "/static/img/email/simplelogo.png",
-    // badge: "https://vayallevando.com/static/img/logos/logofooterthin.png",
   });
 });
 
@@ -21,7 +20,7 @@ self.addEventListener("push", e => {
 //   const title = 'Push Codelab';
 //   const options = {
 //     body: 'Yay it works.',
-//     icon:  "https://vayallevando.com/static/img/logos/logofooterthin.png",
+//     icon:  "https://kombicar.com/static/img/logos/logofooterthin.png",
 //     badge: 'images/badge.png'
 //   };
 
