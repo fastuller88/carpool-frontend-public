@@ -244,6 +244,7 @@ export default {
       return isJPG && isLt2M;
     },
     updateCompanyDocument(doc) {
+      console.log(doc)
       let data
       if (doc == 'identification') {
         this.data.idetification_document.file_name = this.nameFile;
@@ -253,7 +254,7 @@ export default {
             idetification_document: this.data.idetification_document,
           }
         }
-      } else if (doc == 'licence_driver') {
+      } else if (doc == 'licence_driver' || doc == 'driving_license') {
         this.data.driving_license.file_name = this.nameFile;
         data = {
           id: this.companyId,
@@ -261,11 +262,13 @@ export default {
             driving_license: this.data.driving_license,
           }
         }
+        console.log("s", data)
       }
       this.updateCompany(data);
 
     },
     updateCompany(data) {
+      console.log("data", data);
       HTTP.post('admin/company', data)
         .then(response => {
           // console.log(response)

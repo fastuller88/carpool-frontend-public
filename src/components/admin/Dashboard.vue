@@ -423,6 +423,7 @@ export default {
       .then(response => {
         let infoCompany = response.data.company
         this.data = infoCompany;
+        this.user = infoCompany.name;
         this.idUser = this.data._id;
         this.$Progress.finish();
         this.setPrefereces();

@@ -14,7 +14,8 @@ if (process.env.NODE_ENV === 'production') {
   url = urlapp; 
   server = urlapp; 
 } else {
-  endpoint = 'http://localhost:3000/lomodeboa/'
+  //endpoint = 'http://localhost:3000/lomodeboa/'
+  endpoint = 'http://ec2-3-212-243-153.compute-1.amazonaws.com/api/'
   url = 'http://localhost:8080/'
   server = 'http://localhost:3000'
 }
