@@ -22,7 +22,7 @@
                                     <v-layout justify-center row wrap>
                                       <v-flex xs12 px-2>
                                         <h1 class="h1  white--text text-xs-left font-weight-black general-font"
-                                        >Kombi</h1>
+                                        >Kombicar</h1>
                                         <h3 class="white--text text-xs-left font-weight-bold general-font"
                                         >La libertad de viajar
                                         </h3>

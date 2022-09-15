@@ -7,7 +7,7 @@
           <v-flex xs12 sm12 md2 mb-5 pr-3>
             <router-link to="/" class="link-blue">
               <!-- <Logo size="18px" :fillColor="mainColor"></Logo> -->
-              <img src="../../static/img/logos/logofill.svg" height="32" />
+              <img src="../../static/img/logos/kombicarvertical.png" height="104" />
               <br />
             </router-link>
             © 2017 <br />
@@ -53,7 +53,7 @@
                 <!-- <span>Gualaquiza, Ecuador</span> -->
               </li>
               <li>
-                <a href="https://www.facebook.com/groups/496384424173544">
+                <a href="https://www.facebook.com/kombicar">
                   <v-icon color="primary">fab fa-facebook</v-icon>
                 </a>
               </li>
