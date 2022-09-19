@@ -119,7 +119,8 @@
 	      // console.log("try login")
 	      // alert('')
 	      return new Promise((resolve, reject) => {
-	        HTTP.get('user/auth/' + authData.email + '/' + authData.password)
+          //HTTP.get('user/auth/' + authData.email + '/' + authData.password) 
+          HTTP.get('user/auth/' + authData.email + '/' + authData.password + '/' + localStorage.getItem('registrationToken'))
 	          .then(res => {
 	            // console.log("si encuentra al usuario")
 	            // console.log(res)

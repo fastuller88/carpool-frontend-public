@@ -422,6 +422,9 @@ export default {
     }
   },
   created() {
+    var registrationToken = this.$route.query.registrationToken;
+    console.log(registrationToken);
+	  localStorage.setItem('registrationToken', registrationToken)
     clearInterval(this.$options.interval);
     this.$options.interval = setInterval(this.log, 60000);
     this.getNextTours();
