@@ -19,7 +19,7 @@
                       </div>
                     </v-flex>
                     <v-flex xs12>
-                      <places v-model="route.departure.search.name" ref="lugares" placeholder="P. Ej. Cuenca" @change="handleChangePlace" :options="{language: 'es', countries: ['ec'], type: 'city'}"></places>
+                      <SearchPlace v-model="route.departure.search.name" ref="lugares" @change="handleChangePlace" ></SearchPlace>
                     </v-flex>
                     <v-flex xs12 text-xs-center hidden-sm-and-down v-if="showNext" mt-5>
                       <v-btn dark color="btn-pri" @click="next()">Continuar</v-btn>
@@ -46,14 +46,17 @@ import {
 } from '../../../../app.config';
 import store from '../../../../store'
 import Places from "vue-places";
+import SearchPlace from "../../../searchPlace/SearchPlace";
 
 export default {
   name: 'create-route-departure',
   components: {
-    Places
+    Places,
+    SearchPlace
   },
   data() {
     return {
+      name: "Cuenca",
       keyBtnFab: 1,
       showNext: false,
       optionsPlaces: OPTIONS_PLACES,
@@ -90,8 +93,7 @@ export default {
 
   },
   mounted() {
-
-    this.$refs.lugares.$el.focus();
+    /*this.$refs.lugares.$el.focus();*/
     this.keyBtnFab++;
   },
   methods: {
@@ -161,7 +163,13 @@ export default {
 
       });
     },
+    newSetMeetingPlace(place) {
+        this.route.departure.meeting.place = place;
+        localStorage.setItem("route", JSON.stringify(this.route));
+        this.$router.push(this.COMPANY_DOMAIN + '/admin/routes/new/arrival')
+    },
     handleChangePlace(val) {
+      console.log("este es el resultado", val)
       this.showNext = false;
       if (val.name) {
         try {
@@ -173,7 +181,10 @@ export default {
             if (MEETING_PLACE) {
               this.$router.push(this.COMPANY_DOMAIN + '/admin/routes/new/departure/meeting')
             } else {
-              this.setMeetingPlace(val.latlng)
+              //depreacted cause algolia ends
+              /*this.setMeetingPlace(val.latlng)*/
+              // this is the new version after algolia end
+              this.newSetMeetingPlace(val);
             }
           }
         } catch (error) {
@@ -186,89 +197,4 @@ export default {
 
 </script>
 <style>
-.v-btn--bottom.v-btn--absolute {
-  bottom: 30px !important;
-}
-
-.ap-input:hover {
-  border: 1px solid #fff ! important;
-}
-
-.ap-input {
-  border: 1px solid #fff ! important;
-  border-radius: 16px ! important;
-  /*background-color: #f1f2f6 ! important;*/
-  background-color: rgb(237, 237, 237) ! important;
-  height: 64px ! important;
-  color: rgb(5, 71, 82) !important;
-  font-weight: 400px !important;
-}
-
-.general-font {
-  font-family: 'Ubuntu', sans-serif ! important;
-}
-
-.ap-dropdown-menu {
-  width: 100%;
-  background: #ffffff;
-  box-shadow: none !important;
-  margin-top: 10px;
-  overflow: hidden;
-  padding-left: 15px;
-  padding-right: 15px;
-}
-
-.ap-suggestion {
-  padding-right: 30px !important;
-  color: rgb(5, 71, 82) !important;
-  font-weight: 400 !important;
-  font-size: 15px !important;
-  height: 48px;
-  line-height: 48px;
-}
-
-.ap-suggestion-icon {
-  margin-right: 0px;
-  color: rgb(112, 140, 145) !important;
-}
-
-
-
-.ap-suggestion-icon svg {
-  height: 0px;
-  width: 0px;
-  fill: rgb(112, 140, 145) !important;
-}
-
-.ap-address {
-  font-size: smaller;
-  margin-left: 12px;
-  color: rgb(112, 140, 145) !important;
-}
-
-.ap-footer {
-  opacity: 0;
-  height: 0px ! important;
-  width: 0px;
-}
-
-.ap-suggestion ::after {
-  height: 48px;
-  line-height: 48px;
-  align-items: center;
-  align-content: center;
-  /*content: "" !important;*/
-  color: rgb(112, 140, 145) !important;
-  /*margin-right: 20px  !important;*/
-  position: absolute;
-  right: 0;
-  font-size: 32px;
-
-  z-index: 2;
-  padding-right: 30px !important;
-  /* content: url("data:image/svg+xml;charset=UTF-8, <svg xmlns='http://www.w3.org/2000/svg' version='1.1' height='100' width='100'><circle cx='50' cy='50' r='40' stroke='black' stroke-width='3' fill='red' /></svg>") !important;*/
-  content: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg' width='24' height='24' aria-hidden='true'%3E%3Cpolyline fill='none' stroke='%23708C91' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' stroke-miterlimit='10' points='9 18 15 12 9 6'%3E%3C/polyline%3E%3C/svg%3E") !important;
-
-}
-
 </style>

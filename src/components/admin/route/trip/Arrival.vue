@@ -18,9 +18,7 @@
                       </div>
                     </v-flex>
                     <v-flex xs12>
-                      <places v-model="route.arrival.search.name" ref="lugares" placeholder="P. Ej. Quito" @change="handleChangePlace" :options="{language: 'es', countries: ['ec'],  type: 'city'}">
-
-                      </places>
+                      <SearchPlace v-model="route.arrival.search.name" ref="lugares" @change="handleChangePlace" ></SearchPlace>
                     </v-flex>
                     <v-flex xs12 text-xs-center hidden-sm-and-down v-if="showNext" mt-5>
                       <v-btn dark color="btn-pri" @click="next()">Continuar</v-btn>
@@ -49,11 +47,13 @@ import {
 import store from '../../../../store'
 import Places from "vue-places";
 import axios from 'axios';
+import SearchPlace from "../../../searchPlace/SearchPlace";
 
 export default {
   name: 'create-route-arrival',
   components: {
-    Places
+    Places,
+    SearchPlace
   },
   data() {
     return {
@@ -263,6 +263,15 @@ export default {
         }
       });
     },
+    newSetMeetingPlace(place) {
+        this.route.arrival.meeting.place = place;
+        localStorage.setItem("route", JSON.stringify(this.route));
+        if (this.route.modalTour == 'driver') {
+          this.$router.push(this.COMPANY_DOMAIN + '/admin/routes/new/stopover')
+        } else {
+          this.createRoute();
+        }
+    },
     handleChangePlace(val) {
       this.showNext = false;
       if (val.name) {
@@ -275,7 +284,10 @@ export default {
           if (MEETING_PLACE) {
             this.$router.push(this.COMPANY_DOMAIN + '/admin/routes/new/arrival/meeting')
           } else {
-            this.setMeetingPlace(val.latlng)
+              //depreacted cause algolia ends
+            /*this.setMeetingPlace(val.latlng)*/
+              // this is the new version after algolia end
+              this.newSetMeetingPlace(val);
           }
         } catch (error) {
           console.log(error)

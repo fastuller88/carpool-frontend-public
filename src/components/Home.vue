@@ -271,6 +271,7 @@ export default {
   },
   data() {
     return {
+      firstLoad: undefined,
       contadorMin: 0,
       isLoadingNextTours: false,
       tours: [],
@@ -293,13 +294,18 @@ export default {
       }/${this.totalPassangers}`;
     },
     "$route.query"(val) {
-      // console.log(val)
+      console.log("que hay aqui", val)
       if (val.dialog) {
         this.showDialog = !this.showDialog;
       } else {
         this.showDialog = false;
       }
-    }
+    },
+    /*"$route"(to, from) {*/
+      /*console.log("=====")*/
+      /*this.firstLoad = from.name == null ? true : false*/
+      /*console.log("first load", this.firstLoad)*/
+    /*}, */
   },
   beforeRouteLeave(to, from, next) {
     clearInterval(this.$options.interval);
@@ -424,12 +430,14 @@ export default {
   created() {
     var registrationToken = this.$route.query.registrationToken;
     console.log(registrationToken);
-	  localStorage.setItem('registrationToken', registrationToken)
+    if(registrationToken !== undefined) {
+	    localStorage.setItem('registrationToken', registrationToken)
+    }
     clearInterval(this.$options.interval);
     this.$options.interval = setInterval(this.log, 60000);
     this.getNextTours();
     this.listenRefreshTours();
-  }
+  },
 };
 </script>
 <style scoped>

@@ -76,7 +76,9 @@
               </div>
               <div>
                 <span class="grey--text">
-                  {{ $t('accept') }} <a @click="open('terms')">{{ $t('terms') }}</a> {{ $t('agree') }} <a @click="open('privacy')">{{ $t('politics') }}</a> {{ $t('of') }} Vaya LLevando
+                  {{ $t('accept') }} <a @click="open('terms')">{{ $t('terms')
+                    }}</a> {{ $t('agree') }} <a @click="open('privacy')">{{
+                    $t('politics') }}</a> {{ $t('of') }} Kombicar 
                 </span>
               </div>
               <br />
@@ -107,7 +109,9 @@
               </div>
               <div>
                 <span class="grey--text">
-                  {{ $t('accept') }} <a @click="open('terms')">{{ $t('terms') }}</a> {{ $t('agree') }} <a @click="open('privacy')">{{ $t('politics') }}</a> {{ $t('of') }} Vaya LLevando
+                  {{ $t('accept') }} <a @click="open('terms')">{{ $t('terms')
+                    }}</a> {{ $t('agree') }} <a @click="open('privacy')">{{
+                    $t('politics') }}</a> {{ $t('of') }} Kombicar 
                 </span>
               </div>
               <br />

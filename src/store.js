@@ -368,7 +368,8 @@
 	    },
 	    logout({ commit }) {
 	      unsubscribeUser(localStorage.getItem('userId'));
-	   	  const token = localStorage.getItem('token')
+	   	  const token = localStorage.getItem('token');
+	   	  const registrationToken = localStorage.getItem('registrationToken');
 	      commit('clearAuthData')
 	      localStorage.removeItem('expirationDate')
 	      localStorage.removeItem('token')
@@ -386,7 +387,7 @@
 	      // localStorage.removeItem('seleccionado_lugar_desde', '')
 	      // localStorage.removeItem('seleccionado_lugar_hasta', '')
 	      delete Vue.prototype.$http.defaults.headers.common['Authorization']
-	      HTTP.get('user/logout/' + token)
+        HTTP.get(`user/logout/${token}/${registrationToken}`)
 	        .then(response => {
 	        	console.log("logout bd")
 	        }).catch(error => console.log(error));	      

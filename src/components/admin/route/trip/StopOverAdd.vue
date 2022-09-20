@@ -14,8 +14,7 @@
                       </div>
                     </v-flex> -->
                     <v-flex xs12 mb-3>
-                      <places v-model="stopover.search.value" ref="lugares" placeholder="P. Ej. Ambato" @change="handleChangePlace" :options="{language: 'es', countries: ['ec'], type: 'city'}">
-                      </places>
+                      <SearchPlace v-model="stopover.search.value" ref="lugares" @change="handleChangePlace" ></SearchPlace>
                     </v-flex>
                   </v-card>
                 </v-layout>
@@ -39,11 +38,13 @@ import {
 } from '../../../../app.config';
 import store from '../../../../store'
 import Places from "vue-places";
+import SearchPlace from "../../../searchPlace/SearchPlace";
 
 export default {
   name: 'create-route-stopover-add',
   components: {
-    Places
+    Places,
+    SearchPlace
   },
   data() {
     return {
@@ -159,6 +160,12 @@ export default {
         this.$router.push(this.COMPANY_DOMAIN + '/admin/routes/new/stopover')
       });
     },    
+    newSetMeetingPlace(place) {
+        let indexStopOver = this.route.stopover.length - 1;
+        this.route.stopover[indexStopOver].meeting.place = place;
+        localStorage.setItem("route", JSON.stringify(this.route));
+        this.$router.push(this.COMPANY_DOMAIN + '/admin/routes/new/stopover')
+    },
     handleChangePlace(val) {
       if (val.name) {
         this.stopover.search = val;
@@ -166,12 +173,13 @@ export default {
         this.route.stopover.push(this.stopover);
         let indexStopOver = this.route.stopover.length - 1;
         localStorage.setItem("route", JSON.stringify(this.route));
-
-
           if (MEETING_PLACE) {
             this.$router.push(this.COMPANY_DOMAIN + '/admin/routes/new/stopover/meeting/' + indexStopOver)
           } else {
-             this.setMeetingPlace(val.latlng)
+              //depreacted cause algolia ends
+             /*this.setMeetingPlace(val.latlng)*/
+              // this is the new version after algolia end
+              this.newSetMeetingPlace(val);
           }
 
         

@@ -190,10 +190,13 @@ export default {
       allRoute.push(this.route.arrival.meeting.place)
       let destinations = this.genereateDestinations(allRoute)
 
+      console.log(allRoute);
       let coords = this.getCoordFromPlaces(allRoute);
-      this.generateRoute(allRoute, coords, '0', destinations);
+      console.log(coords);
+      this.generateRoute(allRoute, coords, 'all', destinations);
     },
     generateRoute(places, coords, sources = '0', destinations = '1;2;3') {
+      console.log("generating route")
       this.loading = true;
       // console.log("generate route")
 
