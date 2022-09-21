@@ -204,7 +204,8 @@ import {
   TOKEN_BCF,
   APIENDPOINT,
   MINUTES4BOOKING,
-  TOKEN_PAYPHONE
+  TOKEN_PAYPHONE,
+  APP_URL_HOME
 } from "../../app.config";
 import axios from "axios";
 // import LoadingCard from "../cards/Loading";
@@ -584,8 +585,8 @@ export default {
         amount: payment.total * 100,
         amountWithoutTax: payment.total * 100,
         clientTransactionId: this.codeView,
-        responseUrl: `${URLWEB}${this.$route.path}?response=payphone`,
-        cancellationUrl: `${URLWEB}${this.$route.path}`,
+        responseUrl: `${APP_URL_HOME}${this.$route.path}?response=payphone`,
+        cancellationUrl: `${APP_URL_HOME}${this.$route.path}`,
       };
 
       axios
@@ -1155,11 +1156,12 @@ export default {
           }
         )
         .then(function(res) {
-          const urlRedirect = res.data.transactionStatus;
-          this.doIAgree = true;
+          const transactionStatus = res.data.transactionStatus;
+          console.log(res)
           this.submit();
         })
         .catch(function(error) {
+          alert(error)
           console.log(error);
         });
       
