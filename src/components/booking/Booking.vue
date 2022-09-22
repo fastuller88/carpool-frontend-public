@@ -205,7 +205,9 @@ import {
   APIENDPOINT,
   MINUTES4BOOKING,
   TOKEN_PAYPHONE,
-  APP_URL_HOME
+  URL_REDIRECT_PAYMENT_PREPARE,
+  URL_REDIRECT_PAYMENT_CONFIRM,
+  APP_URL_HOME,
 } from "../../app.config";
 import axios from "axios";
 // import LoadingCard from "../cards/Loading";
@@ -245,6 +247,8 @@ export default {
   },
   data() {
     return {
+      isPostPaid: false,
+      cleanSeats: true,
       isOwner: true,
       isPreBooking: false,
       automaticBooking: false,
@@ -521,6 +525,7 @@ export default {
       this.$router.push("/");
     },
     preSubmit() {
+
       let countOkPass = 0;
       _.each(this.pasajeros, (pasajero, index) => {
         let element = String("p" + index);
@@ -534,7 +539,7 @@ export default {
               this.pasajeros.length > 0 &&
               countOkPass == this.pasajeros.length
             ) {
-              if (this.doIAgree) {
+              if (this.doIAgree && !this.isPostPaid) {
                 /*this.submit(); when add payphone delete*/
                 this.payWithPayPhone();
               } else {
@@ -550,6 +555,7 @@ export default {
           }
         });
       });
+
     },
     preSubmitWithCards() {
       this.$refs.paycomp.validPayment().then((res) => {
@@ -571,7 +577,7 @@ export default {
         }
       });
     },
-    payWithPayPhone(){
+    payWithPayPhone() {
       const payment = {
         subTotal: this.subTotal,
         ownFee: this.ownFee,
@@ -584,29 +590,60 @@ export default {
       const dataForPayphone = {
         amount: payment.total * 100,
         amountWithoutTax: payment.total * 100,
-        clientTransactionId: this.codeView,
+        clientTransactionId: uuidv4(),
         responseUrl: `${APP_URL_HOME}${this.$route.path}?response=payphone`,
         cancellationUrl: `${APP_URL_HOME}${this.$route.path}`,
       };
+      console.log(dataForPayphone);
 
-      axios
-        .post(
-          "https://pay.payphonetodoesposible.com/api/button/Prepare",
-          dataForPayphone, {
-            headers: {
-              'Authorization': `Bearer ${TOKEN_PAYPHONE}` 
-            }
-          }
-        )
-        .then(function(res) {
-          const urlRedirect = res.data.payWithCard;
-          window.location.href = urlRedirect;
-        })
-        .catch(function(error) {
-          console.log(error);
-        });
+      /*window.location.href = "https://www.google.com"*/
+      this.cleanSeats = false;
+      localStorage.setItem(
+        "clientTransactionId",
+        dataForPayphone.clientTransactionId
+      );
+      localStorage.setItem("passengers", JSON.stringify(this.pasajeros));
+
+      this.$router.replace("?clientTransactionId="+dataForPayphone.clientTransactionId);
+
+      /*axios*/
+      /*.post(*/
+      /*URL_REDIRECT_PAYMENT_PREPARE, */
+      /*dataForPayphone, {*/
+      /*headers: {*/
+      /*'Authorization': `Bearer ${TOKEN_PAYPHONE}` */
+      /*}*/
+      /*}*/
+      /*)*/
+      /*.then(function(res) {*/
+      /*const urlRedirect = res.data.payWithCard;*/
+      /*this.cleanSeats = false;*/
+      /*window.location.href = urlRedirect;*/
+      /*})*/
+      /*.catch(function(error) {*/
+      /*console.log(error);*/
+      /*});*/
     },
     submit() {
+      //TODO: chantge number seats with the news number seats 
+      const passengersFromLocalStorage = JSON.parse(localStorage.getItem("passengers"));
+      passengersFromLocalStorage[0].seat = 100;
+      console.log("passenger from localStorage", passengersFromLocalStorage);
+      console.log("passenger from backend", this.pasajeros);
+      /*this.pasajeros = this.pasajeros.map((el) => {*/
+        /*console.log("recorriendo", el)  */
+        /*return el;*/
+      /*});*/
+      /*this.pasajeros = JSON.parse(localStorage.getItem("passengers"));*/
+      /*console.log("passengers after sync with localStorage", this.pasajeros)*/
+      /*console.log(this.pasajeros, this.asientos)*/
+      /*console.log(this.pasajeros)*/
+      /*this.pasajeros = this.pasajeros.map((el, index)=> {*/
+        /*console.log("pasajero", el, index)*/
+        /*console.log("siento", this.asientos[index])*/
+        /*return el;*/
+
+      /*})*/
       this.isCompleted = true;
       this.$Progress.start();
 
@@ -629,7 +666,9 @@ export default {
         return pasajero;
       });
 
-      let passangers = _.map(this.pasajeros, (pasajero) => {
+
+      let passangers = _.map(this.pasajeros, (pasajero, index) => {
+        console.log("este es le index", index)
         let pass = {
           name: pasajero.nombre,
           last_name: pasajero.apellido,
@@ -645,6 +684,11 @@ export default {
         };
         return pass;
       });
+
+      console.log("aqui2")
+
+      return;
+
       let mainPassanger = passangers[0];
       passangers = _.map(passangers, (passanger) => {
         passanger.name =
@@ -697,6 +741,8 @@ export default {
         automatic_booking: this.automaticBooking,
         typeBooking: "passanger",
       };
+
+      console.log("data to send for finally booking after payment", formData);
 
       HTTP.post("/external/booking", formData)
         .then((res) => {
@@ -794,7 +840,7 @@ export default {
         newPassanger.identifiacion = this.defaultValuesPassanger.identity_number;
         newPassanger.email = this.defaultValuesPassanger.email;
       }
-      //console.log("nuevo pasajeros")
+      /*console.log("nuevo pasajeros")*/
       //console.log(seat)
       this.pasajeros.push(newPassanger);
     },
@@ -809,21 +855,35 @@ export default {
       //se recupera los aientos, borrando todo lo que no este guardado por este agente
       // console.log("código a borrar " + data.code);
       // alert("apaga y vamos")
-      axios
-        .get(
-          `admin/tour/seats/${data.idTour}/${data.idTrack}/${data.idUser}/${
-            data.code
-          }/true`
-        )
-        .then((response) => {
-          //luego de que se han borrado los aientos no comprados por este agente se avisa a los otros agentes o usuario
-          //avisar a los otros clientes que he abandonado la página enviando en blaco los datos
-          socket.emit("SEND_MESSAGE", { room: this.$route.params.idTour });
-        })
-        .catch((e) => {
-          console.log(e);
-          this.$router.replace("/timeout");
-        });
+      const clientTransactionIdSent = localStorage.getItem(
+        "clientTransactionId"
+      );
+
+      const clientTransactionIdReceived = this.$route.query.clientTransactionId;
+
+      console.log("clientTransactionIdSent", clientTransactionIdSent);
+
+      /*if (clientTransactionIdSent !== clientTransactionIdReceived) {*/
+        /*console.log("cleaning seats because clientTransactionId are different")*/
+        axios
+          .get(
+            `admin/tour/seats/${data.idTour}/${data.idTrack}/${data.idUser}/${
+              data.code
+            }/true`
+          )
+          .then((response) => {
+            console.log("seats cleaned")
+            //luego de que se han borrado los aientos no comprados por este agente se avisa a los otros agentes o usuario
+            //avisar a los otros clientes que he abandonado la página enviando en blaco los datos
+            socket.emit("SEND_MESSAGE", { room: this.$route.params.idTour });
+          })
+          .catch((e) => {
+            console.log(e);
+            this.$router.replace("/timeout");
+          });
+      /*}else{*/
+        /*console.log("seats checking keept, clientTransactionId", clientTransactionIdReceived)*/
+      /*}*/
     },
     siguiente() {
       let firstPassanger = this.pasajeros[0];
@@ -921,6 +981,7 @@ export default {
           }/true`
         )
         .then((response) => {
+          console.log("seats cleaned and reloaded")
           // console.log(response.data)
           this.asientos = response.data.seats;
           this.tramo = response.data.tramo;
@@ -952,6 +1013,8 @@ export default {
 
           this.showSummary = true;
           this.isVisbleBus = true;
+
+          if(this.isPostPaid) this.postRedirectPayment();
 
           this.$Progress.finish();
           //console.log(this.horario)
@@ -1033,8 +1096,8 @@ export default {
         });
 
         _.each(seatsToSend, (seat) => {
-          // console.log("=========")
-          // console.log(seat)
+          console.log("=========")
+          console.log(seat)
           this.sentSeat(seat);
         });
       } else {
@@ -1106,16 +1169,47 @@ export default {
 
       return seatsToBooking;
     },
+    postRedirectPayment(){
+      console.log("postRedirectPayment")
+      this.doIAgree = true;
+      const transaction = this.$route.query.id;
+      const client = this.$route.query.clientTransactionId;
+      const paramsConfirmPayphone = {
+        id: transaction,
+        clientTxId: client,
+      };
+
+      this.submit();
+      /*axios*/
+        /*.post(URL_REDIRECT_PAYMENT_CONFIRM,*/
+          /*paramsConfirmPayphone,*/
+          /*{*/
+            /*headers: {*/
+              /*Authorization: `Bearer ${TOKEN_PAYPHONE}`,*/
+            /*},*/
+          /*}*/
+        /*)*/
+        /*.then(function(res) {*/
+          /*const transactionStatus = res.data.transactionStatus;*/
+          /*console.log(res);*/
+          /*this.submit();*/
+        /*})*/
+        /*.catch(function(error) {*/
+          /*alert(error);*/
+          /*console.log(error);*/
+        /*});*/
+    }
   },
   mounted() {
     // this.defaultValuesPassanger = JSON.parse(localStorage.getItem("passanger"));
     // this.defaultValuesPassanger = JSON.parse(localStorage.getItem("passanger"));
 
     // console.log(this.horario)
-
+    this.isPostPaid = this.$route.query.clientTransactionId ? true : false;
     let companyId = localStorage.getItem("companyId");
     HTTP.get("admin/company/" + companyId)
       .then((response) => {
+        console.log("company data gotten")
         let infoCompany = response.data.company;
         this.infoCompany = infoCompany;
         this.defaultValuesPassanger = {
@@ -1128,44 +1222,17 @@ export default {
           email: this.infoCompany.email.email,
         };
 
-        // console.log(this.infoCompany)
         this.loadBooking();
+
+
       })
       .catch((e) => {
         console.log(e);
         this.$Progress.fail();
       });
 
-    const isPostPaid = this.$route.query.response == "payphone";
 
-    if(isPostPaid){
-      const transaction = this.$route.query.id;
-      const client = this.$route.query.clientTransactionId;
-      const paramsConfirmPayphone = {
-        id: transaction,
-        clientTxId: client
-      };
 
-      axios
-        .post(
-          "https://pay.payphonetodoesposible.com/api/button/Confirm",
-          paramsConfirmPayphone, {
-            headers: {
-              'Authorization': `Bearer ${TOKEN_PAYPHONE}` 
-            }
-          }
-        )
-        .then(function(res) {
-          const transactionStatus = res.data.transactionStatus;
-          console.log(res)
-          this.submit();
-        })
-        .catch(function(error) {
-          alert(error)
-          console.log(error);
-        });
-      
-    }
   },
   created() {
     // console.log("------route--------")
@@ -1198,8 +1265,18 @@ export default {
   beforeRouteLeave(to, from, next) {
     // console.log("antes de salir se borran las reservas");
     // console.log(this.globalSession);
-    clearInterval(this.$options.interval);
-    this.beforeLoadPage(this.globalSession);
+    if(this.cleanSeats) {
+      console.log("isClean", this.cleanSeats);
+      console.log("cleanign seats");
+      clearInterval(this.$options.interval);
+      this.beforeLoadPage(this.globalSession);
+      /*localStorage.setItem("")*/
+    }
+    if(!this.cleanSeats) {
+      console.log("isClean", this.cleanSeats);
+      console.log("leaving page without cleaning seats");
+
+    }
     next();
   },
   beforeDestroy(to, from, next) {

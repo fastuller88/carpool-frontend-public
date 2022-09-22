@@ -91,4 +91,7 @@ export const ID_FB_DEV =  'EXAMPLE_CREDENTIAL_3D730D32_NOT_VALID'
 
 export const TOKEN_PAYPHONE = 'EXAMPLE_CREDENTIAL_48A6EC6A_NOT_VALID' 
 
+export const URL_REDIRECT_PAYMENT_PREPARE = "https://pay.payphonetodoesposible.com/api/button/Prepare"
+export const URL_REDIRECT_PAYMENT_CONFIRM = "https://pay.payphonetodoesposible.com/api/button/Confirm"
+
 
