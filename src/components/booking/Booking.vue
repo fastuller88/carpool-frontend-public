@@ -1260,6 +1260,8 @@ export default {
         clientTxId: client,
       };
 
+      let vm = this;
+
       axios
         .post(URL_REDIRECT_PAYMENT_CONFIRM, paramsConfirmPayphone, {
           headers: {
@@ -1270,19 +1272,19 @@ export default {
           console.log(res);
           const transactionStatusCode = res.data.statusCode;
           if (transactionStatusCode === 2) {
-            this.$notify({
+            vm.$notify({
               title: "Error",
               message: "Transacción cancelada",
               type: "error",
             });
           }
           if (transactionStatusCode === 3) {
-            this.confirmBookingAfterPayment(res.data);
+            vm.confirmBookingAfterPayment(res.data);
           }
         })
         .catch(function(error) {
           console.log(error);
-          this.$notify({
+          vm.$notify({
             title: "Error",
             message: "Pago no realizado",
             type: "error",
