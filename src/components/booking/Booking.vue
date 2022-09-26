@@ -208,6 +208,7 @@ import {
   URL_REDIRECT_PAYMENT_PREPARE,
   URL_REDIRECT_PAYMENT_CONFIRM,
   APP_URL_HOME,
+  RESPONSE_URL_PAYMENT
 } from "../../app.config";
 import axios from "axios";
 // import LoadingCard from "../cards/Loading";
@@ -591,8 +592,8 @@ export default {
         amount: payment.total * 100,
         amountWithoutTax: payment.total * 100,
         clientTransactionId: uuidv4(),
-        responseUrl: `${APP_URL_HOME}${this.$route.path}`,
-        cancellationUrl: `${APP_URL_HOME}${this.$route.path}`,
+        responseUrl: `${RESPONSE_URL_PAYMENT}${this.$route.path}`,
+        cancellationUrl: `${RESPONSE_URL_PAYMENT}${this.$route.path}`,
       };
       console.log(dataForPayphone);
 
@@ -739,6 +740,7 @@ export default {
 
       console.log("data to send for finally booking after payment", formData);
 
+      let typesPrices = this.horario.prices.types[0].types;
       HTTP.post("/external/booking", formData)
         .then((res) => {
           this.$Progress.finish();
@@ -763,7 +765,6 @@ export default {
       this.isCompleted = true;
       this.$Progress.start();
 
-      let typesPrices = this.horario.prices.types[0].types;
       let types = Object.keys(typesPrices);
       let typesValuePrices = Object.keys(typesPrices).map(
         (i) => typesPrices[i]
