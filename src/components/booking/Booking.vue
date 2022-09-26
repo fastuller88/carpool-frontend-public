@@ -740,7 +740,6 @@ export default {
 
       console.log("data to send for finally booking after payment", formData);
 
-      let typesPrices = this.horario.prices.types[0].types;
       HTTP.post("/external/booking", formData)
         .then((res) => {
           this.$Progress.finish();
