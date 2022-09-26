@@ -576,6 +576,8 @@ export default {
       });
     },
     payWithPayPhone() {
+      this.$Progress.start();
+      this.isCompleted = true;
       const payment = {
         subTotal: this.subTotal,
         ownFee: this.ownFee,
@@ -589,12 +591,11 @@ export default {
         amount: payment.total * 100,
         amountWithoutTax: payment.total * 100,
         clientTransactionId: uuidv4(),
-        responseUrl: `${APP_URL_HOME}${this.$route.path}?response=payphone`,
+        responseUrl: `${APP_URL_HOME}${this.$route.path}`,
         cancellationUrl: `${APP_URL_HOME}${this.$route.path}`,
       };
       console.log(dataForPayphone);
 
-      /*window.location.href = "https://www.google.com"*/
       this.cleanSeats = false;
       localStorage.setItem(
         "clientTransactionId",
@@ -654,7 +655,7 @@ export default {
           console.log(error);
         });
     },
-    confirmBookingAfterPayment() {
+    confirmBookingAfterPayment(dataResponsePayment) {
       this.$Progress.start();
       const data = JSON.parse(localStorage.getItem("dataForPostPayment"));
 
@@ -708,6 +709,8 @@ export default {
 
       payment.payer = payer;
 
+      payment.response = dataResponsePayment;
+
       const formData = {
         tourId: data.tourId,
         track: data.track,
@@ -755,6 +758,7 @@ export default {
           this.dialogError = true;
         });
     },
+    // we have to delete  it
     submit() {
       this.isCompleted = true;
       this.$Progress.start();
@@ -775,7 +779,6 @@ export default {
       });
 
       let passangers = _.map(this.pasajeros, (pasajero, index) => {
-        console.log("este es le index", index);
         let pass = {
           name: pasajero.nombre,
           last_name: pasajero.apellido,
@@ -792,10 +795,6 @@ export default {
         return pass;
       });
 
-      console.log("aqui2");
-
-      return;
-
       let mainPassanger = passangers[0];
       passangers = _.map(passangers, (passanger) => {
         passanger.name =
@@ -807,9 +806,8 @@ export default {
         return passanger;
       });
 
-      //console.log(this.payments)
-
       const payer = passangers[0];
+
       const payment = {
         subTotal: this.subTotal,
         ownFee: this.ownFee,
@@ -821,11 +819,6 @@ export default {
         agent: this.userId,
         channel: "internet",
       };
-
-      // console.log("payment///////////////")
-      // console.log(payment)
-
-      // console.log('=================== ' + this.automaticBooking)
 
       const formData = {
         tourId: this.idTour,
@@ -849,7 +842,7 @@ export default {
         typeBooking: "passanger",
       };
 
-      console.log("data to send for finally booking after payment", formData);
+      /*console.log("data to send for finally booking after payment", formData);*/
 
       HTTP.post("/external/booking", formData)
         .then((res) => {
@@ -876,23 +869,6 @@ export default {
           this.isCompleted = false;
           this.dialogError = true;
         });
-
-      // axios.post('admin/seat/booking/pay', formData, this.config)
-      //   .then(response => {
-      //     this.$Progress.finish();
-      //     this.isCompleted = false;
-      //     this.passangersAfterPaid = response.data.data;
-      //     //this.$router.replace("/payment/after");
-      //     this.paso++;
-      //     //console.log(this.passangersAfterPaid)
-
-      //   })
-      //   .catch(e => {
-      //     console.log(e)
-      //     this.$Progress.fail();
-      //     this.isCompleted = false;
-      //     this.dialogError = true;
-      //   })
     },
     updatePassangers(seat) {
       //console.log("estes es el asiento")
@@ -1291,13 +1267,26 @@ export default {
           },
         })
         .then(function(res) {
-          const transactionStatus = res.data.transactionStatus;
           console.log(res);
-          this.confirmBookingAfterPayment();
+          const transactionStatusCode = res.data.statusCode;
+          if (transactionStatusCode === 2) {
+            this.$notify({
+              title: "Error",
+              message: "Transacción cancelada",
+              type: "error",
+            });
+          }
+          if (transactionStatusCode === 3) {
+            this.confirmBookingAfterPayment(res.data);
+          }
         })
         .catch(function(error) {
-          alert(error);
           console.log(error);
+          this.$notify({
+            title: "Error",
+            message: "Pago no realizado",
+            type: "error",
+          });
         });
     },
   },
