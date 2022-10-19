@@ -11,7 +11,6 @@
         <v-list dense>
           <template v-for="(item, index) in items">
             <v-list-tile
-
               ripple
               @click="toggle(index)"
             >
@@ -35,7 +34,7 @@
       return {
         selected: [2],
         classActive: 'negro--text body-1 font-weight-regular',
-        classList: 'bluelight--text body-1 font-weight-thin',
+        classList: 'bluelight--text body-1 font-weight-regular',
         items: [
           { title: 'Información personal', icon: 'question_answer', url: 'profile' },
           { title: 'Preferencias', icon: 'question_answer', url: 'preferences' },

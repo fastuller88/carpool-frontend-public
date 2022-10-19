@@ -8,7 +8,7 @@
               <v-slide-y-transition>
                 <v-layout wrap justify-center row fill-height align-center>
                   <v-flex xs12 text-center>
-                    <v-layout row wrap justify-center row fill-height align-center>
+                    <v-layout row wrap justify-center fill-height align-center>
                       <v-card max-width="580" class="transparent" flat>
                         <v-layout row wrap>
                           <v-flex xs12 class="text-xs-center subhead" mt-3>
@@ -57,49 +57,49 @@
   </div>
 </template>
 <script>
-import axios from 'axios';
-require('../../../../../static/css/style.css')
-import { _ } from 'underscore';
-import {
-  HTTP,
-} from '../../../../app.config';
-import store from '../../../../store'
+import axios from "axios";
+require("../../../../../static/css/style.css");
+import { _ } from "underscore";
+import { HTTP } from "../../../../app.config";
+import store from "../../../../store";
 
 export default {
-  name: 'create-route-type-tour',
+  name: "create-route-type-tour",
   components: {},
   data() {
     return {
-      typeTrip: '',
+      typeTrip: "",
       routeOrder: {},
-      COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
+      COMPANY_DOMAIN: "/" + localStorage.getItem("domain"),
       route: {
-        stopover: [{
-          search: {},
-          meeting: {}
-        }]
+        stopover: [
+          {
+            search: {},
+            meeting: {},
+          },
+        ],
       },
-    }
+    };
   },
   beforeRouteEnter(to, from, next) {
     let templateRoute = {
       departure: {
-        search: { value: '' },
+        search: { value: "" },
         meeting: {
-          place: { name: '' }
-        }
+          place: { name: "" },
+        },
       },
       arrival: {
-        search: { value: '' },
+        search: { value: "" },
         meeting: {
-          place: { name: '' }
-        }
+          place: { name: "" },
+        },
       },
       stopover: [],
       tour: [],
       stops: [],
-      departureDate: '',
-      departureTime: '08:00',
+      departureDate: "",
+      departureTime: "08:00",
       seats: 3,
       automaticBooking: false,
       money: false,
@@ -110,56 +110,45 @@ export default {
         culture: 0,
         conversation: 0,
       },
-      comment: '',
-      modalTour: 'passangers',
+      comment: "",
+      modalTour: "passangers",
       moneyForPackages: false,
       packages: { box: { total: 0, price: 0 }, folder: { total: 0, price: 0 } },
-    }
+    };
     templateRoute = JSON.stringify(templateRoute);
     localStorage.setItem("route", templateRoute);
-    next()
-
-
+    next();
   },
-  filters: {
+  filters: {},
+  computed: {},
 
-  },
-  computed: {
-
-  },
-
-  watch: {
-
-
-  },
-  created() {
-
-
-
-  },
+  watch: {},
+  created() {},
   mounted() {
-    this.route = JSON.parse(localStorage.getItem('route'));
+    this.route = JSON.parse(localStorage.getItem("route"));
     this.typeTrip = this.route.typeTrip;
-
   },
   methods: {
     submit(val) {
       this.route.modalTour = val;
       localStorage.setItem("route", JSON.stringify(this.route));
-      if (val == 'driver') {
-        this.$router.push(this.COMPANY_DOMAIN + '/admin/routes/new/departure');
+      if (val == "driver") {
+        this.$router.push(this.COMPANY_DOMAIN + "/admin/routes/new/departure");
       } else {
         this.route.seats = 1;
-        this.packages = { box: { total: 1, price: 0 }, folder: { total: 0, price: 0 } };
+        this.packages = {
+          box: { total: 1, price: 0 },
+          folder: { total: 0, price: 0 },
+        };
         localStorage.setItem("route", JSON.stringify(this.route));
-        this.$router.push(this.COMPANY_DOMAIN + '/admin/routes/new/modal-tour-user');
+        this.$router.push(
+          this.COMPANY_DOMAIN + "/admin/routes/new/modal-tour-user"
+        );
       }
-
     },
-
-  }
+  },
 };
-
 </script>
 <style>
+
 </style>

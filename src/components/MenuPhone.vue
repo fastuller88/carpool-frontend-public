@@ -17,7 +17,7 @@
                 @click="gotoHome"
 
                 src="../../static/img/logos/kombicarphone.svg"
-              height="38"
+              height="34"
             /><br />
           </v-layout>
         </v-toolbar-title>
@@ -106,7 +106,7 @@
       <v-toolbar-title>
         <v-layout @click="gotoHome" row wrap align-center>
           <!-- <Logo size="32px" :fillColor="mainColor"></Logo> -->
-          <img src="../../static/img/logos/kombicarphone.svg" height="38" /><br />
+          <img src="../../static/img/logos/kombicarphone.svg" height="34" /><br />
         </v-layout>
       </v-toolbar-title>
       <v-spacer></v-spacer>

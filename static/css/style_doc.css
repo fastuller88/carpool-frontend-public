@@ -86,7 +86,7 @@ figure figcaption {
 }
 
 .font-sans-alt {
-  font-family: Hind, system-ui, BlinkMacSystemFont, -apple-system, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-family: Hind, system-ui, BlinkMacSystemFont, -apple-system, Segoe UI, Roboto, Oxygen, Poppins, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
 }
 
 .text-proton-grey {
@@ -304,5 +304,5 @@ figure.screenshot span {
 }
 
 .font-sans {
-  font-family: Open Sans, system-ui, BlinkMacSystemFont, -apple-system, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-family: Open Sans, system-ui, BlinkMacSystemFont, -apple-system, Segoe UI, Roboto, Oxygen, Poppins, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
 }

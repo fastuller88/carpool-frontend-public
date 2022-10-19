@@ -21,11 +21,11 @@
                                   <v-flex xs12 align-end flexbox>
                                     <v-layout justify-center row wrap>
                                       <v-flex xs12 px-2>
-                                        <h1 class="h1  white--text text-xs-left font-weight-black general-font"
+                                        <h1 class="h1  white--text text-xs-left general-font"
                                         >Kombicar</h1>
-                                        <h3 class="white--text text-xs-left font-weight-bold general-font"
-                                        >La libertad de viajar
-                                        </h3>
+                                        <span class="white--text title text-xs-left general-font"
+                                        >Tu eliges con quien viajar
+                                        </span>
                                       </v-flex>
                                       <v-flex xs12 px2 text-xs-right mt-4>
                                         <v-btn
@@ -150,13 +150,15 @@
                                   <v-layout justify-center row wrap>
                                     <v-flex xs12 px-2>
                                       <h2
-                                        class="textpres3--text text-xs-left font-weight-black general-font"
+                                        class="textpres3--text text-xs-left
+                                        font-weight-regular general-font"
                                       >
                                         ¿No encuentras el viaje que buscas?
                                       </h2>
                                       <br />
                                       <h3
-                                        class="textpres3--text text-xs-left font-weight-bold general-font"
+                                        class="textpres3--text text-xs-left
+                                        font-weight-regular general-font"
                                       >
                                         Solicita a la comunidad<br />un aventón
                                       </h3>

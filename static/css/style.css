@@ -25,11 +25,11 @@ h1 {
 }
 
 .general-font {
-  font-family: 'Ubuntu', sans-serif ! important;
+  font-family: 'Poppins', sans-serif ! important;
 }
 
 .display-1 {
-  font-family: 'Ubuntu', sans-serif ! important;
+  font-family: 'Poppins', sans-serif ! important;
 }
 
 [v-cloak] {
@@ -315,7 +315,7 @@ section {
 
 .space-top-info {
   padding-top: 180px;
-  font-family: Ubuntu, sans-serif !important;
+  font-family: Poppins, sans-serif !important;
 }
 
 

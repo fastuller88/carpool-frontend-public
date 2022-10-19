@@ -7,7 +7,7 @@
           <v-flex xs12 sm12 md2 mb-5 pr-3>
             <router-link to="/" class="link-blue">
               <!-- <Logo size="18px" :fillColor="mainColor"></Logo> -->
-              <img src="../../static/img/logos/kombicarvertical.png" height="104" />
+              <img src="../../static/img/logos/kombicarvertical.svg" height="104" />
               <br />
             </router-link>
             © 2017 <br />

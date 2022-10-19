@@ -186,7 +186,7 @@ export default {
   font-size: 15px !important;
   height: 48px;
   line-height: 48px;
-  font-family: "Ubuntu", sans-serif !important;
+  font-family: "Poppins", sans-serif !important;
 }
 
 .pac-item-query {
@@ -194,14 +194,14 @@ export default {
   font-size: 15px !important;
   height: 48px;
   line-height: 48px;
-  font-family: "Ubuntu", sans-serif !important;
+  font-family: "Poppins", sans-serif !important;
 }
 .pac-matched {
   color: rgb(5, 71, 82) !important;
   font-size: 15px !important;
   height: 48px;
   line-height: 48px;
-  font-family: "Ubuntu", sans-serif !important;
+  font-family: "Poppins", sans-serif !important;
 }
 
 .pac-item ::after {

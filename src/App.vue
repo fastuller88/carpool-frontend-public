@@ -83,11 +83,11 @@ export default {
 </script>
 <style>
 .application {
-  font-family: 'Ubuntu', sans-serif ! important;
+  font-family: 'Poppins', sans-serif ! important;
 }
 
 .body .subehading .title .headline .display-1 .display-2 .display-3 .display-4 .display-5 .title {
-  font-family: 'Ubuntu', sans-serif ! important;
+  font-family: 'Poppins', sans-serif ! important;
 }
 
 .application--wrap {

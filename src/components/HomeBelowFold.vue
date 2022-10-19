@@ -586,7 +586,7 @@ a {
 }
 
 .general-font {
-  font-family: 'Ubuntu', sans-serif ! important;
+  font-family: 'Poppins', sans-serif ! important;
 }
 
 .xYKXuOv-pP {
