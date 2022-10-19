@@ -784,7 +784,7 @@ export default {
         this.notification.subtype == 'TOUR_OFFER_REJECT_DRIVER' ||
         this.notification.subtype == 'CR_BOOKING_ACCEPT_DRIVER'
       ) {
-        result = urlweb + 'kombicarphone.svg'
+        result = urlweb + 'kombicarnotifications.svg'
         // this.getAppLogo(this.notification.subtype);
       } else {
         result = item ? urlweb + item : urlweb + 'company_default.svg';
