@@ -194,48 +194,38 @@
   </div>
 </template>
 <script>
-require("../../../static/css/style.css");
-import io from "socket.io-client";
-import {
-  URLWEB,
-  HTTP,
-  SERVER_TURURUTA,
-  SERVICE_TOURS,
-  TOKEN_BCF,
-  APIENDPOINT,
-  MINUTES4BOOKING,
-  TOKEN_PAYPHONE,
-  URL_REDIRECT_PAYMENT_PREPARE,
-  URL_REDIRECT_PAYMENT_CONFIRM,
-  APP_URL_HOME,
-  RESPONSE_URL_PAYMENT
-} from "../../app.config";
+require('../../../static/css/style.css');
+import io from 'socket.io-client';
+import { URLWEB, HTTP, SERVER_TURURUTA, SERVICE_TOURS, TOKEN_BCF, APIENDPOINT, MINUTES4BOOKING  } from "../../app.config";
 import axios from "axios";
 // import LoadingCard from "../cards/Loading";
 import SummaryTrip from "./SummaryTrip";
 
+
 // const SummaryTrip = () => import(
-//    webpackChunkName: "Payment"
+//    webpackChunkName: "Payment" 
 //   './SummaryTrip'
 // );
 
 // import SummaryTrip from "./SummaryTrip";
 
-const SummaryPricesTrip = () =>
-  import(/* webpackChunkName: "SummaryPricesTrip" */
-  "./SummaryPricesTrip");
+const SummaryPricesTrip = () => import(
+  /* webpackChunkName: "SummaryPricesTrip" */
+  './SummaryPricesTrip'
+);
 
 // import SummaryPricesTrip from "./SummaryPricesTrip";
 
-const Passang = () =>
-  import(/* webpackChunkName: "Passang" */
-  "./Passang");
+const Passang = () => import(
+  /* webpackChunkName: "Passang" */
+  './Passang'
+);
 
 import VueTimers from "vue-timers/mixin";
-const uuidv4 = require("uuid/v4");
-import { _ } from "underscore";
-import moment from "moment";
-let socket = "";
+const uuidv4 = require('uuid/v4');
+import { _ } from 'underscore';
+import moment from 'moment';
+let socket = '';
 
 export default {
   components: {
@@ -248,18 +238,16 @@ export default {
   },
   data() {
     return {
-      isPostPaid: false,
-      cleanSeats: true,
       isOwner: true,
       isPreBooking: false,
       automaticBooking: false,
       infoCompany: {},
       showButtonDetails: false,
       rules: {
-        required: (value) => !!value || "Acepta los términos y políticas",
+        required: value => !!value || 'Acepta los términos y políticas',
       },
-      idNotification: "",
-      idBooking: "",
+      idNotification: '',
+      idBooking: '',
       affiliate: {},
       isSoldSuccess: false,
       methodFee: 0,
@@ -272,21 +260,12 @@ export default {
       doIAgree: false,
       selectMethod: null,
       language: "es",
-      valueToPay: 0.0,
+      valueToPay: 0.00,
       loadingData: false,
       payments: [],
       listServiceTours: [],
-      dataPayment: {
-        nombre: "",
-        apellido: "",
-        numeroTarjeta: "",
-        expiracion: "",
-        cvv: "",
-        mes: "",
-        anio: "",
-        valid: false,
-      },
-      COMPANY_DOMAIN: "/" + localStorage.getItem("domain"),
+      dataPayment: { nombre: "", apellido: "", numeroTarjeta: "", expiracion: "", cvv: "", mes: "", anio: "", valid: false },
+      COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
       prices: {},
       dialogError: false,
       dialogTimeout: false,
@@ -296,15 +275,15 @@ export default {
       transporteAsigado: true,
       isCompleted: false,
       dialog: false,
-      currency: "",
+      currency: '',
       seatsSelected: [],
       showSummary: false,
-      codeView: "",
+      codeView: '',
       passagers: 1,
       idBookingtemp: "",
-      idTrack: "",
-      idTour: "",
-      idUser: "",
+      idTrack: '',
+      idTour: '',
+      idUser: '',
       contadorMin: 0,
       show: false,
       isVisbleBus: false,
@@ -323,24 +302,25 @@ export default {
       dataTicket: {},
       passangersAfterPaid: [],
       numberPassBoard: 1,
-      serviceTour: "",
-      config: "",
+      serviceTour: '',
+      config: ''
     };
   },
   watch: {
-    doIAgree: function(val) {
+    'doIAgree': function(val) {
       if (this.isValid && val) {
         // console.log(true)
       }
+
     },
-    $route(to, from) {
+    '$route'(to, from) {
       let step = to.query.step;
       if (step == "2") {
-        this.siguiente();
+        this.siguiente()
       } else {
         this.paso = 1;
       }
-    },
+    }
   },
   computed: {
     valorTotal: function() {
@@ -349,7 +329,7 @@ export default {
         this.horario.numero_personas * this.horario.precio +
         this.horario.valor_servicio
       );
-    },
+    }
   },
   methods: {
     isCharged(val) {
@@ -357,6 +337,7 @@ export default {
       if (val) {
         this.showButtonDetails = true;
       }
+
     },
     gotoMessages() {
       // this.$router.replace(this.COMPANY_DOMAIN + "/admin/messages/list/notification/"+this.idNotification)
@@ -369,7 +350,8 @@ export default {
       this.selectMethod = val;
     },
     open(val) {
-      window.open(`${URLWEB}we/${val}`, "_blank");
+      window.open(`${URLWEB}we/${val}`, '_blank');
+
     },
     handlerReload(val) {
       this.reloadSeats();
@@ -383,7 +365,7 @@ export default {
       this.$notify({
         title: "Error",
         message: "Ya no se pueden reservar estos asientos",
-        type: "error",
+        type: "error"
         // offset: 50,
         // position: 'top-left'
       });
@@ -397,6 +379,7 @@ export default {
       this.methodFee = value.methodFee;
 
       // console.log("////////////////fer " + this.methodFee)
+
     },
     setGlobalMainPasajnger(passanger) {
       let parsePassanger = {
@@ -407,29 +390,37 @@ export default {
         identity_type: passanger.tipo_identificacion,
         identity_number: passanger.identifiacion,
         type_passanger: passanger.tipo_pasajero,
-        email: passanger.email,
-      };
+        email: passanger.email
+      }
       localStorage.setItem("passanger", JSON.stringify(parsePassanger));
     },
-    next() {},
+    next() {
+
+
+
+    },
 
     updateTypePassaanger() {
       this.idSummaryTrip++;
+
     },
     isTrackPartOfPath(track, bookingTracks) {
       const trackSplit = track.split(" - ");
       let isBooking = false;
       if (bookingTracks) {
         if (bookingTracks.length > 0) {
-          _.each(bookingTracks, (bkt) => {
+          _.each(bookingTracks, bkt => {
             const bktSplit = bkt.name.split(" - ");
             var contadorTramos = 0;
-            _.each(bktSplit, (sectionBookingTrack) => {
-              _.each(trackSplit, (sectionTrack) => {
-                if (sectionTrack == sectionBookingTrack) contadorTramos++;
-                if (contadorTramos >= 2) isBooking = true;
+            _.each(bktSplit, sectionBookingTrack => {
+              _.each(trackSplit, sectionTrack => {
+                if (sectionTrack == sectionBookingTrack)
+                  contadorTramos++;
+                if (contadorTramos >= 2)
+                  isBooking = true;
               });
             });
+
           });
         }
       }
@@ -438,42 +429,41 @@ export default {
     startRealTime() {
       // console.log("inicio real time")
       this.totalSeats = 0;
-      let idTour = this.$route.params.idTour;
+      let idTour = this.$route.params.idTour
 
-      socket.on("disconnect", () => {
+      socket.on('disconnect', () => {
         // console.log("Desconetado " + socket.disconnected);
         socket.close();
       });
 
-      socket.on("connect", () => {
+      socket.on('connect', () => {
         // console.log("Conectado a socket " + socket.connected);
-        socket.emit("ROOM", idTour);
+        socket.emit('ROOM', idTour);
         // Connected, let's sign-up for to receive messages for this room
+
       });
 
-      socket.on("USER_JOINED", (data) => {
+      socket.on('USER_JOINED', (data) => {
         // console.log("Se ha unido al room " + data.room)
       });
 
+
       //configuro para escuchar MESSAGE
-      socket.on("MESSAGE", (data) => {
+      socket.on('MESSAGE', (data) => {
         // esto es para actualizar la
         // vista de los otros usuarios sin perder sus propios selecionados
         // console.log("valor recibido " + data.number)
         if (data.number) {
-          let isTrackPartOfPath = this.isTrackPartOfPath(
-            this.tramo,
-            data.booking_tracks
-          );
+          let isTrackPartOfPath = this.isTrackPartOfPath(this.tramo, data.booking_tracks);
 
           //alert(data.booking_tracks[0].code + "   " + this.codeView);
 
           //FIXME: porque tiene ser diferente el usuario?????
           //if(data.booking_tracks[0].code!=this.codeView && isTrackPartOfPath){
           if (isTrackPartOfPath) {
+
             this.asientos.push(data);
-            this.totalSeats =
-              this.horario.unity.seats[0].number - this.asientos.length;
+            this.totalSeats = this.horario.unity.seats[0].number - this.asientos.length;
             this.idBusType++;
           }
         } else {
@@ -494,21 +484,14 @@ export default {
       // console.log(`admin/tour/reload/seats/${idTour}/${idTrack}/${idUser}/${this.globalSession.code}`)
       // console.log("----------------------" + this.globalSession.code)
       if (idTour) {
-        axios
-          .get(
-            `admin/tour/reload/seats/${idTour}/${idTrack}/${idUser}/${
-              this.globalSession.code
-            }`,
-            this.config
-          )
-          .then((response) => {
+        axios.get(`admin/tour/reload/seats/${idTour}/${idTrack}/${idUser}/${this.globalSession.code}`, this.config)
+          .then(response => {
             //this.$Progress.finish();
             this.asientos = response.data.seats;
-            this.totalSeats =
-              this.horario.unity.seats[0].number - this.asientos.length;
+            this.totalSeats = this.horario.unity.seats[0].number - this.asientos.length;
             this.idBusType++;
           })
-          .catch((e) => {
+          .catch(e => {
             this.$Progress.fail();
             console.log(e);
           });
@@ -516,48 +499,46 @@ export default {
     },
     sendSeat(seat) {
       //console.log("intentando mandar mensaje");
-      socket.emit("SEND_MESSAGE", {
-        room: this.$route.params.idTour,
-        seat: seat,
-      });
+      socket.emit('SEND_MESSAGE', { room: this.$route.params.idTour, seat: seat });
     },
 
     afterPayment() {
-      this.$router.push("/");
+      this.$router.push("/")
     },
     preSubmit() {
+
       let countOkPass = 0;
       _.each(this.pasajeros, (pasajero, index) => {
-        let element = String("p" + index);
+        let element = String('p' + index);
         //console.log(element)
-        this.$refs[element].valid().then((res) => {
+        this.$refs[element].valid().then(res => {
           pasajero.valid = res;
-          if (res == true) countOkPass++;
+          if (res == true)
+            countOkPass++;
           if (this.pasajeros.indexOf(pasajero) + 1 == this.pasajeros.length) {
             // this.setGlobalMainPasajnger(this.pasajeros[0]);
-            if (
-              this.pasajeros.length > 0 &&
-              countOkPass == this.pasajeros.length
-            ) {
-              if (this.doIAgree && !this.isPostPaid) {
-                /*this.submit(); when add payphone delete*/
-                this.payWithPayPhone();
+            if (this.pasajeros.length > 0 && countOkPass == this.pasajeros.length) {
+
+              if (this.doIAgree) {
+                this.submit();
               } else {
                 this.$notify({
                   title: "Oops",
                   message: "Aún no has aceptado los términos y condiciones",
-                  type: "warning",
+                  type: "warning"
                   // offset: 50,
                   // position: 'top-left'
                 });
               }
             }
+
           }
         });
       });
+
     },
     preSubmitWithCards() {
-      this.$refs.paycomp.validPayment().then((res) => {
+      this.$refs.paycomp.validPayment().then(res => {
         if (res) {
           if (this.$refs.formTerms.validate()) {
             this.submit();
@@ -565,7 +546,10 @@ export default {
           // if (this.doIAgree) {
           // this.submit();
           // }
+
         } else {
+
+
           // this.$notify({
           //   title: "Oops",
           //   message: "La información del método de pago es incorrecta",
@@ -575,210 +559,32 @@ export default {
           // });
         }
       });
+
     },
-    payWithPayPhone() {
-      this.$Progress.start();
-      this.isCompleted = true;
-      const payment = {
-        subTotal: this.subTotal,
-        ownFee: this.ownFee,
-        methodFee: this.methodFee,
-        taxes: this.taxes,
-        total: this.subTotal,
-        ownTotal: this.totalToPay,
-      };
-
-      const dataForPayphone = {
-        amount: payment.total * 100,
-        amountWithoutTax: payment.total * 100,
-        clientTransactionId: uuidv4(),
-        responseUrl: `${RESPONSE_URL_PAYMENT}${this.$route.path}`,
-        cancellationUrl: `${RESPONSE_URL_PAYMENT}${this.$route.path}`,
-      };
-      console.log(dataForPayphone);
-
-      this.cleanSeats = false;
-      localStorage.setItem(
-        "clientTransactionId",
-        dataForPayphone.clientTransactionId
-      );
-
-      const dataForPostPayment = {
-        passengers: this.pasajeros,
-        payment: {
-          subTotal: this.subTotal,
-          ownFee: this.ownFee,
-          methodFee: this.methodFee,
-          taxes: this.taxes,
-          total: this.subTotal,
-          ownTotal: this.totalToPay,
-          payer: undefined,
-          agent: this.userId,
-          channel: "internet",
-        },
-        typesPrices: this.horario.prices.types[0].types,
-        tourId: this.idTour,
-        track: this.tramo,
-        idTrack: this.idTrack,
-        code: this.codeView,
-        companyId: localStorage.getItem("companyId"),
-        trackCities: this.tramoCities,
-        methodPayment: this.selectMethod,
-        serviceTour: this.serviceTour,
-        tour: this.horario,
-        total: this.totalToPay,
-        affiliate: this.affiliate,
-        token: localStorage.getItem("token"),
-        url_service: APIENDPOINT,
-        sender: localStorage.getItem("companyId"),
-        automatic_booking: this.automaticBooking,
-      };
-
-      localStorage.setItem(
-        "dataForPostPayment",
-        JSON.stringify(dataForPostPayment)
-      );
-
-      // just for test
-      /*this.$router.replace("?clientTransactionId="+dataForPayphone.clientTransactionId);*/
-
-      axios
-        .post(URL_REDIRECT_PAYMENT_PREPARE, dataForPayphone, {
-          headers: {
-            Authorization: `Bearer ${TOKEN_PAYPHONE}`,
-          },
-        })
-        .then(function(res) {
-          const urlRedirect = res.data.payWithCard;
-          window.location.href = urlRedirect;
-        })
-        .catch(function(error) {
-          console.log(error);
-        });
-    },
-    confirmBookingAfterPayment(dataResponsePayment) {
-      this.$Progress.start();
-      const data = JSON.parse(localStorage.getItem("dataForPostPayment"));
-
-      let typesPrices = data.typesPrices;
-      let types = Object.keys(typesPrices);
-      let typesValuePrices = Object.keys(typesPrices).map(
-        (i) => typesPrices[i]
-      );
-
-      let pasajeros = data.passengers;
-
-      pasajeros = _.map(pasajeros, (pasajero) => {
-        let valor = 0;
-        _.each(types, (type, index) => {
-          if (type == pasajero.tipo_pasajero) valor = typesValuePrices[index];
-        });
-        pasajero.value = valor;
-        return pasajero;
-      });
-
-      let passangers = _.map(pasajeros, (pasajero, index) => {
-        let pass = {
-          name: pasajero.nombre,
-          last_name: pasajero.apellido,
-          email: pasajero.email,
-          type: pasajero.tipo,
-          number: pasajero.seat,
-          country: pasajero.pais,
-          identity_type: pasajero.tipo_identificacion,
-          identity_number: pasajero.identifiacion,
-          type_passanger: pasajero.tipo_pasajero,
-          id_ticket: pasajero.id_ticket,
-          value: pasajero.value.value,
-        };
-        return pass;
-      });
-
-      let mainPassanger = passangers[0];
-      passangers = _.map(passangers, (passanger) => {
-        passanger.name =
-          passanger.name == "" ? mainPassanger.name : passanger.name;
-        passanger.last_name =
-          passanger.last_name == ""
-            ? mainPassanger.last_name
-            : passanger.last_name;
-        return passanger;
-      });
-
-      const payer = passangers[0];
-      const payment = data.payment;
-
-      payment.payer = payer;
-
-      payment.response = dataResponsePayment;
-
-      const formData = {
-        tourId: data.tourId,
-        track: data.track,
-        idTrack: data.idTrack,
-        code: data.code,
-        companyId: data.companyId,
-        trackCities: data.tramoCities,
-        passangers: passangers,
-        payment: data.payment,
-        methodPayment: data.methodPayment,
-        serviceTour: data.serviceTour,
-        tour: data.tour,
-        total: data.total,
-        affiliate: data.affiliate,
-        token: data.token,
-        url_service: data.url_service,
-        sender: data.sender,
-        automatic_booking: data.automatic_booking,
-        typeBooking: "passanger",
-        link: "",
-      };
-
-      this.automaticBooking = data.automatic_booking;
-
-      this.COMPANY_DOMAIN = localStorage.getItem("domain");
-
-      console.log("data to send for finally booking after payment", formData);
-
-      HTTP.post("/external/booking", formData)
-        .then((res) => {
-          this.$Progress.finish();
-          this.isCompleted = false;
-          this.idBooking = res.data.data[0].id_booking;
-          this.passangersAfterPaid = res.data.data;
-          if (!this.automaticBooking) {
-            this.isPreBooking = true;
-          } else {
-            this.isSoldSuccess = true;
-          }
-        })
-        .catch((e) => {
-          console.log(e);
-          this.$Progress.fail();
-          this.isCompleted = false;
-          this.dialogError = true;
-        });
-    },
-    // we have to delete  it
     submit() {
+
       this.isCompleted = true;
       this.$Progress.start();
 
+      let typesPrices = this.horario.prices.types[0].types;
       let types = Object.keys(typesPrices);
-      let typesValuePrices = Object.keys(typesPrices).map(
-        (i) => typesPrices[i]
-      );
+      let typesValuePrices = Object.keys(typesPrices).map(i => typesPrices[i]);
 
-      this.pasajeros = _.map(this.pasajeros, (pasajero) => {
+
+      // console.log("vamos a sacar los valores por cada tipo -------------")
+      // console.log(typesPrices);
+      // console.log(typesValuePrices);
+
+      this.pasajeros = _.map(this.pasajeros, pasajero => {
         let valor = 0;
         _.each(types, (type, index) => {
           if (type == pasajero.tipo_pasajero) valor = typesValuePrices[index];
-        });
+        })
         pasajero.value = valor;
         return pasajero;
       });
 
-      let passangers = _.map(this.pasajeros, (pasajero, index) => {
+      let passangers = _.map(this.pasajeros, pasajero => {
         let pass = {
           name: pasajero.nombre,
           last_name: pasajero.apellido,
@@ -791,23 +597,20 @@ export default {
           type_passanger: pasajero.tipo_pasajero,
           id_ticket: pasajero.id_ticket,
           value: pasajero.value.value,
-        };
+        }
         return pass;
       });
-
       let mainPassanger = passangers[0];
-      passangers = _.map(passangers, (passanger) => {
-        passanger.name =
-          passanger.name == "" ? mainPassanger.name : passanger.name;
-        passanger.last_name =
-          passanger.last_name == ""
-            ? mainPassanger.last_name
-            : passanger.last_name;
+      passangers = _.map(passangers, passanger => {
+        passanger.name = passanger.name == "" ? mainPassanger.name : passanger.name;
+        passanger.last_name = passanger.last_name == "" ? mainPassanger.last_name : passanger.last_name;
         return passanger;
       });
 
-      const payer = passangers[0];
 
+      //console.log(this.payments)
+
+      const payer = passangers[0];
       const payment = {
         subTotal: this.subTotal,
         ownFee: this.ownFee,
@@ -817,15 +620,20 @@ export default {
         ownTotal: this.totalToPay,
         payer: payer,
         agent: this.userId,
-        channel: "internet",
+        channel: 'internet'
       };
+
+      // console.log("payment///////////////")
+      // console.log(payment)
+
+      // console.log('=================== ' + this.automaticBooking)
 
       const formData = {
         tourId: this.idTour,
         track: this.tramo,
         idTrack: this.idTrack,
         code: this.codeView,
-        companyId: localStorage.getItem("companyId"),
+        companyId: localStorage.getItem('companyId'),
         trackCities: this.tramoCities,
         passangers: passangers,
         payment: payment,
@@ -833,19 +641,19 @@ export default {
         serviceTour: this.serviceTour,
         tour: this.horario,
         total: this.totalToPay,
-        link: "",
+        link: '',
         affiliate: this.affiliate,
-        token: localStorage.getItem("token"),
+        token: localStorage.getItem('token'),
         url_service: APIENDPOINT,
-        sender: localStorage.getItem("companyId"),
+        sender: localStorage.getItem('companyId'),
         automatic_booking: this.automaticBooking,
-        typeBooking: "passanger",
+        typeBooking: 'passanger'
       };
 
-      /*console.log("data to send for finally booking after payment", formData);*/
+      //console.log(formData)
 
-      HTTP.post("/external/booking", formData)
-        .then((res) => {
+      HTTP.post('/external/booking', formData)
+        .then(res => {
           // console.log(res)
           this.$Progress.finish();
           this.isCompleted = false;
@@ -861,58 +669,64 @@ export default {
           }
 
           // this.$router.replace("/booking/find?id="+idBooking);
-          //console.log(this.passangersAfterPaid)
+          //console.log(this.passangersAfterPaid)          
         })
-        .catch((e) => {
-          console.log(e);
+        .catch(e => {
+          console.log(e)
           this.$Progress.fail();
           this.isCompleted = false;
           this.dialogError = true;
-        });
+        })
+
+
+
+      // axios.post('admin/seat/booking/pay', formData, this.config)
+      //   .then(response => {
+      //     this.$Progress.finish();
+      //     this.isCompleted = false;
+      //     this.passangersAfterPaid = response.data.data;
+      //     //this.$router.replace("/payment/after");
+      //     this.paso++;
+      //     //console.log(this.passangersAfterPaid)
+
+      //   })
+      //   .catch(e => {
+      //     console.log(e)
+      //     this.$Progress.fail();
+      //     this.isCompleted = false;
+      //     this.dialogError = true;
+      //   })
+
+
+
+
+
+
     },
     updatePassangers(seat) {
       //console.log("estes es el asiento")
       //console.log(seat)
       let seatRecived = seat;
       if (seat.isAdd) {
-        this.totalPasajeros++;
+        this.totalPasajeros++
         this.newPassanger(seat);
         this.seatsSelected.push(seat.seat);
         this.sendSeat(seat);
-        this.totalSeats--;
+        this.totalSeats--
       } else {
-        this.totalPasajeros--;
+        this.totalPasajeros--
         this.deletePassager(seat.seat.number);
-        this.seatsSelected = _.filter(this.seatsSelected, (seat) => {
-          return seat.number != seatRecived.seat.number;
-        });
-        this.totalSeats++;
-        socket.emit("SEND_MESSAGE", { room: this.$route.params.idTour });
+        this.seatsSelected = _.filter(this.seatsSelected, seat => { return seat.number != seatRecived.seat.number });
+        this.totalSeats++
+        socket.emit('SEND_MESSAGE', { room: this.$route.params.idTour });
       }
       //console.log("----"+this.totalPasajeros)
+
     },
     newPassanger(seat) {
-      let newPassanger = {
-        nombre: "",
-        apellido: "",
-        email: "",
-        pais: "",
-        tipo: "",
-        numero: "",
-        seat: seat.seat.number,
-        valid: false,
-        tipo_identificacion: "CI",
-        identifiacion: "",
-        tipo_pasajero: "adult",
-        value: 0,
-        id_ticket: seat.seat.id_ticket,
-      };
+      let newPassanger = { nombre: "", apellido: "", email: "", pais: "", tipo: "", numero: "", seat: seat.seat.number, valid: false, tipo_identificacion: "CI", identifiacion: "", tipo_pasajero: "adult", value: 0, id_ticket: seat.seat.id_ticket };
       // console.log('addPassangers')
-      if (
-        this.pasajeros.length == 0 &&
-        !this.wasAddedDefaultValues &&
-        this.defaultValuesPassanger
-      ) {
+      if (this.pasajeros.length == 0 && !this.wasAddedDefaultValues && this.defaultValuesPassanger) {
         // console.log('add default Passangers')
         this.wasAddedDefaultValues = true;
         newPassanger.nombre = this.defaultValuesPassanger.name;
@@ -923,14 +737,14 @@ export default {
         newPassanger.identifiacion = this.defaultValuesPassanger.identity_number;
         newPassanger.email = this.defaultValuesPassanger.email;
       }
-      /*console.log("nuevo pasajeros")*/
+      //console.log("nuevo pasajeros")
       //console.log(seat)
       this.pasajeros.push(newPassanger);
     },
     deletePassager(seat) {
-      this.pasajeros = _.filter(this.pasajeros, (pasajero) => {
-        return pasajero.seat != seat;
-      });
+      this.pasajeros = _.filter(this.pasajeros, pasajero => { return pasajero.seat != seat });
+
+
     },
     beforeLoadPage(data) {
       //console.log("--------- destruid tdo ----------------")
@@ -938,66 +752,51 @@ export default {
       //se recupera los aientos, borrando todo lo que no este guardado por este agente
       // console.log("código a borrar " + data.code);
       // alert("apaga y vamos")
-      const clientTransactionIdSent = localStorage.getItem(
-        "clientTransactionId"
-      );
-
-      const clientTransactionIdReceived = this.$route.query.clientTransactionId;
-
-      console.log("clientTransactionIdSent", clientTransactionIdSent);
-
-      /*if (clientTransactionIdSent !== clientTransactionIdReceived) {*/
-      /*console.log("cleaning seats because clientTransactionId are different")*/
-      axios
-        .get(
-          `admin/tour/seats/${data.idTour}/${data.idTrack}/${data.idUser}/${
-            data.code
-          }/true`
-        )
-        .then((response) => {
-          console.log("seats cleaned");
+      axios.get(`admin/tour/seats/${data.idTour}/${data.idTrack}/${data.idUser}/${data.code}/true`)
+        .then(response => {
           //luego de que se han borrado los aientos no comprados por este agente se avisa a los otros agentes o usuario
           //avisar a los otros clientes que he abandonado la página enviando en blaco los datos
-          socket.emit("SEND_MESSAGE", { room: this.$route.params.idTour });
+          socket.emit('SEND_MESSAGE', { room: this.$route.params.idTour });
         })
-        .catch((e) => {
+        .catch(e => {
           console.log(e);
           this.$router.replace("/timeout");
         });
-      /*}else{*/
-      /*console.log("seats checking keept, clientTransactionId", clientTransactionIdReceived)*/
-      /*}*/
     },
     siguiente() {
       let firstPassanger = this.pasajeros[0];
-      this.pasajeros[0].valid =
-        firstPassanger.nombre != "" && firstPassanger.apellido != "";
+      this.pasajeros[0].valid = firstPassanger.nombre != "" && firstPassanger.apellido != "";
       //console.log("primer pasajero" + this.pasajeros[0].valid)
       let isValidPajsaros = false;
       var isAllSeats = true;
       if (!isAllSeats) {
+
         this.$notify({
           title: "Oops",
           message: "Parece que has olvidado seleccionar los asientos",
-          type: "warning",
+          type: "warning"
           // offset: 50,
           // position: 'top-left'
         });
       } else {
         isValidPajsaros = true;
         isValidPajsaros = isValidPajsaros && this.pasajeros[0].valid;
+
+
       }
 
-      if (isValidPajsaros) this.paso++;
+      if (isValidPajsaros)
+        this.paso++;
       else {
         this.$notify({
           title: "Oops",
           message: "Completa la información requerida para los pasajeros",
-          type: "warning",
+          type: "warning"
           // offset: 50,
           // position: 'top-left'
         });
       }
+
     },
     log() {
       //console.log(this.contadorMin);
@@ -1006,12 +805,12 @@ export default {
       if (this.contadorMin == minutosEspera) {
         const idTour = this.$route.params.idTour;
         const idTrack = this.$route.params.idTrack;
-        const idUser = localStorage.getItem("userId");
+        const idUser = localStorage.getItem('userId');
         let session = {
           idTour: this.idTour,
           idTrack: this.idTrack,
           idUser: idUser,
-          code: this.codeView,
+          code: this.codeView
         };
         //console.log("beferodestroy")
         this.beforeLoadPage(session);
@@ -1020,57 +819,48 @@ export default {
       }
     },
     getPaymentMethods() {
-      HTTP.get("settings/find/affiliate/")
-        .then((res) => {
+      HTTP.get('settings/find/affiliate/')
+        .then(res => {
           this.payments = res.data.payments;
           this.affiliate = res.data.affiliate;
         })
-        .catch((e) => {
-          console.log(e);
-        });
+        .catch(e => {
+          console.log(e)
+        })
     },
 
     loadBooking() {
+
       this.totalSeats = 0;
 
       let urlRealtime = APIENDPOINT;
-      urlRealtime =
-        process.env.NODE_ENV === "production"
-          ? urlRealtime.replace("/api/", "")
-          : urlRealtime.replace("/lomodeboa/", "");
+      urlRealtime = process.env.NODE_ENV === 'production' ? urlRealtime.replace("/api/", "") : urlRealtime.replace("/lomodeboa/", "");
       socket = io(urlRealtime);
       this.startRealTime();
       this.$Progress.start();
 
-      if (!localStorage.getItem("view"))
-        this.$store.dispatch("generateCodeView");
+      if (!localStorage.getItem('view'))
+        this.$store.dispatch('generateCodeView');
 
       // this.codeView = localStorage.getItem('view') || this.$store.state.codeView; /  para cuando no se necesita login para reserver
-      this.codeView = localStorage.getItem("userId");
+      this.codeView = localStorage.getItem('userId');
       this.idTour = this.$route.params.idTour;
       this.idTrack = this.$route.params.idTrack;
-      this.idUser = localStorage.getItem("userId");
+      this.idUser = localStorage.getItem('userId');
 
       let storeBk = this.$store.state.codeView;
 
       const idTour = this.$route.params.idTour;
       const idTrack = this.$route.params.idTrack;
-      const idUser = localStorage.getItem("userId");
+      const idUser = localStorage.getItem('userId');
 
-      axios
-        .get(
-          `admin/tour/seats/${idTour}/${idTrack}/${idUser}/${
-            this.codeView
-          }/true`
-        )
-        .then((response) => {
-          console.log("seats cleaned and reloaded");
+      axios.get(`admin/tour/seats/${idTour}/${idTrack}/${idUser}/${this.codeView}/true`)
+        .then(response => {
           // console.log(response.data)
           this.asientos = response.data.seats;
           this.tramo = response.data.tramo;
           this.horario = response.data.track;
-          this.isOwner =
-            this.horario.company._id == localStorage.getItem("companyId");
+          this.isOwner = this.horario.company._id == localStorage.getItem('companyId');
           // console.log('horario')
           // console.log(this.horario)
           this.automaticBooking = this.horario.automatic_booking;
@@ -1079,6 +869,7 @@ export default {
           this.currency = response.data.track.prices.currency.symbol;
           //this.prices = response.data.prices;
 
+
           this.horario.tourId = idTour;
           if (this.horario.unity) {
             this.transporteAsigado = true;
@@ -1086,8 +877,9 @@ export default {
             this.totalSeats = this.totalSeats - this.asientos.length;
             //console.log("dddd" + this.totalSeats, this.horario.unity.seats[0].number, this.asientos.length)
           } else {
+
             this.transporteAsigado = false;
-            let minimalUnity = { seats: 20 };
+            let minimalUnity = { seats: 20 }
             this.horario.unity = minimalUnity;
           }
           // this.getPaymentMethods();
@@ -1099,8 +891,9 @@ export default {
 
           this.$Progress.finish();
           //console.log(this.horario)
+
         })
-        .catch((e) => {
+        .catch(e => {
           console.log(e);
           this.$Progress.fail();
           this.dialogTimeout = true;
@@ -1110,14 +903,14 @@ export default {
         idTour: idTour,
         idTrack: idTrack,
         idUser: idUser,
-        code: this.codeView,
+        code: this.codeView
       };
       this.globalSession = session;
 
       // console.log('this.globalSession')
       // console.log(this.globalSession)
 
-      document.addEventListener("beforeunload", this.beforeLoadPage(session));
+      document.addEventListener('beforeunload', this.beforeLoadPage(session));
       //document.addEventListener('onbeforeunload',this.beforeLoadPage(session));
       if (this.$route.query.step == 2) {
         this.$router.replace("");
@@ -1126,64 +919,66 @@ export default {
     },
     sentSeat(formData) {
       // console.log('---------configurando asiento-------------')
-      HTTP.post("admin/seat/booking", formData)
-        .then((response) => {
-          formData.seat.id_ticket =
-            response.data.data.booking_tracks[0].id_ticket;
-          let seatToSend = { isAdd: true, seat: formData.seat };
+      HTTP.post('admin/seat/booking', formData)
+        .then(response => {
+          formData.seat.id_ticket = response.data.data.booking_tracks[0].id_ticket;
+          let seatToSend = { isAdd: true, seat: formData.seat }
           this.updatePassangers(seatToSend);
         })
-        .catch((e) => {
-          alert(
-            "Lo sentimos el asiento ha sido reservado, seleccione otro por favor."
-          );
+        .catch(e => {
+          alert("Lo sentimos el asiento ha sido reservado, seleccione otro por favor.");
           this.reloadSeats();
-          console.log(e);
-        });
+          console.log(e)
+        })
+
     },
     bookingManySeats() {
       // console.log(this.horario)
       // console.log(this.totalSeats)
-      let requestedSeats = this.$route.params.totalPassangers;
-      let seatsConfigToRequest = [];
-      let seatsToBooking = [];
-      let seatsToSend = [];
+      let requestedSeats = this.$route.params.totalPassangers
+      let seatsConfigToRequest = []
+      let seatsToBooking = []
+      let seatsToSend = []
       if (requestedSeats <= this.totalSeats) {
         seatsToBooking = this.configSeats();
         seatsToBooking = _.filter(seatsToBooking, (seat, index) => {
-          return index <= requestedSeats - 1;
+          return index <= requestedSeats - 1
         });
-        seatsToSend = _.map(seatsToBooking, (seat) => {
+        seatsToSend = _.map(seatsToBooking, seat => {
           let formData = {
             tourId: this.horario.tourId,
             seat: {
               number: seat.numero,
-              booking_tracks: [
-                {
-                  name: seat.tramo,
-                  track: seat.cities,
-                  req_status: this.automaticBooking ? "ok" : "sent",
-                  is_local_sale: true,
-                  is_payment: false,
-                  status: "checking",
-                  seller: localStorage.getItem("userId"),
-                  main_passanger: localStorage.getItem("companyId"),
-                  code: this.codeView,
-                },
-              ],
-            },
+              booking_tracks: [{
+                name: seat.tramo,
+                track: seat.cities,
+                req_status: this.automaticBooking ? 'ok' : 'sent',
+                is_local_sale: true,
+                is_payment: false,
+                status: 'checking',
+                seller: localStorage.getItem('userId'),
+                main_passanger: localStorage.getItem('companyId'),
+                code: this.codeView
+              }]
+            }
           };
           return formData;
-        });
 
-        _.each(seatsToSend, (seat) => {
-          /*console.log("=========")*/
+        })
+
+        _.each(seatsToSend, seat => {
+          // console.log("=========")
           // console.log(seat)
-          this.sentSeat(seat);
-        });
+          this.sentSeat(seat)
+        })
+
+
       } else {
-        this.$router.replace("/search/car/passanger");
+        this.$router.replace('/search/car/passanger')
       }
+
+
+
     },
     configSeats() {
       let numberSeats = [];
@@ -1191,24 +986,13 @@ export default {
       let listSeats = [];
       let seats = this.asientos;
       let seatsToBooking = [];
-      _.each(this.horario.unity.seats, (seat) => {
-        totalSeats = +seat.number;
-        numberSeats.push(seat);
+      _.each(this.horario.unity.seats, seat => {
+        totalSeats = +seat.number
+        numberSeats.push(seat)
       });
 
       for (var i = 0; i < totalSeats; i++) {
-        let seat = {
-          nombre: "seat" + (i + 1),
-          isOcupado: false,
-          seleccionado: false,
-          numero: i + 1,
-          horario: "",
-          tramo: "",
-          visible: true,
-          is_payment: false,
-          updated: false,
-          passanger: {},
-        };
+        let seat = { nombre: "seat" + (i + 1), isOcupado: false, seleccionado: false, numero: i + 1, horario: "", tramo: "", visible: true, is_payment: false, updated: false, passanger: {} }
         listSeats.push(seat);
       }
       let totalSeatsInBd = seats ? seats.length : 0;
@@ -1218,21 +1002,21 @@ export default {
           listSeats[numSeat].updated = true;
           listSeats[numSeat].isOcupado = true;
           if (seats[i].booking_tracks.length > 1) {
-            let amountBougth = _.filter(seats[i].booking_tracks, (bkt) => {
+            let amountBougth = _.filter(seats[i].booking_tracks, bkt => {
               return bkt.is_payment == true;
             });
             if (amountBougth.length > 0) {
               listSeats[numSeat].is_payment = true;
-              let bktTramo = _.filter(seats[i].booking_tracks, (bkt) => {
+              let bktTramo = _.filter(seats[i].booking_tracks, bkt => {
                 return bkt.name == this.tramo;
-              });
+              })
               listSeats[numSeat].passanger = bktTramo[0].passanger;
             } else {
               listSeats[numSeat].is_payment = false;
             }
+
           } else {
-            listSeats[numSeat].is_payment =
-              seats[i].booking_tracks[0].is_payment;
+            listSeats[numSeat].is_payment = seats[i].booking_tracks[0].is_payment;
             listSeats[numSeat].passanger = seats[i].booking_tracks[0].passanger;
           }
         }
@@ -1244,79 +1028,42 @@ export default {
         listSeats[i].cities = this.tramoCities;
         listSeats[i].code = this.codeView;
       }
-      seatsToBooking = _.filter(listSeats, (seat) => {
-        return !seat.is_payment;
-      });
+      seatsToBooking = _.filter(listSeats, seat => {
+        return !seat.is_payment
+      })
 
       return seatsToBooking;
-    },
-    postRedirectPayment() {
-      console.log("postRedirectPayment");
-      this.doIAgree = true;
-      const transaction = this.$route.query.id;
-      const client = this.$route.query.clientTransactionId;
-      const paramsConfirmPayphone = {
-        id: transaction,
-        clientTxId: client,
-      };
-
-      let vm = this;
-
-      axios
-        .post(URL_REDIRECT_PAYMENT_CONFIRM, paramsConfirmPayphone, {
-          headers: {
-            Authorization: `Bearer ${TOKEN_PAYPHONE}`,
-          },
-        })
-        .then(function(res) {
-          console.log(res);
-          const transactionStatusCode = res.data.statusCode;
-          if (transactionStatusCode === 2) {
-            vm.$notify({
-              title: "Error",
-              message: "Transacción cancelada",
-              type: "error",
-            });
-          }
-          if (transactionStatusCode === 3) {
-            vm.confirmBookingAfterPayment(res.data);
-          }
-        })
-        .catch(function(error) {
-          console.log(error);
-          vm.$notify({
-            title: "Error",
-            message: "Pago no realizado",
-            type: "error",
-          });
-        });
-    },
+    }
   },
   mounted() {
-    this.isPostPaid = this.$route.query.clientTransactionId ? true : false;
-    let companyId = localStorage.getItem("companyId");
-    HTTP.get("admin/company/" + companyId)
-      .then((response) => {
-        console.log("company data gotten");
-        let infoCompany = response.data.company;
+    // this.defaultValuesPassanger = JSON.parse(localStorage.getItem("passanger"));
+    // this.defaultValuesPassanger = JSON.parse(localStorage.getItem("passanger"));
+
+    // console.log(this.horario)
+    let companyId = localStorage.getItem('companyId')
+    HTTP.get('admin/company/' + companyId)
+      .then(response => {
+        let infoCompany = response.data.company
         this.infoCompany = infoCompany;
         this.defaultValuesPassanger = {
           name: `${this.infoCompany.name} ${this.infoCompany.last_name}`,
           identity_number: this.infoCompany.idetification_document.number,
           last_name: this.infoCompany.last_name,
-          type: "",
-          country: "Ecuador",
-          identity_type: "ci",
-          email: this.infoCompany.email.email,
-        };
-        if (!this.isPostPaid) this.loadBooking();
+          type: '',
+          country: 'Ecuador',
+          identity_type: 'ci',
+          email: this.infoCompany.email.email
+        }
 
-        if (this.isPostPaid) this.postRedirectPayment();
-      })
-      .catch((e) => {
-        console.log(e);
+        // console.log(this.infoCompany)
+        this.loadBooking();
+
+      }).catch(e => {
+        console.log(e)
         this.$Progress.fail();
       });
+
+
   },
   created() {
     // console.log("------route--------")
@@ -1331,6 +1078,9 @@ export default {
     // Still ok? So what about reusable timers?
     // New method for that? Rly?
     // this.getServiceTours();
+
+
+
   },
   // beforeDestroy() {
   //   clearInterval(this.$options.interval);
@@ -1349,27 +1099,20 @@ export default {
   beforeRouteLeave(to, from, next) {
     // console.log("antes de salir se borran las reservas");
     // console.log(this.globalSession);
-    if (this.cleanSeats) {
-      console.log("isClean", this.cleanSeats);
-      console.log("cleanign seats");
-      clearInterval(this.$options.interval);
-      this.beforeLoadPage(this.globalSession);
-      /*localStorage.setItem("")*/
-    }
-    if (!this.cleanSeats) {
-      console.log("isClean", this.cleanSeats);
-      console.log("leaving page without cleaning seats");
-    }
+    clearInterval(this.$options.interval)
+    this.beforeLoadPage(this.globalSession);
     next();
+
   },
   beforeDestroy(to, from, next) {
     // console.log("before destroy")
-  },
+  }
   // beforeRouteLeave (to, from, next) {
   //   console.log(to)
   //   //next();
   // }
 };
+
 </script>
 <style>
 .stepper__content {
@@ -1420,11 +1163,14 @@ export default {
 
 .steps-booking {
   height: 75px;
+
 }
 
 .steps-booking-phone {
   /*height: 250px;*/
+
 }
+
 
 .v-sheet--offset {
   top: -100px;
@@ -1439,32 +1185,34 @@ export default {
 }
 
 .el-alert--info {
-  color: #3366a2 !important;
-  background-color: #f5f9fd !important;
-  padding: 12px 12px 12px !important;
-  border: 1px solid #5e90cc !important;
+  color: #3366a2 ! important;
+  background-color: #f5f9fd ! important;
+  padding: 12px 12px 12px ! important;
+  border: 1px solid #5e90cc ! important;
 }
 
 .el-alert--warning {
-  color: #ffca0c !important;
-  background-color: #ffca0c !important;
-  padding: 12px 12px 12px !important;
-  border: 1px solid #5e90cc !important;
+  color: #ffca0c ! important;
+  background-color: #ffca0c ! important;
+  padding: 12px 12px 12px ! important;
+  border: 1px solid #5e90cc ! important;
 }
 
+
+
 .el-alert--error {
-  color: #df1b0a !important;
-  background-color: #fff2f1 !important;
-  padding: 12px 12px 12px !important;
-  border: 1px solid #f53727 !important;
+  color: #df1b0a ! important;
+  background-color: #fff2f1 ! important;
+  padding: 12px 12px 12px ! important;
+  border: 1px solid #f53727 ! important;
 }
 
 .el-alert__title {
-  font-size: 15px !important;
+  font-size: 15px ! important;
 }
 
 .menu-phones {
-  background: linear-gradient(302deg, #0a3741, #0a3741) !important;
+  background: linear-gradient(302deg, #0A3741, #0A3741) ! important;
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
