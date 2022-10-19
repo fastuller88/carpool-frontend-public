@@ -21,7 +21,8 @@
                       <li class="kirk-itineraryLocation kirk-itineraryLocation--withTime sc-gzVnrw lgOTzR" itemprop="location" itemscope="" itemtype="http://schema.org/Place">
                         <div class="kirk-itineraryLocation-wrapper">
                           <!-- <time datetime="2020-10-01T08:00:00+02:00"> -->
-                          <div class="kirk-text kirk-text-titleStrong sc-ifAKCX cxprdv mr-2">{{tour.departure}}</div>
+                          <div class="kirk-text kirk-text-titleStrong sc-ifAKCX
+                            cxprdv mr-2" style="width: 49px">{{tour.departure}}</div>
                           </time>
                           <div class="kirk-itineraryLocation-roadContainer" aria-hidden="true">
                             <div class="kirk-bullet kirk-bullet--default sc-bxivhb eCNXKr kirk-itineraryLocation-bullet" aria-hidden="true"></div>
@@ -38,7 +39,8 @@
                         <!-- <meta itemprop="address" content="Madrid"> -->
                         <div class="kirk-itineraryLocation-wrapper">
                           <!-- <time datetime="2020-10-01T13:50:00+02:00"> -->
-                          <div class="kirk-text kirk-text-titleStrong sc-ifAKCX cxprdv mr-2">{{formattedTime(tour.arrival_time)}}</div>
+                          <div class="kirk-text kirk-text-titleStrong sc-ifAKCX
+                            cxprdv mr-2" style="width: 49px">{{formattedTime(tour.arrival_time)}}</div>
                           </time>
                           <div class="kirk-itineraryLocation-roadContainer" aria-hidden="true">
                             <div class="kirk-bullet kirk-bullet--default sc-bxivhb eCNXKr kirk-itineraryLocation-bullet" aria-hidden="true"></div>
@@ -69,7 +71,7 @@
                     <v-layout row wrap>
                       <v-flex xs12 text-xs-left>
                         <router-link :to="'/user/profile/'+tour.company._id">
-                          <span class="textpres--text font-weight-black">{{tour.company.name}}</span><br />
+                          <span class="textpres--text font-weight-bold">{{tour.company.name}}</span><br />
                           <v-icon color="textpres3" small>fas fa-star</v-icon><span class="textpres3--text ml-2 font-weight-black">{{tour.company.ranking.total}}</span>
                         </router-link>
                       </v-flex>
