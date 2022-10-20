@@ -36,6 +36,7 @@
                         <v-flex xs6 v-if="packages.folder.total > 0">
                           <PriceComponent min="0" max="30" :more="more" v-model="packages.folder.price" currency="$"></PriceComponent>
                         </v-flex>
+                        <!--
                         <v-flex xs12 my-3>
                           <v-divider></v-divider>
                         </v-flex>
@@ -50,7 +51,8 @@
                             </v-flex>
                           </v-layout>
                         </v-flex>
-                        <v-flex xs12 text-xs-center hidden-sm-and-down mt-3>
+                        -->
+                        <v-flex xs12 text-xs-center hidden-sm-and-down mt-5>
                           <v-btn dark color="btn-pri" @click="submit()">Continuar</v-btn>
                         </v-flex>
                       </v-layout>

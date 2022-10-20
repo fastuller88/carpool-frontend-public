@@ -56,7 +56,7 @@
                   </v-flex>
                   <v-flex xs6 class="text-xs-right" py-0 align-center v-if="isDriver">
                     <h4 class="textpres3--text" v-if="isPackage">Desde</h4>
-                    <h2 class="font-weight-black textpres--text">{{currency}} {{isPackage ? getTotalPackage() : tour.prices.types[0].types.adult.value * adultos}}</h2>
+                    <h2 class="font-weight-bold textpres--text">{{currency}} {{isPackage ? getTotalPackage() : tour.prices.types[0].types.adult.value * adultos}}</h2>
                   </v-flex>
                 </v-layout>
               </v-flex>
@@ -64,15 +64,21 @@
                 <v-layout row wrap align-center>
                   <v-flex xs3 sm2>
                     <router-link :to="'/user/profile/'+tour.company._id">
-                      <img width="48" :key="keyAvatar" height="48" class="avatar--image" :src="tour.company.logo"></img>
+                      <img width="48" :key="keyAvatar" height="48"
+                      class="avatar--image" :src="tour.company.logo" />
                     </router-link>
                   </v-flex>
                   <v-flex xs4 sm7 text-xs-left>
                     <v-layout row wrap>
                       <v-flex xs12 text-xs-left>
                         <router-link :to="'/user/profile/'+tour.company._id">
-                          <span class="textpres--text font-weight-bold">{{tour.company.name}}</span><br />
-                          <v-icon color="textpres3" small>fas fa-star</v-icon><span class="textpres3--text ml-2 font-weight-black">{{tour.company.ranking.total}}</span>
+                          <span class="textpres--text font-weight-bold mb-1">{{tour.company.name}}</span><br />
+                          <v-icon v-if="tour.company.ranking.total > 0"
+                            color="textpres3" small class="pb-1">fas fa-star</v-icon>
+                          <span v-if="tour.company.ranking.total > 0"
+                            class="textpres3--text ml-1 font-weight-bold">{{tour.company.ranking.total}}</span>
+                          <span v-if="tour.company.ranking.total === 0"
+                            class="textpres3--text font-weight-regular">Usuario nuevo</span>
                         </router-link>
                       </v-flex>
                     </v-layout>
@@ -83,7 +89,7 @@
                         <h3 class="textgreen--text font-weight-regular">Sólo llevo encomiendas</h3>
                       </v-flex>
                       <v-flex xs12 v-if="tour.modal_tour.includes('passangers-packages')">
-                        <h3 class="textpres3--text font-weight-thin">También llevo encomiendas</h3>
+                        <h4 class="textpres3--text font-weight-regular">También llevo encomiendas</h4>
                       </v-flex>
                       <v-flex xs12 text-xs-right v-if="tour.modal_tour.includes('passangers')">
                         <h3 class="textgreen--text font-weight-regular">{{getDesPassenger(amountFree)}}</h3>

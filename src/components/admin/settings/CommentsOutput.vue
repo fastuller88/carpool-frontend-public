@@ -11,7 +11,7 @@
               <v-flex md12 text-xs-center>
                 <h1 class="textpres--text">Opiniones dejadas</h1>
               </v-flex>
-              <v-flex xs12 v-if="comments.length == 0" mt-3>
+              <v-flex xs12 v-if="comments.length === 0" mt-3>
                 <h3 class="textpres3--text"> Aún no has dejado opiniones</h3>
               </v-flex>
               <v-flex xs12 v-else>
@@ -27,12 +27,12 @@
                           </v-flex>
                           <v-flex xs3 sm2 text-xs-right>
                             
-                            <router-link :to="'/user/profile/'+item.company_who_i_comment._id">
+                            <router-link :to="'/user/profile/'+item.company_who_comment._id">
                               <v-avatar :size="38">
-                                <v-img class="avatar--image" :src="avatar(item.company_who_i_comment.logo)">
+                                <v-img class="avatar--image" :src="avatar(item.company_who_comment.logo)">
                                 </v-img>
                               </v-avatar>
-                              <h4 class="textpres2--text font-weight-regular"><strong>{{item.company_who_i_comment.name}}</strong></h4>
+                              <h4 class="textpres2--text font-weight-regular">{{item.company_who_comment.name}}</h4>
                             </router-link>
 
                           </v-flex>
@@ -127,25 +127,17 @@ export default {
       let data = { company: this.companyId }
       HTTP.post('doneratings', data)
         .then(response => {
-          // console.log(response)
-          let comments = response.data.data;
+          let parseComments = [];
 
-          comments = _.map(comments, comment => {
-            comment.company_who_i_comment = comment.company
-            return comment;
+          _.each(response.data.data, user => {
+            _.each(user.comment, comment => {
+              parseComments.push(comment)
+
+            })
           })
 
-
-          comments = _.map(comments, comment => {
-            comment.comment[0].company_who_i_comment = comment.company_who_i_comment
-            return comment.comment[0]
-          })
-
-
-          this.comments = comments;
+          this.comments = parseComments;
           this.comments.reverse();
-          // console.log('comments')
-          // console.log(comments)
         }).catch(e => {
           console.log(e)
           this.$Progress.fail();

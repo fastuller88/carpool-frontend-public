@@ -40,9 +40,12 @@
                             </v-flex>
                           </v-layout>
                         </v-flex>
+
+                        <!--
                         <v-flex xs12 v-if="promotions.length == 0">
                           <span class="textpres3--text">* ${{more}} incluido impuestos, por el uso de la plataforma. Si alguien reserva tu viaje, este valor lo deberás transferir a {{APP_NAME}}.</span>
                         </v-flex>
+
                         <v-flex xs12>
                           <v-layout row wrap>
                             <v-flex xs12 v-for="promotion in promotions">
@@ -51,6 +54,7 @@
                             </v-flex>
                           </v-layout>
                         </v-flex>
+                        -->
                         <v-flex xs12 text-xs-center hidden-sm-and-down>
                           <v-btn dark :loading="gettingTimes" color="btn-pri" @click="submit()">Continuar</v-btn>
                         </v-flex>

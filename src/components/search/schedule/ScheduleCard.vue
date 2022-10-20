@@ -44,7 +44,7 @@
                     </ul>
                   </v-flex>
                   <v-flex xs6 class="text-xs-right" py-0 align-center>
-                    <h2 class="font-weight-black textpres--text">{{currency}} {{isPackage ? getTotalPackage() : horario.prices.types[0].types.adult.value * adultos}}</h2>
+                    <h2 class="font-weight-bold textpres--text">{{currency}} {{isPackage ? getTotalPackage() : horario.prices.types[0].types.adult.value * adultos}}</h2>
                   </v-flex>
                 </v-layout>
               </v-flex>
@@ -56,8 +56,12 @@
                   <v-flex xs9 sm10 text-xs-left>
                     <v-layout row wrap>
                       <v-flex xs12 text-xs-left>
-                        <span class="textpres--text font-weight-black">{{horario.company.name}}</span><br />
-                        <v-icon color="textpres3" small>fas fa-star</v-icon><span class="textpres3--text ml-2 font-weight-black">{{horario.company.ranking.total}}</span>
+                        <span class="textpres--text font-weight-bold">{{horario.company.name}}</span><br />
+                        <v-icon v-if="horario.company.ranking.total > 0"
+                          color="textpres3" small class="pb-1">fas fa-star</v-icon>
+                        <span  v-if="horario.company.ranking.total > 0" class="textpres3--text ml-1 font-weight-black">{{horario.company.ranking.total}}</span>
+
+                          <span v-if="horario.company.ranking.total === 0" class="textpres3--text font-weight-regular">Usuario nuevo</span>
                       </v-flex>
                     </v-layout>
                   </v-flex>

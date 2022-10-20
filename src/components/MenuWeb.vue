@@ -20,7 +20,7 @@
                           <circle cx="10" cy="10" r="9"></circle>
                         </g>
                       </svg>
-                      <span class="subheading primary--text ml-2">Busca tu viaje</span>
+                      <span class="subheading primary--text ml-2">Busca un viaje</span>
                     </v-layout>
                   </router-link>
                 </div>
@@ -43,7 +43,7 @@
                 <div v-if="!session" class="px-3">
                   <router-link to="/account/signup?step=0">
                     <span class="subheading primary--text">
-                      Registrate
+                      Regístrate
                     </span>
                   </router-link>
                 </div>

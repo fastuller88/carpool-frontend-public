@@ -8,7 +8,9 @@
             </v-flex>
             <v-flex xs4 text-xs-center v-if="price >= 0">
               <span  class="subheading greenintense--text font-weight-bold">{{currency}} {{price}}</span><br/>
+              <!--
                <small class="textpres3--text">+ {{currency}}{{more}} *</small><br/>
+               -->
             </v-flex>
             <v-flex xs4 text-xs-center v-else>
                 <v-progress-circular :size="22" color="greenintense" indeterminate></v-progress-circular>

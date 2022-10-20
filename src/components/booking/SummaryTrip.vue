@@ -8,11 +8,11 @@
           </v-flex>
           <v-flex xs12>
             <v-flex xs12>
-              <h2 class="textpres--text  font-weight-black mr-3">{{fechaSalidaConvert}} {{horario.departure}} - {{arrivalTime}}</h2>
+              <h2 class="textpres--text  font-weight-regular mr-3">{{fechaSalidaConvert}} {{horario.departure}} - {{arrivalTime}}</h2>
             </v-flex>
           </v-flex>
           <v-flex xs12>
-            <h3 class="textpres--text">{{horario.lugar_origen.city}} - {{horario.lugar_destino.city}}</h3>
+            <h3 class="textpres--text font-weight-regular">{{horario.lugar_origen.city}} - {{horario.lugar_destino.city}}</h3>
           </v-flex>
           <v-flex xs12 my-1>
             <v-divider></v-divider>
@@ -25,9 +25,11 @@
               <v-flex xs8 md9 text-xs-left>
                 <v-layout row wrap>
                   <v-flex xs12 text-xs-left>
-                    <span class="textpres--text font-weight-black">{{horario.company.name}}</span><br />
-                    <span class="textpres--text font-weight-black">{{age}}</span><br />
-                    <span class="textpres--text font-weight-black">Principiante</span><br />
+                    <span class="textpres--text font-weight-regular">{{horario.company.name}}</span><br />
+                    <span class="textpres--text font-weight-regular">{{age}}</span><br />
+                    <!--
+                    <span class="textpres--text font-weight-bold">Principiante</span><br />
+                    -->
                   </v-flex>
                 </v-layout>
               </v-flex>
@@ -38,7 +40,7 @@
               <!--               <v-flex xs12>
                 <span class="textpres--text font-weight-black">Excelente conductor - 3/3</span><br />
               </v-flex> -->
-              <v-flex xs12>
+              <v-flex xs12 mt-1>
                 <v-layout row wrap>
                   <v-flex xs12>
                     <v-tooltip bottom max-width="200" :color="smoke.color">

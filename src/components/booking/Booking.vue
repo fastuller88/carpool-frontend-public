@@ -4,7 +4,7 @@
       <v-container grid-list-xs style="max-width:85%;">
         <v-layout row wrap align-center>
           <v-flex xs12 sm2>
-            <h2 :class="paso>=1 ? ' white--text font-weight-black' : ' gris--text font-weight-thin'">Reserva de viaje</h2>
+            <h2 :class="paso>=1 ? ' white--text font-weight-bold' : ' gris--text font-weight-thin'">Reserva de viaje</h2>
           </v-flex>
         </v-layout>
       </v-container>
@@ -15,13 +15,13 @@
           <v-icon large color="grey lighten-1" @click="$router.go(-1)">arrow_back_ios</v-icon>
         </v-btn>
         <v-flex xs12 text-xs-left>
-          <h2 class="font-weight-black white--text pr-4">{{paso==1 ? 'Reserva de viaje' : $t('booking-step-2')}}</h2>
+          <h2 class="font-weight-bold white--text pr-4">{{paso==1 ? 'Reserva de viaje' : $t('booking-step-2')}}</h2>
         </v-flex>
       </v-toolbar>
       <v-container grid-list-xs>
         <v-layout row wrap align-center pb-5 mt-3 pl-2>
           <v-flex xs12 sm2>
-            <h2 :class="paso>=1 ? ' white--text font-weight-black' : ' gris--text font-weight-thin'">{{ $t('detail-trip-title') }}</h2>
+            <h2 :class="paso>=1 ? ' white--text font-weight-bold' : ' gris--text font-weight-thin'">{{ $t('detail-trip-title') }}</h2>
           </v-flex>
         </v-layout>
       </v-container>
@@ -36,7 +36,7 @@
                   <v-form ref="formPassanger" lazy-validation>
                     <v-layout row wrap>
                       <v-flex xs12 mb-4 mt-2>
-                        <h3 class="textpres--text">VIAJEROS</h3>
+                        <h3 class="textpres--text font-weight-bold">VIAJEROS</h3>
                       </v-flex>
                       <v-flex xs12 v-if="pasajeros.length >= 1">
                         <Passang ref="p0" :isMain="true" :data="pasajeros[0]" @updatePassanger="updateTypePassaanger($event)"></Passang>

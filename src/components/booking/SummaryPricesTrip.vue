@@ -34,13 +34,14 @@
           <span class="textpres--text subheading ">{{currency}} {{fee}}</span>
         </v-flex>
         <v-flex xs12>
-          <vla </v-flex> <v-flex xs8 mt-1>
-            <span class="textpres--text subheading font-weight-black">{{ $t('total') }}:
+        </v-flex> 
+        <v-flex xs8 mt-1>
+            <span class="textpres--text subheading font-weight-bold">{{ $t('total') }}:
               <!-- <span class="textpres--text caption">(incluido impuestos)</span> -->
             </span>
         </v-flex>
         <v-flex xs4 class="textpres--text text-xs-right caja-valores">
-          <span class="textpres--text subheading font-weight-black">{{currency}} {{valorPagar}}</span>
+          <span class="textpres--text subheading font-weight-bold">{{currency}} {{valorPagar}}</span>
         </v-flex>
         </v-layout>
       </v-card-title>

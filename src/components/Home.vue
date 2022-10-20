@@ -21,11 +21,18 @@
                                   <v-flex xs12 align-end flexbox>
                                     <v-layout justify-center row wrap>
                                       <v-flex xs12 px-2>
-                                        <h1 class="h1  secondary--text text-xs-left general-font"
+                                        <h1 class="secondary--text
+                                            font-weight-bold text-xs-left general-font"
                                         >Kombicar</h1>
-                                        <span class="secondary--text subheading text-xs-left general-font"
-                                        >Conectando viajes, conectando experiencias
-                                        </span>
+                                        <span class="secondary--text subheading
+                                              font-weight-regular text-xs-left general-font"
+                                              >Plataforma de viajes compartidos.                                         
+                                              </span>
+                                            
+                                      <v-flex xs12 mt-5 align-end flexbox
+                                        class="subheading secondary--text text-xs-right general-font">
+                                          Conectando viajes,<br />conectando experiencias
+                                      </v-flex>
                                       </v-flex>
                                     </v-layout>
                                   </v-flex>
@@ -43,7 +50,7 @@
                                     <v-layout justify-center row wrap>
                                       <v-flex xs12 px-2>
                                         <span class="secondary--text subheading text-xs-left general-font"
-                                        >Cuando no quieras viajar solo en tu auto, <br /> aquí hay personas que querrán viajar contigo
+                                        >Cuando no quieras viajar solo en tu auto, aquí hay personas que querrán viajar contigo
                                         </span>
                                       </v-flex>
 
@@ -288,7 +295,7 @@ export default {
   components: {
     TripCard,
     Counter,
-    CounterPackages
+    CounterPackages,
   },
   data() {
     return {
@@ -305,7 +312,7 @@ export default {
       totalPassangers: 1,
       showDialog: false,
       tour: { modal_tour: "" },
-      path: "/"
+      path: "/",
     };
   },
   watch: {
@@ -315,7 +322,7 @@ export default {
       }/${this.totalPassangers}`;
     },
     "$route.query"(val) {
-      console.log("que hay aqui", val)
+      console.log("que hay aqui", val);
       if (val.dialog) {
         this.showDialog = !this.showDialog;
       } else {
@@ -323,9 +330,9 @@ export default {
       }
     },
     /*"$route"(to, from) {*/
-      /*console.log("=====")*/
-      /*this.firstLoad = from.name == null ? true : false*/
-      /*console.log("first load", this.firstLoad)*/
+    /*console.log("=====")*/
+    /*this.firstLoad = from.name == null ? true : false*/
+    /*console.log("first load", this.firstLoad)*/
     /*}, */
   },
   beforeRouteLeave(to, from, next) {
@@ -414,10 +421,10 @@ export default {
         departure: moment().format("DD-MM-YYYY"),
         dateEnd: moment()
           .add("30", "days")
-          .format("DD-MM-YYYY")
+          .format("DD-MM-YYYY"),
       };
       HTTPFREE.post("global/all/tracks", data, this.config)
-        .then(res => {
+        .then((res) => {
           this.isLoadingNextTours = false;
           this.tours = res.data;
           if (goToPosition) {
@@ -426,33 +433,33 @@ export default {
             this.$vuetify.goTo(0, {
               duration: 300,
               offset: 0,
-              easing: "easeInOutCubic"
+              easing: "easeInOutCubic",
             });
           }
         })
-        .catch(err => {
+        .catch((err) => {
           console.log(err);
           this.isLoadingNextTours = false;
           this.tours = [];
         });
     },
     listenRefreshTours() {
-      this.$root.$on("refreshNextTours", text => {
-            this.$vuetify.goTo(0, {
-              duration: 300,
-              offset: 0,
-              easing: "easeInOutCubic"
-            });
+      this.$root.$on("refreshNextTours", (text) => {
+        this.$vuetify.goTo(0, {
+          duration: 300,
+          offset: 0,
+          easing: "easeInOutCubic",
+        });
         this.tours = [];
         this.getNextTours(false);
       });
-    }
+    },
   },
   created() {
     var registrationToken = this.$route.query.registrationToken;
     console.log(registrationToken);
-    if(registrationToken !== undefined) {
-	    localStorage.setItem('registrationToken', registrationToken)
+    if (registrationToken !== undefined) {
+      localStorage.setItem("registrationToken", registrationToken);
     }
     clearInterval(this.$options.interval);
     this.$options.interval = setInterval(this.log, 60000);

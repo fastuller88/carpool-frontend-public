@@ -27,6 +27,7 @@ export default {
 		// primary: '#0A3741', // bla color text
 		// primary: '#FF6633', // amarillo
 		secondary: '#0A3741',
+		third: '#F5430C',
 		accent: '#00aff5',
 		// error: '#ff595e',
 		// error: '#e04f69', todo el tiempo
