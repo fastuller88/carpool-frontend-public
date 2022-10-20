@@ -203,7 +203,7 @@ export default {
     },
     getAppLogo(type) {
       // console.log("get logo for ", type)
-      let result = 'kombicarphone.svg';
+      let result = 'kombicarnotifications.svg';
       if (type.includes("REQ")) {
         result = 'logoblue.svg'
       } else if (type.includes("BOOKED") || type.includes("ACCEPT")) {
@@ -223,7 +223,7 @@ export default {
       } else {
         // let typeLogo = this.getAppLogo(item.subtype)
         // result = '../../../static/img/logos/' + typeLogo;
-        result = '../../../static/img/logos/kombicarphone.svg'
+        result = '../../../static/img/logos/kombicarnotifications.svg'
       }
       return result;
     },

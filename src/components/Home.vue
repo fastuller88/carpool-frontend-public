@@ -13,7 +13,7 @@
                         <v-flex xs12>
                           <v-card hover class="white radius-15">
                             <v-img
-                              src="static/img/background/b3.gif"
+                              src="static/img/background/854.jpg"
                               height="200px"
                             >
                               <v-container fill-height fluid>
@@ -21,24 +21,43 @@
                                   <v-flex xs12 align-end flexbox>
                                     <v-layout justify-center row wrap>
                                       <v-flex xs12 px-2>
-                                        <h1 class="h1  white--text text-xs-left general-font"
+                                        <h1 class="h1  secondary--text text-xs-left general-font"
                                         >Kombicar</h1>
-                                        <span class="white--text title text-xs-left general-font"
-                                        >Tu eliges con quien viajar
+                                        <span class="secondary--text subheading text-xs-left general-font"
+                                        >Conectando viajes, conectando experiencias
                                         </span>
-                                      </v-flex>
-                                      <v-flex xs12 px2 text-xs-right mt-4>
-                                        <v-btn
-                                          @click="$router.push('/we/more')"
-                                          dark
-                                          color="btn-pri-round"
-                                          >Saber más</v-btn>
                                       </v-flex>
                                     </v-layout>
                                   </v-flex>
                                 </v-layout>
                               </v-container>
                             </v-img>
+                          </v-card>
+                        </v-flex>
+
+                        <v-flex xs12>
+                          <v-card flat class="white radius-15">
+                              <v-container fill-height fluid>
+                                <v-layout fill-height>
+                                  <v-flex xs12 align-end flexbox>
+                                    <v-layout justify-center row wrap>
+                                      <v-flex xs12 px-2>
+                                        <span class="secondary--text subheading text-xs-left general-font"
+                                        >Cuando no quieras viajar solo,<br /> aquí hay personas que querrán viajar contigo
+                                        </span>
+                                      </v-flex>
+
+                                      <v-flex xs12 px2 text-xs-right>
+                                        <v-btn
+                                          @click="$router.push('/we/more')"
+                                          dark
+                                          color="btn-pri-round"
+                                          >Explícame más</v-btn>
+                                      </v-flex>
+                                    </v-layout>
+                                  </v-flex>
+                                </v-layout>
+                              </v-container>
                           </v-card>
                         </v-flex>
                         <!--                   <v-flex xs12 class="messaging-thread-header" px-0 mb-3 mt-3>
@@ -141,9 +160,9 @@
                             ></TripCard>
                           </transition>
                         </v-flex>
+                        <!--
                         <v-flex xs12 v-if="!isLoadingNextTours">
                           <v-card hover class="white radius-15">
-                            <!-- <v-img src="static/img/background/2488.jpg" height="200px"> -->
                             <v-container fill-height fluid>
                               <v-layout fill-height>
                                 <v-flex xs12 align-end flexbox>
@@ -175,9 +194,9 @@
                                 </v-flex>
                               </v-layout>
                             </v-container>
-                            <!-- </v-img> -->
                           </v-card>
                         </v-flex>
+                        -->
                       </v-layout>
                     </v-card>
                   </v-flex>

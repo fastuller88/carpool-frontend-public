@@ -103,7 +103,7 @@
                       <v-list subheader>
                         <v-list-tile avatar>
                           <v-list-tile-avatar>
-                            <img size="44px" src="/upload/kombicarphone.svg">
+                            <img size="44px" src="/upload/kombicarnotifications.svg">
                           </v-list-tile-avatar>
                           <v-list-tile-content>
                             <v-list-tile-title>{{APP_NAME}}</v-list-tile-title>

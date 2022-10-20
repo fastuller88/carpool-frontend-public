@@ -20,7 +20,7 @@
                           <circle cx="10" cy="10" r="9"></circle>
                         </g>
                       </svg>
-                      <span class="subheading primary--text ml-2">Buscar</span>
+                      <span class="subheading primary--text ml-2">Busca tu viaje</span>
                     </v-layout>
                   </router-link>
                 </div>
@@ -36,14 +36,14 @@
                         </g>
                       </svg>
                       <!-- <v-icon color="primary" @click="gotoPublishTrip">fas fa-car</v-icon> -->
-                      <span class="subheading primary--text ml-2">Publicar viaje</span>
+                      <span class="subheading primary--text ml-2">Publica tu viaje</span>
                     </v-layout>
                   </router-link>
                 </div>
                 <div v-if="!session" class="px-3">
                   <router-link to="/account/signup?step=0">
                     <span class="subheading primary--text">
-                      Registrarse
+                      Registrate
                     </span>
                   </router-link>
                 </div>
@@ -51,7 +51,7 @@
                   <!-- <router-link to="/account/login"> -->
                   <router-link to="/account/login?modal=email">
                     <span class="subheading primary--text">
-                      Iniciar sesión
+                      Inicia sesión
                     </span>
                   </router-link>
                 </div>

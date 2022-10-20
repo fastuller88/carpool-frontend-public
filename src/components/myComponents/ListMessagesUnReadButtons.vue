@@ -211,7 +211,7 @@ export default {
       if (item.type == 'chat') {
         result = item.avatar ? urlweb + item.avatar : urlweb + 'company_default.svg';
       } else {
-        result = urlweb + 'kombicarphone.svg'
+        result = urlweb + 'kombicarnotifications.svg'
       }
       return result;
       // keyAvatar++
