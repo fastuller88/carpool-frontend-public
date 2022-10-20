@@ -13,7 +13,7 @@
               </v-flex>
               <v-flex xs12 md10 text-xs-center pb-4>
                 <span class="textpres3--text subheding">En Kombicar nos
-                  preocupamos por la segurdad de todos. Completa todas las
+                  preocupamos por la seguridad de todos. Completa todas las
                   certifiaciones para generar más confianza.</span>
               </v-flex>
               <v-flex md12 v-if="!isUploadImg">
@@ -61,7 +61,9 @@
                           <div v-if="data.phone.valid == 'pending'">
                             <v-icon small class="pr-2" color="textpres3">fas fa-check-circle</v-icon>
                             <span class="textpres3--text">Enviado. Revisa tu teléfono</span>
-                            <el-button type="text" @click="reSendPhoneValidate">Volver a enviar</el-button>
+                            <el-button type="text" @click="redirectToSetCode">Ya tengo el código</el-button>
+                            <el-button type="text"
+                              @click="reSendPhoneValidate">Volver a enviar código</el-button>
                           </div>
                           <div v-if="data.phone.valid == 'initial'">
                             <v-icon small class="pr-2" color="textorange">fas fa-exclamation-circle</v-icon>
@@ -139,102 +141,121 @@
 </template>
 <script>
 // import ViewCardRoute from './ViewCardRoute'
-import MenuVertical from './Menu'
-import axios from 'axios'
-import { APIENDPOINT, APP_NAME, HTTP, MBOX_ACC_TOKEN } from '../../../app.config'
-import store from '../../../store'
+import MenuVertical from "./Menu";
+import axios from "axios";
+import {
+  APIENDPOINT,
+  APP_NAME,
+  HTTP,
+  MBOX_ACC_TOKEN,
+} from "../../../app.config";
+import store from "../../../store";
 const actionScope = `loader`;
-require('../../../../static/css/style.css')
+require("../../../../static/css/style.css");
 export default {
-  name: 'certifications-settings',
+  name: "certifications-settings",
   components: {
-    MenuVertical
+    MenuVertical,
   },
   data() {
-
     return {
-      COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
+      COMPANY_DOMAIN: "/" + localStorage.getItem("domain"),
       APP_NAME: APP_NAME,
       disabledSendDoc: true,
       data: null,
       dialog: false,
       companyId: null,
       isUploadImg: false,
-      typeDoc: '',
+      typeDoc: "",
       uploadHeader: {
-        'Authorization': 'Bearer ' + localStorage.getItem('token'),
+        Authorization: "Bearer " + localStorage.getItem("token"),
       },
-      urlEndPoint: APIENDPOINT + 'upload',
-      nameFile: '',
-      imageUrl: '',
-    }
+      urlEndPoint: APIENDPOINT + "upload",
+      nameFile: "",
+      imageUrl: "",
+    };
   },
-  filters: {
-
-  },
-  computed: {
-
-  },
+  filters: {},
+  computed: {},
   watch: {
-    '$route.query'(val) {
+    "$route.query"(val) {
       this.isUploadImg = val.show ? true : false;
       if (!this.isUploadImg) this.loadData();
     },
-    'data.preferences.smoke'(val) {
+    "data.preferences.smoke"(val) {
       // console.log(val)
     },
     imageUrl(val) {
-      this.disabledSendDoc = val == '' ? true : false;
-    }
+      this.disabledSendDoc = val == "" ? true : false;
+    },
   },
   methods: {
+    redirectToSetCode() {
+      this.$router.push(
+        this.COMPANY_DOMAIN +
+          "/admin/settings/certifications/phone?resend=false&id=" +
+          localStorage.getItem("reqId")
+      );
+    },
     sendPhoneValidate() {
       let data = {
-        client: this.companyId
-      }
+        client: this.companyId,
+      };
       if (this.companyId) {
-        HTTP.post('phonevalidation', data)
-          .then(response => {
-            console.log(response)
+        HTTP.post("phonevalidation", data)
+          .then((response) => {
+            console.log(response);
             let reqId = response.data.data.request_id;
-            this.$router.push(this.COMPANY_DOMAIN + '/admin/settings/certifications/phone?id=' + reqId)
-          }).catch(e => {
+            localStorage.setItem("reqId", reqId);
+            this.$router.push(
+              this.COMPANY_DOMAIN +
+                "/admin/settings/certifications/phone?resend=true&id=" +
+                reqId
+            );
+          })
+          .catch((e) => {
             this.$notify({
               title: "Aviso",
-              message: 'No se puede enviar el código en estos momentos',
+              message: "No se puede enviar el código en estos momentos",
               type: "warning",
               // duration: 4000
             });
-            console.log(e)
+            console.log(e);
           });
       }
     },
     reSendPhoneValidate() {
-      console.log(this.data.phone.requestid)
+      console.log(this.data.phone.requestid);
       let data = {
         client: this.companyId,
-        requestId: this.data.phone.requestid
-      }
+        requestId: this.data.phone.requestid,
+      };
       if (this.companyId) {
-        HTTP.post('phonevalidation', data)
-          .then(response => {
-            console.log(response)
-            if (response.data.data.status == '19') {
+        HTTP.post("phonevalidation", data)
+          .then((response) => {
+            console.log(response);
+            if (response.data.data.status == "19") {
               this.$notify({
                 title: "Aviso",
-                message: 'No se puede reenviar el código en estos momentos. Inténtalo en 5 minutos',
-                type: "warning"
+                message:
+                  "No se puede reenviar el código en estos momentos. Inténtalo en 5 minutos",
+                type: "warning",
               });
             } else {
               let reqId = response.data.data.request_id;
-              this.$router.push(this.COMPANY_DOMAIN + '/admin/settings/certifications/phone?id=' + reqId)
+              this.$router.push(
+                this.COMPANY_DOMAIN +
+                  "/admin/settings/certifications/phone?id=" +
+                  reqId
+              );
             }
-
-          }).catch(e => {
-            console.log(e)
+          })
+          .catch((e) => {
+            console.log(e);
             this.$notify({
               title: "Aviso",
-              message: 'No se puede reenviar el código en estos momentos. Inténtalo en 5 minutos.',
+              message:
+                "No se puede reenviar el código en estos momentos. Inténtalo en 5 minutos.",
               type: "warning",
               // duration: 4000
             });
@@ -246,74 +267,73 @@ export default {
       this.$store.dispatch(`${actionScope}/hide`);
       this.$notify({
         title: "Error",
-        message: 'Algo salió mal',
-        type: "error"
+        message: "Algo salió mal",
+        type: "error",
       });
     },
     hanlderChangeUpload() {
-      if (!this.imageUrl)
-        this.$store.dispatch(`${actionScope}/show`);
+      if (!this.imageUrl) this.$store.dispatch(`${actionScope}/show`);
     },
     beforeAvatarUpload(file) {
-      const isJPG = file.type === 'image/jpeg' || file.type === 'image/png';
+      const isJPG = file.type === "image/jpeg" || file.type === "image/png";
       const isLt2M = file.size / 1024 / 1024 < 20;
       if (!isJPG) {
-        this.showError('La imagen debe estar en formato JPG o PNG!');
+        this.showError("La imagen debe estar en formato JPG o PNG!");
       }
       if (!isLt2M) {
-        this.showError('La imagen excede los 20MB!');
+        this.showError("La imagen excede los 20MB!");
       }
       return isJPG && isLt2M;
     },
     updateCompanyDocument(doc) {
-      console.log(doc)
-      let data
-      if (doc == 'identification') {
+      console.log(doc);
+      let data;
+      if (doc == "identification") {
         this.data.idetification_document.file_name = this.nameFile;
         data = {
           id: this.companyId,
           data: {
             idetification_document: this.data.idetification_document,
-          }
-        }
-      } else if (doc == 'licence_driver' || doc == 'driving_license') {
+          },
+        };
+      } else if (doc == "licence_driver" || doc == "driving_license") {
         this.data.driving_license.file_name = this.nameFile;
         data = {
           id: this.companyId,
           data: {
             driving_license: this.data.driving_license,
-          }
-        }
-        console.log("s", data)
+          },
+        };
+        console.log("s", data);
       }
       this.updateCompany(data);
-
     },
     updateCompany(data) {
       console.log("data", data);
-      HTTP.post('admin/company', data)
-        .then(response => {
+      HTTP.post("admin/company", data)
+        .then((response) => {
           // console.log(response)
           // this.showInfo("Documento enviado para revisión");
           this.sendDocumentValidation(this.typeDoc);
 
           this.isUploadImg = false;
-          this.imageUrl = '';
+          this.imageUrl = "";
           this.$router.go(-1);
-        }).catch(e => {
-          this.$store.dispatch('emitError', e);
+        })
+        .catch((e) => {
+          this.$store.dispatch("emitError", e);
         });
     },
     handleAvatarSuccess(res, file) {
       this.imageUrl = URL.createObjectURL(file.raw);
-      this.nameFile = res.nameFile
+      this.nameFile = res.nameFile;
       this.$store.dispatch(`${actionScope}/hide`);
     },
     showInfo(message) {
       this.$notify({
         title: "Exitoso",
         message: message,
-        type: "success"
+        type: "success",
         // offset: 50,
         // position: 'top-left'
       });
@@ -321,58 +341,60 @@ export default {
     showUploadDoc(doc) {
       this.isUploadImg = true;
       this.typeDoc = doc;
-      this.$router.push('?show=true')
+      this.$router.push("?show=true");
     },
     sendDocumentValidation(doc) {
-      let apiRouteValidation = doc == 'identification' ? 'identificationvalidationrequest' : 'licensevalidationrequest';
+      let apiRouteValidation =
+        doc == "identification"
+          ? "identificationvalidationrequest"
+          : "licensevalidationrequest";
       let data = {
         company: this.companyId,
-      }
+      };
       // console.log(apiRouteValidation)
       HTTP.post(apiRouteValidation, data)
-        .then(response => {
+        .then((response) => {
           // console.log(response)
           // this.showInfo("Tu documento ha sido enviado para revisión");
-        }).catch(e => {
-          this.$store.dispatch('emitError', e);
+        })
+        .catch((e) => {
+          this.$store.dispatch("emitError", e);
         });
       // this.isUploadImg = true;
     },
     sendEmailValidate() {
       let data = {
         company: this.companyId,
-      }
-      HTTP.post('emailvalidationrequest', data)
-        .then(response => {
+      };
+      HTTP.post("emailvalidationrequest", data)
+        .then((response) => {
           // console.log(response)
           // this.showInfo("Te hemos enviado el link de validación. Por favor, revisa el correo electrónico");
           this.loadData();
-        }).catch(e => {
-          this.$store.dispatch('emitError', e);
+        })
+        .catch((e) => {
+          this.$store.dispatch("emitError", e);
         });
-
     },
     loadData() {
       this.$Progress.start();
-      HTTP.get('admin/company/' + this.companyId)
-        .then(response => {
-          this.data = response.data.company
+      HTTP.get("admin/company/" + this.companyId)
+        .then((response) => {
+          this.data = response.data.company;
           this.$Progress.finish();
-        }).catch(e => {
-          console.log(e)
+        })
+        .catch((e) => {
+          console.log(e);
           this.$Progress.fail();
         });
-    }
+    },
   },
   created() {
-    this.companyId = localStorage.getItem('companyId')
-    this.loadData()
+    this.companyId = localStorage.getItem("companyId");
+    this.loadData();
   },
-  mouted() {
-
-  }
+  mouted() {},
 };
-
 </script>
 <style>
 .avatar-uploader .el-upload {
@@ -381,7 +403,6 @@ export default {
   cursor: pointer;
   position: relative;
   overflow: hidden;
-
 }
 
 .avatar-uploader .el-upload:hover {
@@ -393,7 +414,7 @@ export default {
   color: #8c939d;
   width: 178px;
   height: 178px;
-  line-height: 178px ! important;
+  line-height: 178px !important;
   text-align: center;
 }
 
@@ -401,9 +422,8 @@ export default {
   width: 178px;
   height: 178px;
   display: block;
-  border-radius: 4px ! important;
+  border-radius: 4px !important;
   object-fit: contain;
   object-position: center center;
 }
-
 </style>

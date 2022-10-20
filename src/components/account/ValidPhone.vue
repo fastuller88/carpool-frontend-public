@@ -14,7 +14,7 @@
                     <v-flex xs8 md4 mt-4 text-xs-center>
                       <v-text-field :rules="[rules.required]" mask="####" autofocus outline single-line id="code" label="Código de 4 dígitos" v-model="code"></v-text-field>
                     </v-flex>
-                    <v-flex xs12>
+                    <v-flex xs12 v-if="$route.query.resend === false">
                       <v-list>
                         <template>
                           <v-list-tile @click="sendPhoneValidate('pending')" v-if="showResend">
