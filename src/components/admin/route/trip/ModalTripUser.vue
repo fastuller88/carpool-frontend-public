@@ -8,12 +8,21 @@
               <v-slide-y-transition>
                 <v-layout wrap justify-center row fill-height align-center>
                   <v-flex xs12 text-center>
-                    <v-layout row wrap justify-center row fill-height align-center>
+                    <v-layout row wrap justify-center fill-height align-center>
                       <v-card max-width="580" class="transparent" flat>
                         <v-layout row wrap>
+
+                          <v-flex xs12 class="text-xs-center" >
+                                        <span class="grey--text">¿No
+                                          has encontrado el viaje que buscas?.
+                                          No te preocupes, publica lo que
+                                          necesitas y
+                                          te ayudaremos con tu solicitud.</span>
+                          </v-flex>
                           <v-flex xs12 class="text-xs-center subhead" mt-3>
                             <h1 class="textpres2--text font-weight-bold">Necesito</h1><br />
                           </v-flex>
+
                           <v-flex xs12>
                             <v-list two-line>
                               <template>
@@ -54,54 +63,61 @@
   </div>
 </template>
 <script>
-import axios from 'axios';
-require('../../../../../static/css/style.css')
-import { _ } from 'underscore';
-import {
-  HTTP,
-} from '../../../../app.config';
-import store from '../../../../store'
+import axios from "axios";
+require("../../../../../static/css/style.css");
+import { _ } from "underscore";
+import { HTTP } from "../../../../app.config";
+import store from "../../../../store";
 
 export default {
-  name: 'create-route-modal-tour-user',
+  name: "create-route-modal-tour-user",
   components: {},
   data() {
     return {
-      typeTrip: '',
+      typeTrip: "",
       routeOrder: {},
-      COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
+      COMPANY_DOMAIN: "/" + localStorage.getItem("domain"),
       route: {
-        stopover: [{
-          search: {},
-          meeting: {}
-        }]
+        stopover: [
+          {
+            search: {},
+            meeting: {},
+          },
+        ],
       },
-    }
+    };
   },
   beforeRouteEnter(to, from, next) {
-    if (from.name !== 'type-tour' && from.name !== 'departure' && from.name !== 'home'  && from.name !== 'search') {
+    if (
+      from.name !== "type-tour" &&
+      from.name !== "departure" &&
+      from.name !== "home" &&
+      from.name !== "search"
+    ) {
       localStorage.setItem("route", {});
-      next('/' + localStorage.getItem('domain') + '/admin/routes/new/type-tour')
+      next(
+        "/" + localStorage.getItem("domain") + "/admin/routes/new/type-tour"
+      );
     } else {
-      if (from.name == 'home' || from.name == 'search') {
+      if (from.name == "home" || from.name == "search") {
         let templateRoute = {
           departure: {
-            search: { value: '' },
+            search: { value: "" },
             meeting: {
-              place: { name: '' }
-            }
+              place: { name: "" },
+            },
           },
           arrival: {
-            search: { value: '' },
+            search: { value: "" },
             meeting: {
-              place: { name: '' }
-            }
+              place: { name: "" },
+            },
           },
           stopover: [],
           tour: [],
           stops: [],
-          departureDate: '',
-          departureTime: '08:00',
+          departureDate: "",
+          departureTime: "08:00",
           seats: 1,
           automaticBooking: false,
           money: false,
@@ -112,50 +128,38 @@ export default {
             culture: 0,
             conversation: 0,
           },
-          comment: '',
-          modalTour: 'user',
+          comment: "",
+          modalTour: "user",
           moneyForPackages: false,
-          packages: { box: { total: 0, price: 0 }, folder: { total: 0, price: 0 } },
-        }
+          packages: {
+            box: { total: 0, price: 0 },
+            folder: { total: 0, price: 0 },
+          },
+        };
         templateRoute = JSON.stringify(templateRoute);
         localStorage.setItem("route", templateRoute);
-
       }
-      next()
+      next();
     }
   },
-  filters: {
+  filters: {},
+  computed: {},
 
-  },
-  computed: {
-
-  },
-
-  watch: {
-
-
-  },
-  created() {
-
-
-
-  },
+  watch: {},
+  created() {},
   mounted() {
-    this.route = JSON.parse(localStorage.getItem('route'));
+    this.route = JSON.parse(localStorage.getItem("route"));
     this.typeTrip = this.route.typeTrip;
-
   },
   methods: {
     submit(val) {
       this.route.modalTour = val;
       localStorage.setItem("route", JSON.stringify(this.route));
-      this.$router.push(this.COMPANY_DOMAIN + '/admin/routes/new/departure');
-
+      this.$router.push(this.COMPANY_DOMAIN + "/admin/routes/new/departure");
     },
-
-  }
+  },
 };
-
 </script>
 <style>
+
 </style>

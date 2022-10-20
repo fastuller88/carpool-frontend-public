@@ -43,7 +43,7 @@
                                     <v-layout justify-center row wrap>
                                       <v-flex xs12 px-2>
                                         <span class="secondary--text subheading text-xs-left general-font"
-                                        >Cuando no quieras viajar solo,<br /> aquí hay personas que querrán viajar contigo
+                                        >Cuando no quieras viajar solo en tu auto, <br /> aquí hay personas que querrán viajar contigo
                                         </span>
                                       </v-flex>
 
