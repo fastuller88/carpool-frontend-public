@@ -33,13 +33,17 @@
                     </v-flex>
                   </v-layout>
                 </v-card>
-                <v-card v-else>
+                <v-card v-else flat>
                   <v-layout row wrap align-center justify-center>
                     <v-flex xs12 text-xs-center py-2 mt-5>
                       <h1 class="textpres--text">Validación exitosa</h1>
                     </v-flex>
-                    <v-flex xs12 v-if="showOk">
+                    <v-flex xs12 v-if="showOk" align-center text-xs-center>
                       <v-icon size="100" color="textgreen">far fa-check-circle</v-icon>
+                    </v-flex>
+                    <v-flex xs12 align-center text-xs-center>
+                      <v-btn dark color="btn-pri"
+                        @click="$router.replace('/kombi/admin/settings/certifications')">Continuar</v-btn>
                     </v-flex>
                   </v-layout>
                 </v-card>

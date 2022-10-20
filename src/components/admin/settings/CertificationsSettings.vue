@@ -8,14 +8,36 @@
           </v-flex>
           <v-flex md9>
             <v-layout row wrap>
-              <v-flex xs12 md10 text-xs-center pb-4>
+              <v-flex xs12 md10 text-xs-center pb-3>
                 <h1 class="textpres--text">Certificaciones</h1>
+              </v-flex>
+              <v-flex xs12 md10 text-xs-center pb-4>
+                <span class="textpres3--text subheding">En Kombicar nos
+                  preocupamos por la segurdad de todos. Completa todas las
+                  certifiaciones para generar más confianza.</span>
               </v-flex>
               <v-flex md12 v-if="!isUploadImg">
                 <v-layout row wrap>
                   <v-flex md10>
                     <el-form :model="data" ref="ruleForm" label-width="120px" class="demo-ruleForm">
                       <v-layout row wrap v-if="data" style="font-size: 18px ! important;">
+                      <!--
+                        <v-flex xs12>
+                          <div v-if="data.email.valid == 'valid'">
+                            <v-icon small class="pr-2" color="textgreen">fas fa-check-circle</v-icon>
+                            <span class="textgreen--text">Foto de perfil</span>
+                          </div>
+                          <div v-if="data.email.valid == 'pending'">
+                            <v-icon small class="pr-2" color="textpres3">fas fa-check-circle</v-icon>
+                            <span class="textpres3--text">Estamos verificando tu foto de perfil</span>
+                            <el-button type="text" @click="sendEmailValidate">Volver a enviar</el-button>
+                          </div>
+                          <div v-if="data.email.valid == 'initial'">
+                            <v-icon small class="pr-2" color="textorange">fas fa-exclamation-circle</v-icon>
+                            <el-button type="text" @click="sendEmailValidate">Sube una foto de perfil</el-button>
+                          </div>
+                        </v-flex>
+                        -->
                         <v-flex xs12>
                           <div v-if="data.email.valid == 'valid'">
                             <v-icon small class="pr-2" color="textgreen">fas fa-check-circle</v-icon>
@@ -31,7 +53,7 @@
                             <el-button type="text" @click="sendEmailValidate">Enviar correo de verificación</el-button>
                           </div>
                         </v-flex>
-<!--                         <v-flex xs12>
+                        <v-flex xs12>
                           <div v-if="data.phone.valid == 'valid'">
                             <v-icon small class="pr-2" color="textgreen">fas fa-check-circle</v-icon>
                             <span class="textgreen--text">Teléfono verificado</span>
@@ -45,7 +67,7 @@
                             <v-icon small class="pr-2" color="textorange">fas fa-exclamation-circle</v-icon>
                             <el-button type="text" @click="sendPhoneValidate">Enviar código de verificación al {{data.phone.number}}</el-button>
                           </div>
-                        </v-flex> -->
+                        </v-flex>
                         <v-flex xs12 mt-2>
                           <div v-if="data.idetification_document.valid == 'valid'">
                             <v-icon small class="pr-2" color="textgreen">fas fa-check-circle</v-icon>

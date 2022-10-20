@@ -173,7 +173,7 @@ export default {
       let destinations = this.genereateDestinations(allRoute)
 
       let coords = this.getCoordFromPlaces(allRoute);
-      this.generateRoute(allRoute, coords, '0', destinations);
+      this.generateRoute(allRoute, coords, 'all', destinations);
     },
     generateRoute(places, coords, sources = '0', destinations = '1;2;3') {
       this.loading = true;

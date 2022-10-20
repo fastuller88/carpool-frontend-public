@@ -50,7 +50,7 @@
                               <ListProfileButtons :items="[tour.id_company]"></ListProfileButtons>
                             </v-flex>
                             <v-flex xs12 px-3>
-                              <h3 class="textpres3--text font-weight-thin">&ldquo;{{tour.comment}}&rdquo;
+                              <h3 class="textpres3--text font-weight-regular">&ldquo;{{tour.comment}}&rdquo;
                               </h3>
                             </v-flex>
                             <v-flex xs12 v-if="!owner && isDriver">
