@@ -116,11 +116,16 @@
                             <div class="kirk-message-content">
                               <blockquote>
                                 <div class="kirk-label" v-if="isBookingPackages">
-                                  <p>¡Felicidades {{user}}! <br /> Ya puedes preparar tu encomienda. Cuentas con <strong>{{company.name}}</strong> para enviarla.<br /><br />Este es el número de {{company.name}}: {{tickets[0].company_affiliate.tour.company.phone.number}}</p>
+                                  <p>¡Felicidades {{user}}! <br /> Ya puedes preparar tu encomienda. Cuentas con <strong>{{company.name}}</strong> para enviarla.<br /><br />Este es el número de {{company.name}}: <a
+                                    :href="getFormattUrlForWpp()">{{tickets[0].company_affiliate.tour.company.phone.number}}</a>
+                                  </p>
                                 </div>
                                 <div class="kirk-label" v-else>
-                                  <p>¡Felicidades {{user}}! <br /> Ya puedes preparar las maletas para tu viaje. <strong>{{company.name}}</strong> cuenta contigo para viajar juntos.<br /><br />Este es el número de {{company.name}}: {{tickets[0].company_affiliate.tour.company.phone.number}}</p>
-                                </div>                                
+                                  <p>¡Felicidades {{user}}! <br /> Ya puedes
+                                  preparar las maletas para tu viaje.
+                                  <strong>{{company.name}}</strong> cuenta
+                                  contigo para viajar juntos.<br /><br />Este es el número de {{company.name}}: <a
+                                    :href="getFormattUrlForWpp()">{{tickets[0].company_affiliate.tour.company.phone.number}}</a> </p> </div>                                
                               </blockquote>
                             </div><span class="kirk-text kirk-text-caption sc-ifAKCX cxprdv kirk-message-annotation"></span>
                             <div class="sc-dnqmqq dlUgHq" aria-hidden="true"></div>
@@ -314,6 +319,16 @@ export default {
 
   },
   methods: {
+    formattPhoneNumber(number){
+      if(!number) return "";
+      let phone = number.toString();
+      phone = "593" + phone.replace(/ /g, "").substring(1);
+      return phone;
+
+    },
+    getFormattUrlForWpp() {
+      return `https://wa.me/${this.formattPhoneNumber(this.tickets[0].company_affiliate.tour.company.phone.number)}`; 
+    },
     gotoProfile() {
       let idDriver = this.tickets[0].company_affiliate.tour.company ? this.tickets[0].company_affiliate.tour.company._id : 0;
       this.$router.push('/user/profile/' + idDriver)

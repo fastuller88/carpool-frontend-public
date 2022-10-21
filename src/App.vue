@@ -11,50 +11,55 @@
   </v-app>
 </template>
 <script>
-import MainMenu from './components/Menu'
+import MainMenu from "./components/Menu";
 import { mapState } from "vuex";
-import Loader from "./components/Loader"
-import {
-  APIENDPOINT,
-} from './app.config';
+import Loader from "./components/Loader";
+import { isMobile, isAndroid, isIOS } from "mobile-device-detect";
 
+import { APIENDPOINT } from "./app.config";
 
 let vh = window.innerHeight * 0.01;
-document.documentElement.style.setProperty('--vh', `${vh}px`);
+document.documentElement.style.setProperty("--vh", `${vh}px`);
 // let socket = '';
 export default {
   components: { MainMenu, Loader },
-  name: 'app',
+  name: "app",
   data() {
     return {
       move: false,
-      companyId: '',
-
-    }
+      companyId: "",
+    };
   },
   computed: {
-    ...mapState("loader", ["loading"])
+    ...mapState("loader", ["loading"]),
   },
   watch: {},
 
   methods: {
     onScroll(e) {
-      var scrollPos = window.scrollY
+      var scrollPos = window.scrollY;
       this.move = scrollPos !== 0;
     },
-    refresh() {
-    }
+    refresh() {},
   },
   created() {
-    window.addEventListener('scroll', this.onScroll);
-    this.$store.dispatch('tryAutoLogin').then(() => {
-      this.$root.$emit('refreshMenu', 'reload');
-    }).catch(err => {
-      console.log(err)
-    })
+    if (isMobile && isAndroid) {
+      window.location.href =
+        "intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.msg_from_browser=Launched%20from%20Browser;end";
+    }
+    /*alert(isMobile)*/
+    window.addEventListener("scroll", this.onScroll);
+    this.$store
+      .dispatch("tryAutoLogin")
+      .then(() => {
+        this.$root.$emit("refreshMenu", "reload");
+      })
+      .catch((err) => {
+        console.log(err);
+      });
   },
   destroyed: function() {
-    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener("scroll", this.onScroll);
   },
   // configNotifications() {
   //   if ('serviceWorker' in navigator && 'PushManager' in window) {
@@ -73,25 +78,31 @@ export default {
   //   }
   // },
 
-
   mounted() {
     // this.configNotifications();
-
-  }
+  },
 };
-
 </script>
 <style>
 .application {
-  font-family: 'Poppins', sans-serif ! important;
+  font-family: "Poppins", sans-serif !important;
 }
 
-.body .subehading .title .headline .display-1 .display-2 .display-3 .display-4 .display-5 .title {
-  font-family: 'Poppins', sans-serif ! important;
+.body
+  .subehading
+  .title
+  .headline
+  .display-1
+  .display-2
+  .display-3
+  .display-4
+  .display-5
+  .title {
+  font-family: "Poppins", sans-serif !important;
 }
 
 .application--wrap {
-  min-height: calc(var(--vh, 1vh) * 100) ! important;
+  min-height: calc(var(--vh, 1vh) * 100) !important;
 }
 
 @keyframes fadeInDown {
@@ -119,15 +130,14 @@ export default {
 }
 
 .fade-down-enter-active {
-  min-height: calc(100% - 65px) ! important;
+  min-height: calc(100% - 65px) !important;
   animation-name: fadeInDown;
   animation-duration: 0.5s;
 }
 
 .fade-down-leave-active {
-  min-height: calc(100% - 65px) ! important;
+  min-height: calc(100% - 65px) !important;
   animation-name: fadeOutUp;
   animation-duration: 0.3s;
 }
-
 </style>

@@ -541,12 +541,11 @@ export default {
           break;
         case 'BOOKED_DRIVER':
           result = `¡Hola! he reservado tu viaje. Este es mi número de contacto
-          <a
-          href="https://wa.me/${this.formattPhoneNumber(this.infoBooking.client.company.phone.number)}">${this.infoBooking.client ? this.infoBooking.client.company.phone.number : ''}</a>.`
+          <a href="https://wa.me/${this.formattPhoneNumber(this.infoBooking.client.company.phone.number)}">${this.infoBooking.client ? this.infoBooking.client.company.phone.number : ''}</a>.`
           break;
         case 'CR_BOOKED_DRIVER':
           result = `¡Hola! he reservado el envío de encomiendas. Este es mi
-          número de contacto <a>${this.infoBooking.client ?
+          número de contacto <a href="https://wa.me/${this.formattPhoneNumber(this.infoBooking.client.company.phone.number)}"> ${this.infoBooking.client ?
               this.infoBooking.client.company.phone.number : ''}</a>.`
           break;
         case 'BOOKING_REJECT_CLIENT':
@@ -562,7 +561,12 @@ export default {
           result = `Has denegado la solicitud de encomienda a <strong>${senderName}</strong>. Las encomiendas están nuevamente disponibles.`
           break;
         case 'BOOKING_ACCEPT_DRIVER':
-          result = `¡Felicidades! <strong>${senderName}</strong> ahora es tu viajero. Para facilitar la coordinación del viaje, se han enviado tus datos al viajero.<br/><br/> Este es el número de ${senderName}: ${this.infoBooking.client ? this.infoBooking.client.company.phone.number : ''}`
+          result = `¡Felicidades! <strong>${senderName}</strong> ahora es tu
+          viajero. Para facilitar la coordinación del viaje, se han enviado tus
+          datos al viajero.<br/><br/> Este es el número de ${senderName}: <a
+          href="https://wa.me/${this.formattPhoneNumber(this.infoBooking.client.company.phone.number)}">
+            ${this.infoBooking.client ?
+                this.infoBooking.client.company.phone.number : ''}</a>`
           break;
         case 'CR_BOOKING_ACCEPT_DRIVER':
           result = `¡Felicidades! <strong>${senderName}</strong> tienes una nueva encomienda. Para facilitar la coordinación se han enviado tus datos al viajero.`
