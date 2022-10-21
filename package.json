@@ -20,6 +20,7 @@
     "element-ui": "^2.4.11",
     "generatorics": "^1.1.0",
     "inputmask": "^5.0.5",
+    "is-ua-webview": "^1.0.5",
     "jsnetworkx": "^0.3.4",
     "jspdf": "^1.5.3",
     "mapbox-gl": "^1.11.1",

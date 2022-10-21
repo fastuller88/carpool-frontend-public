@@ -15,6 +15,7 @@ import MainMenu from "./components/Menu";
 import { mapState } from "vuex";
 import Loader from "./components/Loader";
 import { isMobile, isAndroid, isIOS, isChromium } from "mobile-device-detect";
+const isWebview = require('is-ua-webview');
 
 import { APIENDPOINT } from "./app.config";
 
@@ -43,8 +44,8 @@ export default {
     refresh() {},
   },
   created() {
-    alert(isChromium)
-    if (isMobile && isAndroid && !isChromium) {
+    const isClientWebview = isWebview(navigator.userAgent);
+    if (isMobile && isAndroid && isClientWebview) {
       window.location.href =
         "intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.msg_from_browser=Launched%20from%20Browser;end";
     }
