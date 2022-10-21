@@ -540,10 +540,14 @@ export default {
           result = '¡Hola! me gustaría enviar una encomienda.'
           break;
         case 'BOOKED_DRIVER':
-          result = `¡Hola! he reservado tu viaje. Este es mi número de contacto ${this.infoBooking.client ? this.infoBooking.client.company.phone.number : ''}.`
+          result = `¡Hola! he reservado tu viaje. Este es mi número de contacto
+          <a
+          href="https://wa.me/${this.formattPhoneNumber(this.infoBooking.client.company.phone.number)}">${this.infoBooking.client ? this.infoBooking.client.company.phone.number : ''}</a>.`
           break;
         case 'CR_BOOKED_DRIVER':
-          result = `¡Hola! he reservado el envío de encomiendas. Este es mi número de contacto ${this.infoBooking.client ? this.infoBooking.client.company.phone.number : ''}.`
+          result = `¡Hola! he reservado el envío de encomiendas. Este es mi
+          número de contacto <a>${this.infoBooking.client ?
+              this.infoBooking.client.company.phone.number : ''}</a>.`
           break;
         case 'BOOKING_REJECT_CLIENT':
           result = `Lo sentimos mucho 😞 El conductor <strong>${senderName}</strong> ha denegado tu solicitud.<br/>Los conductores con viajes de aceptación manual tienen el derecho de aceptar o rechazar las solicitudes.<br/>Si gustas puedes buscar un nuevo viaje.`
@@ -590,6 +594,13 @@ export default {
       `
       }
       return result
+
+    },
+    formattPhoneNumber(number){
+      if(!number) return "";
+      let phone = number.toString();
+      phone = "593" + phone.replace(/ /g, "").substring(1);
+      return phone;
 
     },
     changeNotifications() {

@@ -61,6 +61,9 @@
                                           color="btn-pri-round"
                                           >Explícame más</v-btn>
                                       </v-flex>
+                                      <v-flex xs12 px2 text-xs-right>
+<a href="intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.msg_from_browser=Launched%20from%20Browser;end">Click this link to launch you app from web</a>
+                                      </v-flex>
                                     </v-layout>
                                   </v-flex>
                                 </v-layout>
