@@ -14,8 +14,8 @@
 import MainMenu from "./components/Menu";
 import { mapState } from "vuex";
 import Loader from "./components/Loader";
-import { isMobile, isAndroid, isIOS, isChromium } from "mobile-device-detect";
-const isWebview = require('is-ua-webview');
+/*import { isMobile, isAndroid, isIOS, isChromium } from "mobile-device-detect";*/
+/*const isWebview = require('is-ua-webview');*/
 
 import { APIENDPOINT } from "./app.config";
 
@@ -44,12 +44,14 @@ export default {
     refresh() {},
   },
   created() {
-    const isClientWebview = this.$route.query.webview ? true : false;
+    /*console.log(this.$router.currentRoute.query)*/
+    /*const isClientWebview = this.$route.query.webview ? true : false;*/
+    /*alert(!isClientWebview)*/
 
-    if (isMobile && isAndroid && !isClientWebview) {
-      window.location.href =
-        "intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.msg_from_browser=Launched%20from%20Browser;end";
-    }
+    /*if (isMobile && isAndroid && !isClientWebview) {*/
+      /*window.location.href =*/
+        /*"intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.msg_from_browser=Launched%20from%20Browser;end";*/
+    /*}*/
 
     window.addEventListener("scroll", this.onScroll);
     this.$store
