@@ -42,16 +42,19 @@ export default {
       this.move = scrollPos !== 0;
     },
     refresh() {},
+    isNativeApp() {
+      return /KombicarAndroid\/[0-9\.]+$/.test(navigator.userAgent);
+    }
   },
   created() {
     /*console.log(this.$router.currentRoute.query)*/
     /*const isClientWebview = this.$route.query.webview ? true : false;*/
     /*alert(!isClientWebview)*/
 
-    /*if (isMobile && isAndroid && !isClientWebview) {*/
-      /*window.location.href =*/
-        /*"intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.msg_from_browser=Launched%20from%20Browser;end";*/
-    /*}*/
+    if (this.isNativeApp()) {
+      window.location.href =
+        "intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.msg_from_browser=Launched%20from%20Browser;end";
+    }
 
     window.addEventListener("scroll", this.onScroll);
     this.$store

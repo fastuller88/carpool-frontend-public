@@ -462,12 +462,11 @@ export default {
     },
   },
   created() {
-    const isClientWebview = this.$route.query.webview ? true : false;
-    /*alert(isClientWebview)*/
-    if (isMobile && isAndroid && !isClientWebview) {
-      window.location.href =
-        "intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.msg_from_browser=Launched%20from%20Browser;end";
-    }
+    /*const isClientWebview = this.$route.query.webview ? true : false;*/
+    /*if (isMobile && isAndroid && !isClientWebview) {*/
+      /*window.location.href =*/
+        /*"intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.msg_from_browser=Launched%20from%20Browser;end";*/
+    /*}*/
     var registrationToken = this.$route.query.registrationToken;
     console.log(registrationToken);
     if (registrationToken !== undefined) {
