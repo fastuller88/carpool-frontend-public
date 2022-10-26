@@ -330,7 +330,6 @@ export default {
       }/${this.totalPassangers}`;
     },
     "$route.query"(val) {
-      console.log("que hay aqui", val);
       if (val.dialog) {
         this.showDialog = !this.showDialog;
       } else {
