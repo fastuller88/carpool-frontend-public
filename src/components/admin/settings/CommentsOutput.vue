@@ -130,8 +130,12 @@ export default {
           let parseComments = [];
 
           _.each(response.data.data, user => {
+            const commentForCompany = user.company;
             _.each(user.comment, comment => {
-              parseComments.push(comment)
+              parseComments.push({
+                ...comment, 
+                company_who_comment: commentForCompany
+              })
 
             })
           })
