@@ -13,7 +13,7 @@
                         <v-flex xs12>
                           <v-card hover class="white radius-15">
                             <v-img
-                              src="static/img/background/854.jpg"
+                              src="static/img/background/2488.jpg"
                               height="200px"
                             >
                               <v-container fill-height fluid>
