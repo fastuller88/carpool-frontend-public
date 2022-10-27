@@ -210,18 +210,18 @@ export default {
           id: 0,
           departure: "",
           date: "",
-          track: { id: "", origin: "", arrival: "" }
+          track: { id: "", origin: "", arrival: "" },
         },
         messages: {
           date: moment().format(),
-          content: []
-        }
+          content: [],
+        },
       },
       text: "",
       iconSend: "send",
       actualCompany: "2",
       sender: "",
-      receiver: ""
+      receiver: "",
     };
   },
   filters: {},
@@ -230,7 +230,7 @@ export default {
     "$vuetify.breakpoint"(val) {
       // console.log(val)
       this.onResize();
-    }
+    },
   },
 
   created() {
@@ -248,11 +248,6 @@ export default {
   },
   mounted() {
     this.onResize();
-    this.$vuetify.goTo(999999, {
-      duration: 0,
-      offset: 0,
-      easing: "easeInOutCubic"
-    });
   },
   methods: {
     changeNotifications() {
@@ -269,8 +264,8 @@ export default {
         sender: {
           id: this.actualCompany,
           name: localStorage.getItem("name"),
-          avatar: localStorage.getItem("logo")
-        }
+          avatar: localStorage.getItem("logo"),
+        },
       };
       this.chat.messages.content.push(message);
       if (send) {
@@ -280,7 +275,7 @@ export default {
       this.$vuetify.goTo(999999, {
         duration: 0,
         offset: 0,
-        easing: "easeInOutCubic"
+        easing: "easeInOutCubic",
       });
     },
     justAddMessage(message) {
@@ -288,7 +283,7 @@ export default {
       this.$vuetify.goTo(999999, {
         duration: 0,
         offset: 0,
-        easing: "easeInOutCubic"
+        easing: "easeInOutCubic",
       });
     },
     populateTour(tour, idTrack) {
@@ -300,7 +295,7 @@ export default {
         date: tour.shortdate,
         departure: track.departure,
         timezone: tour.route.tracks[idTrack].lugar_origen.timezone,
-        track: { id: idTrack, origin: departure, arrival: arrival }
+        track: { id: idTrack, origin: departure, arrival: arrival },
       };
     },
     startRealTime() {
@@ -310,9 +305,9 @@ export default {
       socket.on("connect", () => {
         socket.emit("ROOM", this.chat._id);
       });
-      socket.on("USER_JOINED", data => {});
+      socket.on("USER_JOINED", (data) => {});
       //configuro para escuchar CHAT
-      socket.on("CHAT", data => {
+      socket.on("CHAT", (data) => {
         // console.log("nuevo mensaje recibido")
         // console.log(data)
         if (data.message.sender.id != this.actualCompany) {
@@ -324,9 +319,9 @@ export default {
       this.chat._id = this.idMesage;
       HTTP.post("message", {
         id: this.idMesage,
-        idUsuario: localStorage.getItem("companyId")
+        idUsuario: localStorage.getItem("companyId"),
       })
-        .then(response => {
+        .then((response) => {
           // console.log('messages')
           // console.log(response)
           let messages = response.data.data;
@@ -336,18 +331,24 @@ export default {
               : messages.sender._id),
             (this.chat.tour = messages.tour);
           this.chat.messages.date = messages.date_created;
-          let contents = _.map(messages.content, content => {
+          let contents = _.map(messages.content, (content) => {
             let sender = {
               avatar: content.sender.logo,
               name: content.sender.name,
-              id: content.sender._id
+              id: content.sender._id,
             };
             content.sender = sender;
             return content;
           });
           this.chat.messages.content = contents;
+
+          this.$vuetify.goTo(999999, {
+            duration: 0,
+            offset: 0,
+            easing: "easeInOutCubic",
+          });
         })
-        .catch(e => {
+        .catch((e) => {
           console.log(e);
         });
     },
@@ -405,16 +406,16 @@ export default {
           arrival: this.chat.tour.track.arrival,
           zoneName: this.chat.tour.timezone.zoneName,
           message: this.text,
-          id: this.idMesage
+          id: this.idMesage,
         };
         // console.log("Datos a aenviar", data)
         HTTP.post("updateChat", data)
-          .then(response => {
+          .then((response) => {
             // console.log("mensaje enviado")
             // console.log(response)
             this.pushNewText();
           })
-          .catch(e => {
+          .catch((e) => {
             console.log(e);
           });
       } else {
@@ -434,8 +435,8 @@ export default {
       let urlweb = URLWEB + "upload/";
       return item ? urlweb + item : urlweb + "company_default.svg";
       // keyAvatar++
-    }
-  }
+    },
+  },
 };
 </script>
 <style scoped>

@@ -262,8 +262,8 @@ export default {
           });
       }
     },
-    handlerErrorUpload() {
-      // console.log(err)
+    handlerErrorUpload(err) {
+      /*console.log(err)*/
       this.$store.dispatch(`${actionScope}/hide`);
       this.$notify({
         title: "Error",
