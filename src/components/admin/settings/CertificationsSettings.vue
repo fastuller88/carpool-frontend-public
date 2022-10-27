@@ -53,6 +53,7 @@
                             <el-button type="text" @click="sendEmailValidate">Enviar correo de verificación</el-button>
                           </div>
                         </v-flex>
+                        <!--
                         <v-flex xs12>
                           <div v-if="data.phone.valid == 'valid'">
                             <v-icon small class="pr-2" color="textgreen">fas fa-check-circle</v-icon>
@@ -68,6 +69,22 @@
                           <div v-if="data.phone.valid == 'initial'">
                             <v-icon small class="pr-2" color="textorange">fas fa-exclamation-circle</v-icon>
                             <el-button type="text" @click="sendPhoneValidate">Enviar código de verificación al {{data.phone.number}}</el-button>
+                          </div>
+                        </v-flex>
+-->
+                        <v-flex xs12>
+                          <div v-if="data.phone.valid == 'valid'">
+                            <v-icon small class="pr-2" color="textgreen">fas fa-check-circle</v-icon>
+                            <span class="textgreen--text">Teléfono verificado</span>
+                          </div>
+                          <div v-if="data.phone.valid == 'pending'">
+                            <v-icon small class="pr-2" color="textpres3">fas fa-check-circle</v-icon>
+                            <span class="textpres3--text">Pronto recibirás un whatsapp</span>
+                          </div>
+                          <div v-if="data.phone.valid == 'initial'">
+                            <v-icon small class="pr-2" color="textorange">fas fa-exclamation-circle</v-icon>
+                            <el-button type="text"
+                              @click="sendPhoneManualValidate">Solictar verificar mi número {{data.phone.number}}</el-button>
                           </div>
                         </v-flex>
                         <v-flex xs12 mt-2>
@@ -361,6 +378,21 @@ export default {
           this.$store.dispatch("emitError", e);
         });
       // this.isUploadImg = true;
+    },
+    sendPhoneManualValidate () {
+      let data = {
+        company: this.companyId,
+      };
+      HTTP.post("phonemanualvalidatiorequest", data)
+        .then((response) => {
+          console.log(response)
+          this.loadData();
+        })
+        .catch((e) => {
+          console.log(e);
+          this.$store.dispatch("emitError", e);
+        });
+
     },
     sendEmailValidate() {
       let data = {
