@@ -11,45 +11,40 @@
                     <v-card max-width="520" flat class="mx-auto">
                       <v-layout column>
                         <v-flex xs12>
-                          <v-card hover class="white radius-15">
-                            <v-img
-                              src="static/img/background/2488.jpg"
-                              height="200px"
+                          <v-card flat class="white">
+                            <v-img 
+                              src="static/img/background/bgkombicar8-min-min.png"
                             >
-                              <v-container fill-height fluid>
-                                <v-layout fill-height>
-                                  <v-flex xs12 align-end flexbox>
-                                    <v-layout justify-center row wrap>
-                                      <v-flex xs12 px-2>
+                                        <!--
                                         <h1 class="secondary--text
                                             font-weight-bold text-xs-left general-font"
                                         >Kombicar</h1>
-                                        <span class="secondary--text subheading
+   -->
+                                        <!--
+                                        <span class="third--text subheading
                                               font-weight-regular text-xs-left general-font"
                                               >Plataforma de viajes compartidos.                                         
                                               </span>
+                                              -->
                                             
-                                      <v-flex xs12 mt-5 align-end flexbox
-                                        class="subheading secondary--text text-xs-right general-font">
-                                          Conectando viajes,<br />conectando experiencias
-                                      </v-flex>
-                                      </v-flex>
-                                    </v-layout>
-                                  </v-flex>
-                                </v-layout>
-                              </v-container>
+
+                              <span class="headline textpres--text
+                                        text-xs-left general-font
+                                        font-weight-regular font-italic">
+                                          Conectando viajes,<br/>conectando experiencias
+                                          </span>
                             </v-img>
                           </v-card>
                         </v-flex>
 
-                        <v-flex xs12>
-                          <v-card flat class="white radius-15">
+                        <v-flex xs12 style="margin-top:-10px; z-index:1">
                               <v-container fill-height fluid>
                                 <v-layout fill-height>
                                   <v-flex xs12 align-end flexbox>
                                     <v-layout justify-center row wrap>
                                       <v-flex xs12 px-2>
-                                        <span class="secondary--text subheading text-xs-left general-font"
+                                        <span class="textpres3--text subheading 
+                                              font-weight-regular text-xs-left"
                                         >Cuando no quieras viajar solo en tu auto, aquí hay personas que querrán viajar contigo
                                         </span>
                                       </v-flex>
@@ -70,7 +65,6 @@
                                   </v-flex>
                                 </v-layout>
                               </v-container>
-                          </v-card>
                         </v-flex>
                         <!--                   <v-flex xs12 class="messaging-thread-header" px-0 mb-3 mt-3>
                           <div role="presentation" class="sc-kgoBCf eRzrPS bg-white requestRecap-container u-transitionTop" style="z-index:1 ! important">
@@ -153,7 +147,7 @@
                               to="/search/options"
                               class="request-recap-link"
                             >
-                              <h3>Filtrar resultados</h3>
+                              <h3>Buscar más viajes</h3>
                             </router-link>
                           </v-flex>
                         </v-flex>
