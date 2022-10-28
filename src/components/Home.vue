@@ -93,7 +93,7 @@
                           </div>
                         </v-flex> -->
                         <!-- <v-flex xs12 class="messaging-thread-header" px-0 mb-3 mt-3> -->
-                        <v-flex xs12 px-0 mb-3 mt-3>
+                        <v-flex xs12 px-0 mb-3 >
                           <div
                             role="presentation"
                             class="sc-kgoBCf eRzrPS bg-white requestRecap-container u-transitionTop"
@@ -137,27 +137,56 @@
                               indeterminate
                             ></v-progress-circular>
                           </v-flex>
+                        </v-flex>
+
+                          <v-flex
+                            xs12
+                            text-xs-center
+                            v-if="tours.length > 0"
+                            mb-2
+                            mt-2
+                          >
+                          <span class="headline secondary--text font-weight-regular">Próximos viajes</span>
+                          </v-flex>
+
                           <v-flex
                             xs12
                             text-xs-right
                             v-if="tours.length > 0"
                             mb-2
                           >
+
+<v-tabs grow color="transparent" v-model="activated">
+        <v-tab >
+          <span class="textpres2--text">Conductores</span>
+        </v-tab>
+        <v-tab>
+          <span class="textpres2--text">
+            Viajeros</span>
+        </v-tab>
+      </v-tabs>
+                          </v-flex>
+
+                          <v-flex
+                            xs12
+                            text-xs-left
+                            v-if="tours.length > 0 && showDriver === true"
+                            my-3
+                          >
                             <router-link
                               to="/search/options"
                               class="request-recap-link"
                             >
-                              <h3>Buscar más viajes</h3>
+                              <h3>Buscar más conductores</h3>
                             </router-link>
                           </v-flex>
-                        </v-flex>
                         <v-flex
                           v-for="(tour, index) in tours"
                           xs12
                           mt-0
                           pt-0
                           :key="`tour${index}`"
-                          v-if="tours.length > 0"
+                          v-if="tours.length > 0 && tour.isDriver === showDriver"
                         >
                           <transition name="fade-down" mode="out-in" appear>
                             <TripCard
@@ -301,6 +330,7 @@ export default {
   },
   data() {
     return {
+      activated: null,
       firstLoad: undefined,
       contadorMin: 0,
       isLoadingNextTours: false,
@@ -315,9 +345,15 @@ export default {
       showDialog: false,
       tour: { modal_tour: "" },
       path: "/",
+      keyTours: 1,
+      showDriver: true
     };
   },
   watch: {
+    activated(val) {
+      if(val === 0) this.showDriver = true;
+      else this.showDriver = false;
+    },
     totalPassangers(val) {
       this.path = `/search/trip/info/${this.tour.idTour}/track/${
         this.tour.id
@@ -341,6 +377,9 @@ export default {
     next();
   },
   methods: {
+    changeMode(isDriver) {
+      this.showDriver = isDriver;
+    },
     log() {
       this.contadorMin += 1;
       let tiempoMinutos = 15;
@@ -427,7 +466,15 @@ export default {
       HTTPFREE.post("global/all/tracks", data, this.config)
         .then((res) => {
           this.isLoadingNextTours = false;
+
           this.tours = res.data;
+
+          this.tours = this.tours.map(tour => {
+            tour.isDriver = !tour.modal_tour.includes("-user");
+            return tour;
+          });
+
+          /*this.toursDrivers = this.tours.*/
           if (goToPosition) {
             this.$root.$emit("scrollAfterLoadData");
           } else {

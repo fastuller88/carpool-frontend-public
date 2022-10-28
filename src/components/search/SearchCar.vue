@@ -44,7 +44,7 @@ export default {
   },
   data() {
     return {
-      title: '¿A dónde vas?',
+      title: '¿A dónde quires ir?',
       isPackage: false,
       isFlat: true,
       origen: '',
@@ -81,7 +81,7 @@ export default {
   watch:{
     '$route'(val){
       this.isPackage = val.params.isPackage == 'package' ? true : false;
-      this.title = this.isPackage ? '¿A dónde envías?' : '¿A dónde vas?'
+      this.title = this.isPackage ? '¿A dónde quieres enviar?' : '¿A dónde quieres ir?'
     }
   },
   methods: {
@@ -89,7 +89,7 @@ export default {
   },
   created(){
     this.isPackage = this.$route.params.isPackage == 'package' ? true : false;
-    this.title = this.isPackage ? '¿A dónde envías?' : '¿A dónde vas?'
+    this.title = this.isPackage ? '¿A dónde quires enviar?' : '¿A dónde quires ir?'
     // console.log(this.isPackage);
   }
 };

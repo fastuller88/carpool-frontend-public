@@ -15,10 +15,15 @@
         <v-container fluid grid-list-xs class="pa-0">
           <v-layout pa-3 row wrap justify-space-between>
             <v-flex xs12 sm12 md12 lg12 class="mt-2">
-              <SelectForPhones :data="resultado_lugares" @appendEvent="handlerAppendEvent($event)" :loading="isLoadingPlaces" v-model="seleccionado_lugar_desde" prepend="far fa-circle" append="swap_vert" placeholder="De"></SelectForPhones>
+              <SelectForPhones :data="resultado_lugares"
+              @appendEvent="handlerAppendEvent($event)"
+              :loading="isLoadingPlaces" v-model="seleccionado_lugar_desde"
+              prepend="far fa-circle" append="swap_vert" placeholder="Origen"></SelectForPhones>
             </v-flex>
             <v-flex xs12 sm12 md12 lg12 class="mt-2">
-              <SelectForPhones :data="resultado_lugares" :loading="isLoadingPlaces" v-model="seleccionado_lugar_hasta" prepend="far fa-circle" placeholder="A" append=""></SelectForPhones>
+              <SelectForPhones :data="resultado_lugares"
+              :loading="isLoadingPlaces" v-model="seleccionado_lugar_hasta"
+              prepend="far fa-circle" placeholder="Destino" append=""></SelectForPhones>
             </v-flex>
             <v-flex xs6 sm6 md6 lg6 mt-2 pr-1 v-if="!modalPackage">
               <CalendarForPhones v-if="!modalPackage" :key="keyDateSalida" prepend="fas fa-calendar-alt" placeholder="Fecha salida" v-model="dateSalida"></CalendarForPhones>
