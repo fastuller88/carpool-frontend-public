@@ -30,7 +30,7 @@
 
                               <span class="headline textpres--text
                                         text-xs-left general-font
-                                        font-weight-regular font-italic">
+                                        font-weight-regular">
                                           Conectando viajes,<br/>conectando experiencias
                                           </span>
                             </v-img>
