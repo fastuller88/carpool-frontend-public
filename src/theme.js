@@ -8,7 +8,7 @@ export default {
 		// bluelight: '#007eff', //color de blabla ultimo usado
 		bluelight: '#00aff5', //color de blabla
 		// redintense: '#FF055A',
-
+		red: '#FF055A',
 		redintense: '#00aff5',
 		textredintense: '#FF055A',
 		greenintense: '#1EB858', // verde intenso

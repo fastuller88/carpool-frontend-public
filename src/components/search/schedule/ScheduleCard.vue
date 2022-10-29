@@ -29,7 +29,7 @@
                         <!-- <meta itemprop="address" content="Madrid"> -->
                         <div class="kirk-itineraryLocation-wrapper">
                           <!-- <time datetime="2020-10-01T13:50:00+02:00"> -->
-                            <div class="kirk-text kirk-text-titleStrong sc-ifAKCX cxprdv mr-2">{{formattedTime(horario.arrival_time)}}</div>
+                            <div style="width: 51px" class="kirk-text kirk-text-titleStrong sc-ifAKCX cxprdv mr-2">{{formattedTime(horario.arrival_time)}}</div>
                           </time>
                           <div class="kirk-itineraryLocation-roadContainer" aria-hidden="true">
                             <div class="kirk-bullet kirk-bullet--default sc-bxivhb eCNXKr kirk-itineraryLocation-bullet" aria-hidden="true"></div>

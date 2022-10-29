@@ -66,7 +66,7 @@
                               <span class="textpres--text">Mal</span>
                             </v-flex>
                             <v-flex xs8 py-0 my-0>
-                              <el-progress :percentage="percentage(user.ranking.bad)" :show-text="false" :color="$vuetify.theme.redintense"></el-progress>
+                              <el-progress :percentage="percentage(user.ranking.bad)" :show-text="false" :color="$vuetify.theme.red"></el-progress>
                             </v-flex>
                             <v-flex xs1 py-0 my-0>
                               <span class="textpres--text">{{user.ranking.bad}}</span>

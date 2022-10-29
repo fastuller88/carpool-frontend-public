@@ -25,8 +25,8 @@
               <v-flex xs8 md9 text-xs-left>
                 <v-layout row wrap>
                   <v-flex xs12 text-xs-left>
-                    <span class="textpres--text font-weight-regular">{{horario.company.name}}</span><br />
-                    <span class="textpres--text font-weight-regular">{{age}}</span><br />
+                    <span class="textpres--text subheading font-weight-regular">{{horario.company.name}}</span><br />
+                    <span class="textpres--text subheading font-weight-regular">{{age}}</span><br />
                     <!--
                     <span class="textpres--text font-weight-bold">Principiante</span><br />
                     -->

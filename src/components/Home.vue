@@ -28,11 +28,12 @@
                                               -->
                                             
 
-                              <span style="font-size:23px !important;
-                                           line-height:25px"  class="textpres--text
+                              <span style="font-size:19px !important;
+                                           line-height:29px"  class="textpres--text
                                         text-xs-left general-font
                                         font-weight-regular">
-                                          Conectando <strong>VIAJES</strong>,<br/>conectando <br
+                                          conectando
+                                          <strong>VIAJES</strong>,<br/>creando<br
                                           /><strong>EXPERIENCIAS</strong>
                                           </span>
                             </v-img>

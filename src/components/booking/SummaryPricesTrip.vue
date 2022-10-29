@@ -25,7 +25,7 @@
           </span>
         </v-flex>
         <v-flex xs4 class="textpres--text text-xs-right caja-valores">
-          <v-tooltip bottom max-width="200" color="textpres">
+          <v-tooltip bottom max-width="200" color="textpres" v-if="false">
             <span slot="activator" class="highlighted">
               <v-icon size="16" color="textpres">far fa-question-circle</v-icon>
             </span>

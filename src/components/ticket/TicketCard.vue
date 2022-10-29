@@ -85,10 +85,6 @@ export default {
 
       const detail = String(this.ticket.company_affiliate.tour.track.departure.street) + ' - ' + String(this.ticket.company_affiliate.tour.track.arrival.street)
 
-
-
-
-
       console.log(ticket)
       let logo_url = this.ticket.company_affiliate.url_logo;
       let options = {
@@ -102,7 +98,7 @@ export default {
       // doc.setTextColor(255, 0, 0);
       doc.setFont("courier");
       doc.setFontSize(10)
-      doc.text('www.kombi.app', 9, 69, null, 90);
+      doc.text('www.kombicar.com', 9, 69, null, 90);
       doc.setFontSize(14)
       doc.setFontStyle("bold");
       doc.setFillColor(238, 238, 238);
