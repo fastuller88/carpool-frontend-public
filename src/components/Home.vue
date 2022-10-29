@@ -13,7 +13,7 @@
                         <v-flex xs12>
                           <v-card flat class="white">
                             <v-img 
-                              src="static/img/background/bgkombicar8-min-min.png"
+                              src="static/img/background/bgkombicar9-min.png"
                             >
                                         <!--
                                         <h1 class="secondary--text
@@ -28,10 +28,12 @@
                                               -->
                                             
 
-                              <span class="headline textpres--text
+                              <span style="font-size:23px !important;
+                                           line-height:25px"  class="textpres--text
                                         text-xs-left general-font
                                         font-weight-regular">
-                                          Conectando viajes,<br/>conectando experiencias
+                                          Conectando <strong>VIAJES</strong>,<br/>conectando <br
+                                          /><strong>EXPERIENCIAS</strong>
                                           </span>
                             </v-img>
                           </v-card>
