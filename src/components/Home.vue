@@ -476,7 +476,7 @@ export default {
     async getNextTours(goToPosition = true) {
       this.contadorMin = 0;
       clearInterval(this.$options.interval);
-      this.$options.interval = setInterval(this.log, 60000);
+      /*this.$options.interval = setInterval(this.log, 60000);*/
       this.isLoadingNextTours = true;
       let data = {
         global: true,
@@ -537,7 +537,7 @@ export default {
       localStorage.setItem("registrationToken", registrationToken);
     }
     clearInterval(this.$options.interval);
-    this.$options.interval = setInterval(this.log, 60000);
+    /*this.$options.interval = setInterval(this.log, 60000);*/
     this.getNextTours();
     this.listenRefreshTours();
   },
