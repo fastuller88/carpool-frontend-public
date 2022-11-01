@@ -14,7 +14,8 @@
                     <v-flex xs12 mb-3>
                       <div class="text-xs-center subhead">
                         <h1 class="textpres2--text font-weight-bold" v-if="route.modalTour == 'packages-user' || route.modalTour == 'passangers-user' ">¿Te gustaría decir algo más sobre tu solicitud?</h1>
-                        <h1 class="textpres2--text font-weight-bold" v-else>¿Te gustaría añadir algo más sobre tu viaje?</h1>
+                        <h1 class="textpres2--text font-weight-bold" v-else>¿Te
+                          gustaría añadir algún comentario sobre tu viaje?</h1>
                       </div>
                     </v-flex>
                     <v-flex xs12>
@@ -78,8 +79,8 @@ export default {
   },
   computed: {
     getPlaceHolderComment() {
-      let textDriver = '¡Te llevo! Viajo en un vehículo con asientos muy cómodos acompañado de mi perro Firulais. Ser puntuales por favor. (No escribas números de teléfonos)';
-      let textUserPassanger = '¿Me llevas? Estoy dispuesto a colaborar con los gastos del viaje. Además llevo un pastel para compartir. La fecha y la hora pueden ser flexibles.'
+      let textDriver = 'Ejemplo: Te pido ser puntual con el horario para que todos lleguemos según lo planeado. Te sugerimos NO escribir números telefónicos.';
+      let textUserPassanger = 'Ejemplo: Me gustaría un viaje que salga antes del mediodía. También llevo picaditas. Te sugerimos NO escribir números telefónicos.'
       let textUserPackages = '¿Me das llevando? Envío algunos comestibles a mi familia. La caja no es muy grande, mide mas o menos 50x40x20cm. Estoy dispuesto a colaborar por la ayuda. La fecha y la hora pueden ser flexibles.'
       let result = ''
       switch (this.route.modalTour) {

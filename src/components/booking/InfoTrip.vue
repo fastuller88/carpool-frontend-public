@@ -46,7 +46,9 @@
                         </v-flex>
                         <v-flex xs12>
                           <v-layout row wrap>
+
                             <v-flex xs12>
+                              <h3 class="textpres--text">Conductor</h3>
                               <ListProfileButtons :items="[tour.id_company]"></ListProfileButtons>
                             </v-flex>
                             <v-flex xs12 px-3>

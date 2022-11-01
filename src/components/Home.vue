@@ -48,7 +48,7 @@
                                       <v-flex xs12 px-2>
                                         <span class="textpres3--text subheading 
                                               font-weight-regular text-xs-left"
-                                        >Cuando no quieras viajar solo en tu auto, aquí hay personas que querrán viajar contigo
+                                        >Conectamos personas que viajan en su auto y tienen asientos libres, con aquellas que viajan al mismo lugar y necesitan esos asientos. 
                                         </span>
                                       </v-flex>
 
@@ -120,7 +120,7 @@
                                       >
                                         <span class="sc-kjoXOD hpTAeq">
                                           <span class="textpres3--text"
-                                            >¿Te gustaría publicar un
+                                            >¿Te gustaría publicar o solicitar un
                                             viaje?</span
                                           >
                                         </span>
@@ -142,6 +142,18 @@
                           </v-flex>
                         </v-flex>
 
+                        <!---
+          <v-flex>
+
+      <div class="gris5">
+        <v-layout justify-center row wrap>
+          <v-flex px-3 class="v-sheet--offset">
+            <SearchMain :isFlat="isFlat" key="searchPhone" :origen="origen" :destino="destino" :fechaSalida="fechaSalida"></SearchMain>
+          </v-flex>
+        </v-layout>
+      </div>
+          </v-flex>
+          -->
                           <v-flex
                             xs12
                             text-xs-center
@@ -152,6 +164,7 @@
                           <span class="headline secondary--text font-weight-regular">Próximos viajes</span>
                           </v-flex>
 
+
                           <v-flex
                             xs12
                             text-xs-right
@@ -161,11 +174,11 @@
 
 <v-tabs grow color="transparent" v-model="activated">
         <v-tab >
-          <span class="textpres2--text">Conductores</span>
+          <span class="textpres2--text">Viajes disponibles</span>
         </v-tab>
         <v-tab>
           <span class="textpres2--text">
-            Viajeros</span>
+            Viajes solicitados</span>
         </v-tab>
       </v-tabs>
                           </v-flex>
@@ -180,7 +193,7 @@
                               to="/search/options"
                               class="request-recap-link"
                             >
-                              <h3>Buscar más conductores</h3>
+                              <h3>Filtrar</h3>
                             </router-link>
                           </v-flex>
                         <v-flex
@@ -325,8 +338,14 @@ import Counter from "./myComponents/CounterSeatsCompress";
 import { isMobile, isAndroid, isIOS, isChromium } from "mobile-device-detect";
 const isWebview = require('is-ua-webview');
 
+const SearchMain = () => import(
+  './search/SearchMain'
+);
+
 export default {
   components: {
+
+    SearchMain,
     TripCard,
     Counter,
     CounterPackages,

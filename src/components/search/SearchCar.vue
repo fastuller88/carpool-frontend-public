@@ -44,7 +44,7 @@ export default {
   },
   data() {
     return {
-      title: '¿A dónde quires ir?',
+      title: '¿A dónde quieres ir?',
       isPackage: false,
       isFlat: true,
       origen: '',

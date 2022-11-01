@@ -1,39 +1,169 @@
 <template>
   <div>
-    <section :class="$vuetify.breakpoint.xsOnly ? '' : 'mt-5'">
+    <section class="steps">
+      <v-layout row wrap class="space-top-info">
+        <div class="container-lg">
+          <v-container fill-height>
+            <v-layout row wrap full-width justify-center>
+              <v-flex xs12 class="text-xs-center">
+                <h1 class="white--text font-weight-black">¿Cómo funciona {{APAPP_NAME}}?</h1><br />
+                <span class="headline spa secondary--text font-weight-regular">Un viaje donde todos ganan</span><br />
+              </v-flex>
+            </v-layout>
+          </v-container>
+        </div>
+      </v-layout>
+    </section>
+
+<section >
+        <div class="container-lg">
+<v-tabs v-model="activated" centered grow fixed-tabs>
+        <v-tab >
+          <span class="textpres2--text font-weight-bold">Para conductores</span>
+        </v-tab>
+        <v-tab>
+          <span class="textpres2--text font-weight-bold">Para pasajeros</span>
+        </v-tab>
+      </v-tabs>
+        </div>
+</section>
+    <section v-if="activated === 0">
       <div :class="styleBlock">
-        <v-layout row wrap full-width justify-center class="text-xs-left">
-          <!-- <v-flex xs12 sm12 md4 lg4 xl4 pr-5 mb-5> -->
-          <v-flex xs12 sm12 md12 lg12 xl12 mt-3>
-            <h1 class="title-why textpres2--text font-weight-black">¿Por qué {{APP_NAME}}?</h1>
+        <v-layout row wrap full-width justify-center class="text-xs-left mt-3">
+          <v-flex xs12 text-xs-left mb-3>
+            <h1 class="title-why-h2 textpres2--text">Si eres el conductor</h1>
+          </v-flex>
+          <v-flex xs12 sm4 md4 lg4 xl4 text-md-left text-xs-center mt-5 order-xs1>
+            <img width="60%" style="border-radius:50%" src="../../static/img/background/voy-llevando.png"></img>
+          </v-flex>
+          <v-flex xs12 sm6 mt-5 order-xs2>
+              <h2 class="bluelight--text">
+                Ahorro
+              </h2><br /><br />
+            <span class="text-why textpres3--text">Reducirás los gastos del
+              viaje. Porque podrás cobrar una cantidad por cada asiento. (Solo
+              con esta ventaja, ya vale la pena compartir tu viaje).<br /><br />
+            </span>
+          </v-flex>
+          <v-flex xs12 sm6 mt-5 order-xs4 order-sm3>
+              <h2 class="bluelight--text">
+                Conoce gente
+              </h2>
             <br /><br />
-            <span class="text-why textpres3--text font-weight-thin">
-              <!-- Ser generosos, contaminar y consumir menos, son esfuerzos que hacen que el mundo sea un mejor lugar para vivir. Por ello, vimos necesario crear un grupo que nos permita ofrecer espacios en nuestros vehículos, en nuestro próximo viaje. A todos, de seguro, nos hace falta un poco de compañía, y a otros ahorrarnos unas horas de viaje.
- -->
-              Compartir un lugar en tu vehículo, hace de tu viaje algo
-              extraordinario y enriquecedor. Muchas personas interesantes están
-              esperando acompañarte en tu próxima salida. Viajar mientras haces
-              amigos, es viajar con Kombicar
+            <span class="text-why textpres3--text">Tendrás compañía para viajar.
+              A todos nos gustan las historias, pueda que tengas una que contar
+              o haya una que escuchar.</span><br /><br />
+          </v-flex>
+          <v-flex xs12 sm4 md4 lg4 xl4 text-xs-center mt-5 order-xs3 order-sm4>
+            <img width="60%" style="border-radius:50%" src="../../static/img/background/driver.png"></img>
+          </v-flex>
+          <v-flex xs12 sm4 md4 lg4 xl4 text-md-left text-xs-center mt-5 order-xs5>
+            <img style="border-radius:50%" width="60%" src="../../static/img/background/doy-llevando.png"></img>
+          </v-flex>
+          <v-flex xs12 sm6 mt-5 order-xs6>
+              <h2 class="bluelight--text">
+                Pilas
+              </h2>
+              <br /><br />
+            <span class="text-why textpres3--text">Te anima a estar más atento.
+              Eso no solo es bueno para quienes llevas, también lo es para vos y
+              para quienes te esperan.<br /><br />
+            </span>
+          </v-flex>
+          <v-flex xs12 sm4 md4 lg4 xl4 text-md-left text-xs-center mt-5
+            order-xs7 order-sm8>
+            <img width="60%" style="border-radius:50%" src="../../static/img/background/voy-llevando.png"></img>
+          </v-flex>
+          <v-flex xs12 sm6 mt-5 order-xs8 order-sm7>
+              <h2 class="bluelight--text">
+               Dinero extra 
+              </h2><br /><br />
+            <span class="text-why textpres3--text">Gana dinero extra llevando
+              encomiendas<br /><br />
             </span>
           </v-flex>
         </v-layout>
-        <v-layout row wrap v-if="!isLogin">
-          <v-flex xs12 text-xs-center text-md-left mt-3>
-            <v-btn style="height:64 px" @click="$router.push('/account/signup')" dark round color="button-completion">Crear mi cuenta {{APP_NAME}}</v-btn>
-          </v-flex>
-        </v-layout>
-        <!--         <v-layout row wrap v-if="accesFromPhone">
-          <v-flex xs12 text-xs-center>
-            <img height="50" src="static/img/ilustraciones/google-play-badge.svg"></img>
-          </v-flex>
-        </v-layout> -->
       </div>
     </section>
+    <section v-if="activated === 1">
+      <div :class="styleBlock">
+        <v-layout row wrap full-width justify-center class="text-xs-left mt-3">
+          <v-flex xs12 text-xs-left mb-3>
+            <h1 class="title-why-h2 textpres2--text">Si eres el que busca un asiento</h1>
+          </v-flex>
+          <v-flex xs12 sm4 md4 lg4 xl4 text-md-left text-xs-center mt-5 order-xs1>
+            <img width="60%" style="border-radius:50%" src="../../static/img/background/voy-llevando.png"></img>
+          </v-flex>
+          <v-flex xs12 sm6 mt-5 order-xs2>
+              <h2 class="bluelight--text">
+                Ahorra tiempo
+              </h2><br /><br />
+              <span class="text-why textpres3--text">Viajas más rápido y con menos estrés. Menos paradas y acelera tu llegada.</span>
+          </v-flex>
+          <v-flex xs12 sm6 mt-5 order-xs4 order-sm3>
+              <h2 class="bluelight--text">
+                Equipaje seguro
+              </h2>
+            <br /><br />
+            <span class="text-why textpres3--text">Tu equipaje está seguro. Si
+              cierras los ojos, cuando los abras estarán tus cosas ahí. Nadie se
+              “confundirá involuntariamente”.
+            </span><br /><br />
+          </v-flex>
+          <v-flex xs12 sm4 md4 lg4 xl4 text-xs-center mt-5 order-xs3 order-sm4>
+            <img width="60%" style="border-radius:50%" src="../../static/img/background/driver.png"></img>
+          </v-flex>
+
+
+          <v-flex xs12 sm4 md4 lg4 xl4 text-md-left text-xs-center mt-5 order-xs5>
+            <img style="border-radius:50%" width="60%" src="../../static/img/background/doy-llevando.png"></img>
+          </v-flex>
+          <v-flex xs12 sm6 mt-5 order-xs6>
+              <h2 class="bluelight--text">
+                Vive la experiencia
+              </h2>
+              <br /><br />
+              <span class="text-why textpres3--text">Podrás compartir experiencias, historias… De ellas podrás aprender algo. Se te puede ocurrir una idea de negocio o solo pasar un buen rato. (En fin, que tu viaje será una experiencia por sí mismo).
+              <br /><br />
+            </span>
+          </v-flex>
+
+
+          <v-flex xs12 sm4 md4 lg4 xl4 text-md-left text-xs-center mt-5
+            order-xs7 order-sm8>
+            <img width="60%" style="border-radius:50%" src="../../static/img/background/voy-llevando.png"></img>
+          </v-flex>
+          <v-flex xs12 sm6 mt-5 order-xs8 order-sm7>
+              <h2 class="bluelight--text">
+               Encomiendas
+              </h2><br /><br />
+            <span class="text-why textpres3--text">Envía encomiendas a un mejor precio<br /><br />
+            </span>
+          </v-flex>
+
+
+          <v-flex xs12 sm4 md4 lg4 xl4 text-md-left text-xs-center mt-5
+                 order-xs9>
+            <img style="border-radius:50%" width="60%" src="../../static/img/background/doy-llevando.png"></img>
+          </v-flex>
+          <v-flex xs12 sm6 mt-5 order-xs10>
+              <h2 class="bluelight--text">
+                Solicita un viaje
+              </h2>
+              <br /><br />
+              <span class="text-why textpres3--text">Si necesitas un aventón, busca el destino y el día de tu partida. El dinero que aportes para el viaje será utilizado por el conductor para gastos de combustible y peajes.
+              <br /><br />
+            </span>
+          </v-flex>
+        </v-layout>
+      </div>
+    </section>
+
     <section>
       <div :class="styleBlock">
-        <v-flex xs12 text-xs-left>
-          <h1 class="title-why textpres2--text font-weight-black">Ventajas</h1>
-        </v-flex>
+          <v-flex xs12 text-xs-left mb-5 pt-5>
+            <h1 class="title-why-h2 textpres2--text">Otras funciones chéveres que tiene Kombicar</h1>
+          </v-flex>
       </div>
       <div class="container-xl mx-auto">
         <v-layout row wrap class="py-4" justify-center>
@@ -43,11 +173,13 @@
                 <div class="text-ico-head text-xs-center">
                   <!-- <v-icon large class="textpres3--text" color="primary">fas fa-couch</v-icon> -->
                   <img height="82" src="../../static/img/ilustrations/undraw_Destination_6jtj.svg"></img>
-                  <h2 class="textpres2--text font-weight-black">Sencillo</h2>
+                  <h2 class="textpres2--text font-weight-black">Transparencia</h2>
                 </div>
               </v-card-title>
               <v-card-text class="pt-0 textpres3--text text-xs-center subheading font-weight-regular">
-                Accede a miles de viajes y encuentra con rapidez gente cerca de ti con tu mismo destino. Dinos tu dirección y encontraremos el viaje perfecto para ti. Elige con quién quieres viajar y reserva.
+Podrás ver la información de a quién vas a llevar.
+O quién es el conductor y quienes son tus compañeros de viaje. Nos aseguramos de
+confirmar los datos de cada persona, para que todo sea más transparente. 
               </v-card-text>
             </v-card>
           </v-flex>
@@ -82,7 +214,8 @@
         </v-layout>
       </div>
     </section>
-<!--     <section style="background-color:#5dd167" class="mt-2" v-if="listNextTours.length > 0">
+    <!--     
+      <section style="background-color:#5dd167" class="mt-2" v-if="listNextTours.length > 0">
       <div :class="styleBlock">
         <v-layout row wrap justify-left align-center>
           <v-flex xs12>
@@ -127,6 +260,8 @@
         </v-layout>
       </div>
     </section> -->
+
+<!-- 
     <section>
       <div :class="styleBlock">
         <v-layout row wrap full-width justify-center class="text-xs-left mt-3">
@@ -181,7 +316,6 @@
         </v-layout>
       </div>
     </section>
-<!-- 
     <section>
       <div :class="styleBlock">
         <v-layout row wrap full-width justify-left class="pt-5">
@@ -233,7 +367,7 @@
     -->
     <section>
       <div :class="styleBlock">
-        <v-layout row wrap full-width justify-center class="pt-5">
+        <v-layout row wrap full-width justify-center>
           <v-flex xs12 text-xs-center>
             <h1 class="textpres2--text">Seguridad de {{APP_NAME}}</h1>
           </v-flex>
@@ -243,173 +377,199 @@
           </v-flex>
           <v-flex xs12 sm12 md6 lg6 xl6 mb-5>
             <br /><br />
-            <span class="text-why textpres3--text">Cuando compartes tu auto con {{APP_NAME}} viajas con un usuario que forma parte de una Comunidad de Confianza. Todos los usuarios tienen certificaciones que garantizan su identidad. Las certificaciones te ayudan a elegir a tu compañero de viaje ideal para que tengas el mejor viaje a través de {{APP_NAME}}.<br /><br />Consulta los perfiles de los conductores para conocer la opinión de otros viajeros que han viajado con ellos.</span><br />
+            <span class="text-why textpres3--text">
+              Nos aseguramos de confirmar los datos de cada persona, para que todo sea más transparente. 
+              <br/><br/>
+              cuando compartes un viaje con
+              {{app_name}} viajas con un usuario que forma parte de una
+              comunidad de confianza. todos los usuarios tienen certificaciones
+            que garantizan su identidad. las certificaciones te ayudan a elegir
+            a tu compañero de viaje ideal para que tengas el mejor viaje a
+          través de {{app_name}}.<br /><br />consulta los perfiles de los
+          conductores y pasajeros para conocer la opinión de otros viajeros que han viajado con ellos.</span><br />
           </v-flex>
         </v-layout>
       </div>
     </section>
-    <section :class="styleBlock">
-      <div class="container-xl">
-        <v-layout align-center justify-center row wrap fill-height class="pb-5">
-          <v-flex xs12 text-xs-center mb-5>
-            <h1 class="textpres2--text">{{APP_NAME}} está contigo</h1>
+
+
+
+    <section>
+      <div :class="styleBlock">
+        <v-layout row wrap full-width justify-center class="text-xs-left mt-3">
+          <v-flex xs12 text-xs-center>
+            <h1 class="textpres2--text">Preguntas que te podrías estar haciendo</h1>
           </v-flex>
-          <v-flex xs12 md4 mt-3 px-2>
-            <v-card class="radius" flat height=450 max-width=380>
-              <v-layout row wrap full-width justify-center class="pa-4">
-                <v-flex xs12 mt-3>
-                  <h3 class="violetalg--text">Granito de arena</h3>
-                </v-flex>
-                <v-flex xs12 text-xs-center mt-3>
-                  <v-icon color="violetalg" x-large>far fa-thumbs-up</v-icon>
-                </v-flex>
-                <v-flex xs12 mt-3>
-                  <span class=" textpres2--text">Comunidad</span>
-                </v-flex>
-                <v-flex xs12 mt-3>
-                  <span class="text-idea textpres3--text">Ser generosos, contaminar y consumir menos, son esfuerzos que hacen que el mundo sea un mejor lugar para vivir. {{APP_NAME}} permite ofrecer espacios en nuestros vehículos, en nuestro próximo viaje. A todos, de seguro, nos hace falta un poco de compañía, y a otros ahorrarnos unas horas de viaje.
-                  </span>
-                </v-flex>
+          <v-flex mt-5>
+            <v-layout column>
+              <v-flex xs12>
+                <span class="text-why textpres3--text">
+                  <strong>
+                    ¿Cómo me fijo si un usuario es seguro?
+                  </strong>
+                  <br/>
+                  Puedes ver la descripción de su perfil, la calificación que tenga y los comentarios de los viajes completados.<br/> La idea es que todo el grupo pueda ayudar a que este servicio se mantenga seguro, crezca y se puedan beneficiar más personas de él.
+                </span>
+              </v-flex>
               </v-layout>
-            </v-card>
-          </v-flex>
-          <v-flex xs12 md4 mt-3 px-2>
-            <v-card class="radius" flat height=450 max-width=380>
-              <v-layout row wrap full-width justify-center class="pa-4">
-                <v-flex xs12 mt-3>
-                  <h3 class="yellowalg--text">Alternativas</h3>
-                </v-flex>
-                <v-flex xs12 text-xs-center mt-3>
-                  <v-icon color="yellowalg" x-large>fas fa-bullhorn</v-icon>
-                </v-flex>
-                <v-flex xs12 mt-3>
-                  <span class=" textpres2--text">Trueque</span>
-                </v-flex>
-                <v-flex xs12 mt-3>
-                  <span class="text-idea textpres3--text">El dinero no es la única forma de aportar en el viaje, hay muchas otras maneras. Sorprende al anfitrión de tu próximo viaje.
-                  </span>
-                </v-flex>
+            </v-flex>
+
+
+              <v-flex xs12 mt-3 >
+                <span class="text-why textpres3--text">
+                  <strong>
+                    ¿Para publicar un viaje, solo tengo que registrarme?
+                  </strong>
+                  <br/>
+Es el primer paso.<br/>
+El segundo es cumplir con requisitos de seguridad como la verificación del:
+email, teléfono, CI, Licencia de conducir, Foto de perfil y placa del vehículo.<br />
+Estos datos no serán púbicos. Solo serán verificados por Kombicar y en el perfil
+asomará que están validados, cuando lo estén.<br/> 
+Cuando reserven tu viaje, los pasajeros podrán ver la placa de tu carro y tu teléfono para cuadrar mejor detalles del viaje. 
+                </span>
+              </v-flex>
+
+
+              <v-flex xs12 mt-3 >
+                <span class="text-why textpres3--text">
+                  <strong>
+                    ¿El uso de la plataforma es gratuito?
+                  </strong>
+                  <br/>
+                  Sí, totalmente. 
+                </span>
+              </v-flex>
+
+              <v-flex xs12 mt-3 >
+                <span class="text-why textpres3--text">
+                  <strong>
+                    ¿Qué hago si hay cosas que no me gustaron del viaje?
+                  </strong>
+                  <br/>
+Seas el que conduce o el que pidió un aventón. 
+Tienes que calificar el viaje y contar tu experiencia.
+Como eres parte de la comunidad, esa acción, ayuda a mantenerla segura y cómoda
+para ti y al resto de la comunidad.
+                </span>
+              </v-flex>
+
+
+
               </v-layout>
-            </v-card>
-          </v-flex>
+            </v-flex>
         </v-layout>
       </div>
     </section>
+
+
     <Footer></Footer>
   </div>
 </template>
 <script>
 // import LeafletGeocoder from 'leaflet-control-geocoder';
-import { HTTPFREE, APP_NAME } from '../app.config';
-import moment from 'moment'
+import { HTTPFREE, APP_NAME } from "../app.config";
+import moment from "moment";
 // import app_footer from './Footer'
 
 // const LoadingCard = () => import(
 //   './cards/Loading'
 // );
 
-
-const Footer = () => import(
-  /* webpackChunkName: "app-footer" */
-  './Footer'
-);
-
+const Footer = () =>
+  import(/* webpackChunkName: "app-footer" */
+  "./Footer");
 
 export default {
   components: {
     // LoadingCard,
-    Footer
+    Footer,
   },
   data() {
     return {
-      videos: ['eiqjgBaOuh0', '-cXT0a5O2fE', 'tTahGCfuIPA'],
+      activated:0,
+      videos: ["eiqjgBaOuh0", "-cXT0a5O2fE", "tTahGCfuIPA"],
       accesFromPhone: false,
       isLogin: false,
       APP_NAME: APP_NAME,
-      styleBlock: 'container-xl mx-auto',
-      COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
-      linkPublishTrip: '',
-      name: '',
+      styleBlock: "container-xl mx-auto",
+      COMPANY_DOMAIN: "/" + localStorage.getItem("domain"),
+      linkPublishTrip: "",
+      name: "",
       isLoadingAffiliates: false,
       isLoadingNextTours: false,
       listServiceTours: [],
-      listValidCompanies: '',
-      listNextTours: '',
-      serviceTour: '',
-      config: '',
-      origen: '',
-      destino: '',
-      fechaSalida: '',
-      ciudad: '',
-      canton: '',
+      listValidCompanies: "",
+      listNextTours: "",
+      serviceTour: "",
+      config: "",
+      origen: "",
+      destino: "",
+      fechaSalida: "",
+      ciudad: "",
+      canton: "",
       trips: [],
       showMore: false,
-    }
+    };
   },
   methods: {
     gotoSearch(item) {
-
       let nameDeparture = item.lugar_origen.city;
       let departureCountry = item.lugar_origen.country;
       let nameArrival = item.lugar_destino.city;
       let arrivalCountry = item.lugar_destino.country;
-      let departureDate = moment(item.shortdate, "YYYY-MM-DD").format("DD-MM-YYYY");
+      let departureDate = moment(item.shortdate, "YYYY-MM-DD").format(
+        "DD-MM-YYYY"
+      );
 
       this.$router.push(
         `/search?departure=${nameDeparture}&dcountry=${departureCountry}&arrival=${nameArrival}&acountry=${arrivalCountry}&departure_date=${departureDate}&isreturn=false&return_date=${departureDate}&adult=1&type_departure=city&type_arrival=city&city_departure=${nameDeparture}&city_arrival=${nameArrival}&street_departure=${nameDeparture}&street_arrival=${nameArrival}`
       );
-
-
-
     },
     getLinkTrip(trip) {
-      return trip.type + '/' + trip.departure.city + '/' + trip.arrival.city
+      return trip.type + "/" + trip.departure.city + "/" + trip.arrival.city;
     },
     goToTour(tour) {
       if (tour.isActiveSaleInternet && tour.hasUnity) {
-        let link = tour.company.domain + `/booking/tour/${tour.idTour}/track/${tour.id}`;
+        let link =
+          tour.company.domain + `/booking/tour/${tour.idTour}/track/${tour.id}`;
         this.$router.push(link);
       }
-
     },
     getTimeArrived(val) {
-      return val.substring(0, 5)
+      return val.substring(0, 5);
     },
     async getNextTours() {
       this.isLoadingNextTours = true;
       let data = {
         global: true,
-        departure: moment().format('DD-MM-YYYY'),
-        dateEnd: moment().add("3", "days").format('DD-MM-YYYY')
+        departure: moment().format("DD-MM-YYYY"),
+        dateEnd: moment()
+          .add("3", "days")
+          .format("DD-MM-YYYY"),
       };
 
-      HTTPFREE.post('global/all/tours', data, this.config)
-        .then(res => {
+      HTTPFREE.post("global/all/tours", data, this.config)
+        .then((res) => {
           // console.log(res)
           this.isLoadingNextTours = false;
           this.listNextTours = res.data;
-        }).catch(err => {
+        })
+        .catch((err) => {
           console.log(err);
           this.isLoadingNextTours = false;
           this.listNextTours = [];
-        })
-
-
+        });
     },
-
   },
   created() {
-    this.linkPublishTrip = this.COMPANY_DOMAIN + '/admin/routes/new/departure';
+    this.linkPublishTrip = this.COMPANY_DOMAIN + "/admin/routes/new/departure";
     this.isLogin = localStorage.getItem("token") ? true : false;
-
   },
   mounted: function() {
     this.getNextTours();
-
-
-  }
+  },
 };
-
 </script>
 <style scoped>
 .v-sheet--offset {
@@ -441,7 +601,10 @@ export default {
 }
 
 .steps {
-  background-image: url(../..//static/img/ilustraciones/hero-4dce6e5e.svg);
+  background-image: url(../../static/img/background/bgkombicar3-min.png);
+  background-repeat: no-repeat;
+  background-size: content;
+  background-position: bottom;
 }
 
 .page {
@@ -547,9 +710,8 @@ a {
 .spa {
   letter-spacing: -0.04em !important;
   line-height: 32px !important;
-  font-family: 'Poppins', sans-serif !important;
+  font-family: "Poppins", sans-serif !important;
   letter-spacing: -0.1px !important;
-
 }
 
 .radius {
@@ -557,48 +719,48 @@ a {
 }
 
 .display-4 {
-  font-size: calc(14px + 4vw) ! important;
+  font-size: calc(14px + 4vw) !important;
 }
 
 .display-3 {
-  font-size: calc(14px + 3vw) ! important;
+  font-size: calc(14px + 3vw) !important;
 }
 
 .display-2 {
-  font-size: calc(14px + 2vw) ! important;
+  font-size: calc(14px + 2vw) !important;
 }
 
 .display-1 {
-  font-size: calc(14px + 1vw) ! important;
+  font-size: calc(14px + 1vw) !important;
 }
 
 .color-header-bcf-primary {
   /*background-color: linear-gradient(302deg, #060f2c, #3e3a6b) ! important;*/
 }
 
-
 .header-bcf-primary {
-  padding: 0px ! important;
+  padding: 0px !important;
   /*background-image: url(/static/img/ilustraciones/hero-circles-a5159d5b.svg);*/
   /*background-color: blue;*/
   /*background-image: url(/static/img/ilustraciones/undraw_adventure_4hum.svg);*/
-
 }
 
 .general-font {
-  font-family: 'Poppins', sans-serif ! important;
+  font-family: "Poppins", sans-serif !important;
 }
 
 .xYKXuOv-pP {
-  color: #292B32 ! important;
-  font-size: 22px ! important;
-  font-weight: 300 ! important;
-  letter-spacing: 1px ! important;
-  line-height: 34px ! important;
-  -webkit-transform: translateY(-20px) ! important;
-  -ms-transform: translateY(-20px) ! important;
-  transform: translateY(-20px) ! important;
-
+  color: #292b32 !important;
+  font-size: 22px !important;
+  font-weight: 300 !important;
+  letter-spacing: 1px !important;
+  line-height: 34px !important;
+  -webkit-transform: translateY(-20px) !important;
+  -ms-transform: translateY(-20px) !important;
+  transform: translateY(-20px) !important;
 }
 
+.faq {
+    background-color: #f7f8fa !important;
+}
 </style>

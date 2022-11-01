@@ -7,10 +7,14 @@
         </v-flex>
         <v-flex xs12 md7 text-xs-center>
           <span v-if="isDriver" class="highlighted white--text" style="font-size:28px">¡Tu viaje ha sido publicado! La comunidad de Kombicar ya puede reservar contigo.</span>
-          <span v-else class="highlighted white--text" style="font-size:28px">¡Tu solicitud ha sido publicada! La comunidad de Kombicar ya puede enviarte invitaciones.</span><br/><br/>
+          <span v-else class="highlighted white--text"
+            style="font-size:28px">¡Tu solicitud ha sido publicada! La comunidad
+            de Kombicar ya puede enviarte invitaciones para viajar.</span><br/><br/>
 
-          <h2 class="white--text" v-if="isDriver">Te avisaremos por email cuando tengas una reserva.</h2>
-          <h2 class="white--text" v-else>Te avisaremos por email cuando tengas una invitación.</h2>
+          <h2 class="white--text" v-if="isDriver">Así que te avisaremos por email cuando tengas una reserva.</h2>
+          <h2 class="white--text" v-else>Así que te avisaremos por email cuando tengas una invitación.</h2>
+          <br />
+          <h3 class="white--text">Tendrás que estar atento al correo o a tu perfil de Kombicar.</h3>
           <br/><br/><br/>
           <v-btn  color="button-secondary" @click="gotoWall()" dark large>Ir al muro</v-btn>          
           <v-btn color="btn-pri-round" @click="click()" dark large>Mis viajes</v-btn>

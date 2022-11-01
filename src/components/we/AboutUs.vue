@@ -6,7 +6,15 @@
           <v-container fill-height>
             <v-layout row wrap full-width justify-center>
               <v-flex xs12 pt-5 class="text-xs-center">
-                <h1 class="textpres2--text font-weight-black">Viajar libremente, <br />es viajar con Kombi</h1><br />
+
+                              <span style="font-size:29px !important;
+                                           line-height:29px"  class="white--text
+                                        text-xs-left general-font
+                                        font-weight-regular">
+                                          conectando
+                                          <strong>VIAJES</strong>,<br/>creando<br
+                                          /><strong>EXPERIENCIAS</strong>
+                                          </span>
                 <!-- <span class="headline spa textpres3--text font-weight-thin">Proveer una platorma para facilitar los viajes</span><br />                 -->
               </v-flex>
             </v-layout>
@@ -28,16 +36,17 @@
               Somos un grupo de amigos principalmente de Ecuador y Francia, para nosotros, viajar es un estilo de vida y un momento obligado para abrir la mente y conocer otras formas de ver la vida. Deseamos que los viajes sean más accesibles por todo el mundo, sin importar donde te encuentres y que lengua hables, para que puedas planificar tu viaje a tus gusto. Nos encanta tomar el canelazo porque en Cuenca, de noche, hace frío y tocar pasillo para animar cada momento cuando tenemos una guitarra cerca de las manos.
             </blockquote>
           </v-flex> -->
-          <v-flex xs12>
-            <h1 class="mx-0 px-0 textpres--text">¿Por qué {{APP_NAME}}?</h1>
+          <v-flex xs12 mt-5>
+            <h1 class="mx-0 px-0 textpres--text">Acerca de {{APP_NAME}}</h1 >
           </v-flex>
+          <!--
           <v-flex xs12 class="text-xs-center">
             <img height="250px" src="../../../static/img/ilustraciones/undraw_off_road_9oae.svg"></img>
           </v-flex>
+          -->
           <v-flex xs12>
             <blockquote class="blockquote mx-0 textpres2--text px-0 mb-5">
               {{APP_NAME}} es una comunidad para solicitar aventones y compartir espacios en nuestros vehículos, en nuestro próximo viaje. A todos, de seguro, nos hace falta un poco de compañía en la carretera y, a otros, ahorrarnos unas horas de viaje.<br/><br/>
-              Movilizarnos de manera alternativa, es posible, y nos ayuda a todos.<br/><br/>
               ¡Feliz viaje!
             </blockquote>
           </v-flex>
@@ -80,7 +89,7 @@ export default {
 </script>
 <style scoped>
 .steps {
-  background-image: url(/static/img/ilustraciones/swoosh-background.svg);
+  background-image: url(/static/img/background/bgkombicar3-min.png);
   /*color: #484848 !important;*/
   background-repeat: no-repeat;
   min-height: 750px;

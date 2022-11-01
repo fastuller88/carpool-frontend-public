@@ -74,7 +74,8 @@
                 </v-flex>
                 <v-flex xs12 text-xs-center mt-4 style="max-width:300px">
                   <!-- <h3 class="textpres3--text">Lo sentimos, no hay quien te pueda llevar para estos datos de viaje.</h3> -->
-                  <h1 class="textpres--text">Aún no hay quien te pueda llevar para el {{computedDateFormattedMomentjs}} entre estas ciudades</h1><br />
+                  <h1 class="textpres--text">Parece que nadie viaja el
+                    {{computedDateFormattedMomentjs}} en tu ruta</h1><br />
                   <div class="kirk-uneditableTextField-label kirk-uneditableTextField-label--ellipsis">
                     <p class="kirk-text kirk-text-body sc-ifAKCX cxprdv kirk-requestRecap-route" style="color: rgb(5, 71, 82);"><span class="sc-kjoXOD hpTAeq"><span class="textpres3--text">{{streetFrom}} {{seleccionado_lugar_desde.city}}</span><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="kirk-icon sc-bZQynM fUhqYW sc-cHGsZl hkFaxe" width="24" height="24" aria-hidden="true">
                           <g fill="none" stroke="#708C91" stroke-width="2" stroke-miterlimit="10" stroke-linejoin="round" stroke-linecap="round" transform="rotate(180 12 12)">
@@ -86,15 +87,18 @@
                   </div>
                 </v-flex>
                 <v-flex xs12 text-xs-center mt-3>
-                  <v-btn @click="searchNextDay" dark class="btn-pri-round">Buscar día siguiente</v-btn>
+                  <v-btn @click="searchNextDay" dark class="btn-pri-round">Ve el día siguiente</v-btn>
                 </v-flex>
                 <v-flex xs12 px-2 text-xs-center mt-4>
                   <h2 class="textpres3--text font-weight-black general-font">¿No encuentras el viaje que buscas?</h2>
                   <br />
-                  <h3 class="textpres3--text  font-weight-bold general-font">Solicita a la comunidad<br />un aventón</h3>
+                  <h3 class="textpres3--text  font-weight-bold
+                    general-font">Solicita a la comunidad<br />tu viaje, así
+                    animas a que alguien comparta su vehículo.</h3>
                 </v-flex>
                 <v-flex xs12 px2 text-xs-center>
-                  <v-btn @click="gotoOptionsReq" dark color="btn-pri-round">Solicitar viaje</v-btn>
+                  <v-btn @click="gotoOptionsReq" dark
+                    color="btn-pri-round">Solicitar viaje</v-btn>
                 </v-flex>
               </v-layout>
               <!-- <v-layout v-if="isLoading" justify-center align-center row wrap> -->
