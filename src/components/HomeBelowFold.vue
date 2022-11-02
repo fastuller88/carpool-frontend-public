@@ -6,7 +6,7 @@
           <v-container fill-height>
             <v-layout row wrap full-width justify-center>
               <v-flex xs12 class="text-xs-center">
-                <h1 class="secondary--text font-weight-black">¿Cómo funciona {{APP_NAME}}?</h1><br />
+                <h1 class="white--text font-weight-black">¿Cómo funciona {{APAPP_NAME}}?</h1><br />
                 <span class="headline spa secondary--text font-weight-regular">Un viaje donde todos ganan</span><br />
               </v-flex>
             </v-layout>
@@ -381,11 +381,11 @@ confirmar los datos de cada persona, para que todo sea más transparente.
               Nos aseguramos de confirmar los datos de cada persona, para que todo sea más transparente. 
               <br/><br/>
               cuando compartes un viaje con
-              {{APP_NAME}} viajas con un usuario que forma parte de una
+              {{app_name}} viajas con un usuario que forma parte de una
               comunidad de confianza. todos los usuarios tienen certificaciones
             que garantizan su identidad. las certificaciones te ayudan a elegir
             a tu compañero de viaje ideal para que tengas el mejor viaje a
-          través de {{APP_NAME}}.<br /><br />consulta los perfiles de los
+          través de {{app_name}}.<br /><br />consulta los perfiles de los
           conductores y pasajeros para conocer la opinión de otros viajeros que han viajado con ellos.</span><br />
           </v-flex>
         </v-layout>
@@ -601,11 +601,9 @@ export default {
 }
 
 .steps {
-  background-image:
-  url(../../static/img/background/2c43c13f-05ce-4141-9a15-3bc98778fc15-1.png);
+  background-image: url(../../static/img/background/bgkombicar3-min.png);
   background-repeat: no-repeat;
   background-size: content;
-  min-height: 770px;
   background-position: bottom;
 }
 

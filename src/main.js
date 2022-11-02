@@ -22,8 +22,8 @@ import VueProgressBar from 'vue-progressbar'
 
 import VueI18n from 'vue-i18n'
 
-//import VueYouTubeEmbed from 'vue-youtube-embed'
-//Vue.use(VueYouTubeEmbed)
+import VueYouTubeEmbed from 'vue-youtube-embed'
+Vue.use(VueYouTubeEmbed)
 
 
 
