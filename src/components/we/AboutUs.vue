@@ -7,8 +7,8 @@
             <v-layout row wrap full-width justify-center>
               <v-flex xs12 pt-5 class="text-xs-center">
 
-                              <span style="font-size:34px !important;
-                                           line-height:34px"  class="secondary--text
+                              <span style="font-size:29px !important;
+                                           line-height:29px"  class="white--text
                                         text-xs-left general-font
                                         font-weight-regular">
                                           conectando
@@ -89,15 +89,14 @@ export default {
 </script>
 <style scoped>
 .steps {
-  background-image:
-  url(/static/img/background/974defd5-6f52-4a31-befd-018ca36d652d-1.png);
+  background-image: url(/static/img/background/bgkombicar3-min.png);
   /*color: #484848 !important;*/
   background-repeat: no-repeat;
-  min-height: 860px;
-  background-size: content;
-  background-position: bottom;
+  min-height: 750px;
+  background-size: cover;
+  background-position: center;
   width: 100%;
-  margin-top: -35px;
+  margin-top: -75px;
   font-weight: bold;
   line-height: 42px !important;
   letter-spacing: -0.8px !important;
