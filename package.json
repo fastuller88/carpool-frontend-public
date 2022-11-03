@@ -15,7 +15,6 @@
     "@casl/ability": "^3.0.1",
     "@casl/vue": "^0.5.1",
     "ajv": "^6.9.2",
-    "algoliasearch": "^3.35.1",
     "axios": "^0.17.1",
     "element-ui": "^2.4.11",
     "generatorics": "^1.1.0",
