@@ -134,117 +134,130 @@
 </template>
 <script>
 // import ViewCardRoute from './ViewCardRoute'
-import MenuVertical from './Menu'
-import axios from 'axios'
-import { APIENDPOINT, APP_NAME, HTTP, URLWEB, MBOX_ACC_TOKEN } from '../../../app.config'
-import moment from 'moment'
-import { VueAvatar } from 'vue-avatar-editor-improved'
+import MenuVertical from "./Menu";
+import axios from "axios";
+import {
+  APIENDPOINT,
+  APP_NAME,
+  HTTP,
+  URLWEB,
+  MBOX_ACC_TOKEN,
+} from "../../../app.config";
+import moment from "moment";
+import { VueAvatar } from "vue-avatar-editor-improved";
 var uuid = require("uuid");
 
-import store from '../../../store'
+import store from "../../../store";
 const actionScope = `loader`;
-require('../../../../static/css/style.css')
+require("../../../../static/css/style.css");
 export default {
-  name: 'list-unity-company',
+  name: "list-unity-company",
   components: {
     MenuVertical,
-    VueAvatar
+    VueAvatar,
   },
   data() {
     var validateEmail = (rule, value, callback) => {
-      if (value === '') {
-        callback(new Error('Requerido'));
+      if (value === "") {
+        callback(new Error("Requerido"));
       } else {
         if (value.trim() != this.originalEmail.trim()) {
-          HTTP.get('user/auth/' + value.trim())
-            .then(response => {
+          HTTP.get("user/auth/" + value.trim())
+            .then((response) => {
               if (response.data.message != "ok")
-                callback(new Error('Email ya registrado'));
+                callback(new Error("Email ya registrado"));
               else callback();
             })
-            .catch(e => {
+            .catch((e) => {
               // console.log("Email ya registrado");
-              callback(new Error('Email ya registrado'));
-            })
+              callback(new Error("Email ya registrado"));
+            });
         } else callback();
       }
     };
     var validBirthday = (rule, value, callback) => {
-      if (value === '') {
-        callback(new Error('Requerido'));
+      if (value === "") {
+        callback(new Error("Requerido"));
       } else {
         let isValid = this.validBirthday(value);
-        if (!isValid) callback(new Error('Colocar en el formato correcto y tener mas de 16 años'));
+        if (!isValid)
+          callback(
+            new Error("Colocar en el formato correcto y tener mas de 16 años")
+          );
         else callback();
       }
     };
     return {
-      dialcodes: [{ value: '593', country: 'Ecuador', countrycode: 'ec' }],
-      dialcode: '',
+      dialcodes: [{ value: "593", country: "Ecuador", countrycode: "ec" }],
+      dialcode: "",
       objectPhone: {},
       objectEmail: {},
-      originalPhone: '',
-      originalEmail: '',
+      originalPhone: "",
+      originalEmail: "",
       enabledPhone: true,
       colorCroppingBorder: [112, 140, 145, 0.5],
       rotation: 0,
       scale: 1,
       borderRadius: 200,
       disabledSendDoc: true,
-      birthDayParse: '',
+      birthDayParse: "",
       isVisible: false,
-      keyMenu: '1',
+      keyMenu: "1",
       enabledEmail: true,
       snackbar: false,
       APP_NAME: APP_NAME,
       validacionDomain: false,
       data: null,
-      nameFile: '',
-      originalDomain: '',
-      COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
-      imageUrl: '',
+      nameFile: "",
+      originalDomain: "",
+      COMPANY_DOMAIN: "/" + localStorage.getItem("domain"),
+      imageUrl: "",
       logoDefault: "company_default.svg",
-      logo: '',
+      logo: "",
       showUpload: false,
-      urlEndPoint: APIENDPOINT + 'upload',
+      urlEndPoint: APIENDPOINT + "upload",
       uploadHeader: {
-        'Authorization': 'Bearer ' + localStorage.getItem('token'),
+        Authorization: "Bearer " + localStorage.getItem("token"),
       },
       urlLogos: "/upload/",
       dialog: false,
       companyId: null,
       rules: {
-        name: [{ required: true, message: 'Requerido' }],
-        last_name: [{ required: true, message: 'Requerido' }],
+        name: [{ required: true, message: "Requerido" }],
+        last_name: [{ required: true, message: "Requerido" }],
         phone: [
-          { required: true, message: 'Requerido', trigger: 'blur' },
-          { min: 10, max: 10, message: 'Ingresa 10 dígitos sin espacios', trigger: 'blur' },
+          { required: true, message: "Requerido", trigger: "blur" },
+          {
+            min: 10,
+            max: 10,
+            message: "Ingresa 10 dígitos sin espacios",
+            trigger: "blur",
+          },
         ],
         birthday: [
-          { required: true, message: 'Requerido' },
-          { validator: validBirthday }
+          { required: true, message: "Requerido" },
+          { validator: validBirthday },
         ],
         email: [
-          { required: true, message: 'Requerido', trigger: 'blur' },
-          { type: "email", message: 'Correo inválido', trigger: 'blur' },
-          { validator: validateEmail, trigger: 'blur' }
+          { required: true, message: "Requerido", trigger: "blur" },
+          { type: "email", message: "Correo inválido", trigger: "blur" },
+          { validator: validateEmail, trigger: "blur" },
         ],
-      }
-    }
+      },
+    };
   },
-  filters: {
-
-  },
-  computed: {
-
-  },
+  filters: {},
+  computed: {},
   watch: {
     imageUrl(val) {
-      this.disabledSendDoc = val == '' ? true : false;
+      this.disabledSendDoc = val == "" ? true : false;
       if (!val) {
         this.$store.dispatch(`${actionScope}/hide`);
       }
-    }
+    },
+    "$store.state.company": function() {
+      this.configPage(this.$store.state.company);
+    },
   },
   methods: {
     openUploadImage() {
@@ -253,22 +266,21 @@ export default {
     changeImage() {
       this.disabledSendDoc = true;
       this.showUpload = true;
-      this.nameFile = '';
-      this.imageUrl = '';
+      this.nameFile = "";
+      this.imageUrl = "";
       let vm = this;
       setTimeout(function() {
         vm.openUploadImage();
       }, 200);
       // this.$refs.vueavatar.clicked();
-
     },
     checkForPhone(text) {
       let Regex = /\b[\+]?[(]?[0-9]{2,6}[)]?[-\s\.]?[-\s\/\.0-9]{3,15}\b/m;
-      let tenDigits = (text.match(/\d/g) || []).length >= 10
+      let tenDigits = (text.match(/\d/g) || []).length >= 10;
       return Regex.test(text) || tenDigits;
     },
     dataURLtoFile(dataurl, filename) {
-      var arr = dataurl.split(','),
+      var arr = dataurl.split(","),
         mime = arr[0].match(/:(.*?);/)[1],
         bstr = atob(arr[1]),
         n = bstr.length,
@@ -280,29 +292,30 @@ export default {
     },
     uploadFile() {
       this.$store.dispatch(`${actionScope}/show`);
-      var img = this.$refs.vueavatar.getImageScaled()
-      this.imageUrl = img.toDataURL('image/png');
-      let fileToSend = this.dataURLtoFile(this.imageUrl, 'avatar.jpg');
+      var img = this.$refs.vueavatar.getImageScaled();
+      this.imageUrl = img.toDataURL("image/png");
+      let fileToSend = this.dataURLtoFile(this.imageUrl, "avatar.jpg");
       let formData = new FormData();
       let fileName = uuid.v4() + ".jpg";
-      formData.append('files', fileToSend, fileName);
-      formData.append('type', "avatar");
-      formData.append('nameFile', fileName);
-      formData.append('companyId', this.companyId);
+      formData.append("files", fileToSend, fileName);
+      formData.append("type", "avatar");
+      formData.append("nameFile", fileName);
+      formData.append("companyId", this.companyId);
       // console.log('>> formData >> ', formData);
-      HTTP.post('upload', formData, {
-          headers: {
-            'Content-Type': 'multipart/form-data',
-          }
-        })
-        .then(res => {
+      HTTP.post("upload", formData, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      })
+        .then((res) => {
           // this.$store.dispatch(`${actionScope}/hide`);
           this.nameFile = fileName;
           this.updateLogoCompany();
           // console.log(res)
           // alert('ok')
-        }).catch(e => {
-          console.log(e)
+        })
+        .catch((e) => {
+          console.log(e);
           this.$store.dispatch(`${actionScope}/hide`);
         });
     },
@@ -312,36 +325,36 @@ export default {
       // console.log(img.toDataURL());
     },
     onImageReady() {
-      this.scale = 1
-      this.rotation = 0
+      this.scale = 1;
+      this.rotation = 0;
       this.disabledSendDoc = false;
     },
     handlerErrorUpload() {
       this.$store.dispatch(`${actionScope}/hide`);
       this.$notify({
         title: "Error",
-        message: 'Algo salió mal',
-        type: "error"
+        message: "Algo salió mal",
+        type: "error",
       });
     },
     validBirthday(value) {
-      let date = moment(value, "DD-MM-YYYY").format("DD-MM-YYYY")
+      let date = moment(value, "DD-MM-YYYY").format("DD-MM-YYYY");
       this.birthDayParse = date;
       let birthDayIsBefore = moment().isAfter(moment(date, "DD-MM-YYYY"));
-      let age = moment().diff(moment(date, "DD-MM-YYYY"), 'years')
+      let age = moment().diff(moment(date, "DD-MM-YYYY"), "years");
       let isMajorAge = age >= 16 && age <= 100;
-      return birthDayIsBefore && isMajorAge
+      return birthDayIsBefore && isMajorAge;
     },
     beforeAvatarUpload(file) {
       // console.log(file)
-      const isJPG = file.type === 'image/jpeg' || file.type === 'image/png';
+      const isJPG = file.type === "image/jpeg" || file.type === "image/png";
       const isLt2M = file.size / 1024 / 1024 < 20;
 
       if (!isJPG) {
-        this.showError('La imagen debe estar en formato JPG o PNG!');
+        this.showError("La imagen debe estar en formato JPG o PNG!");
       }
       if (!isLt2M) {
-        this.showError('La imagen excede los 20MB!');
+        this.showError("La imagen excede los 20MB!");
       }
       return isJPG && isLt2M;
     },
@@ -349,34 +362,30 @@ export default {
       this.$notify({
         title: "Error",
         message: message,
-        type: "error"
+        type: "error",
       });
     },
     showInfo(message) {
       this.$notify({
         title: "Exitoso",
         message: message,
-        type: "success"
+        type: "success",
       });
     },
     changeEditEmail() {
       // console.log(this.originalEmail)
       this.enabledEmail = !this.enabledEmail;
-      if (this.enabledEmail)
-        this.data.email = this.originalEmail;
+      if (this.enabledEmail) this.data.email = this.originalEmail;
     },
     changeEditPhone() {
       this.enabledPhone = !this.enabledPhone;
-      if (this.enabledPhone)
-        this.data.phone = this.originalPhone;
+      if (this.enabledPhone) this.data.phone = this.originalPhone;
     },
-    consultarDomain(value) {
-
-    },
+    consultarDomain(value) {},
     validDomain(value) {
       //console.log(value)
       const pattern = /^[a-z0-9]*$/;
-      let isvalid = pattern.test(value.trim())
+      let isvalid = pattern.test(value.trim());
       return isvalid;
     },
     updateInfoCompany() {
@@ -385,30 +394,27 @@ export default {
         this.$notify({
           title: "Bio inválida",
           message: "Por favor no escribas números de teléfonos",
-          type: "error"
+          type: "error",
         });
       } else {
         this.$refs["ruleForm"].validate((valid) => {
           if (valid) {
-
             let parsePhone = {};
             let parseEmail = {};
 
-
-
             if (this.data.phone == this.originalPhone) {
-              parsePhone = this.objectPhone
+              parsePhone = this.objectPhone;
             } else {
               this.objectPhone.number = this.data.phone;
-              this.objectPhone.valid = 'initial';
+              this.objectPhone.valid = "initial";
               parsePhone = this.objectPhone;
             }
 
             if (this.data.email == this.originalEmail) {
-              parseEmail = this.objectEmail
+              parseEmail = this.objectEmail;
             } else {
               this.objectEmail.email = this.data.email;
-              this.objectEmail.valid = 'initial';
+              this.objectEmail.valid = "initial";
               parseEmail = this.objectEmail;
             }
             // console.log(parseEmail)
@@ -428,18 +434,19 @@ export default {
                 //private: this.data.private,
                 coutry: this.data.country,
                 currencies: this.data.currencies,
-              }
-            }
-            HTTP.post('admin/company', data)
-              .then(response => {
+              },
+            };
+            HTTP.post("admin/company", data)
+              .then((response) => {
                 this.originalDomain = this.data.domain;
                 this.originalEmail = this.data.email.email;
                 this.originalPhone = this.data.phone.number;
                 this.enabledEmail = true;
-                this.isUpdateCompany = false
-                this.$router.push(this.COMPANY_DOMAIN + '/dashboard')
-              }).catch(e => {
-                this.$store.dispatch('emitError', e);
+                this.isUpdateCompany = false;
+                this.$router.push(this.COMPANY_DOMAIN + "/dashboard");
+              })
+              .catch((e) => {
+                this.$store.dispatch("emitError", e);
               });
           }
         });
@@ -450,48 +457,68 @@ export default {
         id: this.data._id,
         data: {
           private: !this.isVisible,
-        }
-      }
-      HTTP.post('admin/company', data)
-        .then(response => {
+        },
+      };
+      HTTP.post("admin/company", data)
+        .then((response) => {
           this.showInfo("Has cambiado la visibilidad de tu empresa");
-          localStorage.setItem('private', !this.isVisible)
-          this.$root.$emit('refreshMenu', 'reload');
-        }).catch(e => {
-          this.$store.dispatch('emitError', e);
+          localStorage.setItem("private", !this.isVisible);
+          this.$root.$emit("refreshMenu", "reload");
+        })
+        .catch((e) => {
+          this.$store.dispatch("emitError", e);
         });
     },
     updateLogoCompany() {
-      let data = { id: this.companyId, data: { logo: this.nameFile } }
-      HTTP.post('admin/company', data)
-        .then(response => {
-          let urlweb = (URLWEB + 'upload/');
-          this.showUpload = false
-          this.data.logo = urlweb + this.nameFile
-          this.logo = urlweb + this.nameFile
-          localStorage.setItem('logo', this.nameFile)
-          //console.log(this.nameFile)
-          if (this.nameFile == "") {
-
-            this.data.logo = urlweb + 'company_default.svg';
-            this.logo = this.data.logo;
-            localStorage.setItem('logo', this.logoDefault)
-          }
-          this.$root.$emit('refreshMenu', 'reload');
-        })
+      let data = { id: this.companyId, data: { logo: this.nameFile } };
+      HTTP.post("admin/company", data).then((response) => {
+        let urlweb = URLWEB + "upload/";
+        this.showUpload = false;
+        this.data.logo = urlweb + this.nameFile;
+        this.logo = urlweb + this.nameFile;
+        localStorage.setItem("logo", this.nameFile);
+        //console.log(this.nameFile)
+        if (this.nameFile == "") {
+          this.data.logo = urlweb + "company_default.svg";
+          this.logo = this.data.logo;
+          localStorage.setItem("logo", this.logoDefault);
+        }
+        this.$root.$emit("refreshMenu", "reload");
+      });
     },
     // handleAvatarSuccess(res, file) {
     //   this.$store.dispatch(`${actionScope}/hide`);
     //   this.imageUrl = URL.createObjectURL(file.raw);
     //   this.nameFile = res.nameFile
     // },
+    configPage(data) {
+      console.log(data)
+      if(!data) return;
+      this.data = data; 
+      this.isVisible = !this.data.private;
+      this.originalDomain = this.data.domain;
+      this.originalEmail = this.data.email.email;
+      this.originalPhone = this.data.phone.number;
+      this.objectEmail = this.data.email;
+      this.objectPhone = this.data.phone;
+      this.data.email = this.data.email.email;
+      this.data.phone = this.data.phone.number;
+      let urlweb = URLWEB + "upload/";
+      if (this.data.logo == "") {
+        this.data.logo = urlweb + "company_default.svg";
+        this.data.private = !this.data.private;
+        this.logo = urlweb + this.logoDefault;
+        localStorage.setItem("logo", this.logoDefault);
+      } else {
+        this.logo = urlweb + this.data.logo;
+      }
+    },
     loadData() {
       this.$Progress.start();
-      HTTP.get('admin/company/' + this.companyId)
-        .then(response => {
-          this.data = response.data.company
+      HTTP.get("admin/company/" + this.companyId)
+        .then((response) => {
+          this.data = response.data.company;
           this.isVisible = !this.data.private;
-          // console.log(this.data)
           this.originalDomain = this.data.domain;
           this.originalEmail = this.data.email.email;
           this.originalPhone = this.data.phone.number;
@@ -499,31 +526,30 @@ export default {
           this.objectPhone = this.data.phone;
           this.data.email = this.data.email.email;
           this.data.phone = this.data.phone.number;
-          let urlweb = (URLWEB + 'upload/');
+          let urlweb = URLWEB + "upload/";
           if (this.data.logo == "") {
-            this.data.logo = urlweb + 'company_default.svg';
+            this.data.logo = urlweb + "company_default.svg";
             this.data.private = !this.data.private;
-            this.logo = urlweb + this.logoDefault
-            localStorage.setItem('logo', this.logoDefault)
+            this.logo = urlweb + this.logoDefault;
+            localStorage.setItem("logo", this.logoDefault);
           } else {
             this.logo = urlweb + this.data.logo;
           }
           this.$Progress.finish();
-        }).catch(e => {
-          console.log(e)
+        })
+        .catch((e) => {
+          console.log(e);
           this.$Progress.fail();
         });
-    }
+    },
   },
   created() {
-    this.companyId = localStorage.getItem('companyId')
-    this.loadData()
+    this.companyId = localStorage.getItem("companyId");
+    this.configPage(this.$store.state.company);
+    /*this.loadData();*/
   },
-  mouted() {
-
-  }
+  mouted() {},
 };
-
 </script>
 <style>
 .avatar-uploader .el-upload {
@@ -543,7 +569,7 @@ export default {
   color: #8c939d;
   width: 178px;
   height: 178px;
-  line-height: 178px ! important;
+  line-height: 178px !important;
   text-align: center;
 }
 
@@ -551,7 +577,7 @@ export default {
   width: 178px;
   height: 178px;
   display: block;
-  border-radius: 4px ! important;
+  border-radius: 4px !important;
 }
 
 .avatar-logo {
@@ -561,19 +587,18 @@ export default {
   display: inline-block;
   overflow: hidden;
   line-height: 1;
-  max-height: 40 ! important;
+  max-height: 40 !important;
 }
 
 .logo {
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   font-size: 32px;
-  letter-spacing: -.07em;
+  letter-spacing: -0.07em;
   font-weight: bold;
   font-style: italic;
   color: white;
-  padding: 5px
+  padding: 5px;
 }
-
 
 .el-dropdown-link2 {
   cursor: pointer;
@@ -586,7 +611,8 @@ export default {
 }
 
 .el-dropdown-menu__item {
-  font-family: Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, SimSun, sans-serif;
+  font-family: Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB,
+    Microsoft YaHei, SimSun, sans-serif;
 }
 
 .dropdown-divider {
@@ -596,7 +622,8 @@ export default {
 }
 
 .item {
-  font-family: Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, SimSun, sans-serif;
+  font-family: Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB,
+    Microsoft YaHei, SimSun, sans-serif;
   list-style-type: none;
 }
 
@@ -605,11 +632,11 @@ export default {
   position: sticky;
   flex: 1 100%;
   bottom: 0;
-  background: #FFF;
+  background: #fff;
 }
 
 .u-separator-top {
-  border-top: 1px solid #DDD;
+  border-top: 1px solid #ddd;
 }
 
 .py-l {
@@ -620,5 +647,4 @@ export default {
 .justify-center {
   justify-content: center !important;
 }
-
 </style>

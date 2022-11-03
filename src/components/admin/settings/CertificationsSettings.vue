@@ -195,18 +195,24 @@ export default {
   filters: {},
   computed: {},
   watch: {
+    "data.preferences.smoke"(val) {
+      // console.log(val)
+    },
     "$route.query"(val) {
       this.isUploadImg = val.show ? true : false;
       if (!this.isUploadImg) this.loadData();
     },
-    "data.preferences.smoke"(val) {
-      // console.log(val)
+    "$store.state.company": function() {
+      this.configPage(this.$store.state.company);
     },
     imageUrl(val) {
       this.disabledSendDoc = val == "" ? true : false;
     },
   },
   methods: {
+    configPage(data) {
+      if (data) this.data = data;
+    },
     redirectToSetCode() {
       this.$router.push(
         this.COMPANY_DOMAIN +
@@ -379,20 +385,19 @@ export default {
         });
       // this.isUploadImg = true;
     },
-    sendPhoneManualValidate () {
+    sendPhoneManualValidate() {
       let data = {
         company: this.companyId,
       };
       HTTP.post("phonemanualvalidatiorequest", data)
         .then((response) => {
-          console.log(response)
+          console.log(response);
           this.loadData();
         })
         .catch((e) => {
           console.log(e);
           this.$store.dispatch("emitError", e);
         });
-
     },
     sendEmailValidate() {
       let data = {
@@ -423,7 +428,8 @@ export default {
   },
   created() {
     this.companyId = localStorage.getItem("companyId");
-    this.loadData();
+    this.configPage(this.$store.state.company);
+    /*this.loadData();*/
   },
   mouted() {},
 };

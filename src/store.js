@@ -1,6 +1,5 @@
 import Vue from "vue";
 import Vuex from "vuex";
-import axios from "axios";
 import router from "./router";
 import { HTTP } from "./app.config";
 const uuidv4 = require("uuid/v4");
@@ -14,6 +13,7 @@ export default new Vuex.Store({
     loader,
   },
   state: {
+    isAuthenticated: false,
     idToken: null,
     userId: null,
     companyId: null,
@@ -22,22 +22,26 @@ export default new Vuex.Store({
     role: null,
     codeView: null,
     locale: null,
+    company: null,
   },
   mutations: {
+    setCompany(state, data) {
+      state.company = { ...state.company, ...data };
+    },
     codeView(state, codeView) {
       state.codeView = codeView;
     },
     authUser(state, userData) {
-      // console.log(userData)
       state.idToken = userData.token;
       state.userId = userData.userId;
       state.companyId = userData.companyId;
-      (state.logo = userData.logo),
-        (state.domain = userData.domain),
-        (state.role = userData.role),
-        (state.private = userData.private),
-        (state.office = userData.office),
-        (state.accounting = userData.accounting);
+      state.logo = userData.logo;
+      state.domain = userData.domain;
+      state.role = userData.role;
+      state.private = userData.private;
+      state.office = userData.office;
+      state.accounting = userData.accounting;
+      state.isAuthenticated = userData.ksAuthenticated;
     },
     storeUser(state, user) {
       state.user = user;
@@ -82,6 +86,7 @@ export default new Vuex.Store({
             role: res.data.role,
             private: res.data.private,
             office: res.data.office,
+            isAuthenticated: true,
           });
 
           const now = new Date();
@@ -160,6 +165,7 @@ export default new Vuex.Store({
               companyId: res.data.companyId,
               domain: res.data.domain,
               private: res.data.private,
+              isAuthenticated: true,
             });
             dispatch("setLogoutTimer", res.data.expiresIn);
             // router.go('/' + res.data.domain + '/dashboard')
@@ -185,19 +191,19 @@ export default new Vuex.Store({
     },
     tryAutoLogin({ commit }) {
       return new Promise((resolve, reject) => {
-        console.log("trying to auto login");
-
         const token = localStorage.getItem("token");
         const registrationToken = localStorage.getItem("registrationToken");
 
         if (!token) {
           HTTP.get(`user/logout/${token}/${registrationToken}`)
             .then((response) => {
-              console.log("logout bd");
+              console.log("logout for missign token");
             })
             .catch((error) => console.log(error));
+
           unsubscribeUser(null);
-          return;
+
+          resolve();
         }
 
         const expirationDate = localStorage.getItem("expirationDate");
@@ -206,11 +212,13 @@ export default new Vuex.Store({
         if (now >= expirationDate) {
           HTTP.get(`user/logout/${token}/${registrationToken}`)
             .then((response) => {
-              console.log("logout bd");
+              console.log("logout for expiration token");
             })
             .catch((error) => console.log(error));
+
           unsubscribeUser(null);
-          return;
+
+          resolve();
         }
 
         const userId = localStorage.getItem("userId");
@@ -223,6 +231,7 @@ export default new Vuex.Store({
 
         Vue.prototype.$http.defaults.headers.common["Authorization"] =
           "Bearer " + token;
+
         HTTP.get("user/token/" + token)
           .then((response) => {
             let res = response.data.data;
@@ -243,6 +252,7 @@ export default new Vuex.Store({
                 "accounting",
                 JSON.stringify(res.accounting)
               );
+
               commit("authUser", {
                 token: res.idToken,
                 userId: res.localId,
@@ -251,15 +261,23 @@ export default new Vuex.Store({
                 role: res.role,
                 logo: res.logo,
                 private: res.private,
+                isAuthenticated: true,
               });
-              // alert( router.history.current.meta == 'public')
-              // console.log("es publico" + router.history.current.name+ " " + router.history.current.meta == 'public')
 
               if (router.history.current.meta == "public") {
                 router.replace("/" + res.domain + "/dashboard");
               }
 
-              resolve();
+              HTTP.get("admin/company/" + res.companyId)
+                .then((response) => {
+                  console.log("get compartan", response)
+                  commit("setCompany", response.data.company);
+                  resolve();
+                })
+                .catch((e) => {
+                  console.log(e);
+                });
+
             } else {
               commit("clearAuthData");
               localStorage.removeItem("expirationDate");
@@ -278,9 +296,11 @@ export default new Vuex.Store({
               // localStorage.removeItem('seleccionado_lugar_desde', '')
               // localStorage.removeItem('seleccionado_lugar_hasta', '')
               unsubscribeUser(null);
+
               delete Vue.prototype.$http.defaults.headers.common[
                 "Authorization"
               ];
+
               reject();
             }
           })
@@ -313,11 +333,14 @@ export default new Vuex.Store({
     fillData({ commit }) {
       // console.log("fillData ===========")
       const token = localStorage.getItem("token");
+
       if (!token) {
         return;
       }
+
       const expirationDate = localStorage.getItem("expirationDate");
       const now = new Date();
+
       if (now >= expirationDate) {
         return;
       }

@@ -1,43 +1,38 @@
 // The Vue build version to load with the `import` command
 // (runtime-only or standalone) has been set in webpack.base.conf with an alias.
-import Vue from 'vue'
-import VueResource from 'vue-resource'
-import App from './App'
-import router from './router'
-import '@fortawesome/fontawesome-free/css/all.css'
+import Vue from "vue";
+import VueResource from "vue-resource";
+import App from "./App";
+import router from "./router";
+import "@fortawesome/fontawesome-free/css/all.css";
 // import Vuetify from 'vuetify'
-import theme from './theme'
-Vue.config.performance = true
+import theme from "./theme";
+Vue.config.performance = true;
 
-import store from './store'
-import loader from './loader'
-import { setupInterceptors } from './httpInterceptors';
+import store from "./store";
+import loader from "./loader";
+import { setupInterceptors } from "./httpInterceptors";
 
 // import i18n from 'voo-i18n'
 // import ElementUI from 'element-ui'
 // import locale from 'element-ui/lib/locale/lang/es'
-import moment from 'moment'
+import moment from "moment";
 // progress bar
-import VueProgressBar from 'vue-progressbar'
+import VueProgressBar from "vue-progressbar";
 
-import VueI18n from 'vue-i18n'
+import VueI18n from "vue-i18n";
 
 //import VueYouTubeEmbed from 'vue-youtube-embed'
 //Vue.use(VueYouTubeEmbed)
 
+import lang from "element-ui/lib/locale/lang/es";
+import locale from "element-ui/lib/locale";
 
+locale.use(lang);
 
-import lang from 'element-ui/lib/locale/lang/es'
-import locale from 'element-ui/lib/locale'
+import runtime from "serviceworker-webpack-plugin/lib/runtime";
 
-
-locale.use(lang)
-
-
-
-import runtime from 'serviceworker-webpack-plugin/lib/runtime';
-
-import suscribe from './worker/main'
+import suscribe from "./worker/main";
 
 // if ('serviceWorker' in navigator) {
 //   runtime.register();
@@ -108,53 +103,47 @@ import Vuetify, {
   VSnackbar,
   VSubheader,
   VBadge,
-  VAvatar
+  VAvatar,
+} from "vuetify/lib";
 
-} from 'vuetify/lib'
+import { Ripple } from "vuetify/lib/directives";
 
-import { Ripple } from 'vuetify/lib/directives'
+import "vuetify/dist/vuetify.min.css"; // Ensure you are using css-loader
+import "./stylus/main.styl";
 
-
-
-import 'vuetify/dist/vuetify.min.css' // Ensure you are using css-loader
-import './stylus/main.styl'
-
-import '../static/theme-primary/index.css'
-import 'vue-material-design-icons/styles.css'
+import "../static/theme-primary/index.css";
+import "vue-material-design-icons/styles.css";
 
 // -----------CASL-----------------------
-import ability from './security/ability'
-import { abilitiesPlugin } from '@casl/vue'
+import ability from "./security/ability";
+import { abilitiesPlugin } from "@casl/vue";
 // TODO: the next line is added for debugging purposes and should be removed for production build
 // window.ability = ability
 // ----------------------------------------
 
+import { APIENDPOINT } from "./app.config";
+import axios from "axios";
+Vue.use(abilitiesPlugin, ability);
 
-
-import { APIENDPOINT } from './app.config'
-import axios from 'axios'
-Vue.use(abilitiesPlugin, ability)
-
-Vue.use(VueI18n)
+Vue.use(VueI18n);
 
 axios.create({
-  baseURL: APIENDPOINT
-})
-Vue.prototype.$http = axios
-Vue.prototype.$http.defaults.baseURL = APIENDPOINT
+  baseURL: APIENDPOINT,
+});
+Vue.prototype.$http = axios;
+Vue.prototype.$http.defaults.baseURL = APIENDPOINT;
 
 const translations = {
-  'en': {
-    'Horarios de Buses y Busetas': 'Locaso'
+  en: {
+    "Horarios de Buses y Busetas": "Locaso",
   },
-  'fr': {
-    'Horarios de Buses y Busetas': "Horaires d'autobus et de shuffles"
+  fr: {
+    "Horarios de Buses y Busetas": "Horaires d'autobus et de shuffles",
   },
-  'pirate': {
-    'Hello world': 'Land ho!'
-  }
-}
-
+  pirate: {
+    "Hello world": "Land ho!",
+  },
+};
 
 import {
   Button,
@@ -188,21 +177,21 @@ import {
   RadioButton,
   Progress,
   Upload,
-  Badge
-} from 'element-ui';
+  Badge,
+} from "element-ui";
 
 // Vue.prototype.$ELEMENT = { size: 'small', zIndex: 3000 };
 
 Vue.use(Collapse);
 Vue.use(CollapseItem);
-Vue.use(Button)
-Vue.use(Select)
-Vue.use(Checkbox)
-Vue.use(CheckboxButton)
-Vue.use(CheckboxGroup)
-Vue.use(Alert)
-Vue.use(Input)
-Vue.use(InputNumber)
+Vue.use(Button);
+Vue.use(Select);
+Vue.use(Checkbox);
+Vue.use(CheckboxButton);
+Vue.use(CheckboxGroup);
+Vue.use(Alert);
+Vue.use(Input);
+Vue.use(InputNumber);
 // Vue.use(Dropdown);
 // Vue.use(DropdownMenu);
 // Vue.use(DropdownItem);
@@ -224,7 +213,6 @@ Vue.use(Badge);
 // Vue.use(Message);
 // Vue.use(Notification);
 
-
 // Vue.use(Loading.directive);
 
 // Vue.prototype.$loading = Loading.service;
@@ -235,62 +223,54 @@ Vue.prototype.$confirm = MessageBox.confirm;
 Vue.prototype.$notify = Notification;
 // Vue.prototype.$message = Message;
 
+import Inputmask from "inputmask";
 
-import Inputmask from 'inputmask'
-
-Vue.directive('mask', {
+Vue.directive("mask", {
   bind: function(el, binding) {
-    Inputmask(binding.value).mask(el.getElementsByTagName('INPUT')[0])
-  }
-})
-
-
-
-
+    Inputmask(binding.value).mask(el.getElementsByTagName("INPUT")[0]);
+  },
+});
 
 // import locale from 'element-ui/lib/locale/lang/es'
 // Vue.use(ElementUI, { locale })
 
 Vue.use(VueProgressBar, {
-  color: '#007eff',
-  failedColor: 'red',
-  height: '2px'
-})
+  color: "#007eff",
+  failedColor: "red",
+  height: "2px",
+});
 
 const numberFormats = {
-  'en-US': {
+  "en-US": {
     currency: {
-      style: 'currency',
-      currency: 'USD'
-    }
+      style: "currency",
+      currency: "USD",
+    },
   },
-  'ja-JP': {
+  "ja-JP": {
     currency: {
-      style: 'currency',
-      currency: 'JPY',
-      currencyDisplay: 'symbol'
-    }
-  }
-}
+      style: "currency",
+      currency: "JPY",
+      currencyDisplay: "symbol",
+    },
+  },
+};
 
-
-Vue.config.productionTip = false
-Vue.use(VueI18n)
-
+Vue.config.productionTip = false;
+Vue.use(VueI18n);
 
 const i18n = new VueI18n({
-  locale: 'es', // set locale
+  locale: "es", // set locale
   messages: {
-    'es': require('./locales/es.json'),
-    'en': require('./locales/en.json'),
-    'fr': require('./locales/fr.json'),
+    es: require("./locales/es.json"),
+    en: require("./locales/en.json"),
+    fr: require("./locales/fr.json"),
   },
-  numberFormats
-})
-
+  numberFormats,
+});
 
 Vue.use(Vuetify, {
-  iconfont: 'fa',
+  iconfont: "fa",
   theme: theme,
   components: {
     VApp,
@@ -357,71 +337,72 @@ Vue.use(Vuetify, {
     VSnackbar,
     VSubheader,
     VBadge,
-    VAvatar
+    VAvatar,
   },
   directives: {
-    Ripple
-  }
-})
+    Ripple,
+  },
+});
 
-Vue.config.productionTip = false
+Vue.config.productionTip = false;
 
-router.beforeEach(function(to, from, next) {
-  let path = to.path
+router.beforeEach(async function(to, from, next) {
+  let path = to.path;
   // alert(path.split('/search/trip/info/')[0])
-  let resolved = router.resolve(path)
+  let resolved = router.resolve(path);
   // document.title = to.meta.title(to);
-  document.title = path.slice(1, path.length)
+  document.title = path.slice(1, path.length);
   // window.scrollTo(0, 0)
   let isFree =
-    path == '/account/login'
+    path == "/account/login" ||
     ///////////////////////////docs////////////////////////
-    ||
-    path == '/doc/' ||
-    path == '/doc/places' ||
-    path == '/doc/routes' ||
-    path == '/doc/prices' ||
-    path == '/doc/templates' ||
-    path == '/doc/timetables' ||
-    path == '/doc/transport' ||
-    path == '/doc/users' ||
-    path == '/doc/tickets' ||
-    path == '/doc/profile' ||
-    path == '/doc/company' ||
-    path == '/doc/payout' ||
-    path == '/doc/terms' ||
-    path == '/doc/ticketshop' ||
-    path == '/doc/ticket' ||
-    path == '/doc/tablero'
-    //////////////////////////////////////////////////////    
-    ||
-    path == '/' ||
-    path == '/we/more' ||
-    path == '/booking/find' ||
-    path == '/search' ||
-    path == '/search/options' ||
-    path == '/search/car/passenger' ||
-    path == '/search/car/package' ||
-    path.split('/search/trip/info/')[0] == "" ||
-    path.split('/user/profile/')[0] == "" ||
-    path == '/account/signup' ||
-    path == '/we/about' ||
-    path == '/infocom' ||
-    path == '/features' ||
-    path == '/companies' ||
-    path == '/we/about-us' ||
-    path == '/we/terms' ||
-    path == '/we/privacy' ||
-    path == '/we/faq' ||
-    path == '/timeout' ||
-    path == '/account/reset-password' ||
-    path == '/account/reset' ||
-    path == '/account/invite' ||
-    path == '*' ||
-    resolved.route.name == '404'
+    path == "/doc/" ||
+    path == "/doc/places" ||
+    path == "/doc/routes" ||
+    path == "/doc/prices" ||
+    path == "/doc/templates" ||
+    path == "/doc/timetables" ||
+    path == "/doc/transport" ||
+    path == "/doc/users" ||
+    path == "/doc/tickets" ||
+    path == "/doc/profile" ||
+    path == "/doc/company" ||
+    path == "/doc/payout" ||
+    path == "/doc/terms" ||
+    path == "/doc/ticketshop" ||
+    path == "/doc/ticket" ||
+    path == "/doc/tablero" ||
+    //////////////////////////////////////////////////////
+    path == "/" ||
+    path == "/we/more" ||
+    path == "/booking/find" ||
+    path == "/search" ||
+    path == "/search/options" ||
+    path == "/search/car/passenger" ||
+    path == "/search/car/package" ||
+    path.split("/search/trip/info/")[0] == "" ||
+    path.split("/user/profile/")[0] == "" ||
+    path == "/account/signup" ||
+    path == "/we/about" ||
+    path == "/infocom" ||
+    path == "/features" ||
+    path == "/companies" ||
+    path == "/we/about-us" ||
+    path == "/we/terms" ||
+    path == "/we/privacy" ||
+    path == "/we/faq" ||
+    path == "/timeout" ||
+    path == "/account/reset-password" ||
+    path == "/account/reset" ||
+    path == "/account/invite" ||
+    path == "*" ||
+    resolved.route.name == "404";
+
+  //if (!store.state.isAuthenticated) {
+  //await store.dispatch("tryAutoLogin");
+  //}
 
   if (isFree) {
-    
     // if (localStorage.getItem('token')) {
     //   if (to.meta == 'both') {
     //     next()
@@ -432,23 +413,21 @@ router.beforeEach(function(to, from, next) {
     //     }
     //   }
     // }
-    if(isFree && localStorage.getItem('token')){
-       // store.dispatch('fillData')
-       next()
-    }else{
-      next()
-
-    }
-    
-  } else {
-    if (localStorage.getItem('token')) {
-      store.dispatch('fillData')
-      next()
+    if (isFree && localStorage.getItem("token")) {
+      // store.dispatch('fillData')
+      next();
     } else {
-      next('/account/login?page=' + path)
+      next();
+    }
+  } else {
+    if (localStorage.getItem("token")) {
+      //store.dispatch('fillData')
+      next();
+    } else {
+      next("/account/login?page=" + path);
     }
   }
-})
+});
 
 /* eslint-disable no-new */
 // new Vue({
@@ -458,33 +437,41 @@ router.beforeEach(function(to, from, next) {
 //   store,
 //   created() {
 //     setupInterceptors(loader);
-//   },  
+//   },
 //   loader,
 //   components: { App },
 //   template: '<App/>'
 // })
+//
 
-new Vue({
-   el: '#app',
-  render: h => h(App),
-  created() {
-    setupInterceptors(store);
-  },
-  i18n,
-  store,
-  router,
-  store,  
-  components: { App },
-  template: '<App/>'  
-}).$mount('#app')
-
+//store
+  //.dispatch("tryAutoLogin")
+  //.then(() => {
+    new Vue({
+      el: "#app",
+      render: (h) => h(App),
+      created() {
+        setupInterceptors(store);
+      },
+      i18n,
+      store,
+      router,
+      components: { App },
+      template: "<App/>",
+    }).$mount("#app");
+  //})
+  //.catch((err) => {
+    //console.log(err);
+  //});
 
 // Hot updates
 if (module.hot) {
-  module.hot.accept(['./locales/es.json', './locales/en.json', './locales/fr.json'], function() {
-    i18n.setLocaleMessage('es', require('./locales/es.json'))
-    i18n.setLocaleMessage('en', require('./locales/en.json'))
-    i18n.setLocaleMessage('fr', require('./locales/fr.json'))
-
-  })
+  module.hot.accept(
+    ["./locales/es.json", "./locales/en.json", "./locales/fr.json"],
+    function() {
+      i18n.setLocaleMessage("es", require("./locales/es.json"));
+      i18n.setLocaleMessage("en", require("./locales/en.json"));
+      i18n.setLocaleMessage("fr", require("./locales/fr.json"));
+    }
+  );
 }

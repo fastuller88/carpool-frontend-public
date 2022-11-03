@@ -176,47 +176,47 @@
   </div>
 </template>
 <script>
-require('../../../static/css/style.css')
-import { _ } from 'underscore';
+require("../../../static/css/style.css");
+import { _ } from "underscore";
 // import PanelRoutes from './panelDashboard/PanelRoutes';
 // import PanelTimeTables from './panelDashboard/PanelTimeTables';
 // import PanelStatistics from './panelDashboard/PanelStatistics';
 // import PanelSteps from './panelDashboard/PanelSteps';
-import ListMessagesUnReadButtons from '../myComponents/ListMessagesUnReadButtons'
+import ListMessagesUnReadButtons from "../myComponents/ListMessagesUnReadButtons";
 
-import store from '../../store'
-import { APIENDPOINT, URLWEB, HTTP } from '../../app.config';
-import Menu from './MainMenu'
-import moment from 'moment'
+import store from "../../store";
+import { APIENDPOINT, URLWEB, HTTP } from "../../app.config";
+import Menu from "./MainMenu";
+import moment from "moment";
 export default {
-  name: 'dashboard',
+  name: "dashboard",
   components: {
     Menu,
     ListMessagesUnReadButtons,
   },
   data() {
     return {
-      dialcode: '',
-      dialcodes: [{ value: '593', country: 'Ecuador', countrycode: 'ec' }],
-      COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
+      dialcode: "",
+      dialcodes: [{ value: "593", country: "Ecuador", countrycode: "ec" }],
+      COMPANY_DOMAIN: "/" + localStorage.getItem("domain"),
       showValidPhone: false,
-      idUser: '',
+      idUser: "",
       isAvatar: false,
-      avatar: '',
-      user: localStorage.getItem('name'),
-      smoke: { icon: '', color: '', text: '' },
-      petFriendly: { icon: '', color: '', text: '' },
-      music: { icon: '', color: '', text: '' },
-      talk: { icon: '', color: '', text: '' },
+      avatar: "",
+      user: localStorage.getItem("name"),
+      smoke: { icon: "", color: "", text: "" },
+      petFriendly: { icon: "", color: "", text: "" },
+      music: { icon: "", color: "", text: "" },
+      talk: { icon: "", color: "", text: "" },
       isLogo: true,
       isUpdateCompany: false,
       logoDefault: "company_default.svg",
       nameFile: "",
       companyId: "",
-      urlEndPoint: APIENDPOINT + 'upload',
+      urlEndPoint: APIENDPOINT + "upload",
       urlLogos: "./upload/",
       showUpload: false,
-      imageUrl: '',
+      imageUrl: "",
       isCompleteLoad: false,
       date: null,
       fillingData: false,
@@ -224,42 +224,61 @@ export default {
         idetification_document: { valid: false },
         driving_license: { valid: false },
         phone: {
-          number: ''
-        }
+          number: "",
+        },
       },
       messages: [],
-    }
+    };
   },
   watch: {
-
+    "$store.state.company": function() {
+      console.log("cambio el estasdo");
+      let infoCompany = this.$store.state.company;
+      this.configPage(infoCompany);
+    },
   },
   methods: {
+    configPage(infoCompany) {
+      if (infoCompany) {
+        this.data = infoCompany;
+        this.user = infoCompany.name;
+        this.idUser = this.data._id;
+        this.setPrefereces();
+      }
+    },
     sendPhoneValidate(status) {
       let data = {
-        client: localStorage.getItem('companyId')
+        client: localStorage.getItem("companyId"),
+      };
+      if (status == "pending") {
+        data.requestId = this.data.phone.requestid;
       }
-      if (status == 'pending') {
-        data.requestId = this.data.phone.requestid
-      }
-      if (localStorage.getItem('companyId')) {
-        HTTP.post('phonevalidation', data)
-          .then(response => {
-            console.log(response)
-            if (response.data.data.status == '19') {
+      if (localStorage.getItem("companyId")) {
+        HTTP.post("phonevalidation", data)
+          .then((response) => {
+            console.log(response);
+            if (response.data.data.status == "19") {
               this.$notify({
                 title: "Aviso",
-                message: 'No se puede reenviar el código en estos momentos. Inténtalo en 5 minutos',
-                type: "warning"
+                message:
+                  "No se puede reenviar el código en estos momentos. Inténtalo en 5 minutos",
+                type: "warning",
               });
             } else {
               let reqId = response.data.data.request_id;
-              this.$router.push(this.COMPANY_DOMAIN + '/admin/settings/certifications/phone?id=' + reqId)
+              this.$router.push(
+                this.COMPANY_DOMAIN +
+                  "/admin/settings/certifications/phone?id=" +
+                  reqId
+              );
             }
-          }).catch(e => {
-            console.log(e)
+          })
+          .catch((e) => {
+            console.log(e);
             this.$notify({
               title: "Aviso",
-              message: 'No se puede reenviar el código en estos momentos. Inténtalo en 5 minutos.',
+              message:
+                "No se puede reenviar el código en estos momentos. Inténtalo en 5 minutos.",
               type: "warning",
               // duration: 4000
             });
@@ -267,22 +286,22 @@ export default {
       }
     },
     getColorCertifcation(val) {
-      let color = ''
+      let color = "";
       switch (val) {
-        case 'valid':
-          color = 'textgreen'
+        case "valid":
+          color = "textgreen";
           break;
-        case 'pending':
-          color = 'textpres3'
+        case "pending":
+          color = "textpres3";
           break;
-        case 'initial':
-          color = 'textpres3'
+        case "initial":
+          color = "textpres3";
           break;
-        case 'false':
-          color = 'textpres3'
+        case "false":
+          color = "textpres3";
           break;
-        case 'rejected':
-          color = 'textorange'
+        case "rejected":
+          color = "textorange";
           break;
       }
       return color;
@@ -290,167 +309,223 @@ export default {
     getDescriptions(field, status) {
       let descriptions = {
         email: {
-          valid: 'Email verificado',
-          pending: 'Revisa tu correo electrónico',
-          initial: 'Email no verificado'
+          valid: "Email verificado",
+          pending: "Revisa tu correo electrónico",
+          initial: "Email no verificado",
         },
         phone: {
-          valid: 'Teléfono verificado',
-          pending: 'Revisa tu teléfono',
-          initial: 'Teléfono no verificado'
+          valid: "Teléfono verificado",
+          pending: "Revisa tu teléfono",
+          initial: "Teléfono no verificado",
         },
         idetification_document: {
-          valid: 'Doc. identidad verificado',
-          pending: 'Estamos verificando tu doc. de ident.',
-          initial: 'Doc. identidad no verificado',
-          false: 'Doc. identidad no verificado',
-          rejected: 'Doc. identidad no aceptado'
+          valid: "Doc. identidad verificado",
+          pending: "Estamos verificando tu doc. de ident.",
+          initial: "Doc. identidad no verificado",
+          false: "Doc. identidad no verificado",
+          rejected: "Doc. identidad no aceptado",
         },
         driving_license: {
-          valid: 'Lic. conducir verificada',
-          pending: 'Estamos verificando tu lic. de conducir',
-          initial: 'Lic. de conducir no verificada',
-          rejected: 'Lic. de conducir no aceptada'
+          valid: "Lic. conducir verificada",
+          pending: "Estamos verificando tu lic. de conducir",
+          initial: "Lic. de conducir no verificada",
+          rejected: "Lic. de conducir no aceptada",
         },
-      }
+      };
 
       return descriptions[field][status];
-
     },
     parseMessages(mess) {
-      return _.map(mess, message => {
+      return _.map(mess, (message) => {
         // console.log(message)
         return {
           id: message._id,
           // title: message.type == 'chat' ? (message.sender._id == localStorage.getItem('companyId') ? message.receiver.name : message.sender.name) : (message.content[0].body),
-          title: message.type == 'chat' ? (message.sender._id == localStorage.getItem('companyId') ? message.receiver.name : message.sender.name) : (message.content[0].body),
-          body: (message.tour.track.origin + ' - ' + message.tour.track.arrival),
+          title:
+            message.type == "chat"
+              ? message.sender._id == localStorage.getItem("companyId")
+                ? message.receiver.name
+                : message.sender.name
+              : message.content[0].body,
+          body: message.tour.track.origin + " - " + message.tour.track.arrival,
           date: message.content[message.content.length - 1].date,
-          avatar: message.sender._id == localStorage.getItem('companyId') ? message.receiver.logo : message.sender.logo,
+          avatar:
+            message.sender._id == localStorage.getItem("companyId")
+              ? message.receiver.logo
+              : message.sender.logo,
           type: message.type,
           subtype: message.subtype,
           booking: message.booking,
           sender: message.sender,
-          read: (message.content[message.content.length - 1].receiver == localStorage.getItem('companyId') && message.status == 'unread') ? false : true
-
-        }
+          read:
+            message.content[message.content.length - 1].receiver ==
+              localStorage.getItem("companyId") && message.status == "unread"
+              ? false
+              : true,
+        };
       });
     },
     getMessages() {
       this.fillingData = true;
-      let companyId = localStorage.getItem('companyId');
+      let companyId = localStorage.getItem("companyId");
       let now = moment();
 
       let data = {
         receiver: companyId,
-        amount: 'unread'
-      }
-      HTTP.post('usermessages', data)
-        .then(response => {
-          this.message = _.filter(response.data.data, mess => {
-            return mess.status == 'unread' && mess.content[mess.content.length - 1].receiver == localStorage.getItem('companyId');
+        amount: "unread",
+      };
+      HTTP.post("usermessages", data)
+        .then((response) => {
+          this.message = _.filter(response.data.data, (mess) => {
+            return (
+              mess.status == "unread" &&
+              mess.content[mess.content.length - 1].receiver ==
+                localStorage.getItem("companyId")
+            );
           });
-          this.messages = this.parseMessages(this.message)
+          this.messages = this.parseMessages(this.message);
           this.messages = this.messages.reverse();
           // console.log(this.messages)
           this.fillingData = false;
-
         })
-        .catch(e => {
-          console.log(e)
+        .catch((e) => {
+          console.log(e);
           this.fillingData = false;
-
-        })
+        });
     },
     closeDialogPhone() {
       this.showValidPhone = false;
-      this.$router.replace(this.COMPANY_DOMAIN + '/dashboard');
+      this.$router.replace(this.COMPANY_DOMAIN + "/dashboard");
     },
     changeDate() {
       //console.log(this.date)
-      this.$router.push("?date=" + this.date)
+      this.$router.push("?date=" + this.date);
     },
     getClass() {
       return this.data.status == "initial" ? "white" : "greygit";
     },
     goToSettigns() {
-      this.$router.push('/admin/settings/profile')
+      this.$router.push("/admin/settings/profile");
     },
     logout() {
-      this.$store.dispatch('logout')
-      this.session = this.$store.getters.isAuthenticated
+      this.$store.dispatch("logout");
+      this.session = this.$store.getters.isAuthenticated;
     },
     setPrefereces() {
-      this.smoke.icon = this.data.preferences.smoke == 'no' ? 'fas fa-smoking-ban' : 'fas fa-smoking';
-      this.smoke.color = this.data.preferences.smoke == 'no' ? 'textpres3' : this.data.preferences.smoke == 'sometimes' ? 'textyellow' : 'textgreen';
-      this.smoke.text = this.data.preferences.smoke == 'no' ? 'Por favor, no fumar en el auto' : this.data.preferences.smoke == 'sometimes' ? 'Puedo hacer paradas para fumar' : 'No hay problema con fumar';
+      this.smoke.icon =
+        this.data.preferences.smoke == "no"
+          ? "fas fa-smoking-ban"
+          : "fas fa-smoking";
+      this.smoke.color =
+        this.data.preferences.smoke == "no"
+          ? "textpres3"
+          : this.data.preferences.smoke == "sometimes"
+            ? "textyellow"
+            : "textgreen";
+      this.smoke.text =
+        this.data.preferences.smoke == "no"
+          ? "Por favor, no fumar en el auto"
+          : this.data.preferences.smoke == "sometimes"
+            ? "Puedo hacer paradas para fumar"
+            : "No hay problema con fumar";
 
-      this.petFriendly.icon = this.data.preferences.pet_friendly == 'no' ? 'fas fa-paw' : 'fas fa-paw';
-      this.petFriendly.color = this.data.preferences.pet_friendly == 'no' ? 'textpres3' : this.data.preferences.pet_friendly == 'sometimes' ? 'textyellow' : 'textgreen';
-      this.petFriendly.text = this.data.preferences.pet_friendly == 'no' ? 'Lo siento, prefiero no viajar con mascotas' : this.data.preferences.pet_friendly == 'sometimes' ? 'Depende de la mascota' : 'Amo las mascotas';
+      this.petFriendly.icon =
+        this.data.preferences.pet_friendly == "no"
+          ? "fas fa-paw"
+          : "fas fa-paw";
+      this.petFriendly.color =
+        this.data.preferences.pet_friendly == "no"
+          ? "textpres3"
+          : this.data.preferences.pet_friendly == "sometimes"
+            ? "textyellow"
+            : "textgreen";
+      this.petFriendly.text =
+        this.data.preferences.pet_friendly == "no"
+          ? "Lo siento, prefiero no viajar con mascotas"
+          : this.data.preferences.pet_friendly == "sometimes"
+            ? "Depende de la mascota"
+            : "Amo las mascotas";
 
-      this.music.icon = this.data.preferences.music == 'no' ? 'fas fa-music' : 'fas fa-music';
-      this.music.color = this.data.preferences.music == 'no' ? 'textpres3' : this.data.preferences.music == 'sometimes' ? 'textyellow' : 'textgreen';
-      this.music.text = this.data.preferences.music == 'no' ? 'Prefiero el silencio' : this.data.preferences.music == 'sometimes' ? 'Escucho música dependiendo del día' : 'Con música a todas partes';
+      this.music.icon =
+        this.data.preferences.music == "no" ? "fas fa-music" : "fas fa-music";
+      this.music.color =
+        this.data.preferences.music == "no"
+          ? "textpres3"
+          : this.data.preferences.music == "sometimes"
+            ? "textyellow"
+            : "textgreen";
+      this.music.text =
+        this.data.preferences.music == "no"
+          ? "Prefiero el silencio"
+          : this.data.preferences.music == "sometimes"
+            ? "Escucho música dependiendo del día"
+            : "Con música a todas partes";
 
-      this.talk.icon = this.data.preferences.talk == 'no' ? 'fas fa-comments' : 'fas fa-comments';
-      this.talk.color = this.data.preferences.talk == 'no' ? 'textpres3' : this.data.preferences.talk == 'sometimes' ? 'textyellow' : 'textgreen';
-      this.talk.text = this.data.preferences.talk == 'no' ? 'No soy de los que hablan mucho' : this.data.preferences.talk == 'sometimes' ? 'Hablo cuando me interesa el tema' : 'Me encanta hablar de cualquier tema';
-
-
+      this.talk.icon =
+        this.data.preferences.talk == "no"
+          ? "fas fa-comments"
+          : "fas fa-comments";
+      this.talk.color =
+        this.data.preferences.talk == "no"
+          ? "textpres3"
+          : this.data.preferences.talk == "sometimes"
+            ? "textyellow"
+            : "textgreen";
+      this.talk.text =
+        this.data.preferences.talk == "no"
+          ? "No soy de los que hablan mucho"
+          : this.data.preferences.talk == "sometimes"
+            ? "Hablo cuando me interesa el tema"
+            : "Me encanta hablar de cualquier tema";
     },
   },
   mounted() {
     //console.log(this.$ability)
-    this.logo = URLWEB + "/upload/" + localStorage.getItem('logo');
-    this.companyId = localStorage.getItem('companyId')
+    this.logo = URLWEB + "/upload/" + localStorage.getItem("logo");
+    this.companyId = localStorage.getItem("companyId");
 
     let dateQuery = this.$route.query.date;
-    if (dateQuery)
-      this.date = dateQuery
-    else
-      this.date = moment().format("YYYY-MM-DD");
+    if (dateQuery) this.date = dateQuery;
+    else this.date = moment().format("YYYY-MM-DD");
 
-    this.avatar = localStorage.getItem('logo') ? localStorage.getItem('logo') : 'company_default.svg';
+    this.avatar = localStorage.getItem("logo")
+      ? localStorage.getItem("logo")
+      : "company_default.svg";
     this.avatar = URLWEB + "upload/" + this.avatar;
 
-    this.isAvatar = (localStorage.getItem('logo') && (localStorage.getItem('logo') !== 'company_default.svg')) ? true : false;
+    this.isAvatar =
+      localStorage.getItem("logo") &&
+      localStorage.getItem("logo") !== "company_default.svg"
+        ? true
+        : false;
 
     // console.log(this.isAvatar)
     this.getMessages();
 
-    HTTP.get('admin/company/' + this.companyId)
-      .then(response => {
-        let infoCompany = response.data.company
-        this.data = infoCompany;
-        this.user = infoCompany.name;
-        this.idUser = this.data._id;
-        this.$Progress.finish();
-        this.setPrefereces();
-        // this.dialcode = { name: this.data.phone.country, value: this.data.phone.value, country: this.data.phone.country, countrycode: this.data.phone.countrycode }
-        this.dialcode = this.dialcodes[0];
+    this.configPage(this.$store.state.company);
 
-        // console.log(this.data)
-      }).catch(e => {
-        console.log(e)
-        this.$Progress.fail();
-      });
+    /*HTTP.get('admin/company/' + this.companyId)*/
+    /*.then(response => {*/
+    /*let infoCompany = this.$store.state.company;*/
+    /*console.log("------>", infoCompany);*/
+    // this.dialcode = { name: this.data.phone.country, value: this.data.phone.value, country: this.data.phone.country, countrycode: this.data.phone.countrycode }
+    this.dialcode = this.dialcodes[0];
+
+    /*}).catch(e => {*/
+    /*console.log(e)*/
+    /*this.$Progress.fail();*/
+    /*});*/
   },
   created() {
     this.showValidPhone = this.$route.query.phone;
     // alert('go')
-  }
+  },
 };
-
 </script>
 <style scoped>
 .v-sheet--offset {
   top: -24px;
   position: relative;
-}
-
-  {
-  min-height: 800px;
 }
 
 .bg-st {
@@ -459,18 +534,19 @@ export default {
 
 .card-st {
   border-radius: 4px;
-  box-shadow: 0 4px 11px 0 rgba(37, 44, 97, .15), 0 1px 3px 0 rgba(93, 100, 148, .2) ! important;
+  box-shadow: 0 4px 11px 0 rgba(37, 44, 97, 0.15),
+    0 1px 3px 0 rgba(93, 100, 148, 0.2) !important;
 }
 
 .avatar-logo {
   object-fit: cover;
   border-radius: 50%;
-  height: 70px ! important;
-  width: 70px ! important;
+  height: 70px !important;
+  width: 70px !important;
 }
 
 a {
-  text-decoration: none ! important;
+  text-decoration: none !important;
 }
 
 .add-photo {
@@ -486,25 +562,24 @@ a {
 }
 
 .add-photo a {
-  color: #fa6600 ! important;
-  display: table-cell ! important;
-  font-size: 13px ! important;
-  line-height: 13px ! important;
-  vertical-align: middle ! important;
-  text-align: center ! important;
-  width: 70px ! important;
-  height: 70px ! important;
+  color: #fa6600 !important;
+  display: table-cell !important;
+  font-size: 13px !important;
+  line-height: 13px !important;
+  vertical-align: middle !important;
+  text-align: center !important;
+  width: 70px !important;
+  height: 70px !important;
 }
 
 .left-panel {
-  border: 1px solid #ddd ! important;
-  background: #fff ! important;
-  padding: 17px 17px 17px 17px ! important;
+  border: 1px solid #ddd !important;
+  background: #fff !important;
+  padding: 17px 17px 17px 17px !important;
 }
 
 .left-panel-phone {
-  border: 0px solid #fff ! important;
-  background: #fff ! important;
+  border: 0px solid #fff !important;
+  background: #fff !important;
 }
-
 </style>

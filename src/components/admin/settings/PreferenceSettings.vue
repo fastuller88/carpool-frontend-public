@@ -164,11 +164,15 @@ export default {
 
   },
   watch: {
-    'data.preferences.smoke'(val) {
-      // console.log(val)
-    }
+    "$store.state.company": function() {
+      this.configPage(this.$store.state.company);
+    },
   },
   methods: {
+    configPage(data){
+      if(data) this.data = data;
+
+    },
     showInfo(message) {
       this.$notify({
         title: "Exitoso",
@@ -214,7 +218,8 @@ export default {
   },
   created() {
     this.companyId = localStorage.getItem('companyId')
-    this.loadData()
+    this.configPage(this.$store.state.company);
+    /*this.loadData()*/
   },
   mouted() {
 

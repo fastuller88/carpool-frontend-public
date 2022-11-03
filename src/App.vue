@@ -53,14 +53,15 @@ export default {
 
     if (!this.isNativeApp()) {
       try {
-        /*window.location.href =*/
-          /*"intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.msg_from_browser=Launched%20from%20Browser;end";*/
+        window.location.href =
+          "intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.msg_from_browser=Launched%20from%20Browser;end";
       } catch (err) {
         console.log(err);
       }
     }
 
     window.addEventListener("scroll", this.onScroll);
+
     this.$store
       .dispatch("tryAutoLogin")
       .then(() => {
