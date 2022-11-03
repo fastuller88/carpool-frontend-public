@@ -567,7 +567,8 @@ export default {
     this.isLogin = localStorage.getItem("token") ? true : false;
   },
   mounted: function() {
-    this.getNextTours();
+    //add this to show the next tours
+    /*this.getNextTours();*/
   },
 };
 </script>
