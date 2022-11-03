@@ -119,7 +119,8 @@
                                         style="color: rgb(5, 71, 82);"
                                       >
                                         <span class="sc-kjoXOD hpTAeq">
-                                          <span class="textpres3--text"
+                                          <span class="textpres3--text
+                                                body-2"
                                             >¿Te gustaría publicar o solicitar un
                                             viaje?</span
                                           >

@@ -44,7 +44,7 @@ export default {
     refresh() {},
     isNativeApp() {
       return /KombicarAndroid\/[0-9\.]+$/.test(navigator.userAgent);
-    }
+    },
   },
   created() {
     /*console.log(this.$router.currentRoute.query)*/
@@ -52,8 +52,12 @@ export default {
     /*alert(!isClientWebview)*/
 
     if (!this.isNativeApp()) {
-      window.location.href =
-        "intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.msg_from_browser=Launched%20from%20Browser;end";
+      try {
+        /*window.location.href =*/
+          /*"intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.msg_from_browser=Launched%20from%20Browser;end";*/
+      } catch (err) {
+        console.log(err);
+      }
     }
 
     window.addEventListener("scroll", this.onScroll);
