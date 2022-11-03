@@ -15,12 +15,14 @@
   <div id="app"></div>
   <link defer href="/static/css/fonts/fonts.css" rel="stylesheet">
   <link defer href="/static/css/icons/icons.css" rel="stylesheet">
-  <link async defer href='https://api.mapbox.com/mapbox.js/v3.0.1/mapbox.css' rel='stylesheet' media="none" onload="if(media!='all')media='all'">
-  <link async defer href="https://api.mapbox.com/mapbox-gl-js/v1.7.0/mapbox-gl.css" rel="stylesheet" media="none" onload="if(media!='all')media='all'" />
-  <script async defer src="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-directions/v4.0.2/mapbox-gl-directions.js"></script>
-  <script async defer src="https://cdn.jsdelivr.net/algoliasearch/3.31/algoliasearchLite.min.js"></script>
-
-  <script async src="https://maps.googleapis.com/maps/api/js?key=EXAMPLE_CREDENTIAL_89E4E0DC_NOT_VALID&libraries=places&callback=initMap"> </script>
+  <!--<link async defer href='https://api.tiles.mapbox.com/mapbox-gl-js/v0.44.1/mapbox-gl.css' rel='stylesheet' media="none" onload="if(media!='all')media='all'" />-->
+  <!--<link async defer href='https://api.mapbox.com/mapbox.js/v3.0.1/mapbox.css' rel='stylesheet' media="none" onload="if(media!='all')media='all'">-->
+  <!--<link async defer href="https://api.mapbox.com/mapbox-gl-js/v1.7.0/mapbox-gl.css" rel="stylesheet" media="none" onload="if(media!='all')media='all'" />-->
+  <!--<script async defer src="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-directions/v4.0.2/mapbox-gl-directions.js"></script>-->
+  <link async defer href='/static/css/mapbox.css' rel='stylesheet'> 
+  <link async defer href='/static/css/mapbox-gl.css' rel='stylesheet'>
+  <script async defer src="/static/js/mapbox-gl-directions.js"></script>
+  <script async defer src="https://maps.googleapis.com/maps/api/js?key=EXAMPLE_CREDENTIAL_89E4E0DC_NOT_VALID&libraries=places&callback=initMap"> </script>
 
   <script> 
     window.dataLayer = window.dataLayer || [];
