@@ -255,7 +255,8 @@ export default {
         this.$store.dispatch(`${actionScope}/hide`);
       }
     },
-    "$store.state.company": function() {
+    "$store.state.company": function(val) {
+      console.log("cambio etado, profile set recibe")
       this.configPage(this.$store.state.company);
     },
   },
@@ -443,6 +444,7 @@ export default {
                 this.originalPhone = this.data.phone.number;
                 this.enabledEmail = true;
                 this.isUpdateCompany = false;
+                this.$store.commit("setCompany", data.data);
                 this.$router.push(this.COMPANY_DOMAIN + "/dashboard");
               })
               .catch((e) => {
@@ -483,6 +485,8 @@ export default {
           this.logo = this.data.logo;
           localStorage.setItem("logo", this.logoDefault);
         }
+
+        this.$store.commit("setCompany", data.data);
         this.$root.$emit("refreshMenu", "reload");
       });
     },
@@ -491,10 +495,10 @@ export default {
     //   this.imageUrl = URL.createObjectURL(file.raw);
     //   this.nameFile = res.nameFile
     // },
-    configPage(data) {
-      console.log(data)
-      if(!data) return;
-      this.data = data; 
+    configPage(dataFromState) {
+      console.log("config data", dataFromState)
+      if(!dataFromState) return;
+      this.data = { ...dataFromState }; 
       this.isVisible = !this.data.private;
       this.originalDomain = this.data.domain;
       this.originalEmail = this.data.email.email;
@@ -545,6 +549,7 @@ export default {
   },
   created() {
     this.companyId = localStorage.getItem("companyId");
+    console.log("estado", this.$store.state.company);
     this.configPage(this.$store.state.company);
     /*this.loadData();*/
   },

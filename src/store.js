@@ -26,6 +26,7 @@ export default new Vuex.Store({
   },
   mutations: {
     setCompany(state, data) {
+      console.log("habla serio", data)
       state.company = { ...state.company, ...data };
     },
     codeView(state, codeView) {
