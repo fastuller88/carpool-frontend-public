@@ -67,7 +67,7 @@ const webpackConfig = merge(baseWebpackConfig, {
           localesToKeep: []
     }),
     new webpack.ContextReplacementPlugin(/moment[/\\]locale$/, /es/),
-    new BundleAnalyzerPlugin(),
+    //new BundleAnalyzerPlugin(),
     new webpack.DefinePlugin({
       "process.env": env,
     }),
