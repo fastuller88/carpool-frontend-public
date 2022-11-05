@@ -13,7 +13,7 @@
                         <v-flex xs12>
                           <v-card flat class="white">
                             <v-img 
-                              src="static/img/background/bgkombicar9-min.png"
+                              src="static/img/background/bgkombicar9-min.avif"
                             >
                                         <!--
                                         <h1 class="secondary--text
@@ -339,14 +339,13 @@ import Counter from "./myComponents/CounterSeatsCompress";
 import { isMobile, isAndroid, isIOS, isChromium } from "mobile-device-detect";
 const isWebview = require('is-ua-webview');
 
-const SearchMain = () => import(
-  './search/SearchMain'
-);
+/*const SearchMain = () => import(*/
+  /*'./search/SearchMain'*/
+/*);*/
 
 export default {
   components: {
-
-    SearchMain,
+    /*SearchMain,*/
     TripCard,
     Counter,
     CounterPackages,

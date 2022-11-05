@@ -14,7 +14,7 @@
   font-style: normal;
   font-size: 24px;  /* Preferred icon size */
   /*display: inline-block;*/
-  display: contents;
+  /*display: contents;*/
   line-height: 1;
   text-transform: none;
   letter-spacing: normal;
