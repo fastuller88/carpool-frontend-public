@@ -12,7 +12,7 @@ const OptimizeCSSPlugin = require("optimize-css-assets-webpack-plugin");
 const UglifyJsPlugin = require("uglifyjs-webpack-plugin");
 const BundleAnalyzerPlugin = require("webpack-bundle-analyzer")
   .BundleAnalyzerPlugin;
-//const MiniCssExtractPlugin = require("mini-css-extract-plugin");
+const MomentLocalesPlugin = require('moment-locales-webpack-plugin');
 
 const env = require("../config/prod.env");
 
@@ -63,8 +63,11 @@ const webpackConfig = merge(baseWebpackConfig, {
     //new MiniCssExtractPlugin({ filename: "[name].[hash].css" }),
     // http://vuejs.github.io/vue-loader/en/workflow/production.html
     // new webpack.IgnorePlugin(/^\.\/locale$/, /moment$/),
+    new MomentLocalesPlugin({
+          localesToKeep: []
+    }),
     new webpack.ContextReplacementPlugin(/moment[/\\]locale$/, /es/),
-    //new BundleAnalyzerPlugin(),
+    new BundleAnalyzerPlugin(),
     new webpack.DefinePlugin({
       "process.env": env,
     }),

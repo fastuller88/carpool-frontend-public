@@ -176,10 +176,9 @@ import {
   Badge,
 } from "element-ui";
 
-
+Vue.use(Button);
 Vue.use(Collapse);
 Vue.use(CollapseItem);
-Vue.use(Button);
 Vue.use(Select);
 Vue.use(Checkbox);
 Vue.use(CheckboxButton);
