@@ -30,9 +30,9 @@ import locale from "element-ui/lib/locale";
 
 locale.use(lang);
 
-import runtime from "serviceworker-webpack-plugin/lib/runtime";
+//import runtime from "serviceworker-webpack-plugin/lib/runtime";
 
-import suscribe from "./worker/main";
+//import suscribe from "./worker/main";
 
 // if ('serviceWorker' in navigator) {
 //   runtime.register();
@@ -109,10 +109,11 @@ import Vuetify, {
 import { Ripple } from "vuetify/lib/directives";
 
 import "vuetify/dist/vuetify.min.css"; // Ensure you are using css-loader
-import "./stylus/main.styl";
+//import "./stylus/main.styl"; //not sure to use it
 
 import "../static/theme-primary/index.css";
-import "vue-material-design-icons/styles.css";
+
+//import "vue-material-design-icons/styles.css";
 
 // -----------CASL-----------------------
 //import ability from "./security/ability";
@@ -147,32 +148,25 @@ const translations = {
   },
 };
 
+// Vue.prototype.$ELEMENT = { size: 'small', zIndex: 3000 };
+
 import {
   Button,
   Select,
   Input,
   InputNumber,
   Checkbox,
-  //Loading,
   CheckboxButton,
   CheckboxGroup,
   Alert,
-  //VueNotification,
-  // Notification,
-  // MessageBox,
   Collapse,
   CollapseItem,
-  // Dropdown,
-  // DropdownMenu,
-  // DropdownItem,
   Slider,
   Form,
   FormItem,
   Option,
   OptionGroup,
-  // DatePicker,
   MessageBox,
-  //Message,
   Notification,
   Radio,
   RadioGroup,
@@ -182,7 +176,6 @@ import {
   Badge,
 } from "element-ui";
 
-// Vue.prototype.$ELEMENT = { size: 'small', zIndex: 3000 };
 
 Vue.use(Collapse);
 Vue.use(CollapseItem);
@@ -194,34 +187,20 @@ Vue.use(CheckboxGroup);
 Vue.use(Alert);
 Vue.use(Input);
 Vue.use(InputNumber);
-// Vue.use(Dropdown);
-// Vue.use(DropdownMenu);
-// Vue.use(DropdownItem);
 Vue.use(Slider);
 Vue.use(Form);
 Vue.use(FormItem);
 Vue.use(Option);
 Vue.use(OptionGroup);
-// Vue.use(DatePicker);
 Vue.use(Radio);
 Vue.use(RadioGroup);
 Vue.use(RadioButton);
 Vue.use(Progress);
 Vue.use(Upload);
 Vue.use(Badge);
-// Vue.use(Notification)
-// Vue.use(MessageBox)
-// Vue.use(MessageBox);
-// Vue.use(Message);
-// Vue.use(Notification);
 
-// Vue.use(Loading.directive);
-
-// Vue.prototype.$loading = Loading.service;
-// Vue.prototype.$msgbox = MessageBox;
 Vue.prototype.$alert = MessageBox.alert;
 Vue.prototype.$confirm = MessageBox.confirm;
-// Vue.prototype.$prompt = MessageBox.prompt;
 Vue.prototype.$notify = Notification;
 // Vue.prototype.$message = Message;
 

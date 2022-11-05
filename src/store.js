@@ -160,6 +160,7 @@ export default new Vuex.Store({
             // localStorage.setItem('seleccionado_lugar_hasta', '')
             Vue.prototype.$http.defaults.headers.common["Authorization"] =
               "Bearer " + res.data.idToken;
+
             commit("authUser", {
               token: res.data.idToken,
               userId: res.data.localId,
@@ -168,6 +169,22 @@ export default new Vuex.Store({
               private: res.data.private,
               isAuthenticated: true,
             });
+
+            console.log("login", res.data)
+
+
+              HTTP.get("admin/company/" + res.data.companyId)
+                .then((response) => {
+
+                  //console.log("login", resonse.data)
+                  console.log("get compartan", response.data)
+                  commit("setCompany", response.data.company);
+                  resolve();
+                })
+                .catch((e) => {
+                  console.log(e);
+                });
+
             dispatch("setLogoutTimer", res.data.expiresIn);
             // router.go('/' + res.data.domain + '/dashboard')
             if (authData.page == "none") {
