@@ -115,15 +115,17 @@ import "../static/theme-primary/index.css";
 import "vue-material-design-icons/styles.css";
 
 // -----------CASL-----------------------
-import ability from "./security/ability";
-import { abilitiesPlugin } from "@casl/vue";
+//import ability from "./security/ability";
+//import { abilitiesPlugin } from "@casl/vue";
+
 // TODO: the next line is added for debugging purposes and should be removed for production build
 // window.ability = ability
 // ----------------------------------------
 
 import { APIENDPOINT } from "./app.config";
 import axios from "axios";
-Vue.use(abilitiesPlugin, ability);
+//CASL
+//Vue.use(abilitiesPlugin, ability);
 
 Vue.use(VueI18n);
 
@@ -151,11 +153,11 @@ import {
   Input,
   InputNumber,
   Checkbox,
-  Loading,
+  //Loading,
   CheckboxButton,
   CheckboxGroup,
   Alert,
-  VueNotification,
+  //VueNotification,
   // Notification,
   // MessageBox,
   Collapse,
@@ -170,7 +172,7 @@ import {
   OptionGroup,
   // DatePicker,
   MessageBox,
-  Message,
+  //Message,
   Notification,
   Radio,
   RadioGroup,
@@ -225,11 +227,11 @@ Vue.prototype.$notify = Notification;
 
 //import Inputmask from "inputmask";
 
-Vue.directive("mask", {
-  bind: function(el, binding) {
+//Vue.directive("mask", {
+  //bind: function(el, binding) {
     //Inputmask(binding.value).mask(el.getElementsByTagName("INPUT")[0]);
-  },
-});
+  //},
+//});
 
 // import locale from 'element-ui/lib/locale/lang/es'
 // Vue.use(ElementUI, { locale })
@@ -263,8 +265,8 @@ const i18n = new VueI18n({
   locale: "es", // set locale
   messages: {
     es: require("./locales/es.json"),
-    en: require("./locales/en.json"),
-    fr: require("./locales/fr.json"),
+    //en: require("./locales/en.json"),
+    //fr: require("./locales/fr.json"),
   },
   numberFormats,
 });

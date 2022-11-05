@@ -45,14 +45,12 @@ import {
   MBOX_ACC_TOKEN
 } from '../../../../app.config';
 import store from '../../../../store'
-import Places from "vue-places";
 import axios from 'axios';
 import SearchPlace from "../../../searchPlace/SearchPlace";
 
 export default {
   name: 'create-route-arrival',
   components: {
-    Places,
     SearchPlace
   },
   data() {

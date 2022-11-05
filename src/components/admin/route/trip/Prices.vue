@@ -85,7 +85,6 @@ import {
   APP_NAME
 } from '../../../../app.config';
 import store from '../../../../store'
-import Places from "vue-places";
 
 var G = require('generatorics');
 // const math = require('mathjs')
@@ -94,7 +93,6 @@ const jsnx = require('jsnetworkx');
 export default {
   name: 'prices-trip',
   components: {
-    Places,
     VerticalTimeLine,
     PriceComponent
   },

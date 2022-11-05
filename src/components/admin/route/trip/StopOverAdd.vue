@@ -37,13 +37,11 @@ import {
   MEETING_PLACE
 } from '../../../../app.config';
 import store from '../../../../store'
-import Places from "vue-places";
 import SearchPlace from "../../../searchPlace/SearchPlace";
 
 export default {
   name: 'create-route-stopover-add',
   components: {
-    Places,
     SearchPlace
   },
   data() {

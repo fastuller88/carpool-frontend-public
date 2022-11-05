@@ -22,14 +22,14 @@ import {
 } from '../../app.config';
 // import algoliasearch from 'algoliasearch/lite';
 // import algoliasearch from 'algoliasearch';
-import Places from "vue-places";
+/*import Places from "vue-places";*/
 
 
 require('../../../static/css/style.css');
 export default {
   props: ['data', 'value', 'prepend', 'placeholder', 'loading', 'append'],
   components: {
-    Places
+    /*Places*/
   },
   data() {
     return {

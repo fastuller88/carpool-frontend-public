@@ -333,15 +333,32 @@ require("../../static/css/style.css");
 import moment from "moment";
 moment.locale("es");
 import { HTTPFREE, APP_NAME } from "../app.config";
-import TripCard from "./TripCard";
-import CounterPackages from "./myComponents/CounterPackagesCompress";
-import Counter from "./myComponents/CounterSeatsCompress";
-import { isMobile, isAndroid, isIOS, isChromium } from "mobile-device-detect";
-const isWebview = require('is-ua-webview');
+/*import TripCard from "./TripCard";*/
+/*import CounterPackages from "./myComponents/CounterPackagesCompress";*/
+/*import Counter from "./myComponents/CounterSeatsCompress";*/
+/*import { isMobile, isAndroid, isIOS, isChromium } from "mobile-device-detect";*/
+/*const isWebview = require('is-ua-webview');*/
 
 /*const SearchMain = () => import(*/
   /*'./search/SearchMain'*/
 /*);*/
+
+/*import TripCard from "./TripCard";*/
+/*import CounterPackages from "./myComponents/CounterPackagesCompress";*/
+/*import Counter from "./myComponents/CounterSeatsCompress";*/
+
+const TripCard = () => import(
+  './TripCard'
+);
+
+const CounterPackages= () => import(
+  './myComponents/CounterPackagesCompress'
+);
+
+const Counter = () => import(
+  './myComponents/CounterSeatsCompress'
+);
+
 
 export default {
   components: {

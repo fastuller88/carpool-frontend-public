@@ -15,7 +15,6 @@ import {
 } from "../../../../app.config";
 import store from "../../../../store";
 import { _ } from "underscore";
-// import Places from "vue-places";
 import axios from 'axios';
 // var unirest = require('unirest');
 
@@ -33,7 +32,6 @@ export default {
     who: { default: 'view', type: String },
   },
   components: {
-    // Places,
   },
   data() {
     return {

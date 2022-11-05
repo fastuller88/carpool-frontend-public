@@ -430,7 +430,7 @@ const routerOptions = [{
 const routes = routerOptions.map(route => {
   return {
     ...route,
-    component: () => import(`@/components/${route.component}.vue`)
+    component: () => import(/* webpackPrefetch: true */ `@/components/${route.component}.vue`)
     // component: () => import(`/* webpackChunkName: ${route.name} */ @/components/${route.component}.vue`)
   }
 })
