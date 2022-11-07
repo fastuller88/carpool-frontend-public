@@ -19,10 +19,13 @@ if (process.env.NODE_ENV === 'production') {
   //url = 'http://localhost:8080/'
   //server = 'http://localhost:3000'
 } else {
-  endpoint = 'http://localhost:3000/lomodeboa/'
-  //endpoint = 'http://ec2-3-212-243-153.compute-1.amazonaws.com/api/'
-  url = 'http://localhost:8080/'
-  server = 'http://localhost:3000'
+  //endpoint = 'http://localhost:3000/lomodeboa/'
+  //url = 'http://localhost:8080/'
+  //server = 'http://localhost:3000'
+
+  endpoint = `${urlapp}api/`
+  url = urlapp; 
+  server = urlapp; 
 }
 
 export const URLWEB = url

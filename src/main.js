@@ -203,13 +203,13 @@ Vue.prototype.$confirm = MessageBox.confirm;
 Vue.prototype.$notify = Notification;
 // Vue.prototype.$message = Message;
 
-//import Inputmask from "inputmask";
+import Inputmask from "inputmask";
 
-//Vue.directive("mask", {
-  //bind: function(el, binding) {
-    //Inputmask(binding.value).mask(el.getElementsByTagName("INPUT")[0]);
-  //},
-//});
+Vue.directive("mask", {
+  bind: function(el, binding) {
+    Inputmask(binding.value).mask(el.getElementsByTagName("INPUT")[0]);
+  },
+});
 
 // import locale from 'element-ui/lib/locale/lang/es'
 // Vue.use(ElementUI, { locale })
