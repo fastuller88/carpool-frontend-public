@@ -1,3 +1,19 @@
+.ap-input {
+  border: 1px solid #fff !important;
+  border-radius: 16px !important;
+  background-color: rgb(237, 237, 237) !important;
+  height: 64px !important;
+  color: rgb(5, 71, 82) !important;
+  font-weight: 400px !important;
+  width: 100%;
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+.ap-input:focus {
+  outline-color: #00aff5;
+}
+
 h1 {
   --space-bottom: 32px;
   --font-size-desktop: 40px;
@@ -9,11 +25,10 @@ h1 {
   line-height: 1.3;
 }
 
-.theme--light.v-text-field--outline>.v-input__control>.v-input__slot {
-  border-radius: 16px ! important;
-  background-color: rgb(237, 237, 237) ! important;
+.theme--light.v-text-field--outline > .v-input__control > .v-input__slot {
+  border-radius: 16px !important;
+  background-color: rgb(237, 237, 237) !important;
 }
-
 
 .theme--light.v-input:not(.v-input--is-disabled) input,
 .theme--light.v-input:not(.v-input--is-disabled) textarea {
@@ -21,15 +36,15 @@ h1 {
 }
 
 .v-menu__content {
-  border-radius: 16px ! important;
+  border-radius: 16px !important;
 }
 
 .general-font {
-  font-family: 'Poppins', sans-serif ! important;
+  font-family: "Poppins", sans-serif !important;
 }
 
 .display-1 {
-  font-family: 'Poppins', sans-serif ! important;
+  font-family: "Poppins", sans-serif !important;
 }
 
 [v-cloak] {
@@ -68,7 +83,7 @@ h1 {
 }
 
 .texto-opciones-filtros {
-  color: #9B9FA2;
+  color: #9b9fa2;
   margin-top: 10px;
 }
 
@@ -85,7 +100,6 @@ h1 {
   background-color: #fafbfc;
   border-radius: 3px;
   border: 1px solid #e1e4e8;
-
 }
 
 .counter {
@@ -109,7 +123,6 @@ h1 {
   background-color: #f7c331;
   border-radius: 20px;
 }
-
 
 .counter-paradas {
   display: inline-block;
@@ -140,21 +153,20 @@ h1 {
   font-weight: 600;
   line-height: 1;
   color: white;
-  background-color: #3572A5;
+  background-color: #3572a5;
   border-radius: 20px;
 }
 
 .highlighted {
-  font-weight: bold ! important;
+  font-weight: bold !important;
 }
 
 .card-resultado {
-  border-style: solid ! important;
-  border-width: 1px ! important;
-  border-color: rgba(0, 0, 0, .2) ! important;
-  border-radius: 5px ! important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-color: rgba(0, 0, 0, 0.2) !important;
+  border-radius: 5px !important;
 }
-
 
 .link {
   text-decoration: none;
@@ -164,7 +176,6 @@ h1 {
 .link:hover {
   color: #0366d6 !important;
 }
-
 
 .link-blue {
   text-decoration: none;
@@ -177,18 +188,18 @@ h1 {
 }
 
 .header {
-  background-color: #fafbfc ! important;
-  border-bottom: 1px solid #e1e4e8 ! important;
+  background-color: #fafbfc !important;
+  border-bottom: 1px solid #e1e4e8 !important;
 }
 
 .el-select-dropdown__item {
-  font-family: 'Roboto', sans-serif !important;
+  font-family: "Roboto", sans-serif !important;
   font-size: 14px !important;
   font-weight: 500;
 }
 
 .el-autocomplete-suggestion li {
-  font-family: 'Roboto', sans-serif !important;
+  font-family: "Roboto", sans-serif !important;
   font-size: 14px !important;
   font-weight: 500;
 }
@@ -198,11 +209,10 @@ h1 {
 }
 
 .el-picker-panel__body-wrapper {
-  font-family: 'Roboto', sans-serif !important;
+  font-family: "Roboto", sans-serif !important;
   font-size: 14px !important;
   font-weight: 500;
 }
-
 
 .title-dialog {
   font-size: 25px;
@@ -210,49 +220,68 @@ h1 {
   font-weight: ;
   color: #484848;
   font-weight: 600 !important;
-  font-family: Circular, -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, sans-serif !important;
+  font-family: Circular, -apple-system, BlinkMacSystemFont, Roboto,
+  Helvetica Neue, sans-serif !important;
   text-align: left;
 }
 
 .button-primary {
-  background-image: linear-gradient(to bottom, rgba(81, 81, 201, 0), #5151c9 97%), linear-gradient(#5468ff, #5468ff);
+  background-image: linear-gradient(
+  to bottom,
+  rgba(81, 81, 201, 0),
+  #5151c9 97%
+  ),
+  linear-gradient(#5468ff, #5468ff);
   border-color: #5151c9;
   background-clip: padding-box;
-  box-shadow: 0 2px 3px -2px rgba(35, 37, 51, 0.2), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  box-shadow: 0 2px 3px -2px rgba(35, 37, 51, 0.2),
+  inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
   background-clip: padding-box;
   text-transform: capitalize !important;
-  font-size: 15px ! important;
+  font-size: 15px !important;
 }
 
 .button-secondary {
-  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.1), #edeef0), linear-gradient(#fff, #fff);
+  background-image: linear-gradient(
+  to bottom,
+  rgba(255, 255, 255, 0.1),
+  #edeef0
+  ),
+  linear-gradient(#fff, #fff);
   border-color: rgba(35, 37, 51, 0.2);
   background-clip: padding-box;
   color: #054752 !important;
-  box-shadow: 0 2px 3px -2px rgba(35, 37, 51, 0.2), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
-  border-radius: 48px ! important;
+  box-shadow: 0 2px 3px -2px rgba(35, 37, 51, 0.2),
+  inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  border-radius: 48px !important;
   text-transform: none !important;
-  font-size: 18px ! important;
-  height: 48px ! important;
-  padding: 0px 24px ! important;
-  min-width: 48px ! important;
-  font-size: 16px ! important;
+  font-size: 18px !important;
+  height: 48px !important;
+  padding: 0px 24px !important;
+  min-width: 48px !important;
+  font-size: 16px !important;
 }
 
 .button-completion {
   border-color: #4fab5e;
   background-clip: padding-box;
-  background-image: linear-gradient(to bottom, rgba(79, 171, 94, 0), #4fab5e 97%), linear-gradient(#6dc55a, #6dc55a);
+  background-image: linear-gradient(
+  to bottom,
+  rgba(79, 171, 94, 0),
+  #4fab5e 97%
+  ),
+  linear-gradient(#6dc55a, #6dc55a);
   color: #fff !important;
-  box-shadow: 0 2px 3px -2px rgba(35, 37, 51, 0.2), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  box-shadow: 0 2px 3px -2px rgba(35, 37, 51, 0.2),
+  inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
 
-  border-radius: 48px ! important;
+  border-radius: 48px !important;
   text-transform: none !important;
-  font-size: 18px ! important;
-  height: 48px ! important;
-  padding: 0px 24px ! important;
-  min-width: 48px ! important;
-  font-size: 16px ! important;
+  font-size: 18px !important;
+  height: 48px !important;
+  padding: 0px 24px !important;
+  min-width: 48px !important;
+  font-size: 16px !important;
 }
 
 .button-destruction {
@@ -260,29 +289,36 @@ h1 {
   background-clip: padding-box;
   color: #fff !important;
   /*box-shadow: 0 2px 3px -2px rgba(35, 37, 51, 0.2), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);*/
-  background-image: linear-gradient(to bottom, rgba(173, 61, 81, 0), #F02549 97%), linear-gradient(#F02549, #F02549);
-  border-radius: 48px ! important;
+  background-image: linear-gradient(
+  to bottom,
+  rgba(173, 61, 81, 0),
+  #f02549 97%
+  ),
+  linear-gradient(#f02549, #f02549);
+  border-radius: 48px !important;
   text-transform: none !important;
-  font-size: 18px ! important;
-  height: 48px ! important;
-  padding: 0px 24px ! important;
-  min-width: 48px ! important;
-  font-size: 16px ! important;
-
-
+  font-size: 18px !important;
+  height: 48px !important;
+  padding: 0px 24px !important;
+  min-width: 48px !important;
+  font-size: 16px !important;
 }
 
 .button-warning {
   border-color: #4fab5e;
   background-clip: padding-box;
-  background-image: linear-gradient(to bottom, rgba(253, 148, 38, 0), #fd9426 97%), linear-gradient(#fd9f26, #fd9f26);
+  background-image: linear-gradient(
+  to bottom,
+  rgba(253, 148, 38, 0),
+  #fd9426 97%
+  ),
+  linear-gradient(#fd9f26, #fd9f26);
   color: #fff !important;
-  box-shadow: 0 2px 3px -2px rgba(35, 37, 51, 0.2), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  box-shadow: 0 2px 3px -2px rgba(35, 37, 51, 0.2),
+  inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
   text-transform: capitalize !important;
-  font-size: 15px ! important;
+  font-size: 15px !important;
 }
-
-
 
 .button-completion:disabled {
   border-color: #d3edcd;
@@ -295,13 +331,13 @@ h1 {
 }
 
 .el-notification__title {
-  font-family: 'Roboto', sans-serif !important;
+  font-family: "Roboto", sans-serif !important;
   font-size: 16px !important;
-  font-weight: 700 ! important;
+  font-weight: 700 !important;
 }
 
 .el-notification__content {
-  font-family: 'Roboto', sans-serif !important;
+  font-family: "Roboto", sans-serif !important;
   font-size: 14px;
   line-height: 21px;
   margin: 6px 0 0;
@@ -318,49 +354,46 @@ section {
   font-family: Poppins, sans-serif !important;
 }
 
-
 .logo a {
   text-decoration: none;
-
 }
 
 .logo-app {
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   font-size: 31px;
-  letter-spacing: -.04em;
+  letter-spacing: -0.04em;
   font-weight: 800;
   /*font-style: italic;*/
-  color: #5468FF;
+  color: #5468ff;
   text-decoration: none;
 }
 
 .logo-app-white {
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   font-size: 31px;
-  letter-spacing: -.04em;
+  letter-spacing: -0.04em;
   font-weight: 800;
   /*font-style: italic;*/
   color: #fff;
   text-decoration: none;
 }
 
-
 .logo-small {
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   font-size: 30px;
-  letter-spacing: -.07em;
+  letter-spacing: -0.07em;
   font-weight: bold;
   font-style: italic;
-  color: #5468FF;
+  color: #5468ff;
 }
 
 .logonegativo {
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   font-size: 34px;
-  letter-spacing: -.07em;
+  letter-spacing: -0.07em;
   font-weight: bold;
   font-style: italic;
-  color: #431195
+  color: #431195;
 }
 
 .caja-logo {
@@ -373,134 +406,125 @@ section {
 
 .caja-logo2 {
   text-decoration: none;
-
 }
 
 .caja-logo-pequeno {
   background: transparent;
-  padding-right: 10px
+  padding-right: 10px;
 }
 
 .divi {
-  border-top: 1px solid #e1e4e8 ! important;
+  border-top: 1px solid #e1e4e8 !important;
   margin-top: -26px;
   padding-top: 26px;
 }
 
 .divir {
-  border-top: 1px solid #e1e4e8 ! important;
-  margin-top: -2px ! important;
-  padding-top: 2px ! important;
+  border-top: 1px solid #e1e4e8 !important;
+  margin-top: -2px !important;
+  padding-top: 2px !important;
 }
 
 .divir2 {
-  border-top: 1px solid #e1e4e8 ! important;
-  margin-top: -5px ! important;
-  padding-top: 5px ! important;
+  border-top: 1px solid #e1e4e8 !important;
+  margin-top: -5px !important;
+  padding-top: 5px !important;
 }
 
 .btn-pri-yellow {
-  border-style: solid ! important;
-  border-width: 1px ! important;
-  border-color: rgba(243, 86, 39, .38) ! important;
-  background-color: #ff7c00 ! important;
-  box-shadow: 0 0 6px 1px rgba(255, 124, 0, .37) ! important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-color: rgba(243, 86, 39, 0.38) !important;
+  background-color: #ff7c00 !important;
+  box-shadow: 0 0 6px 1px rgba(255, 124, 0, 0.37) !important;
 }
 
 .btn-pri {
-  border-radius: 5px ! important;
-  background: #00aff5 ! important;
+  border-radius: 5px !important;
+  background: #00aff5 !important;
   text-transform: capitalize !important;
-  font-size: 18px ! important;
-  height: 55px ! important;
-  border-radius: 16px ! important;
+  font-size: 18px !important;
+  height: 55px !important;
+  border-radius: 16px !important;
 }
 
 .btn-pri-round {
-  border-radius: 48px ! important;
-  background: #00aff5 ! important;
+  border-radius: 48px !important;
+  background: #00aff5 !important;
   text-transform: none !important;
-  font-size: 18px ! important;
-  height: 48px ! important;
-  padding: 0px 24px ! important;
-  min-width: 48px ! important;
-  font-size: 16px ! important;
-
+  font-size: 18px !important;
+  height: 48px !important;
+  padding: 0px 24px !important;
+  min-width: 48px !important;
+  font-size: 16px !important;
 }
 
 .btn-second-round {
-  border-radius: 48px ! important;
+  border-radius: 48px !important;
   color: white;
-  background: #054752 ! important;
+  background: #054752 !important;
   text-transform: none !important;
-  font-size: 14px ! important;
-  height: 32px ! important;
-  padding: 0px 24px ! important;
-  min-width: 48px ! important;
-
+  font-size: 14px !important;
+  height: 32px !important;
+  padding: 0px 24px !important;
+  min-width: 48px !important;
 }
 
 .btn-3-round {
-  border-radius: 48px ! important;
-  background-color: rgb(237, 237, 237) ! important;
+  border-radius: 48px !important;
+  background-color: rgb(237, 237, 237) !important;
   color: #708c91 !important;
 
   text-transform: none !important;
-  font-size: 14px ! important;
-  height: 32px ! important;
-  padding: 0px 24px ! important;
-  min-width: 48px ! important;
-
+  font-size: 14px !important;
+  height: 32px !important;
+  padding: 0px 24px !important;
+  min-width: 48px !important;
 }
 
 .btn-pri-medium {
-  background: #00aff5 ! important;
+  background: #00aff5 !important;
   text-transform: capitalize !important;
-  font-size: 16px ! important;
-  height: 48px ! important;
-  border-radius: 48px ! important;
+  font-size: 16px !important;
+  height: 48px !important;
+  border-radius: 48px !important;
   text-transform: none !important;
 }
 
 .btn-pri-blue {
-  border-radius: 5px ! important;
-  background: linear-gradient(#175AE2, #175AE2);
+  border-radius: 5px !important;
+  background: linear-gradient(#175ae2, #175ae2);
   /*background: linear-gradient(#00aff5, #5468ff);*/
-  box-shadow: 0 7px 13px -3px rgba(45, 35, 66, 0.3), 0 2px 4px 0 rgba(45, 35, 66, 0.4), inset 0 -2px 0 0 #4b58ba;
+  box-shadow: 0 7px 13px -3px rgba(45, 35, 66, 0.3),
+  0 2px 4px 0 rgba(45, 35, 66, 0.4), inset 0 -2px 0 0 #4b58ba;
   text-shadow: 0 1px 0 #4b5ef0;
   text-transform: capitalize !important;
-  font-size: 18px ! important;
-  height: 55px ! important;
+  font-size: 18px !important;
+  height: 55px !important;
 }
 
-
-.btn-pri>.v-btn__content {
-  font-size: 18px ! important;
-  font-weight: 600 ! important
+.btn-pri > .v-btn__content {
+  font-size: 18px !important;
+  font-weight: 600 !important;
 }
-
 
 .v-menu__content {
-  z-index: 99999 ! important;
+  z-index: 99999 !important;
 }
-
-
 
 .v-list--dense .v-list__tile:not(.v-list__tile--avatar) {
-  height: 50px ! important;
+  height: 50px !important;
 }
-
 
 .subhead {
   padding-bottom: 16px;
 }
 
 .v-alert.v-alert--outline {
-
-  border-radius: 16px ! important;
+  border-radius: 16px !important;
 }
 
 .material-icons {
-/*line-height: 2px !important;*/
-/*display: contents;*/
+  /*line-height: 2px !important;*/
+  /*display: contents;*/
 }
