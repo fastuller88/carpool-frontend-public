@@ -168,7 +168,8 @@
         </svg>
       </div>
       <v-btn flat icon large @click.stop="changeView" id="userButtonAction">
-        <v-badge overlap color="textredintense" v-model="isNotifications">
+        <v-badge overlap color="textredintense" 
+                          v-model='$store.state.showNofifications'>
           <template v-slot:badge>
             <v-icon dark small> notifications </v-icon>
           </template>
@@ -318,6 +319,10 @@ export default {
     };
   },
   watch: {
+    "$store.state.showNofifications": function(val) {
+      console.log("showNofifications", val)
+      this.itemsListButtons[2].notification = this.$store.state.showNofifications;
+    },
     $route(to, from) {
       // console.log(to)
       let isOpen = to.query.dialogMenu;
@@ -457,7 +462,8 @@ export default {
         this.isNotifications = false;
       }
       // this.user = localStorage.getItem('name');
-      this.itemsListButtons[2].notification = this.isNotifications;
+      this.itemsListButtons[2].notification = this.$store.state.showNofifications;
+
       this.COMPANY_DOMAIN = "/" + localStorage.getItem("domain");
       // let logo = localStorage.getItem('logo') ? localStorage.getItem('logo') : 'company_default.svg';
       // this.logo = URLWEB + "upload/" + logo;

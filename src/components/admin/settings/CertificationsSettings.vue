@@ -418,6 +418,7 @@ export default {
       HTTP.get("admin/company/" + this.companyId)
         .then((response) => {
           this.data = response.data.company;
+          this.$store.commit("setCompany", this.data);
           this.$Progress.finish();
         })
         .catch((e) => {

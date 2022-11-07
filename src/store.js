@@ -13,6 +13,7 @@ export default new Vuex.Store({
     loader,
   },
   state: {
+    showNofifications: false,
     isAuthenticated: false,
     idToken: null,
     userId: null,
@@ -25,8 +26,11 @@ export default new Vuex.Store({
     company: null,
   },
   mutations: {
+    setShowNotifications(state, isNoti) {
+      state.showNofifications = isNoti;
+    },
     setCompany(state, data) {
-      console.log("habla serio", data)
+      //console.log("habla serio", data)
       state.company = { ...state.company, ...data };
     },
     codeView(state, codeView) {
@@ -89,6 +93,8 @@ export default new Vuex.Store({
             office: res.data.office,
             isAuthenticated: true,
           });
+
+          commit("setShowNotifications", res.data.notifications);
 
           const now = new Date();
           const expirationDate = new Date(res.data.expiresIn * 1000);
@@ -170,20 +176,20 @@ export default new Vuex.Store({
               isAuthenticated: true,
             });
 
-            console.log("login", res.data)
+            commit("setShowNotifications", res.data.notifications);
 
+            console.log("login", res.data);
 
-              HTTP.get("admin/company/" + res.data.companyId)
-                .then((response) => {
-
-                  //console.log("login", resonse.data)
-                  console.log("get compartan", response.data)
-                  commit("setCompany", response.data.company);
-                  resolve();
-                })
-                .catch((e) => {
-                  console.log(e);
-                });
+            HTTP.get("admin/company/" + res.data.companyId)
+              .then((response) => {
+                //console.log("login", resonse.data)
+                console.log("get compartan", response.data);
+                commit("setCompany", response.data.company);
+                resolve();
+              })
+              .catch((e) => {
+                console.log(e);
+              });
 
             dispatch("setLogoutTimer", res.data.expiresIn);
             // router.go('/' + res.data.domain + '/dashboard')
@@ -207,6 +213,18 @@ export default new Vuex.Store({
         alert("Acción no permitida para este usuario");
       }
     },
+    setStatusNotifications({ commit, state }, companyId) {
+      //HTTP.get("user/token/" + state.idToken)
+      HTTP.get("admin/company/" + companyId)
+        .then((response) => {
+          if (response.data) {
+            let isNotifications = response.data.company.messages;
+            commit("setShowNotifications", isNotifications);
+          }
+        })
+        .catch((error) => console.log(error));
+    },
+
     tryAutoLogin({ commit }) {
       return new Promise((resolve, reject) => {
         const token = localStorage.getItem("token");
@@ -222,6 +240,8 @@ export default new Vuex.Store({
           unsubscribeUser(null);
 
           resolve();
+
+          return;
         }
 
         const expirationDate = localStorage.getItem("expirationDate");
@@ -237,6 +257,8 @@ export default new Vuex.Store({
           unsubscribeUser(null);
 
           resolve();
+
+          return;
         }
 
         const userId = localStorage.getItem("userId");
@@ -282,20 +304,21 @@ export default new Vuex.Store({
                 isAuthenticated: true,
               });
 
+              commit("setShowNotifications", res.notifications);
+
               if (router.history.current.meta == "public") {
                 router.replace("/" + res.domain + "/dashboard");
               }
 
               HTTP.get("admin/company/" + res.companyId)
                 .then((response) => {
-                  console.log("get compartan", response)
+                  //console.log("get compartan", response)
                   commit("setCompany", response.data.company);
                   resolve();
                 })
                 .catch((e) => {
                   console.log(e);
                 });
-
             } else {
               commit("clearAuthData");
               localStorage.removeItem("expirationDate");
@@ -349,7 +372,7 @@ export default new Vuex.Store({
       });
     },
     fillData({ commit }) {
-      // console.log("fillData ===========")
+      console.log("fillData commit ===========");
       const token = localStorage.getItem("token");
 
       if (!token) {
@@ -496,7 +519,7 @@ export default new Vuex.Store({
             user.id = key;
             users.push(user);
           }
-          console.log(users);
+          //console.log(users);
           commit("storeUser", users[0]);
         })
         .catch((error) => console.log(error));

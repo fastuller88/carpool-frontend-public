@@ -338,6 +338,12 @@ export default {
       HTTP.post('message', { id: this.idMessage, idUsuario: localStorage.getItem('companyId') })
         .then(response => {
           // this.message.
+          this.$store.dispatch(
+            "setStatusNotifications",
+            localStorage.getItem("companyId")
+          );
+
+          console.log('messages', response)
           console.log('mensaje leido')
         })
         .catch(e => {

@@ -322,8 +322,12 @@ export default {
         idUsuario: localStorage.getItem("companyId"),
       })
         .then((response) => {
-          // console.log('messages')
-          // console.log(response)
+
+          this.$store.dispatch(
+            "setStatusNotifications",
+            localStorage.getItem("companyId")
+          );
+
           let messages = response.data.data;
           (this.receiver =
             messages.sender._id == localStorage.getItem("companyId")

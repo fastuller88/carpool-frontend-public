@@ -316,10 +316,6 @@ export default {
     this.actualCompany = localStorage.getItem('companyId') // this.receiver =  
     this.idMesage = this.chat._id = this.$route.params.idMessage;
     this.loadChats();
-
-
-
-
   },
   mounted() {
     this.onResize()
@@ -630,8 +626,10 @@ export default {
       this.chat._id = this.idMesage;
       HTTP.post('message', { id: this.idMesage, idUsuario: localStorage.getItem('companyId') })
         .then(response => {
-          store.dispatch('fillData')
-          // console.log('messages')
+          this.$store.dispatch(
+            "setStatusNotifications",
+            localStorage.getItem("companyId")
+          );
           let messages = response.data.data;
           this.notification = messages;
           this.receiver = messages.sender._id == localStorage.getItem('companyId') ? messages.receiver : messages.sender._id,

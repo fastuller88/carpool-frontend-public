@@ -255,8 +255,14 @@ export default {
       this.chat._id = this.idMesage;
       HTTP.post('message', { id: this.idMesage, idUsuario: localStorage.getItem('companyId') })
         .then(response => {
-          // console.log('messages')
+
+          this.$store.dispatch(
+            "setStatusNotifications",
+            localStorage.getItem("companyId")
+          );
+
           let messages = response.data.data;
+
           this.isDriver = messages.subtype == "EVAL_REQ_CLIENT" ? true : false;
           this.receiver = messages.sender._id == localStorage.getItem('companyId') ? messages.receiver : messages.sender._id,
             this.chat.tour = messages.tour;

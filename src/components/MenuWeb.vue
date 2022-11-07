@@ -60,7 +60,8 @@
                     <v-menu origin="top center" left bottom :nudge-width="300" v-model="menu" transition="scale-transition" offset-y>
                       <template v-slot:activator>
                         <span class="textpres--text subheading pr-3">{{user}}</span>
-                        <v-badge overlap color="textredintense" v-model='isNotifications'>
+                        <v-badge overlap color="textredintense"
+                          v-model='$store.state.showNofifications'>
                           <template v-slot:badge>
                             <v-icon dark small>
                               notifications
@@ -275,6 +276,10 @@ export default {
       this.setDataMenu();
       this.menu = false;
     },
+    "$store.state.showNofifications": function(val) {
+      console.log("showNofifications", val)
+      this.itemsListButtons[2].notification = this.$store.state.showNofifications;
+    },
     "$store.getters.isAuthenticated"(val) {
       this.session = localStorage.getItem("token") != null;
       if (this.session) {
@@ -358,12 +363,11 @@ export default {
     },
     setDataMenu() {
       if (localStorage.getItem("notifications") == "true") {
-        console.log("show notifications");
         this.isNotifications = true;
       } else {
         this.isNotifications = false;
       }
-      this.itemsListButtons[2].notification = this.isNotifications;
+      this.itemsListButtons[2].notification = this.$store.state.showNofifications;
       this.user = localStorage.getItem("name");
       this.COMPANY_DOMAIN = "/" + localStorage.getItem("domain");
       let logo = localStorage.getItem("logo")
@@ -387,8 +391,8 @@ export default {
       ? localStorage.getItem("logo")
       : "company_default.svg";
     this.logo = URLWEB + "upload/" + logo;
+
     this.$root.$on("refreshMenu", (text) => {
-      // here you need to use the arrow function
       console.log(
         "refreshMenu",
         localStorage.getItem("notifications") == "true"
@@ -396,6 +400,7 @@ export default {
       this.setDataMenu();
       this.keyMenu++;
     });
+
     this.user = localStorage.getItem("name");
     this.COMPANY_DOMAIN = "/" + localStorage.getItem("domain");
     this.keyMenu++;
