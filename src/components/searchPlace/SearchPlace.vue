@@ -2,7 +2,6 @@
   <div id="searchPlace">
     <input type="search" 
            ref="searchPlaceInput"
-           autofocus
            class="ap-input" 
            v-bind:value="value" 
            @input="updateValue($event.target.value)"
@@ -11,8 +10,7 @@
   </div>
 </template>
 <script>
-
-require('../../../static/css/style.css')
+require("../../../static/css/style.css");
 import { _ } from "underscore";
 
 export default {
@@ -20,12 +18,11 @@ export default {
   props: {
     value: {
       type: String,
-      default: '',
+      default: "",
     },
   },
   data() {
     return {
-
       autocomplete: undefined,
       response: {
         latlng: {
@@ -53,7 +50,7 @@ export default {
   created() {},
   mounted() {
     document.getElementById("autocomplete").focus();
-    console.log("este ed", this.content)
+    /*console.log("este ed", this.content);*/
     this.autocomplete = new google.maps.places.Autocomplete(
       document.getElementById("autocomplete"),
       {
@@ -67,20 +64,21 @@ export default {
   },
   methods: {
     updateValue(value) {
-      this.$emit('input', value);
+      this.$emit("input", value);
     },
     onPlaceChanged() {
       const place = this.autocomplete.getPlace();
       if (!place.geometry) {
-        document.getElementById("autocomplete").placeholder = "Ingrese el lugar";
+        document.getElementById("autocomplete").placeholder =
+          "Ingrese el lugar";
       } else {
         this.fillInAddress(place);
-        this.$emit('change', this.response) 
+        this.$emit("change", this.response);
         this.updateValue(this.response.name);
       }
     },
     fillInAddress(place) {
-      console.log(place)
+      console.log(place);
       this.response.latlng.lat = place.geometry.location.lat();
       this.response.latlng.lng = place.geometry.location.lng();
       this.response.type = "street";
@@ -105,7 +103,7 @@ export default {
           }
 
           case "administrative_area_level_2": {
-            this.response.county = component.short_name; 
+            this.response.county = component.short_name;
             break;
           }
 
@@ -123,8 +121,10 @@ export default {
         }
       }
 
-      this.response.street = this.response.city === this.response.name 
-        ? "Centro de la ciudad" : this.response.name;
+      this.response.street =
+        this.response.city === this.response.name
+          ? "Centro de la ciudad"
+          : this.response.name;
 
       this.response.value = `${this.response.street}, ${address1}`;
     },
@@ -154,6 +154,7 @@ export default {
   height: 64px !important;
   color: rgb(5, 71, 82) !important;
   font-weight: 400px !important;
+  width: 100% ;
 }
 
 .pac-icon {
@@ -170,7 +171,7 @@ export default {
 }
 
 /*.pac-matched {*/
-  /*color: rgb(112, 140, 145) !important;*/
+/*color: rgb(112, 140, 145) !important;*/
 /*}*/
 
 .ap-footer {
@@ -179,7 +180,7 @@ export default {
   width: 0px;
 }
 
-.pac-item{
+.pac-item {
   padding-right: 30px !important;
   color: rgb(5, 71, 82) !important;
   font-weight: 400 !important;

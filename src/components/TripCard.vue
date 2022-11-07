@@ -64,7 +64,7 @@
                 <v-layout row wrap align-center>
                   <v-flex xs3 sm2>
                     <router-link :to="'/user/profile/'+tour.company._id">
-                      <img width="48" :key="keyAvatar" height="48"
+                      <img :alt="tour.company.domain" width="48" :key="keyAvatar" height="48"
                       class="avatar--image" :src="tour.company.logo" />
                     </router-link>
                   </v-flex>

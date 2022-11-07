@@ -13,11 +13,7 @@
         <v-toolbar-title>
           <v-layout row wrap align-center>
             <!-- <Logo size="32px" :fillColor="mainColor"></Logo> -->
-            <img
-                @click="gotoHome"
-
-                src="../../static/img/logos/kombicarphone.svg"
-              height="34"
+            <img alt="kombicarLogoPhone" @click="gotoHome" src="../../static/img/logos/kombicarphone.svg" height="34"
             /><br />
           </v-layout>
         </v-toolbar-title>
@@ -106,7 +102,7 @@
       <v-toolbar-title>
         <v-layout @click="gotoHome" row wrap align-center>
           <!-- <Logo size="32px" :fillColor="mainColor"></Logo> -->
-          <img src="../../static/img/logos/kombicarphone.svg" height="34" /><br />
+          <img alt="kombicarLogoPhoneMenu" src="../../static/img/logos/kombicarphone.svg" height="34" /><br />
         </v-layout>
       </v-toolbar-title>
       <v-spacer></v-spacer>
@@ -171,7 +167,7 @@
           </g>
         </svg>
       </div>
-      <v-btn flat icon large @click.stop="changeView">
+      <v-btn flat icon large @click.stop="changeView" id="userButtonAction">
         <v-badge overlap color="textredintense" v-model="isNotifications">
           <template v-slot:badge>
             <v-icon dark small> notifications </v-icon>
@@ -210,23 +206,23 @@ export default {
     // isOcupado: {default: false, type: Boolean},
     move: { default: false, type: Boolean },
     color: { default: "#00aff5", type: String },
-    logoPartner: { default: "none", type: String }
+    logoPartner: { default: "none", type: String },
   },
   components: {
     Logo,
-    ListMenuButtons
+    ListMenuButtons,
   },
   data() {
     return {
       styleNormal: {
         margin: "auto",
         "background-color": "white ! important",
-        "border-bottom": "none"
+        "border-bottom": "none",
       },
       styleShowLine: {
         "border-bottom": "1px solid #DDD !important",
         margin: "auto",
-        "background-color": "white"
+        "background-color": "white",
       },
       itemsListButtons: [
         {
@@ -234,64 +230,64 @@ export default {
           link: "/dashboard",
           divider: true,
           notification: false,
-          icon: "home"
+          icon: "home",
         },
         {
           text: "Mis viajes",
           link: "/admin/tours/list-tours",
           divider: false,
           notification: false,
-          icon: "fas fa-car"
+          icon: "fas fa-car",
         },
         {
           text: "Mensajes",
           link: "/admin/messages/list",
           divider: true,
           notification: false,
-          icon: "fas fa-comments"
+          icon: "fas fa-comments",
         },
         {
           text: "Mi perfil",
           link: "/admin/settings/profile",
           divider: false,
           notification: false,
-          icon: "account_circle"
+          icon: "account_circle",
         },
         {
           text: "Preferencias",
           link: "/admin/settings/preferences",
           divider: false,
           notification: false,
-          icon: "fas fa-sliders-h"
+          icon: "fas fa-sliders-h",
         },
         {
           text: "Certificaciones",
           link: "/admin/settings/certifications",
           divider: true,
           notification: false,
-          icon: "fas fa-certificate"
+          icon: "fas fa-certificate",
         },
         {
           text: "Opiniones recibidas",
           link: "/admin/settings/in-comments",
           divider: false,
           notification: false,
-          icon: "fas fa-comment-alt"
+          icon: "fas fa-comment-alt",
         },
         {
           text: "Opiniones dejadas",
           link: "/admin/settings/out-comments",
           divider: true,
           notification: false,
-          icon: "far fa-comment-alt"
+          icon: "far fa-comment-alt",
         },
         {
           text: "Cerrar sesión",
           link: "logout",
           divider: false,
           notification: false,
-          icon: "fas fa-sign-out-alt"
-        }
+          icon: "fas fa-sign-out-alt",
+        },
       ],
       mainColor: this.$vuetify.theme.logovy,
       // mainColor: '#fff',
@@ -305,20 +301,20 @@ export default {
       idiomaSeleccionado: "Español",
       styleNaigation: {
         width: "300px",
-        transform: "translateX(300px)"
+        transform: "translateX(300px)",
       },
       session: false,
       idioma: [
         { nombre: "Español", valor: "es" },
         { nombre: "English", valor: "en" },
-        { nombre: "Français", valor: "fr" }
+        { nombre: "Français", valor: "fr" },
       ],
       office: "",
       COMPANY_DOMAIN: "/" + localStorage.getItem("domain"),
       logo: "",
       isLogo: true,
       userEmail: localStorage.getItem("userEmail"),
-      isNotifications: false
+      isNotifications: false,
     };
   },
   watch: {
@@ -326,14 +322,13 @@ export default {
       // console.log(to)
       let isOpen = to.query.dialogMenu;
       if (isOpen !== "true") this.close();
-    }
+    },
   },
   methods: {
     gotoHome() {
       if (this.$route.path == "/") {
-        this.$root.$emit('refreshNextTours'); 
-
-      }else{
+        this.$root.$emit("refreshNextTours");
+      } else {
         this.$router.push("/");
       }
       this.close();
@@ -382,7 +377,7 @@ export default {
     cambiarIdioma(command) {
       // console.log(command)
       this.idiomaSeleccionado = command;
-      const locale = _.filter(this.idioma, idioma => {
+      const locale = _.filter(this.idioma, (idioma) => {
         return idioma.nombre == command;
       });
 
@@ -392,7 +387,7 @@ export default {
     },
     cambiarIdiomaDecrip(command) {
       this.idiomaSeleccionado = command;
-      const locale = _.filter(this.idioma, idioma => {
+      const locale = _.filter(this.idioma, (idioma) => {
         return idioma.valor == command;
       });
       this.idiomaSeleccionado = locale[0].nombre;
@@ -467,7 +462,7 @@ export default {
       // let logo = localStorage.getItem('logo') ? localStorage.getItem('logo') : 'company_default.svg';
       // this.logo = URLWEB + "upload/" + logo;
       this.keyMenu++;
-    }
+    },
   },
 
   created() {
@@ -483,7 +478,7 @@ export default {
     this.wid = window.innerWidth + "px";
     this.styleNaigation["width"] = this.wid;
     this.styleNaigation["transform"] = `translateX(${this.wid})`;
-    this.$root.$on("refreshMenu", text => {
+    this.$root.$on("refreshMenu", (text) => {
       // here you need to use the arrow function
       // console.log(localStorage.getItem("notifications"))
       // console.log("refreshMenu", localStorage.getItem("notifications") == 'true')
@@ -492,7 +487,7 @@ export default {
     });
     this.logo = URLWEB + "upload/" + this.logo;
     // console.log(this.styleNaigation)
-  }
+  },
 };
 </script>
 <style scoped>

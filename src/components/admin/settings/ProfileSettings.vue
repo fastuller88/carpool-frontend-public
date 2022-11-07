@@ -134,7 +134,6 @@
 </template>
 <script>
 // import ViewCardRoute from './ViewCardRoute'
-import mask from "inputmask";
 import MenuVertical from "./Menu";
 import axios from "axios";
 import {
@@ -157,7 +156,6 @@ export default {
     MenuVertical,
     VueAvatar,
   },
-  directives: { mask },
   data() {
     var validateEmail = (rule, value, callback) => {
       if (value === "") {

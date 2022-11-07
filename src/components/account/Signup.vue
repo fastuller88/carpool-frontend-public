@@ -132,7 +132,7 @@
                   <v-text-field v-if="steps == 5" ref="idDcoument" @keyup.enter="submit" @input="errorIdentityExist = ''" :disabled="loading" :error-messages="errorIdentityExist" mask="##########" autofocus clearable validate-on-blur outline single-line label="Cédula" placeholder='14006212461' v-model="registro.identification" :rules="[rules.required, rules.identification]"></v-text-field>
                 </v-flex>
                 <v-flex xs12 v-if="steps == 5" text-xs-left>
-                  <h3 class="textpres3--text font-weight-thin">Tu cédula no será visible al público ¿Por qué pedimos esto? {{APP_NAME}} es una comunidad de confianza. Para seguridad de los viajeros y conductores queremos que todos los usuarios tengan una indetidad verificada.</h3>
+                  <h3 class="textpres3--text font-weight-regular">Tu cédula no será visible al público ¿Por qué pedimos esto? {{APP_NAME}} es una comunidad de confianza. Para seguridad de los viajeros y conductores queremos que todos los usuarios tengan una indetidad verificada.</h3>
                 </v-flex>
                 <!--                 <v-flex xs12 v-if="errorIdentityExist">
                   <v-alert outline class="ma-3 text-xs-center" color="error" icon="warning" value="true" transition="scale-transition">

@@ -63,9 +63,9 @@ const webpackConfig = merge(baseWebpackConfig, {
     //new MiniCssExtractPlugin({ filename: "[name].[hash].css" }),
     // http://vuejs.github.io/vue-loader/en/workflow/production.html
     // new webpack.IgnorePlugin(/^\.\/locale$/, /moment$/),
-    new MomentLocalesPlugin({
-          localesToKeep: []
-    }),
+    //new MomentLocalesPlugin({
+          //localesToKeep: []
+    //}),
     new webpack.ContextReplacementPlugin(/moment[/\\]locale$/, /es/),
     //new BundleAnalyzerPlugin(),
     new webpack.DefinePlugin({

@@ -331,7 +331,13 @@ router.beforeEach(async function(to, from, next) {
   // alert(path.split('/search/trip/info/')[0])
   let resolved = router.resolve(path);
   // document.title = to.meta.title(to);
-  document.title = path.slice(1, path.length);
+  if (to.name === "home") {
+    document.title = "Conectando viajes, creando experiencias";
+  }
+
+  if (to.name !== "home") {
+    document.title = path.slice(1, path.length);
+  }
   // window.scrollTo(0, 0)
   let isFree =
     path == "/account/login" ||
@@ -425,24 +431,24 @@ router.beforeEach(async function(to, from, next) {
 //
 
 //store
-  //.dispatch("tryAutoLogin")
-  //.then(() => {
-    new Vue({
-      el: "#app",
-      render: (h) => h(App),
-      created() {
-        setupInterceptors(store);
-      },
-      i18n,
-      store,
-      router,
-      components: { App },
-      template: "<App/>",
-    }).$mount("#app");
-  //})
-  //.catch((err) => {
-    //console.log(err);
-  //});
+//.dispatch("tryAutoLogin")
+//.then(() => {
+new Vue({
+  el: "#app",
+  render: (h) => h(App),
+  created() {
+    setupInterceptors(store);
+  },
+  i18n,
+  store,
+  router,
+  components: { App },
+  template: "<App/>",
+}).$mount("#app");
+//})
+//.catch((err) => {
+//console.log(err);
+//});
 
 // Hot updates
 if (module.hot) {

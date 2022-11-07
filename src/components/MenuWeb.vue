@@ -6,7 +6,7 @@
           <router-link :to="pathHome" @click.native="gotoHome">
             <v-layout row wrap align-center>
               <!-- <Logo size="36px" :fillColor="mainColor"></Logo> -->
-              <img src="../../static/img/logos/kombicarweb.svg" height="36" /><br />
+              <img alt="kombicarLogoWeb" src="../../static/img/logos/kombicarweb.svg" height="36" /><br />
               </v-layout> 
           </router-link> 
         </v-toolbar-title> 
@@ -66,7 +66,7 @@
                               notifications
                             </v-icon>
                           </template>
-                          <img id="v-step-0" v-show="isLogo" height="45px"
+                          <img alt="kombicarLogoWeb2" id="v-step-0" v-show="isLogo" height="45px"
                           width="45px" :src="logo" class="avatar-logo" />
                         </v-badge>
                         <v-icon color="texpres3" class="ml-2">{{menu ? 'fas fa-angle-up' : 'fas fa-angle-down'}}</v-icon>
