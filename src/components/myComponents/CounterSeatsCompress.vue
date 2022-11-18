@@ -2,9 +2,6 @@
   <div>
     <div class="text-xs-center">
     </div>
-    <div>
-      <v-text-field :key="keyTextTotalPassengers" @focus="openDialog" v-model="totalPassanger" prepend-inner-icon="far fa-user" outline single-line hide-details></v-text-field>
-    </div>
     <v-dialog v-model="dialog" :fullscreen="$vuetify.breakpoint.xsOnly" width="500" hide-overlay transition="slide-x-reverse-transition">
       <v-card>
         <v-toolbar height="55px" class="elevation-0 textpres--text" color="white">
@@ -45,7 +42,7 @@
 <script>
 import { _ } from 'underscore';
 export default {
-  props: ['value', 'path'],
+  props: ['value', 'path', 'auto'],
   data() {
     return {
       keyTextTotalPassengers: 99,
@@ -118,9 +115,12 @@ export default {
   created: function() {
     this.passanger = this.value
 
+    if(this.auto) {
+      this.openDialog();
+    }
+
   },
   mounted() {
-
   }
 };
 

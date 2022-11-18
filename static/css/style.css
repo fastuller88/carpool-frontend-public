@@ -459,6 +459,16 @@ section {
   font-size: 16px !important;
 }
 
+.btn-third-round {
+  border-radius: 48px !important;
+  /*background: #F5430C !important;*/
+  text-transform: none !important;
+  font-size: 18px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  font-size: 16px !important;
+}
+
 .btn-second-round {
   border-radius: 48px !important;
   color: white;

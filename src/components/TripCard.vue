@@ -152,6 +152,11 @@
           </v-card-title>
           <v-divider light></v-divider>
           <v-card-actions class="pa-0 ma-0">
+
+            <v-list>
+              <template>
+              </template>
+            </v-list>
             <!-- Rate this album -->
             <v-spacer></v-spacer>
             <!-- <v-btn flat color="orange">Share</v-btn> -->
@@ -160,18 +165,40 @@
             <!-- {{isDriver ? 'Ver' : 'Ver'}}</v-btn> -->
             <v-list>
               <template>
-                <v-list-tile @click="dialog">
+                <v-list-tile @click="dialog('user')" v-if="showItem('user')">
                   <v-list-tile-content class="text-xs-left">
                     <v-list-tile-title class="textpres--text text-xs-left font-weigth-black">
-                      <h4 class="font-weigth-black">Ver</h4>
+                      <h4 class="font-weigth-black">Invitar</h4>
                     </v-list-tile-title>
                   </v-list-tile-content>
                   <v-spacer></v-spacer>
                   <v-list-tile-action>
-                    <!-- <v-icon color="textpres3">fas fa-angle-right</v-icon> -->
                     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="kirk-icon sc-bZQynM fUhqYW" width="24" height="24" aria-hidden="true">
-                      <polyline fill="none" stroke="#708C91" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="9 18 15 12 9 6"></polyline>
-                    </svg>
+                      <polyline fill="none" stroke="#708C91" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="9 18 15 12 9 6"></polyline></svg>
+                  </v-list-tile-action>
+                </v-list-tile>
+                <v-list-tile @click="dialog('passangers')" v-if="showItem('passangers')">
+                  <v-list-tile-content class="text-xs-left">
+                    <v-list-tile-title class="textpres--text text-xs-left font-weigth-black">
+                      <h4 class="font-weigth-black">Asientos</h4>
+                    </v-list-tile-title>
+                  </v-list-tile-content>
+                  <v-spacer></v-spacer>
+                  <v-list-tile-action>
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="kirk-icon sc-bZQynM fUhqYW" width="24" height="24" aria-hidden="true">
+                      <polyline fill="none" stroke="#708C91" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="9 18 15 12 9 6"></polyline></svg>
+                  </v-list-tile-action>
+                </v-list-tile>
+                <v-list-tile @click="dialog('packages')" v-if="showItem('packages')">
+                  <v-list-tile-content class="text-xs-left">
+                    <v-list-tile-title class="textpres--text text-xs-left font-weigth-black">
+                      <h4 class="font-weigth-black">Encomiendas</h4>
+                    </v-list-tile-title>
+                  </v-list-tile-content>
+                  <v-spacer></v-spacer>
+                  <v-list-tile-action>
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="kirk-icon sc-bZQynM fUhqYW" width="24" height="24" aria-hidden="true">
+                      <polyline fill="none" stroke="#708C91" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="9 18 15 12 9 6"></polyline></svg>
                   </v-list-tile-action>
                 </v-list-tile>
               </template>
@@ -214,6 +241,7 @@ export default {
       keyAvatar: 0,
       pricePackage: 0,
       isPackage: false,
+      autoOpenCounterSeats: true,
     }
   },
   watch: {
@@ -246,7 +274,49 @@ export default {
     getTimeArrived(val) {
       return val.substring(0, 5)
     },
-    dialog() {
+    showItem(type) {
+
+      if (this.tour.modal_tour.includes('-user') && type === "user") {
+        return true;
+      } else {
+
+        if (this.tour.modal_tour === 'packages' && type === "packages") {
+          return true;
+        }
+
+        if (this.tour.modal_tour == 'passangers' && type === "passangers") {
+          return true;
+        }
+
+        if (this.tour.modal_tour == 'passangers-packages' 
+          && (type === "passangers" || type === "packages")) {
+          return true;
+        }
+
+        return false;
+
+      }
+    },
+    dialog(type) {
+      if (this.tour.modal_tour.includes('-user') && type === "user") {
+        this.autoOpenCounterSeats = false;
+      } else {
+        if (this.tour.modal_tour === 'packages' && type === "packages") {
+          this.autoOpenCounterSeats = false;
+        }
+        if (this.tour.modal_tour == 'passangers' && type === "passangers") {
+          this.autoOpenCounterSeats = true;
+        }
+
+        if (this.tour.modal_tour == 'passangers-packages' && type ===
+          "passangers"){
+          this.autoOpenCounterSeats = true;
+        }
+
+        if (this.tour.modal_tour == 'passangers-packages' && type === "packages") {
+          this.autoOpenCounterSeats = false;
+        }
+      } 
       if (this.tour.modal_tour.includes('-user')) {
         this.goToBooking();
       } else {
@@ -264,7 +334,7 @@ export default {
           this.packages.box = 0;
           this.packages.folder = 0;
         }
-        this.$emit("showCounters", this.tour);
+        this.$emit("showCounters", this.tour, this.autoOpenCounterSeats);
       }
     },
 
@@ -330,23 +400,23 @@ export default {
 }
 
 .texto-opaco {
-  color: rgba(0, 0, 0, .54) ! important
+  color: rgba(0, 0, 0, 0.54) !important;
 }
 
 .radius {
   /*border-style: solid ! important;*/
   /*border-width: 1px ! important;*/
   /*border-color: rgba(0, 0, 0, .2) ! important;*/
-  border-radius: 20px ! important;
-  margin-top: 3px ! important;
+  border-radius: 20px !important;
+  margin-top: 3px !important;
 }
 
 .radius-15 {
   /*border-style: solid ! important;*/
   /*border-width: 1px ! important;*/
   /*border-color: rgba(0, 0, 0, .2) ! important;*/
-  border-radius: 15px ! important;
-  margin-top: 3px ! important;
+  border-radius: 15px !important;
+  margin-top: 3px !important;
 }
 
 .caja-hora {
@@ -362,7 +432,7 @@ export default {
 }
 
 a {
-  text-decoration: none
+  text-decoration: none;
 }
 
 .duration {
@@ -386,7 +456,7 @@ a {
   height: 1px;
   margin: auto 4px;
   border-radius: 1px;
-  opacity: .45;
+  opacity: 0.45;
 }
 
 .kirk-itineraryLocation-road {
@@ -431,7 +501,6 @@ a {
 
 .lgOTzR .kirk-itineraryLocation-wrapper {
   display: flex;
-
 }
 
 .lgOTzR time {
@@ -450,8 +519,6 @@ a {
   font-size: 18px;
   line-height: 20px;
 }
-
-
 
 .cxprdv {
   font-weight: 400;
@@ -480,8 +547,6 @@ a {
   border-image: initial;
   border-radius: 50%;
 }
-
-
 
 .dDuRPF .kirk-itineraryLocation-label {
   padding-bottom: 16px;
@@ -556,7 +621,6 @@ polyline[Attributes Style] {
 
 .lgOTzR .kirk-itineraryLocation-wrapper {
   display: flex;
-
 }
 
 .lgOTzR .kirk-itineraryLocation-roadContainer {
@@ -589,20 +653,18 @@ polyline[Attributes Style] {
 
 ul,
 ol {
-  padding-left: 0px ! important;
+  padding-left: 0px !important;
 }
 
 .dDuRPF .kirk-itinerary--highlightRoad .kirk-itineraryLocation-road {
-  background-color: rgb(5, 71, 82) ! important;
+  background-color: rgb(5, 71, 82) !important;
 }
-
 
 .lgOTzR .kirk-itineraryLocation-roadContainer {
   position: relative;
   top: 4px;
   margin-right: 8px;
 }
-
 
 .dDuRPF .kirk-itineraryLocation-label {
   padding-bottom: 16px;
@@ -617,9 +679,6 @@ ol {
   text-overflow: ellipsis;
   overflow: hidden;
 }
-
-
-
 
 .lgOTzR .kirk-itineraryLocation-bullet {
   z-index: 1;
@@ -664,7 +723,7 @@ ol {
 
 ul,
 ol {
-  padding-left: 0px ! important;
+  padding-left: 0px !important;
 }
 
 .lgOTzR a.kirk-itineraryLocation-wrapper {
@@ -675,8 +734,7 @@ ol {
 }
 
 .kirk-itineraryLocation-label {
-  padding-bottom: 16px ! important;
-
+  padding-bottom: 16px !important;
 }
 
 .cxprdv.kirk-text-bodyStrong,
@@ -692,19 +750,16 @@ ol {
   line-height: 20px;
 }
 
-
-
-
 .messaging-thread-header {
-  position: sticky ! important;
-  position: -webkit-sticky ! important;
-  background-color: #FFF ! important;
-  z-index: 1 ! important;
-  top: 0px ! important;
+  position: sticky !important;
+  position: -webkit-sticky !important;
+  background-color: #fff !important;
+  z-index: 1 !important;
+  top: 0px !important;
 }
 
 .messaging-thread-footer {
-  background-color: #FFF;
+  background-color: #fff;
   position: fixed;
   bottom: -28px;
 }
@@ -746,7 +801,7 @@ ul {
   padding: 16px;
   /*border-radius: 0px 16px 16px;*/
   border-radius: 16px 0px 16px 16px;
-  background: rgba(0, 0, 0, .04);
+  background: rgba(0, 0, 0, 0.04);
 }
 
 .kPJDpo .kirk-label p {
@@ -782,12 +837,12 @@ ul {
 }
 
 .v-list--subheader {
-  padding-bottom: 0px ! important;
+  padding-bottom: 0px !important;
 }
 
 .v-avatar {
-  height: 48px ! important;
-  width: 48px ! important;
+  height: 48px !important;
+  width: 48px !important;
 }
 
 .kPJDpo.kirk-active .kirk-message-content,
@@ -823,7 +878,7 @@ ul {
   border-top-left-radius: 16px;
   border-bottom-right-radius: 0px;
   background: rgb(5, 71, 82);
-  padding-right: 2px !
+  padding-right: 2px !;
 }
 
 .kPJDpo .kirk-label {
@@ -843,5 +898,4 @@ ul {
 .iNbrRr {
   padding-top: 8px;
 }
-
 </style>

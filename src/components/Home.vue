@@ -13,7 +13,7 @@
                         <v-flex xs12>
                           <v-card flat class="white">
                             <v-img 
-                              src="static/img/background/bgkombicar9-min.avif"
+                              src="static/img/background/bgkombicar9-min.png"
                             >
                                         <!--
                                         <h1 class="secondary--text
@@ -41,9 +41,9 @@
                         </v-flex>
 
                         <v-flex xs12 style="margin-top:-10px; z-index:1">
-                              <v-container fill-height fluid>
+                              <v-container fill-height fluid class="px-0">
                                 <v-layout fill-height>
-                                  <v-flex xs12 align-end flexbox>
+                                  <v-flex xs12 align-end flexbox class="px-0">
                                     <v-layout justify-center row wrap>
                                       <v-flex xs12 px-2>
                                         <span class="textpres3--text subheading 
@@ -52,7 +52,14 @@
                                         </span>
                                       </v-flex>
 
-                                      <v-flex xs12 px2 text-xs-right>
+                                      <v-flex xs12 text-xs-right flexbox>
+                                        <v-btn
+                                            @click="$router.push('/we/more')" 
+                                            flat
+                                            class="btn-third-round" 
+                                            color="third">Pa las colas
+                                               <v-icon right dark>favorite</v-icon>
+                                        </v-btn>
                                         <v-btn
                                           @click="$router.push('/we/more')"
                                           dark
@@ -120,9 +127,8 @@
                                       >
                                         <span class="sc-kjoXOD hpTAeq">
                                           <span class="textpres3--text
-                                                body-2"
-                                            >¿Te gustaría publicar o solicitar un
-                                            viaje?</span
+                                                subheading"
+                                            >¿Te gustaría publicar un viaje?</span
                                           >
                                         </span>
                                       </p>
@@ -260,6 +266,7 @@
         </v-container>
       </div>
     </div>
+<!--
     <v-dialog
       v-model="showDialog"
       width="500"
@@ -267,14 +274,6 @@
       hide-overlay
       transition="slide-x-reverse-transition"
     >
-      <!--       <v-toolbar height="55px" class="elevation-0 textpres--text" color="white" v-if="$vuetify.breakpoint.xsOnly">
-        <v-btn flat icon large>
-          <v-icon large color="gris" @click="closeDialog">arrow_back_ios</v-icon>
-        </v-btn>
-        <v-flex xs12 text-xs-center mr-5>
-          <span class="font-weight-black subheading">Ver para</span><br />
-        </v-flex>
-      </v-toolbar> -->
       <v-card flat class="pa-4" color="white">
         <v-layout row wrap align-center justify-center class="py-5">
           <v-flex xs12 text-xs-center pb-5 pt-3 px-1>
@@ -325,6 +324,23 @@
         </v-layout>
       </v-card>
     </v-dialog>
+-->
+            <Counter
+              :auto="autoOpenCounterSeats && showDialog"
+              style="max-width:360px"
+              :key="keyPassangers"
+              v-model="totalPassangers"
+              :path="path"
+              @click="click"
+            ></Counter>
+            <CounterPackages
+              :auto="!autoOpenCounterSeats && showDialog"
+              style="max-width:360px"
+              :key="keyCounterPackages"
+              v-model="packages"
+              :tour="tour"
+              @click="click"
+            ></CounterPackages>
   </div>
 </template>
 <script>
@@ -369,6 +385,7 @@ export default {
   },
   data() {
     return {
+      autoOpenCounterSeats: true, 
       activated: null,
       firstLoad: undefined,
       contadorMin: 0,
@@ -463,8 +480,10 @@ export default {
       if (this.$vuetify.breakpoint.xsOnly) this.$router.go(-1);
       else this.showDialog = false;
     },
-    showCounters(val) {
+    showCounters(val, autoOpenCounterSeats) {
+      console.log("este type", autoOpenCounterSeats)
       this.tour = val;
+      this.autoOpenCounterSeats = autoOpenCounterSeats;
       this.path = `/search/trip/info/${this.tour.idTour}/track/${
         this.tour.id
       }/${this.totalPassangers}`;
@@ -482,6 +501,10 @@ export default {
         this.packages.box = 0;
         this.packages.folder = 0;
       }
+      if(!autoOpenCounterSeats){
+        this.packages.box = 1;
+      }
+
       this.keyCounterPackages++;
       this.keyPassangers++;
       if (this.$vuetify.breakpoint.xsOnly) {
