@@ -54,11 +54,12 @@
 
                                       <v-flex xs12 text-xs-right flexbox>
                                         <v-btn
-                                            @click="$router.push('/we/more')" 
+                                          @click="$router.push('/we/donate')"
                                             flat
                                             class="btn-third-round" 
-                                            color="third">Pa las colas
-                                               <v-icon right dark>favorite</v-icon>
+                                            color="third">
+                                               <v-icon left dark>favorite</v-icon>
+                                          Pa las colas
                                         </v-btn>
                                         <v-btn
                                           @click="$router.push('/we/more')"

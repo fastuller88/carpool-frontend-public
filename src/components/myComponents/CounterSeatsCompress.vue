@@ -24,7 +24,7 @@
             </v-flex>
             <v-flex xs4 text-xs-center>
               <v-btn fab outline color="primary" @click.native="add" :disabled="passanger >= max">
-                <v-icon color="primary" large :color="passanger < max ? 'primary' : 'gris'">fas fa-plus</v-icon>
+                <v-icon large :color="passanger < max ? 'primary' : 'gris'">fas fa-plus</v-icon>
               </v-btn>
             </v-flex>
             <v-flex xs12 text-xs-center mt-5>

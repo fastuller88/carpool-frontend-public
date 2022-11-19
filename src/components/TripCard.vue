@@ -180,7 +180,7 @@
                 <v-list-tile @click="dialog('passangers')" v-if="showItem('passangers')">
                   <v-list-tile-content class="text-xs-left">
                     <v-list-tile-title class="textpres--text text-xs-left font-weigth-black">
-                      <h4 class="font-weigth-black">Asientos</h4>
+                      <h4 class="font-weigth-black">Reservar asientos</h4>
                     </v-list-tile-title>
                   </v-list-tile-content>
                   <v-spacer></v-spacer>
@@ -192,7 +192,7 @@
                 <v-list-tile @click="dialog('packages')" v-if="showItem('packages')">
                   <v-list-tile-content class="text-xs-left">
                     <v-list-tile-title class="textpres--text text-xs-left font-weigth-black">
-                      <h4 class="font-weigth-black">Encomiendas</h4>
+                      <h4 class="font-weigth-black">Reservar encomiendas</h4>
                     </v-list-tile-title>
                   </v-list-tile-content>
                   <v-spacer></v-spacer>

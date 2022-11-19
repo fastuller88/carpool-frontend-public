@@ -17,6 +17,12 @@ const routerOptions = [
     component: "MoreApp",
   },
   {
+    path: "/we/donate",
+    meta: "both",
+    name: "donate",
+    component: "we/Donate",
+  },
+  {
     path: "/:domain",
     // meta: {scoped: 'public', title: 'Boletos de bus online', build: true, type: 'domain'},
     // meta: {scoped: 'public', title: '', build: true, type: 'domain'},

@@ -51,6 +51,16 @@ h1 {
   display: none;
 }
 
+.line-height-42 {
+  line-height: 42px !important;
+}
+
+.container-sm {
+  max-width: 600px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
 .container-lg {
   max-width: 1012px;
   margin-right: auto;
