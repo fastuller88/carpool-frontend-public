@@ -51,7 +51,7 @@
 
                                       <v-flex xs12 text-xs-left>
                                         <v-btn
-                                          @click="$router.push('/we/donate')"
+                                          @click="donateWithPayPhone()"
                                             dark
                                             class="button-completion" 
                                             color="third">
@@ -173,6 +173,8 @@ Tu aporte ayudará a que Kombicar pueda seguir conectando viajes y creando exper
 require("../../../static/css/style.css");
 import { APP_NAME } from "../../app.config";
 import app_footer from "../Footer";
+const uuidv4 = require('uuid/v4');
+
 export default {
   components: { app_footer },
   data() {
@@ -180,6 +182,43 @@ export default {
       amount: "2",
       APP_NAME: APP_NAME,
     };
+  },
+  methods: {
+    donateWithPayPhone() {
+      alert("hola")
+      /*this.$Progress.start();*/
+      const payment = {
+        subTotal: this.subTotal,
+        ownFee: this.ownFee,
+        methodFee: this.methodFee,
+        taxes: this.taxes,
+        total: this.subTotal,
+        ownTotal: this.totalToPay,
+      };
+
+      const dataForPayphone = {
+        amount: payment.total * 100,
+        amountWithoutTax: payment.total * 100,
+        clientTransactionId: uuidv4(),
+        responseUrl: `${RESPONSE_URL_PAYMENT}${this.$route.path}`,
+        cancellationUrl: `${RESPONSE_URL_PAYMENT}${this.$route.path}`,
+      };
+      console.log(dataForPayphone);
+
+      axios
+        .post(URL_REDIRECT_PAYMENT_PREPARE, dataForPayphone, {
+          headers: {
+            Authorization: `Bearer ${TOKEN_PAYPHONE}`,
+          },
+        })
+        .then(function(res) {
+          const urlRedirect = res.data.payWithCard;
+          window.location.href = urlRedirect;
+        })
+        .catch(function(error) {
+          console.log(error);
+        });
+    },
   },
   created() {
     // Scrolls to top when view is displayed
