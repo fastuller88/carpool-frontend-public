@@ -23,6 +23,12 @@ const routerOptions = [
     component: "we/Donate",
   },
   {
+    path: "/we/donate/thank-you",
+    meta: "both",
+    name: "thankyou",
+    component: "we/ThankYou",
+  },
+  {
     path: "/:domain",
     // meta: {scoped: 'public', title: 'Boletos de bus online', build: true, type: 'domain'},
     // meta: {scoped: 'public', title: '', build: true, type: 'domain'},

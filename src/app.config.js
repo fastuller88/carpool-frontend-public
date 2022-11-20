@@ -19,13 +19,13 @@ if (process.env.NODE_ENV === 'production') {
   //url = 'http://localhost:8080/'
   //server = 'http://localhost:3000'
 } else {
-  endpoint = 'http://localhost:3000/lomodeboa/'
-  url = 'http://localhost:8080/'
-  server = 'http://localhost:3000'
+  //endpoint = 'http://localhost:3000/lomodeboa/'
+  //url = 'http://localhost:8080/'
+  //server = 'http://localhost:3000'
 
-  //endpoint = `${urlapp}api/`
-  //url = urlapp; 
-  //server = urlapp; 
+  endpoint = `${urlapp}api/`
+  url = urlapp; 
+  server = urlapp; 
 }
 
 export const URLWEB = url
@@ -97,4 +97,5 @@ export const TOKEN_PAYPHONE = 'EXAMPLE_CREDENTIAL_48A6EC6A_NOT_VALID'
 export const URL_REDIRECT_PAYMENT_PREPARE = "https://pay.payphonetodoesposible.com/api/button/Prepare"
 export const URL_REDIRECT_PAYMENT_CONFIRM = "https://pay.payphonetodoesposible.com/api/button/V2/Confirm"
 export const RESPONSE_URL_PAYMENT = "https://kombicar.com"
+export const RESPONSE_URL_PAYMENT_DONATE = "https://kombicar.com/we/donate/thank-you"
 

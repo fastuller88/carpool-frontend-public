@@ -171,11 +171,13 @@ Tu aporte ayudará a que Kombicar pueda seguir conectando viajes y creando exper
 </template>
 <script>
 require("../../../static/css/style.css");
+import axios from "axios";
 import {
   APP_NAME,
   TOKEN_PAYPHONE,
   URL_REDIRECT_PAYMENT_PREPARE,
   URL_REDIRECT_PAYMENT_CONFIRM,
+  RESPONSE_URL_PAYMENT_DONATE,
   RESPONSE_URL_PAYMENT,
 } from "../../app.config";
 import app_footer from "../Footer";
@@ -190,25 +192,57 @@ export default {
     };
   },
   methods: {
-    donateWithPayPhone() {
-      alert("hola");
-      /*this.$Progress.start();*/
-      const payment = {
-        subTotal: this.subTotal,
-        ownFee: this.ownFee,
-        methodFee: this.methodFee,
-        taxes: this.taxes,
-        total: this.subTotal,
-        ownTotal: this.totalToPay,
+    postRedirectPayment() {
+      console.log("postRedirectPayment");
+      this.doIAgree = true;
+      const transaction = this.$route.query.id;
+      const client = this.$route.query.clientTransactionId;
+      const paramsConfirmPayphone = {
+        id: transaction,
+        clientTxId: client,
       };
 
+      let vm = this;
+
+      axios
+        .post(URL_REDIRECT_PAYMENT_CONFIRM, paramsConfirmPayphone, {
+          headers: {
+            Authorization: `Bearer ${TOKEN_PAYPHONE}`,
+          },
+        })
+        .then(function(res) {
+          console.log(res);
+          const transactionStatusCode = res.data.statusCode;
+          if (transactionStatusCode === 2) {
+            vm.$notify({
+              title: "Error",
+              message: "Transacción cancelada",
+              type: "error",
+            });
+          }
+          if (transactionStatusCode === 3) {
+            vm.confirmBookingAfterPayment(res.data);
+          }
+        })
+        .catch(function(error) {
+          console.log(error);
+          vm.$notify({
+            title: "Error",
+            message: "Pago no realizado",
+            type: "error",
+          });
+        });
+    },
+    donateWithPayPhone() {
+      this.$Progress.start();
       const dataForPayphone = {
-        amount: payment.total * 100,
-        amountWithoutTax: payment.total * 100,
+        amount: this.amount * 100,
+        amountWithoutTax: this.amount * 100,
         clientTransactionId: uuidv4(),
-        responseUrl: `${RESPONSE_URL_PAYMENT}${this.$route.path}`,
-        cancellationUrl: `${RESPONSE_URL_PAYMENT}${this.$route.path}`,
+        responseUrl: `${RESPONSE_URL_PAYMENT_DONATE}`,
+        cancellationUrl: `${RESPONSE_URL_PAYMENT_DONATE}`,
       };
+
       console.log(dataForPayphone);
 
       axios
