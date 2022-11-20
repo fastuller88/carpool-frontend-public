@@ -171,9 +171,15 @@ Tu aporte ayudará a que Kombicar pueda seguir conectando viajes y creando exper
 </template>
 <script>
 require("../../../static/css/style.css");
-import { APP_NAME } from "../../app.config";
+import {
+  APP_NAME,
+  TOKEN_PAYPHONE,
+  URL_REDIRECT_PAYMENT_PREPARE,
+  URL_REDIRECT_PAYMENT_CONFIRM,
+  RESPONSE_URL_PAYMENT,
+} from "../../app.config";
 import app_footer from "../Footer";
-const uuidv4 = require('uuid/v4');
+const uuidv4 = require("uuid/v4");
 
 export default {
   components: { app_footer },
@@ -185,7 +191,7 @@ export default {
   },
   methods: {
     donateWithPayPhone() {
-      alert("hola")
+      alert("hola");
       /*this.$Progress.start();*/
       const payment = {
         subTotal: this.subTotal,
