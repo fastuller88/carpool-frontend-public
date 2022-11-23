@@ -51,8 +51,9 @@
 
                                       <v-flex xs12 text-xs-left>
                                         <v-btn
-                                          @click="donateWithPayPhone()"
+                                          @click.native="donateWithPayPhone()"
                                             dark
+                                            :loading="isLoading"
                                             class="button-completion" 
                                             color="third">
                                                <v-icon left dark>favorite</v-icon>
@@ -189,10 +190,12 @@ export default {
     return {
       amount: "2",
       APP_NAME: APP_NAME,
+      isLoading: false,
     };
   },
   methods: {
     donateWithPayPhone() {
+      this.isLoading = true;
       const vm = this;
       this.$Progress.start();
       const dataForPayphone = {
@@ -212,11 +215,13 @@ export default {
           },
         })
         .then(function(res) {
+          vm.isLoading = false;
           vm.$Progress.finish();
           const urlRedirect = res.data.payWithCard;
           window.location.href = urlRedirect;
         })
         .catch(function(error) {
+          vm.isLoading = false;
           vm.$notify({
             title: "Error",
             message: "Transacción cancelada",

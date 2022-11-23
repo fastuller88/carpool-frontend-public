@@ -50,7 +50,7 @@ export default {
       this.$Progress.start();
       let vm = this;
       const transaction = this.$route.query.id;
-      const client = this.$route.query.clientTransactionId;
+      const clientTransactionId = this.$route.query.clientTransactionId;
 
       if (!transaction || !clientTransactionId) {
         this.error = true;
@@ -65,7 +65,7 @@ export default {
 
       const paramsConfirmPayphone = {
         id: transaction,
-        clientTxId: client,
+        clientTxId: clientTransactionId,
       };
 
       console.log(paramsConfirmPayphone);
