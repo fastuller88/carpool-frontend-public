@@ -77,7 +77,7 @@ export default {
           },
         })
         .then(function(res) {
-          this.finishDonate = true;
+          vm.finishDonate = true;
           console.log(res);
           vm.$Progress.start();
           const transactionStatusCode = res.data.statusCode;
