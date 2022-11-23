@@ -55,6 +55,7 @@
                                       <v-flex xs12 text-xs-right flexbox>
                                         <v-btn
                                           @click="$router.push('/we/donate')"
+                                            small
                                             flat
                                             class="btn-third-round" 
                                             color="third">
@@ -220,7 +221,6 @@
                             ></TripCard>
                           </transition>
                         </v-flex>
-                        <!--
                         <v-flex xs12 v-if="!isLoadingNextTours">
                           <v-card hover class="white radius-15">
                             <v-container fill-height fluid>
@@ -256,7 +256,6 @@
                             </v-container>
                           </v-card>
                         </v-flex>
-                        -->
                       </v-layout>
                     </v-card>
                   </v-flex>

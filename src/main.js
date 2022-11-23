@@ -361,6 +361,8 @@ router.beforeEach(async function(to, from, next) {
     //////////////////////////////////////////////////////
     path == "/" ||
     path == "/we/more" ||
+    path == "/we/donate" ||
+    path == "/we/donate/thank-you" ||
     path == "/booking/find" ||
     path == "/search" ||
     path == "/search/options" ||

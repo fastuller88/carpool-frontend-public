@@ -6,13 +6,86 @@
           <v-container fill-height>
             <v-layout row wrap full-width justify-center>
               <v-flex xs12 class="text-xs-center">
-                <h1 class="white--text font-weight-black">¿Cómo funciona {{APP_NAME}}?</h1><br />
+                <h1 class="secondary--text font-weight-black">¿Cómo funciona {{APP_NAME}}?</h1><br />
                 <span class="headline spa secondary--text font-weight-regular">Un viaje donde todos ganan</span><br />
               </v-flex>
             </v-layout>
           </v-container>
         </div>
       </v-layout>
+    </section>
+    <section>
+
+        <div class="container-sm">
+          <v-container fill-height>
+            <v-layout row wrap full-width justify-center>
+              <v-flex xs12 class="text-xs-left">
+            <blockquote class="line-height-42 blockquote mx-0 textpres2--text
+              px-0 mb-5 container-sm">
+<strong>Todos nos movemos de un sitio a otro.</strong>
+<br />
+Algunos más seguido, otros con menos frecuencia,
+<br />
+Pero, en la necesidad principal, no hay diferencia. 
+
+<br />
+<br />
+Y cuando de largas distancias se trata, siempre necesitamos de un vehículo.
+<br />
+Unos buscan un carro con asientos libres. 
+<br />
+Otros viajan pensando que podrían llevar a personas en su coche.
+<br />
+<br />
+
+<strong>Nos descubriste.</strong>
+<br />
+Tenemos un camino para esas dos necesidades.
+<br />
+Nuestra plataforma se encarga de conectar viajes de larga distancia. 
+<br />
+Hacemos que esas dos flechas den en el mismo centro. 
+<br />
+
+<br />
+¿Cuáles flechas?
+
+<br />
+<br />
+Asientos y carros.
+
+<br />
+<br />
+Carros y asientos.
+<br />
+<br />
+Es lo que hacemos
+<br />
+<br />
+Conectamos personas que viajan en carro y tienen asientos libres, con aquellas que viajan al mismo lugar y necesitan esos asientos. 
+<br />
+<br />
+
+Hablamos de carros. No de caballos.
+<br />
+Aunque si alguien quiere compartir viaje en uno, que tenga lista su ensilladura.
+<br />
+
+<br />
+
+<strong>Ganas mucho más de lo que das.</strong>
+<br />
+<br />
+
+Vamos a usar una frase (o idea) muy desgastada, pero nunca mejor usada y te contamos los porqués.
+<br />
+<br />
+Es un viaje donde todos ganan. 
+            </blockquote>
+              </v-flex>
+            </v-layout>
+          </v-container>
+        </div>
     </section>
 
 <section >
@@ -98,17 +171,14 @@
               <h2 class="bluelight--text">
                 Ahorra tiempo
               </h2><br /><br />
-              <span class="text-why textpres3--text">Viajas más rápido y con menos estrés. Menos paradas y acelera tu llegada.</span>
+              <span class="text-why textpres3--text">Viajas más rápido y con menos estrés. No ir parando hasta para intentar subir a un oso o a un armadillo en calzoncillo (te lo imaginaste, ¿eh?), acelera tu llegada. Y claro, te resta ese estrés.</span>
           </v-flex>
           <v-flex xs12 sm6 mt-5 order-xs4 order-sm3>
               <h2 class="bluelight--text">
                 Equipaje seguro
               </h2>
             <br /><br />
-            <span class="text-why textpres3--text">Tu equipaje está seguro. Si
-              cierras los ojos, cuando los abras estarán tus cosas ahí. Nadie se
-              “confundirá involuntariamente”.
-            </span><br /><br />
+            <span class="text-why textpres3--text">Tu equipaje está seguro. Si cierras los ojos, cuando los abras estarán tus cosas ahí. Nadie se “confundirá involuntariamente”. (Si te topas con uno, te queda fácil darle un tas en las manos).</span><br /><br />
           </v-flex>
           <v-flex xs12 sm4 md4 lg4 xl4 text-xs-center mt-5 order-xs3 order-sm4>
             <img width="60%" style="border-radius:50%" src="../../static/img/background/driver.png"></img>
@@ -137,7 +207,7 @@
               <h2 class="bluelight--text">
                Encomiendas
               </h2><br /><br />
-            <span class="text-why textpres3--text">Envía encomiendas a un mejor precio<br /><br />
+            <span class="text-why textpres3--text">Envía encomiendas.<br /><br />
             </span>
           </v-flex>
 
@@ -487,7 +557,7 @@ export default {
   },
   data() {
     return {
-      activated:0,
+      activated: 0,
       videos: ["eiqjgBaOuh0", "-cXT0a5O2fE", "tTahGCfuIPA"],
       accesFromPhone: false,
       isLogin: false,
@@ -602,10 +672,11 @@ export default {
 }
 
 .steps {
-  background-image: url(../../static/img/background/bgkombicar3-min.png);
+  background-image: url(../../static/img/background/974defd5-6f52-4a31-befd-018ca36d652d.png);
   background-repeat: no-repeat;
-  background-size: content;
+  background-size: auto;
   background-position: bottom;
+  height: 400px;
 }
 
 .page {
@@ -762,6 +833,6 @@ a {
 }
 
 .faq {
-    background-color: #f7f8fa !important;
+  background-color: #f7f8fa !important;
 }
 </style>

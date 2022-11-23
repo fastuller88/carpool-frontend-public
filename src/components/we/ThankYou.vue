@@ -6,7 +6,9 @@
           <img src="../../../static/img/ilustrations/undraw_chasing_love_re_9r1c.svg" width="100%" />
         </v-flex>
         <v-flex xs12 md7 text-xs-center>
-          <span class="highlighted white--text" style="font-size:28px">¡Gracias!</span>
+          <span v-if="!finishDonate" class="highlighted white--text" style="font-size:28px">Espera por favor...</span>
+          <span v-if="finishDonate && !error" class="highlighted white--text" style="font-size:28px">¡Gracias!</span>
+          <span v-if="finishDonate && error" class="highlighted white--text" style="font-size:28px">Algo salió mal :(</span>
           <br/><br/>
           <!--
           <h2 class="white--text" v-if="isDriver">Así que te avisaremos por email cuando tengas una reserva.</h2>
@@ -14,33 +16,46 @@
           <br />
           <h3 class="white--text">Tendrás que estar atento al correo o a tu perfil de Kombicar.</h3>
           -->
-          <v-btn  color="button-secondary" @click="gotoWall()" dark large>Ir al muro</v-btn>          
+          <v-btn v-if="finishDonate && !error"  color="button-secondary" @click="gotoWall()" dark large>Ir al muro</v-btn>          
+          <v-btn v-if="error && finishDonate"  color="btn-pri-round"
+            @click="$router.replace('/we/donate')" dark large>Volver</v-btn>          
         </v-flex>
       </v-layout>
     </v-container>
   </v-content>
 </template>
 <script>
+import axios from "axios";
 require("../../../static/css/style.css");
 import app_footer from "../Footer";
 const uuidv4 = require("uuid/v4");
+import {
+  TOKEN_PAYPHONE,
+  URL_REDIRECT_PAYMENT_CONFIRM,
+} from "../../app.config";
 
 export default {
   components: { app_footer },
   data() {
-    return {};
+    return {
+      finishDonate: false,
+      error: false,
+    };
   },
   methods: {
     gotoWall() {
       this.$router.replace("/");
     },
     postRedirectPayment() {
+      this.$Progress.start();
       let vm = this;
-      console.log("postRedirectPayment");
       const transaction = this.$route.query.id;
       const client = this.$route.query.clientTransactionId;
 
       if (!transaction || !clientTransactionId) {
+        this.error = true;
+        this.finishDonate = true;
+        this.$Progress.finish();
         vm.$notify({
           title: "Error",
           message: "Transacción cancelada",
@@ -55,7 +70,6 @@ export default {
 
       console.log(paramsConfirmPayphone);
 
-
       axios
         .post(URL_REDIRECT_PAYMENT_CONFIRM, paramsConfirmPayphone, {
           headers: {
@@ -63,9 +77,12 @@ export default {
           },
         })
         .then(function(res) {
+          this.finishDonate = true;
           console.log(res);
+          vm.$Progress.start();
           const transactionStatusCode = res.data.statusCode;
           if (transactionStatusCode === 2) {
+            this.error = true;
             vm.$notify({
               title: "Error",
               message: "Transacción cancelada",
@@ -73,7 +90,7 @@ export default {
             });
           }
           if (transactionStatusCode === 3) {
-            vm.confirmBookingAfterPayment(res.data);
+            this.error = false;
           }
         })
         .catch(function(error) {

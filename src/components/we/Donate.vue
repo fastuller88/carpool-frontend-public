@@ -192,48 +192,8 @@ export default {
     };
   },
   methods: {
-    postRedirectPayment() {
-      console.log("postRedirectPayment");
-      this.doIAgree = true;
-      const transaction = this.$route.query.id;
-      const client = this.$route.query.clientTransactionId;
-      const paramsConfirmPayphone = {
-        id: transaction,
-        clientTxId: client,
-      };
-
-      let vm = this;
-
-      axios
-        .post(URL_REDIRECT_PAYMENT_CONFIRM, paramsConfirmPayphone, {
-          headers: {
-            Authorization: `Bearer ${TOKEN_PAYPHONE}`,
-          },
-        })
-        .then(function(res) {
-          console.log(res);
-          const transactionStatusCode = res.data.statusCode;
-          if (transactionStatusCode === 2) {
-            vm.$notify({
-              title: "Error",
-              message: "Transacción cancelada",
-              type: "error",
-            });
-          }
-          if (transactionStatusCode === 3) {
-            vm.confirmBookingAfterPayment(res.data);
-          }
-        })
-        .catch(function(error) {
-          console.log(error);
-          vm.$notify({
-            title: "Error",
-            message: "Pago no realizado",
-            type: "error",
-          });
-        });
-    },
     donateWithPayPhone() {
+      const vm = this;
       this.$Progress.start();
       const dataForPayphone = {
         amount: this.amount * 100,
@@ -252,10 +212,16 @@ export default {
           },
         })
         .then(function(res) {
+          vm.$Progress.finish();
           const urlRedirect = res.data.payWithCard;
           window.location.href = urlRedirect;
         })
         .catch(function(error) {
+          vm.$notify({
+            title: "Error",
+            message: "Transacción cancelada",
+            type: "error",
+          });
           console.log(error);
         });
     },
