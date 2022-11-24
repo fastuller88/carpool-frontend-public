@@ -82,7 +82,7 @@ export default {
           vm.$Progress.start();
           const transactionStatusCode = res.data.statusCode;
           if (transactionStatusCode === 2) {
-            this.error = true;
+            vm.error = true;
             vm.$notify({
               title: "Error",
               message: "Transacción cancelada",
@@ -90,14 +90,14 @@ export default {
             });
           }
           if (transactionStatusCode === 3) {
-            this.error = false;
+            vm.error = false;
           }
         })
         .catch(function(error) {
           console.log(error);
           vm.$notify({
             title: "Error",
-            message: "Pago no realizado",
+            message: "Algo salió mal :(",
             type: "error",
           });
         });
