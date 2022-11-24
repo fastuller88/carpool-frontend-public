@@ -2,13 +2,14 @@
   <div>
     <section class="steps">
       <v-layout row wrap class="space-top-info">
-        <div class="container-lg">
+        <div class="container-sm">
           <v-container fill-height>
             <v-layout row wrap full-width justify-center>
               <v-flex xs12 pt-5 class="text-xs-center">
 
                               <span style="font-size:29px !important;
-                                           line-height:29px"  class="white--text
+                                            line-height:29px"  
+                                                             class="secondary--text
                                         text-xs-left general-font
                                         font-weight-regular">
                                           conectando
@@ -24,7 +25,7 @@
     </section>
     <div>
       <v-container fill-height>
-        <v-layout row wrap justify-center class="container-lg">
+        <v-layout row wrap justify-center class="container-sm">
           <!--           <v-flex xs12 mt-5>
             <h1 class="mx-0 px-0 textpres--text">Nosotros</h1>
           </v-flex>
@@ -68,35 +69,34 @@
   </div>
 </template>
 <script>
-require('../../../static/css/style.css')
-import { APP_NAME } from "../../app.config"
-import app_footer from '../Footer'
+require("../../../static/css/style.css");
+import { APP_NAME } from "../../app.config";
+import app_footer from "../Footer";
 
 export default {
-  components: {app_footer},
+  components: { app_footer },
   data() {
     return {
       APP_NAME: APP_NAME,
-    }
+    };
   },
   created() {
     // Scrolls to top when view is displayed
     window.scrollTo(0, 0);
-  }
+  },
 };
-
 </script>
 </script>
 <style scoped>
 .steps {
-  background-image: url(/static/img/background/bgkombicar3-min.png);
+  background-image: url(/static/img/background/2c43c13f-05ce-4141-9a15-3bc98778fc15.png);
   /*color: #484848 !important;*/
   background-repeat: no-repeat;
-  min-height: 750px;
-  background-size: cover;
+  min-height: 400px;
+  /*background-size: cover;*/
   background-position: center;
   width: 100%;
-  margin-top: -75px;
+  /*margin-top: -75px;*/
   font-weight: bold;
   line-height: 42px !important;
   letter-spacing: -0.8px !important;
@@ -104,7 +104,7 @@ export default {
 
 .header-about {
   margin-top: -75px;
-  padding: 0px ! important;
+  padding: 0px !important;
   background-color: #24292e !important;
 }
 
@@ -116,11 +116,10 @@ export default {
 }
 
 blockquote {
-  margin-right: 20px
+  margin-right: 20px;
 }
 
 .container {
   max-width: 1012px !important;
 }
-
 </style>

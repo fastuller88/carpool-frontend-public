@@ -4,10 +4,8 @@
       <v-toolbar color="white" :permanent="true" :style="move ? styleShowLine : styleNormal" fixed class="elevation-0">
         <v-toolbar-title>
           <router-link :to="pathHome" @click.native="gotoHome">
-            <v-layout row wrap align-center>
               <!-- <Logo size="36px" :fillColor="mainColor"></Logo> -->
               <img alt="kombicarLogoWeb" src="../../static/img/logos/kombicarweb.svg" height="36" /><br />
-              </v-layout> 
           </router-link> 
         </v-toolbar-title> 
                 <v-spacer></v-spacer>

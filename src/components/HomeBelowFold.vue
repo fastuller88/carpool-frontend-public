@@ -143,6 +143,7 @@ Es un viaje donde todos ganan.
               para quienes te esperan.<br /><br />
             </span>
           </v-flex>
+          <!--
           <v-flex xs12 sm4 md4 lg4 xl4 text-md-left text-xs-center mt-5
             order-xs7 order-sm8>
             <img width="60%" style="border-radius:50%" src="../../static/img/background/voy-llevando.png"></img>
@@ -155,6 +156,7 @@ Es un viaje donde todos ganan.
               encomiendas<br /><br />
             </span>
           </v-flex>
+          -->
         </v-layout>
       </div>
     </section>
@@ -198,7 +200,7 @@ Es un viaje donde todos ganan.
             </span>
           </v-flex>
 
-
+<!--
           <v-flex xs12 sm4 md4 lg4 xl4 text-md-left text-xs-center mt-5
             order-xs7 order-sm8>
             <img width="60%" style="border-radius:50%" src="../../static/img/background/voy-llevando.png"></img>
@@ -210,7 +212,6 @@ Es un viaje donde todos ganan.
             <span class="text-why textpres3--text">Envía encomiendas.<br /><br />
             </span>
           </v-flex>
-
 
           <v-flex xs12 sm4 md4 lg4 xl4 text-md-left text-xs-center mt-5
                  order-xs9>
@@ -225,19 +226,79 @@ Es un viaje donde todos ganan.
               <br /><br />
             </span>
           </v-flex>
+-->
         </v-layout>
       </div>
     </section>
 
+
     <section>
-      <div :class="styleBlock">
-          <v-flex xs12 text-xs-left mb-5 pt-5>
+      <div :class="styleBlockSmall">
+        <v-layout row wrap full-width justify-center class="text-xs-left mt-3">
+          <v-flex xs12 text-xs-left mb-3>
+            <h1 class="title-why-h2 textpres2--text">Kombicar tiene tres usos</h1>
+          </v-flex>
+          <v-flex xs12 mt-5>
+            <router-link :to="linkPublishTrip">
+              <h2 class="bluelight--text">
+                <v-icon size="30" color="primary">add_circle_outline</v-icon> !Te llevo!
+              </h2 </router-link> <br /><br />
+            </router-link>
+            <span class="text-why textpres3--text">
+              Si eres conductor y quieres compañeros de viaje. 
+El primer paso es publicar tu viaje. <br /><br />
+
+            </span>
+            <v-flex xs12 text-xs-left>
+              <v-btn @click="$router.push(linkPublishTrip)" dark round outline color="primary">Publicar viaje</v-btn>
+            </v-flex>
+          </v-flex>
+          <v-flex xs12  mt-5>
+            <router-link to="/search/car/passanger">
+              <h2 class="bluelight--text">
+                <v-icon color="primary">fas fa-search</v-icon> ¿Me llevas?
+              </h2>
+            </router-link>
+            <br /><br />
+            <span class="text-why textpres3--text">Si necesitas un aventón rapidón.
+Para reservar un asiento necesitas antes buscar un viaje.</span><br /><br />
+            <v-flex xs12 text-xs-left>
+              <v-btn @click="$router.push('/search/car/passenger')" dark round
+                outline color="primary">Buscar un viaje</v-btn>
+            </v-flex>
+          </v-flex>
+          <v-flex xs12 mt-5>
+            <router-link to="/search/car/package">
+              <h2 class="bluelight--text">
+                <v-icon color="primary">far fa-envelope</v-icon> ¿Me das llevando?
+              </h2>
+            </router-link> <br /><br />
+            <span class="text-why textpres3--text">Por si quieres enviar una
+              llama, primero debes buscar quien puede llevarla.<br /><br />
+            </span>
+            <v-flex xs12 text-xs-left>
+              <v-btn @click="$router.push('/search/car/package')" dark round
+                outline color="primary">Enviar encomienda</v-btn>
+            </v-flex>
+          </v-flex>
+        </v-layout>
+      </div>
+    </section>
+
+
+    <section class="line-height-42 ">
+      <div :class="styleBlockSmall">
+          <v-flex xs12 text-xs-left pt-5>
             <h1 class="title-why-h2 textpres2--text">Otras funciones chéveres que tiene Kombicar</h1>
           </v-flex>
+          <v-flex xs12 mb-5 mt-5>
+              <span class="text-why textpres3--text">Hay mucho trabajo detrás
+                para darte la mayor seguridad posible.</span>
+          </v-flex>
       </div>
-      <div class="container-xl mx-auto">
+      <div class="container-sm mx-auto">
         <v-layout row wrap class="py-4" justify-center>
-          <v-flex xs12 lg4 md4 sm4 mb-5>
+          <v-flex xs12 mb-5>
             <v-card class="elevation-0 transparent">
               <v-card-title primary-title class="pt-0 layout justify-center">
                 <div class="text-ico-head text-xs-center">
@@ -247,27 +308,15 @@ Es un viaje donde todos ganan.
                 </div>
               </v-card-title>
               <v-card-text class="pt-0 textpres3--text text-xs-center subheading font-weight-regular">
-Podrás ver la información de a quién vas a llevar.
-O quién es el conductor y quienes son tus compañeros de viaje. Nos aseguramos de
-confirmar los datos de cada persona, para que todo sea más transparente. 
+
+Por ejemplo, podrás ver la información de a quién vas a llevar.<br />
+O quién es el conductor y quienes son tus compañeros de viaje. <br /> 
+Nos aseguramos de confirmar los datos de cada persona, para que todo sea más
+transparente. <br/> 
               </v-card-text>
             </v-card>
           </v-flex>
-          <v-flex xs12 lg4 md4 sm4 mb-5>
-            <v-card class="elevation-0 transparent">
-              <v-card-title primary-title class="pt-0 layout justify-center">
-                <div class="text-ico-head text-xs-center">
-                  <!-- <v-icon large class="textpres3--text" color="primary">fas fa-couch</v-icon> -->
-                  <img height="82" src="../../static/img/ilustrations/undraw_team_ih79.svg"></img>
-                  <h2 class="textpres2--text font-weight-black">Comunidad</h2>
-                </div>
-              </v-card-title>
-              <v-card-text class="pt-0 textpres3--text text-xs-center subheading font-weight-regular">
-                Todas las cuentas tienen la opción de certificarse para generar mayor confianza. Puedes consultar los perfiles de los usuarios para verificarlos y elegir al anfitrión de tu viaje.
-              </v-card-text>
-            </v-card>
-          </v-flex>
-          <v-flex xs12 lg4 md4 sm4>
+          <v-flex xs12 mb-5>
             <v-card class="elevation-0 transparent">
               <v-card-title primary-title class="pt-0 layout justify-center">
                 <div class="text-ico-head text-xs-center">
@@ -277,13 +326,51 @@ confirmar los datos de cada persona, para que todo sea más transparente.
                 </div>
               </v-card-title>
               <v-card-text class="pt-0 textpres3--text text-xs-center subheading font-weight-regular">
-                Tus opiniones son muy importantes para la Comunidad. Después de cada viaje podrás evaluar al conductor y él a los viajeros para que las demás personas puedan basar su confianza en tu antigua experiencia.
+Podrás calificar el viaje para dar información valiosa a la comunidad. 
+
               </v-card-text>
             </v-card>
+          </v-flex>
+          <v-flex xs12 >
+            <v-card class="elevation-0 transparent">
+              <v-card-title primary-title class="pt-0 layout justify-center">
+                <div class="text-ico-head text-xs-center">
+                  <!-- <v-icon large class="textpres3--text" color="primary">fas fa-couch</v-icon> -->
+                  <img height="82" src="../../static/img/ilustrations/undraw_reviews_lp8w.svg"></img>
+                  <h2 class="textpres2--text font-weight-black">Soporte</h2>
+                </div>
+              </v-card-title>
+              <v-card-text class="pt-0 textpres3--text text-xs-center subheading font-weight-regular">
+Además, podrás consultarnos directamente tus dudas y recibir soporte por WhatsApp. 
+              </v-card-text>
+            </v-card>
+          </v-flex>
+          <v-flex xs12 mb-5 mt-5>
+              <span class="text-why textpres3--text">Por eso decimos que hay mucho trabajo detrás para darte la mayor seguridad posible.</span>
+          </v-flex>
+
+          <v-flex xs12 mb-5>
+              <span class="text-why textpres3--text">Porque queremos conectar tus viajes con los de otros y que esto sea una gran experiencia para vos </span>
+          </v-flex>
+          <v-flex xs12 mb-5>
+            <span class="text-why textpres3--text">
+              Ah, se nos olvidaba. <br/>
+Registrarse es gratis, usar la plataforma también.</span>
+
+                                        <v-btn
+                                          @click="$router.push('/account/signup?step=0')"
+                                          dark
+                                          color="btn-pri-round"
+                                          >Regístrate aquí</v-btn>
           </v-flex>
         </v-layout>
       </div>
     </section>
+
+
+
+
+
     <!--     
       <section style="background-color:#5dd167" class="mt-2" v-if="listNextTours.length > 0">
       <div :class="styleBlock">
@@ -435,6 +522,7 @@ confirmar los datos de cada persona, para que todo sea más transparente.
       </div>
     </section>
     -->
+    <!--
     <section>
       <div :class="styleBlock">
         <v-layout row wrap full-width justify-center>
@@ -461,11 +549,10 @@ confirmar los datos de cada persona, para que todo sea más transparente.
         </v-layout>
       </div>
     </section>
+    -->
 
-
-
-    <section>
-      <div :class="styleBlock">
+    <section class="line-height-42">
+      <div :class="styleBlockSmall">
         <v-layout row wrap full-width justify-center class="text-xs-left mt-3">
           <v-flex xs12 text-xs-center>
             <h1 class="textpres2--text">Preguntas que te podrías estar haciendo</h1>
@@ -524,6 +611,28 @@ para ti y al resto de la comunidad.
                 </span>
               </v-flex>
 
+              <v-flex xs12 mt-3 >
+                <span class="text-why textpres3--text">
+                  <strong>
+¿Cómo se mantiene la plataforma?
+                  </strong>
+                  <br/>
+                  Muy buena pregunta. 
+                  <br/>
+En este botón tu respuesta.
+                </span>
+
+              </v-flex>
+                                      <v-flex xs12 text-xs-left flexbox>
+                                        <v-btn
+                                          @click="$router.push('/we/donate')"
+                                            dark
+                                            class="btn-third-round" 
+                                            color="third">
+                                               <v-icon left dark>favorite</v-icon>
+                                          Pa las colas
+                                        </v-btn>
+                                      </v-flex>
 
 
               </v-layout>
@@ -562,7 +671,8 @@ export default {
       accesFromPhone: false,
       isLogin: false,
       APP_NAME: APP_NAME,
-      styleBlock: "container-xl mx-auto",
+      styleBlock: "container-lg mx-auto",
+      styleBlockSmall: "container-sm mx-auto",
       COMPANY_DOMAIN: "/" + localStorage.getItem("domain"),
       linkPublishTrip: "",
       name: "",
@@ -707,9 +817,10 @@ export default {
   font-size: 18px;
   /*line-height: 24px;*/
   /*color: #484848;*/
-  font-weight: 450 !important;
+  font-weight: 400 !important;
   /*font-family: Circular, -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, sans-serif !important;*/
   text-align: left;
+  line-height: 42px;
 }
 
 .text-idea {

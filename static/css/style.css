@@ -61,6 +61,12 @@ h1 {
   margin-left: auto;
 }
 
+.container-md {
+  max-width: 800px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
 .container-lg {
   max-width: 1012px;
   margin-right: auto;
