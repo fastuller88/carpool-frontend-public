@@ -45,7 +45,7 @@
     <el-radio-button label="2">$2</el-radio-button>
     <el-radio-button label="5">$5</el-radio-button>
     <el-radio-button label="10">$10</el-radio-button>
-    <el-radio-button label="50">$50</el-radio-button>
+    <el-radio-button label="20">$20</el-radio-button>
   </el-radio-group>
           </v-flex>
 
@@ -200,13 +200,15 @@ export default {
       this.$Progress.start();
       const dataForPayphone = {
         amount: this.amount * 100,
-        amountWithoutTax: this.amount * 100,
+        amountWithoutTax: this.amount * 100 - this.amount * 100 * 12 / 100,
         clientTransactionId: uuidv4(),
         responseUrl: `${RESPONSE_URL_PAYMENT_DONATE}`,
         cancellationUrl: `${RESPONSE_URL_PAYMENT_DONATE}`,
       };
 
       console.log(dataForPayphone);
+
+      throw new Error("test");
 
       axios
         .post(URL_REDIRECT_PAYMENT_PREPARE, dataForPayphone, {
