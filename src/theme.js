@@ -20,7 +20,6 @@ export default {
 		logovy: '#054752',
 		// primary: '#007eff',
 		// primary: '##175AE2',
-
 		primary: '#00aff5', // logo blabla
 		//primary: '#36b4a8', // logo blabla
 		// primary: '#151B54', //  blue intense ultimo nuestro
