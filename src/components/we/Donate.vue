@@ -139,7 +139,7 @@ Tu aporte ayudará a que Kombicar pueda seguir conectando viajes y creando exper
     <el-radio-button label="2">$2</el-radio-button>
     <el-radio-button label="5">$5</el-radio-button>
     <el-radio-button label="10">$10</el-radio-button>
-    <el-radio-button label="50">$50</el-radio-button>
+    <el-radio-button label="20">$20</el-radio-button>
   </el-radio-group>
           </v-flex>
 
