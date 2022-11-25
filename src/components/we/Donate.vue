@@ -208,8 +208,6 @@ export default {
 
       console.log(dataForPayphone);
 
-      throw new Error("test");
-
       axios
         .post(URL_REDIRECT_PAYMENT_PREPARE, dataForPayphone, {
           headers: {
