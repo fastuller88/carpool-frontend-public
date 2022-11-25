@@ -24,7 +24,7 @@ jobs:
       with:
         node-version: ${{ matrix.node-version }}
         cache: 'npm'
-    - run: nvm use
+          #- run: nvm install
     - run: npm install
     - run: npm run build:prod
     #- run: npm run build:move
