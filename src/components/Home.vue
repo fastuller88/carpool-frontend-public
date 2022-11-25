@@ -481,7 +481,6 @@ export default {
       else this.showDialog = false;
     },
     showCounters(val, autoOpenCounterSeats) {
-      console.log("este type", autoOpenCounterSeats)
       this.tour = val;
       this.autoOpenCounterSeats = autoOpenCounterSeats;
       this.path = `/search/trip/info/${this.tour.idTour}/track/${
@@ -572,7 +571,6 @@ export default {
         /*"intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.msg_from_browser=Launched%20from%20Browser;end";*/
     /*}*/
     var registrationToken = this.$route.query.registrationToken;
-    console.log(registrationToken);
     if (registrationToken !== undefined) {
       localStorage.setItem("registrationToken", registrationToken);
     }
