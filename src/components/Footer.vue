@@ -46,17 +46,19 @@
             <span class="subheading highlighted textpres--text ">Contacto</span>
             <ul class="mt-4">
               <li>
-                <a href="mailto:kombi.notificaciones@gmail.com">
-                  <span class="primary--text highlighted">Contactar 0967646557</span>
+                <a href="https://wa.me/593967646557">
+                  <span class="primary--text highlighted">Contactar<br />0967646557</span>
                 </a><br />
                 <!-- <span>+593983802060</span><br /> -->
                 <!-- <span>Gualaquiza, Ecuador</span> -->
               </li>
+                <!--
               <li>
                 <a href="https://www.facebook.com/kombicar">
                   <v-icon color="primary">fab fa-facebook</v-icon>
                 </a>
               </li>
+              -->
             </ul>
           </v-flex>
           <!--           <el-dropdown class="ml-3 mr-3" @command="cambiarIdioma" v-if="$route.path != '/admin'
