@@ -35,7 +35,7 @@
 <script>
 import moment from 'moment';
 require('../../../../../static/css/style.css')
-import { _ } from 'underscore';
+import * as _ from 'underscore';
 import store from '../../../../store'
 import CalendarForPhones from '../../../myComponents/CalendarForPhones'
 

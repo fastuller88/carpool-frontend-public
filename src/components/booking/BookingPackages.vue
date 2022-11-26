@@ -304,7 +304,7 @@ const Passang = () => import(
 
 import VueTimers from "vue-timers/mixin";
 const uuidv4 = require('uuid/v4');
-import { _ } from 'underscore';
+import * as _ from 'underscore';
 import moment from 'moment';
 
 

@@ -79,7 +79,7 @@
 </template>
 <script>
 require('../../../../../static/css/style.css')
-import { _ } from 'underscore';
+import * as _ from 'underscore';
 import { HTTP, MBOX_ACC_TOKEN, PLACES_ALGOLIA_TOKEN, PLACES_ALGOLIA_API_ID } from '../../../../app.config';
 import store from '../../../../store'
 

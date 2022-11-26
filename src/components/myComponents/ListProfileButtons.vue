@@ -37,7 +37,7 @@
   </div>
 </template>
 <script>
-import { _ } from 'underscore';
+import * as _ from 'underscore';
 
 import {
   URLWEB

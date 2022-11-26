@@ -89,7 +89,7 @@
 <script>
 import axios from 'axios';
 require('../../../../../static/css/style.css')
-import { _ } from 'underscore';
+import * as _ from 'underscore';
 import VerticalLineTour from '../../../myComponents/VerticalLineTour'
 import Map from '../trip/MapWithRoute'
 import moment from 'moment'

@@ -15,7 +15,7 @@
   </div>
 </template>
 <script>
-import { _ } from 'underscore';
+import * as _ from 'underscore';
 import {
   PLACES_ALGOLIA_TOKEN,
   PLACES_ALGOLIA_API_ID,

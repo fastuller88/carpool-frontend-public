@@ -60,7 +60,7 @@ import MenuVertical from './Menu'
 import axios from 'axios'
 
 import moment from 'moment';
-import { _ } from 'underscore';
+import * as _ from 'underscore';
 moment.locale("es")
 import { APIENDPOINT, APP_NAME, HTTP, URLWEB } from '../../../app.config'
 import store from '../../../store'

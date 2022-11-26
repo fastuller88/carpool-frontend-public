@@ -24,7 +24,7 @@
   </div>
 </template>
 <script>
-import { _ } from 'underscore';
+import * as _ from 'underscore';
 import moment from 'moment'
 moment.locale('es')
 import { URLWEB } from '../../app.config';

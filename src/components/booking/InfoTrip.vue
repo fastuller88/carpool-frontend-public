@@ -153,7 +153,7 @@
 <script>
 import axios from 'axios';
 require('../../../static/css/style.css')
-import { _ } from 'underscore';
+import * as _ from 'underscore';
 import VerticalTrackInTour from '../myComponents/VerticalTrackInTour'
 import Map from '../admin/route/trip/MapWithRoute'
 import moment from 'moment'

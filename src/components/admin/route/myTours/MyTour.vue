@@ -91,7 +91,7 @@
 import axios from 'axios';
 require('../../../../../static/css/style.css')
 import ListButtons from '../../../myComponents/ListButtons'
-import { _ } from 'underscore';
+import * as _ from 'underscore';
 import moment from 'moment'
 moment.locale('es')
 import {

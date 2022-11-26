@@ -61,7 +61,7 @@
   </div>
 </template>
 <script>
-import { _ } from 'underscore';
+import * as _ from 'underscore';
 import Vue from 'vue'
 // import algoliasearch from 'algoliasearch/lite';
 // import algoliasearch from 'algoliasearch';

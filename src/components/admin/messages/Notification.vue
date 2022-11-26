@@ -222,7 +222,7 @@
 import axios from 'axios';
 import moment from 'moment';
 moment.locale("es")
-import { _ } from 'underscore';
+import * as _ from 'underscore';
 require('../../../../static/css/style.css')
 import store from '../../../store'
 import {

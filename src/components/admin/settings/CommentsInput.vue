@@ -117,7 +117,7 @@ import MenuVertical from './Menu'
 import axios from 'axios'
 import moment from 'moment';
 moment.locale("es")
-import { _ } from 'underscore';
+import * as _ from 'underscore';
 import { APIENDPOINT, APP_NAME, HTTP, URLWEB } from '../../../app.config'
 import store from '../../../store'
 require('../../../../static/css/style.css')

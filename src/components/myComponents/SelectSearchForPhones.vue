@@ -31,7 +31,7 @@
   </div>
 </template>
 <script>
-import { _ } from 'underscore';
+import * as _ from 'underscore';
 // import algoliasearch from 'algoliasearch/lite';
 // import algoliasearch from 'algoliasearch';
 // require('../../../static/css/style.css');

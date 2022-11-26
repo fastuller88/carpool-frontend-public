@@ -35,7 +35,7 @@ import moment from 'moment'
 moment.locale('es')
 import VerticalTimeLine from '../../myComponents/VerticalTimeLine'
 import ListMessagesButtons from '../../myComponents/ListMessagesButtons'
-import { _ } from 'underscore';
+import * as _ from 'underscore';
 export default {
   name: 'list-messages',
   components: {

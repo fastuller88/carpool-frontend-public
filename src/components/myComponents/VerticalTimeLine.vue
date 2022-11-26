@@ -36,7 +36,7 @@
   </div>
 </template>
 <script>
-import { _ } from 'underscore';
+import * as _ from 'underscore';
 export default {
   props: ['departure','arrival'],
   data() {

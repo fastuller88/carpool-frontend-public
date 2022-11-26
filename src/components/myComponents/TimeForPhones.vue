@@ -57,7 +57,7 @@
   </div>
 </template>
 <script>
-import { _ } from 'underscore';
+import * as _ from 'underscore';
 import moment from 'moment';
 export default {
   props: ['loading', 'date'],

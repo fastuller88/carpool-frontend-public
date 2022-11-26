@@ -55,8 +55,9 @@
                 </div>
                 <div class="pl-3 alig-center" v-if="session">
                   <div class="text-xs-center">
-                    <v-menu origin="top center" left bottom :nudge-width="300" v-model="menu" transition="scale-transition" offset-y>
-                      <template v-slot:activator>
+                    <v-menu :nudge-width="300" v-model="menu" transition="scale-transition" offset-y>
+                      <template v-slot:activator="{ on }">
+                        <div v-on="on">
                         <span class="textpres--text subheading pr-3">{{user}}</span>
                         <v-badge overlap color="textredintense"
                           v-model='$store.state.showNofifications'>
@@ -69,6 +70,7 @@
                           width="45px" :src="logo" class="avatar-logo" />
                         </v-badge>
                         <v-icon color="texpres3" class="ml-2">{{menu ? 'fas fa-angle-up' : 'fas fa-angle-down'}}</v-icon>
+                        </div>
                       </template>
                       <v-card flat>
                         <ListMenuButtons :items="itemsListButtons" @clickButton="clickButton($event)"></ListMenuButtons>

@@ -65,7 +65,7 @@ import CalendarForPhones from '../myComponents/CalendarForPhones'
 import Counter from '../myComponents/Counter'
 // import CounterPackages from '../myComponents/CounterPackages'
 import moment from 'moment';
-import { _ } from 'underscore';
+import * as _ from 'underscore';
 
 export default {
   components: {

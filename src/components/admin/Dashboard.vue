@@ -177,7 +177,7 @@
 </template>
 <script>
 require("../../../static/css/style.css");
-import { _ } from "underscore";
+import * as _ from 'underscore';
 // import PanelRoutes from './panelDashboard/PanelRoutes';
 // import PanelTimeTables from './panelDashboard/PanelTimeTables';
 // import PanelStatistics from './panelDashboard/PanelStatistics';

@@ -51,7 +51,7 @@
 <script>
 import moment from 'moment'
 import { URLWEB, TOKEN_BCF, HTTP, APP_NAME } from '../../app.config';
-import { _ } from 'underscore';
+import * as _ from 'underscore';
 require('../../../static/css/style.css');
 
 export default {

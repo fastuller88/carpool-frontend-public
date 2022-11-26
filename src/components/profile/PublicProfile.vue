@@ -112,7 +112,7 @@
 </template>
 <script>
 require('../../../static/css/style.css')
-import { _ } from 'underscore';
+import * as _ from 'underscore';
 import moment from 'moment'
 moment.locale("es")
 import {

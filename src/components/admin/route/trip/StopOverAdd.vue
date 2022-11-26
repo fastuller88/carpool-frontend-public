@@ -28,7 +28,7 @@
 </template>
 <script>
 require('../../../../../static/css/style.css')
-import { _ } from 'underscore';
+import * as _ from 'underscore';
 import {
   HTTP,
   PLACES_ALGOLIA_TOKEN,

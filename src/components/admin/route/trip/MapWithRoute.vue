@@ -14,7 +14,7 @@ import {
   KEY_TIMEZONEDB
 } from "../../../../app.config";
 import store from "../../../../store";
-import { _ } from "underscore";
+import * as _ from 'underscore';
 import axios from 'axios';
 // var unirest = require('unirest');
 

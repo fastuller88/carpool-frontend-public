@@ -65,7 +65,7 @@
 <script>
 import axios from "axios";
 require("../../../../../static/css/style.css");
-import { _ } from "underscore";
+import * as _ from 'underscore';
 import { HTTP } from "../../../../app.config";
 import store from "../../../../store";
 

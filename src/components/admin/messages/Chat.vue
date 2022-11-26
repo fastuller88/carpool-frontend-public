@@ -185,7 +185,7 @@ import axios from "axios";
 import moment from "moment";
 import io from "socket.io-client";
 moment.locale("es");
-import { _ } from "underscore";
+import * as _ from 'underscore';
 require("../../../../static/css/style.css");
 import store from "../../../store";
 import { HTTP, APIENDPOINT, URLWEB, APP_NAME } from "../../../app.config";
