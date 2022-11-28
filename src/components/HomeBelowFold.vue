@@ -24,6 +24,7 @@
               px-0 mb-5 container-sm">
 <strong>Todos nos movemos de un sitio a otro.</strong>
 <br />
+<br />
 Algunos más seguido, otros con menos frecuencia,
 <br />
 Pero, en la necesidad principal, no hay diferencia. 
@@ -107,7 +108,8 @@ Es un viaje donde todos ganan.
             <h1 class="title-why-h2 textpres2--text">Si eres el conductor</h1>
           </v-flex>
           <v-flex xs12 sm4 md4 lg4 xl4 text-md-left text-xs-center mt-5 order-xs1>
-            <img width="60%" style="border-radius:50%" src="../../static/img/background/voy-llevando.png"></img>
+            <img width="60%" 
+            src="../../static/img/ilustrations/undraw_savings_re_eq4w.svg"></img>
           </v-flex>
           <v-flex xs12 sm6 mt-5 order-xs2>
               <h2 class="bluelight--text">
@@ -128,10 +130,12 @@ Es un viaje donde todos ganan.
               o haya una que escuchar.</span><br /><br />
           </v-flex>
           <v-flex xs12 sm4 md4 lg4 xl4 text-xs-center mt-5 order-xs3 order-sm4>
-            <img width="60%" style="border-radius:50%" src="../../static/img/background/driver.png"></img>
+            <img width="60%" 
+            src="../../static/img/ilustrations/undraw_unexpected_friends_tg-6-k_2.svg"></img>
           </v-flex>
           <v-flex xs12 sm4 md4 lg4 xl4 text-md-left text-xs-center mt-5 order-xs5>
-            <img style="border-radius:50%" width="60%" src="../../static/img/background/doy-llevando.png"></img>
+            <img width="60%"
+            src="../../static/img/ilustrations/undraw_security_on_re_e491.svg"></img>
           </v-flex>
           <v-flex xs12 sm6 mt-5 order-xs6>
               <h2 class="bluelight--text">
@@ -167,7 +171,9 @@ Es un viaje donde todos ganan.
             <h1 class="title-why-h2 textpres2--text">Si eres el que busca un asiento</h1>
           </v-flex>
           <v-flex xs12 sm4 md4 lg4 xl4 text-md-left text-xs-center mt-5 order-xs1>
-            <img width="60%" style="border-radius:50%" src="../../static/img/background/voy-llevando.png"></img>
+            <img 
+                  width="60%" 
+                 src="../../static/img/ilustrations/undraw_speed_test_re_pe1f_time.svg"></img>
           </v-flex>
           <v-flex xs12 sm6 mt-5 order-xs2>
               <h2 class="bluelight--text">
@@ -183,12 +189,16 @@ Es un viaje donde todos ganan.
             <span class="text-why textpres3--text">Tu equipaje está seguro. Si cierras los ojos, cuando los abras estarán tus cosas ahí. Nadie se “confundirá involuntariamente”. (Si te topas con uno, te queda fácil darle un tas en las manos).</span><br /><br />
           </v-flex>
           <v-flex xs12 sm4 md4 lg4 xl4 text-xs-center mt-5 order-xs3 order-sm4>
-            <img width="60%" style="border-radius:50%" src="../../static/img/background/driver.png"></img>
+            <img width="60%" 
+
+                 src="../../static/img/ilustrations/undraw_travelers_re_y25a_bag.svg"></img>
           </v-flex>
 
 
           <v-flex xs12 sm4 md4 lg4 xl4 text-md-left text-xs-center mt-5 order-xs5>
-            <img style="border-radius:50%" width="60%" src="../../static/img/background/doy-llevando.png"></img>
+            <img 
+                  width="60%"
+            src="../../static/img/ilustrations/undraw_trip_re_f724.svg"></img>
           </v-flex>
           <v-flex xs12 sm6 mt-5 order-xs6>
               <h2 class="bluelight--text">
@@ -303,7 +313,8 @@ Para reservar un asiento necesitas antes buscar un viaje.</span><br /><br />
               <v-card-title primary-title class="pt-0 layout justify-center">
                 <div class="text-ico-head text-xs-center">
                   <!-- <v-icon large class="textpres3--text" color="primary">fas fa-couch</v-icon> -->
-                  <img height="82" src="../../static/img/ilustrations/undraw_Destination_6jtj.svg"></img>
+                  <img height="120"
+                  src="../../static/img/ilustrations/undraw_connected_re_lmq2.svg"></img>
                   <h2 class="textpres2--text font-weight-black">Transparencia</h2>
                 </div>
               </v-card-title>
@@ -321,7 +332,7 @@ transparente. <br/>
               <v-card-title primary-title class="pt-0 layout justify-center">
                 <div class="text-ico-head text-xs-center">
                   <!-- <v-icon large class="textpres3--text" color="primary">fas fa-couch</v-icon> -->
-                  <img height="82" src="../../static/img/ilustrations/undraw_reviews_lp8w.svg"></img>
+                  <img height="120" src="../../static/img/ilustrations/undraw_reviews_lp8w.svg"></img>
                   <h2 class="textpres2--text font-weight-black">Opiniones</h2>
                 </div>
               </v-card-title>
@@ -336,7 +347,8 @@ Podrás calificar el viaje para dar información valiosa a la comunidad.
               <v-card-title primary-title class="pt-0 layout justify-center">
                 <div class="text-ico-head text-xs-center">
                   <!-- <v-icon large class="textpres3--text" color="primary">fas fa-couch</v-icon> -->
-                  <img height="82" src="../../static/img/ilustrations/undraw_reviews_lp8w.svg"></img>
+                  <img height="170"
+                       src="../../static/img/ilustrations/undraw_air_support_re_nybl.svg"></img>
                   <h2 class="textpres2--text font-weight-black">Soporte</h2>
                 </div>
               </v-card-title>
@@ -786,7 +798,7 @@ export default {
   background-repeat: no-repeat;
   background-size: auto;
   background-position: bottom;
-  height: 400px;
+  height: 820px;
 }
 
 .page {

@@ -71,6 +71,7 @@
             <blockquote class="line-height-42 blockquote mx-0 textpres2--text px-0 mb-5">
               Es ley de vida. 
               <br />
+              <br />
 Imagina esto.
               <br />
               <br />
@@ -200,7 +201,8 @@ export default {
       this.$Progress.start();
       const dataForPayphone = {
         amount: this.amount * 100,
-        amountWithoutTax: this.amount * 100 - this.amount * 100 * 12 / 100,
+        amountWithoutTax: this.amount * 100,
+        /*amountWithoutTax: this.amount * 100 - this.amount * 100 * 12 / 100,*/
         clientTransactionId: uuidv4(),
         responseUrl: `${RESPONSE_URL_PAYMENT_DONATE}`,
         cancellationUrl: `${RESPONSE_URL_PAYMENT_DONATE}`,

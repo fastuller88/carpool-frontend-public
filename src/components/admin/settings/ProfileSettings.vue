@@ -96,7 +96,7 @@
                           </el-upload> -->
                           <v-layout row wrap>
                             <v-flex text-xs-center v-if="showUpload">
-                              <h3 class="textorange--text font-weight-thin">Sube una foto de tu rostro, donde sólo te encuentres tú. Evita gafas y sombrero.</h3>
+                              <h3 class="textorange--text font-weight-regular">Sube una foto de tu rostro, donde sólo te encuentres tú. Evita gafas y sombrero.</h3>
                             </v-flex>
                             <v-flex xs12>
                               <vue-avatar :color="colorCroppingBorder" :width=200 :height=200 :borderRadius="borderRadius" :rotation="rotation" :scale="scale" ref="vueavatar" @vue-avatar-editor:image-ready="onImageReady">

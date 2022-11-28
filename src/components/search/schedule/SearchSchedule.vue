@@ -69,7 +69,7 @@
               <!-- <v-layout v-if="horarios.length==0 && isBuscar && !isLoading" my-3 justify-center align-center row wrap class="box-no-result"> -->
               <v-layout v-if="horarios.length==0 && isBuscar && !isLoading" my-3 justify-center align-center row wrap>
                 <v-flex xs12 text-xs-center mt-5>
-                  <img src="../../../../static/img/ilustrations/undraw_towing_6yy4.svg" height="120px"></img>
+                  <img src="../../../../static/img/ilustrations/undraw_towing_re_wesa.svg" height="180px"></img>
                   <!-- <v-icon size='40' color="textpres3"> sentiment_very_dissatisfied</v-icon> -->
                 </v-flex>
                 <v-flex xs12 text-xs-center mt-4 style="max-width:300px">

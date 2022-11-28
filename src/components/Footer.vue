@@ -37,7 +37,7 @@
             <span class="subheading highlighted textpres--text ">Usuarios</span>
             <ul class="mt-4">
               <li>
-                <router-link to="/we/more">Preguntas frecuentes</router-link>
+                <router-link to="/we/more">¿Cómo funciona Kombicar?</router-link>
               </li>
               <!-- <li><router-link to="/infocom">Preguntas frecuentes</router-link></li>     -->
             </ul>

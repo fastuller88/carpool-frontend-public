@@ -2,7 +2,7 @@
   <div>
     <section class="steps">
       <v-layout row wrap class="space-top-info">
-        <div class="container-sm">
+        <div class="container-xl">
           <v-container fill-height>
             <v-layout row wrap full-width justify-center>
               <v-flex xs12 pt-5 class="text-xs-center">
@@ -36,19 +36,83 @@
             <blockquote class="blockquote mx-0 textpres2--text px-0 mb-5">
               Somos un grupo de amigos principalmente de Ecuador y Francia, para nosotros, viajar es un estilo de vida y un momento obligado para abrir la mente y conocer otras formas de ver la vida. Deseamos que los viajes sean más accesibles por todo el mundo, sin importar donde te encuentres y que lengua hables, para que puedas planificar tu viaje a tus gusto. Nos encanta tomar el canelazo porque en Cuenca, de noche, hace frío y tocar pasillo para animar cada momento cuando tenemos una guitarra cerca de las manos.
             </blockquote>
-          </v-flex> -->
+          </v-flex>
+
           <v-flex xs12 mt-5>
             <h1 class="mx-0 px-0 textpres--text">Acerca de {{APP_NAME}}</h1 >
           </v-flex>
-          <!--
           <v-flex xs12 class="text-xs-center">
             <img height="250px" src="../../../static/img/ilustraciones/undraw_off_road_9oae.svg"></img>
           </v-flex>
           -->
           <v-flex xs12>
-            <blockquote class="blockquote mx-0 textpres2--text px-0 mb-5">
-              {{APP_NAME}} es una comunidad para solicitar aventones y compartir espacios en nuestros vehículos, en nuestro próximo viaje. A todos, de seguro, nos hace falta un poco de compañía en la carretera y, a otros, ahorrarnos unas horas de viaje.<br/><br/>
-              ¡Feliz viaje!
+            <blockquote class="line-height-42 blockquote mx-0 textpres2--text
+              px-0 mb-5 container-sm">
+              <strong>
+De dónde salió todo esto
+              </strong>
+<br />
+<br />
+Salió de necesidades propias de este tipo de viajes.
+<br />
+<br />
+Y de observar que no había una plataforma dónde se puedan contactar fácilmente viajeros que tienen carros, con viajeros que vayan al mismo lugar y necesiten asientos.
+<br />
+<br />
+
+Realmente es un viaje donde todos ganan. 
+<br />
+Y no solo es una frase bonita. Es un hecho real. 
+<br />
+<br />
+
+Salió de la mezcla de ideas y habilidades de personas que coincidieron en el momento y lugares justos.  
+<br />
+Donde cada una plantó un pilar, en los cuales se levantó la plataforma en la que estás ahora. 
+<br />
+<br />
+
+Para nosotros es buenísima. 
+<br />
+¿Pero qué otra cosa te vamos a decir?
+<br />
+ A ver.
+<br />
+Somos los creadores de esto. 
+<br />
+<br />
+Ahora te toca a ti ver si Kombicar te resulta útil.
+<br />
+Y si lo es.
+<br />
+Lo usarás.
+<br />
+Lo recomendarás.
+<br />
+Nos ayudarás a que crezca.
+<br />
+Y, sobre todo, a que se mantenga siéndote útil.
+<br />
+
+                                        <v-btn
+                                          @click="$router.push('/we/donate')"
+                                            dark
+                                            class="btn-third-round" 
+                                            color="third">
+                                               <v-icon left dark>favorite</v-icon>
+                                          Pa las colas
+                                        </v-btn>
+<br />
+
+<br />
+Si aún no estás dentro. 	
+<br />
+
+                                        <v-btn
+                                          @click="$router.push('/account/signup?step=0')"
+                                          dark
+                                          color="btn-pri-round"
+                                          >Regístrate aquí</v-btn>
             </blockquote>
           </v-flex>
           <!--           <v-flex xs12>
@@ -89,10 +153,10 @@ export default {
 </script>
 <style scoped>
 .steps {
-  background-image: url(/static/img/background/2c43c13f-05ce-4141-9a15-3bc98778fc15.png);
+  background-image: url(/static/img/background/974defd5-6f52-4a31-befd-018ca36d652d.png);
   /*color: #484848 !important;*/
   background-repeat: no-repeat;
-  min-height: 400px;
+  min-height: 820px;
   /*background-size: cover;*/
   background-position: center;
   width: 100%;
