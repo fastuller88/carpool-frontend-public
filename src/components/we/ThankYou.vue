@@ -94,6 +94,8 @@ export default {
           }
         })
         .catch(function(error) {
+          vm.finishDonate = true;
+          vm.error = true;
           console.log(error);
           vm.$notify({
             title: "Error",
