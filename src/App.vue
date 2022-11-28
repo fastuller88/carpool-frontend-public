@@ -51,11 +51,12 @@ export default {
     /*const isClientWebview = this.$route.query.webview ? true : false;*/
     /*alert(!isClientWebview)*/
     const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+    const currentUrl = window.location.href;
 
     if (!this.isNativeApp() && !isSafari) {
       try {
         window.location.href =
-          "intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.msg_from_browser=Launched%20from%20Browser;end";
+          `intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.url=${currentUrl};end`;
       } catch (err) {
         console.log(err);
       }
