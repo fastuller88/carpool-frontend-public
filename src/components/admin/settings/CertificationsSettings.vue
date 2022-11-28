@@ -12,16 +12,28 @@
                 <h1 class="textpres--text">Certificaciones</h1>
               </v-flex>
               <v-flex xs12 md10 text-xs-center pb-4>
-                <span class="textpres3--text subheding">En Kombicar nos
-                  preocupamos por la seguridad de todos. Completa todas las
-                  certifiaciones para generar más confianza.</span>
+                <span class="textpres3--text subheding"
+                  >En Kombicar nos preocupamos por la seguridad de todos.
+                  Completa todas las certifiaciones para generar más
+                  confianza.</span
+                >
               </v-flex>
               <v-flex md12 v-if="!isUploadImg">
                 <v-layout row wrap>
                   <v-flex md10>
-                    <el-form :model="data" ref="ruleForm" label-width="120px" class="demo-ruleForm">
-                      <v-layout row wrap v-if="data" style="font-size: 18px ! important;">
-                      <!--
+                    <el-form
+                      :model="data"
+                      ref="ruleForm"
+                      label-width="120px"
+                      class="demo-ruleForm"
+                    >
+                      <v-layout
+                        row
+                        wrap
+                        v-if="data"
+                        style="font-size: 18px ! important;"
+                      >
+                        <!--
                         <v-flex xs12>
                           <div v-if="data.email.valid == 'valid'">
                             <v-icon small class="pr-2" color="textgreen">fas fa-check-circle</v-icon>
@@ -40,17 +52,31 @@
                         -->
                         <v-flex xs12>
                           <div v-if="data.email.valid == 'valid'">
-                            <v-icon small class="pr-2" color="textgreen">fas fa-check-circle</v-icon>
-                            <span class="textgreen--text">Email verificado</span>
+                            <v-icon small class="pr-2" color="textgreen"
+                              >fas fa-check-circle</v-icon
+                            >
+                            <span class="textgreen--text"
+                              >Email verificado</span
+                            >
                           </div>
                           <div v-if="data.email.valid == 'pending'">
-                            <v-icon small class="pr-2" color="textpres3">fas fa-check-circle</v-icon>
-                            <span class="textpres3--text">Enviada. Revisa tu correo</span>
-                            <el-button type="text" @click="sendEmailValidate">Volver a enviar</el-button>
+                            <v-icon small class="pr-2" color="textpres3"
+                              >fas fa-check-circle</v-icon
+                            >
+                            <span class="textpres3--text"
+                              >Enviada. Revisa tu correo</span
+                            >
+                            <el-button type="text" @click="sendEmailValidate"
+                              >Volver a enviar</el-button
+                            >
                           </div>
                           <div v-if="data.email.valid == 'initial'">
-                            <v-icon small class="pr-2" color="textorange">fas fa-exclamation-circle</v-icon>
-                            <el-button type="text" @click="sendEmailValidate">Enviar correo de verificación</el-button>
+                            <v-icon small class="pr-2" color="textorange"
+                              >fas fa-exclamation-circle</v-icon
+                            >
+                            <el-button type="text" @click="sendEmailValidate"
+                              >Enviar correo de verificación</el-button
+                            >
                           </div>
                         </v-flex>
                         <!--
@@ -74,55 +100,134 @@
 -->
                         <v-flex xs12>
                           <div v-if="data.phone.valid == 'valid'">
-                            <v-icon small class="pr-2" color="textgreen">fas fa-check-circle</v-icon>
-                            <span class="textgreen--text">Teléfono verificado</span>
+                            <v-icon small class="pr-2" color="textgreen"
+                              >fas fa-check-circle</v-icon
+                            >
+                            <span class="textgreen--text"
+                              >Teléfono verificado</span
+                            >
                           </div>
                           <div v-if="data.phone.valid == 'pending'">
-                            <v-icon small class="pr-2" color="textpres3">fas fa-check-circle</v-icon>
-                            <span class="textpres3--text">Pronto recibirás un whatsapp</span>
+                            <v-icon small class="pr-2" color="textpres3"
+                              >fas fa-check-circle</v-icon
+                            >
+                            <span class="textpres3--text"
+                              >Pronto recibirás un whatsapp</span
+                            >
                           </div>
                           <div v-if="data.phone.valid == 'initial'">
-                            <v-icon small class="pr-2" color="textorange">fas fa-exclamation-circle</v-icon>
-                            <el-button type="text"
-                              @click="sendPhoneManualValidate">Solictar verificar mi número {{data.phone.number}}</el-button>
+                            <v-icon small class="pr-2" color="textorange"
+                              >fas fa-exclamation-circle</v-icon
+                            >
+                            <el-button
+                              type="text"
+                              @click="sendPhoneManualValidate"
+                              >Solictar verificar mi número
+                              {{ data.phone.number }}</el-button
+                            >
                           </div>
                         </v-flex>
                         <v-flex xs12 mt-2>
-                          <div v-if="data.idetification_document.valid == 'valid'">
-                            <v-icon small class="pr-2" color="textgreen">fas fa-check-circle</v-icon>
-                            <span class="textgreen--text">Doc. identidad verificado</span>
+                          <div
+                            v-if="data.idetification_document.valid == 'valid'"
+                          >
+                            <v-icon small class="pr-2" color="textgreen"
+                              >fas fa-check-circle</v-icon
+                            >
+                            <span class="textgreen--text"
+                              >Doc. identidad verificado</span
+                            >
                           </div>
-                          <div v-if="data.idetification_document.valid == 'rejected'">
-                            <v-icon small class="pr-2" color="textorange">fas fa-exclamation-circle</v-icon>
-                            <el-button type="text" @click="showUploadDoc('identification')">Doc. identidad devuelto. Volver a enviar</el-button>
+                          <div
+                            v-if="
+                              data.idetification_document.valid == 'rejected'
+                            "
+                          >
+                            <v-icon small class="pr-2" color="textorange"
+                              >fas fa-exclamation-circle</v-icon
+                            >
+                            <el-button
+                              type="text"
+                              @click="showUploadDoc('identification')"
+                              >Doc. identidad devuelto. Volver a
+                              enviar</el-button
+                            >
                           </div>
-                          <div v-if="data.idetification_document.valid == 'pending'">
-                            <v-icon small class="pr-2" color="textpres3">fas fa-check-circle</v-icon>
-                            <span class="textpres3--text">Estamos verificando tu doc. de identidad</span>
-                            <el-button type="text" @click="showUploadDoc('identification')">Volver a enviar</el-button>
+                          <div
+                            v-if="
+                              data.idetification_document.valid == 'pending'
+                            "
+                          >
+                            <v-icon small class="pr-2" color="textpres3"
+                              >fas fa-check-circle</v-icon
+                            >
+                            <span class="textpres3--text"
+                              >Estamos verificando tu doc. de identidad</span
+                            >
+                            <el-button
+                              type="text"
+                              @click="showUploadDoc('identification')"
+                              >Volver a enviar</el-button
+                            >
                           </div>
-                          <div v-if="data.idetification_document.valid == 'initial' || data.idetification_document.valid == 'false'">
-                            <v-icon small class="pr-2" color="textorange">fa-exclamation-circle</v-icon>
-                            <el-button type="text" @click="showUploadDoc('identification')">Subir foto del doc. de identidad</el-button>
+                          <div
+                            v-if="
+                              data.idetification_document.valid == 'initial' ||
+                                data.idetification_document.valid == 'false'
+                            "
+                          >
+                            <v-icon small class="pr-2" color="textorange"
+                              >fa-exclamation-circle</v-icon
+                            >
+                            <el-button
+                              type="text"
+                              @click="showUploadDoc('identification')"
+                              >Subir foto del doc. de identidad</el-button
+                            >
                           </div>
                         </v-flex>
                         <v-flex xs12 mt-2>
                           <div v-if="data.driving_license.valid == 'valid'">
-                            <v-icon small class="pr-2" color="textgreen">fas fa-check-circle</v-icon>
-                            <span class="textgreen--text">Licencia de conducir verificada</span>
+                            <v-icon small class="pr-2" color="textgreen"
+                              >fas fa-check-circle</v-icon
+                            >
+                            <span class="textgreen--text"
+                              >Licencia de conducir verificada</span
+                            >
                           </div>
                           <div v-if="data.driving_license.valid == 'pending'">
-                            <v-icon small class="pr-2" color="textpres3">fas fa-check-circle</v-icon>
-                            <span class="textpres3--text">Estamos verificando tu licencia de conducir</span>
-                            <el-button type="text" @click="showUploadDoc('driving_license')">Volver a enviar</el-button>
+                            <v-icon small class="pr-2" color="textpres3"
+                              >fas fa-check-circle</v-icon
+                            >
+                            <span class="textpres3--text"
+                              >Estamos verificando tu licencia de conducir</span
+                            >
+                            <el-button
+                              type="text"
+                              @click="showUploadDoc('driving_license')"
+                              >Volver a enviar</el-button
+                            >
                           </div>
                           <div v-if="data.driving_license.valid == 'initial'">
-                            <v-icon small class="pr-2" color="textorange">fas fa-exclamation-circle</v-icon>
-                            <el-button type="text" @click="showUploadDoc('licence_driver')">Subir foto de la licencia de conducir</el-button>
+                            <v-icon small class="pr-2" color="textorange"
+                              >fas fa-exclamation-circle</v-icon
+                            >
+                            <el-button
+                              type="text"
+                              @click="showUploadDoc('licence_driver')"
+                              >Subir foto de la licencia de conducir</el-button
+                            >
                           </div>
                           <div v-if="data.driving_license.valid == 'rejected'">
-                            <v-icon small class="pr-2" color="textorange">fas fa-exclamation-circle</v-icon>
-                            <el-button type="text" @click="showUploadDoc('driving_license')">Lic. de conducir devuelto. Volver a enviar</el-button>
+                            <v-icon small class="pr-2" color="textorange"
+                              >fas fa-exclamation-circle</v-icon
+                            >
+                            <el-button
+                              type="text"
+                              @click="showUploadDoc('driving_license')"
+                              >Lic. de conducir devuelto. Volver a
+                              enviar</el-button
+                            >
                           </div>
                         </v-flex>
                       </v-layout>
@@ -134,18 +239,64 @@
                 <v-layout row wrap class="textpres2--text">
                   <v-flex xs12 pb-3>
                     <!-- <h2>Subir fotografía de {{typeDoc == 'identification' ? 'la cédula' : 'la licencia'}}</h2><br/> -->
-                    <h2 class="textpres3--text" v-if="typeDoc == 'identification'">Certifica tu identidad subiendo una fotografía de tu cédula.</h2>
-                    <h2 class="textpres3--text" v-if="typeDoc == 'licence_driver'">Certifica tu licencia de conducir subiendo una fotografía.</h2>
+                    <h2
+                      class="textpres3--text"
+                      v-if="typeDoc == 'identification'"
+                    >
+                      Certifica tu identidad subiendo una fotografía de tu
+                      cédula.
+                    </h2>
+                    <h2
+                      class="textpres3--text"
+                      v-if="typeDoc == 'licence_driver'"
+                    >
+                      Certifica tu licencia de conducir subiendo una fotografía.
+                    </h2>
                   </v-flex>
-                  <v-flex xs12 text-xs-center layout align-center justify-center>
-                    <el-upload :on-change="hanlderChangeUpload" :headers='uploadHeader' class="avatar-uploader" name="foo" :action="urlEndPoint" :show-file-list="false" accept="image/*" :on-success="handleAvatarSuccess" :on-error="handlerErrorUpload" :before-upload="beforeAvatarUpload">
-                      <img v-if="imageUrl" :src="imageUrl" class="avatar">
+                  <v-flex
+                    xs12
+                    text-xs-center
+                    layout
+                    align-center
+                    justify-center
+                  >
+                    <el-upload
+                      :on-change="hanlderChangeUpload"
+                      :headers="uploadHeader"
+                      class="avatar-uploader"
+                      name="foo"
+                      :action="urlEndPoint"
+                      :show-file-list="false"
+                      accept="image/*"
+                      :on-success="handleAvatarSuccess"
+                      :on-error="handlerErrorUpload"
+                      :before-upload="beforeAvatarUpload"
+                    >
+                      <img v-if="imageUrl" :src="imageUrl" class="avatar" />
                       <i v-else class="el-icon-plus avatar-uploader-icon"></i>
                     </el-upload>
                   </v-flex>
                   <v-flex text-xs-center mt-3>
-                    <v-btn small class="button-secondary" dark @click="isUploadImg=false; imageUrl=''" flat>Cancelar</v-btn>
-                    <v-btn small :disabled="disabledSendDoc" class="button-completion" dark @click="updateCompanyDocument(typeDoc)" flat>Enviar</v-btn>
+                    <v-btn
+                      small
+                      class="button-secondary"
+                      dark
+                      @click="
+                        isUploadImg = false;
+                        imageUrl = '';
+                      "
+                      flat
+                      >Cancelar</v-btn
+                    >
+                    <v-btn
+                      small
+                      :disabled="disabledSendDoc"
+                      class="button-completion"
+                      dark
+                      @click="updateCompanyDocument(typeDoc)"
+                      flat
+                      >Enviar</v-btn
+                    >
                   </v-flex>
                 </v-layout>
               </v-flex>
@@ -211,6 +362,7 @@ export default {
   },
   methods: {
     configPage(data) {
+      /*console.log("refre data", data)*/
       if (data) this.data = data;
     },
     redirectToSetCode() {
@@ -227,7 +379,7 @@ export default {
       if (this.companyId) {
         HTTP.post("phonevalidation", data)
           .then((response) => {
-            console.log(response);
+            /*console.log(response);*/
             let reqId = response.data.data.request_id;
             localStorage.setItem("reqId", reqId);
             this.$router.push(
@@ -248,7 +400,7 @@ export default {
       }
     },
     reSendPhoneValidate() {
-      console.log(this.data.phone.requestid);
+      /*console.log(this.data.phone.requestid);*/
       let data = {
         client: this.companyId,
         requestId: this.data.phone.requestid,
@@ -256,7 +408,7 @@ export default {
       if (this.companyId) {
         HTTP.post("phonevalidation", data)
           .then((response) => {
-            console.log(response);
+            /*console.log(response);*/
             if (response.data.data.status == "19") {
               this.$notify({
                 title: "Aviso",
@@ -309,7 +461,7 @@ export default {
       return isJPG && isLt2M;
     },
     updateCompanyDocument(doc) {
-      console.log(doc);
+      /*console.log(doc);*/
       let data;
       if (doc == "identification") {
         this.data.idetification_document.file_name = this.nameFile;
@@ -327,17 +479,35 @@ export default {
             driving_license: this.data.driving_license,
           },
         };
-        console.log("s", data);
+        /*console.log("s", data);*/
       }
       this.updateCompany(data);
     },
     updateCompany(data) {
-      console.log("data", data);
+      /*console.log("data", data);*/
       HTTP.post("admin/company", data)
         .then((response) => {
-          // console.log(response)
+          /*console.log("response", response);*/
           // this.showInfo("Documento enviado para revisión");
           this.sendDocumentValidation(this.typeDoc);
+
+          if (data.data.idetification_document) {
+            this.$store.commit("setCompany", {
+              idetification_document: {
+                ...this.data.idetification_document,
+                valid: "pending",
+              },
+            });
+          }
+
+          if (data.data.driving_license) {
+            this.$store.commit("setCompany", {
+              driving_license: {
+                ...this.data.driving_license,
+                valid: "pending",
+              },
+            });
+          }
 
           this.isUploadImg = false;
           this.imageUrl = "";
