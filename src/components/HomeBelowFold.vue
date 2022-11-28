@@ -41,6 +41,7 @@ Otros viajan pensando que podrían llevar a personas en su coche.
 
 <strong>Nos descubriste.</strong>
 <br />
+<br />
 Tenemos un camino para esas dos necesidades.
 <br />
 Nuestra plataforma se encarga de conectar viajes de larga distancia. 
