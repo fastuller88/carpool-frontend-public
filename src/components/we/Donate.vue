@@ -56,8 +56,8 @@
                                             :loading="isLoading"
                                             class="button-completion" 
                                             color="third">
-                                               <v-icon left dark>favorite</v-icon>
-                                               Donar
+                                               <v-icon left dark>volunteer_activism</v-icon>
+                                               Dar amor
                                         </v-btn>
                                       </v-flex>
           <v-flex xs12 class="text-xs-center" mt-5>
@@ -150,8 +150,8 @@ Tu aporte ayudará a que Kombicar pueda seguir conectando viajes y creando exper
                                             dark
                                             class="button-completion" 
                                             color="third">
-                                               <v-icon left dark>favorite</v-icon>
-                                               Donar
+                                               <v-icon left dark>volunteer_activism</v-icon>
+                                               Dar amor
                                         </v-btn>
                                       </v-flex>
           <!--           <v-flex xs12>
@@ -196,6 +196,7 @@ export default {
   },
   methods: {
     donateWithPayPhone() {
+      localStorage.setItem("donate", this.amount);
       this.isLoading = true;
       const vm = this;
       this.$Progress.start();

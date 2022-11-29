@@ -3,96 +3,238 @@
     <v-layout column>
       <v-flex xs12>
         <!-- <v-card @click="dialog" hover :class="isDriver ? 'white radius-15 pb-1 pt-2 px-1' : 'white radius-15 pb-1 pt-2 px-1'"> -->
-        <v-card :class="isDriver ? 'white radius-15 pb-1 pt-2 px-1' : 'white radius-15 pb-1 pt-2 px-1'">
+        <v-card
+          :class="
+            isDriver
+              ? 'white radius-15 pb-1 pt-2 px-1'
+              : 'white radius-15 pb-1 pt-2 px-1'
+          "
+        >
           <v-card-title>
             <v-layout justify-center align-center row wrap>
               <v-flex xs12 class="text-xs-left">
                 <v-layout row wrap>
                   <v-flex xs6 text mb-2>
-                    <h3 style="color: rgb(5, 71, 82);" class="kirk-itineraryLocation-label-text">{{formattedDate(tour.shortdate)}}</h3>
+                    <h3
+                      style="color: rgb(5, 71, 82);"
+                      class="kirk-itineraryLocation-label-text"
+                    >
+                      {{ formattedDate(tour.shortdate) }}
+                    </h3>
                   </v-flex>
                   <v-flex xs6 text-xs-right mb-2>
-                    <h3 style="color: rgb(5, 71, 82);" :class="isDriver ? 'textpres2--text' : 'textpres2--text'">{{isDriver ? '¡Te llevo!' : (tour.modal_tour == 'passangers-user' ? '¿Me llevas?' : '¿Me das llevando?')}}
+                    <h3
+                      style="color: rgb(5, 71, 82);"
+                      :class="isDriver ? 'textpres2--text' : 'textpres2--text'"
+                    >
+                      {{
+                        isDriver
+                          ? "¡Te llevo!"
+                          : tour.modal_tour == "passangers-user"
+                          ? "¿Me llevas?"
+                          : "¿Me das llevando?"
+                      }}
                     </h3>
-                    <h3 class="textgreen--text font-weight-regular" v-if="!isDriver">{{isPackage ? getDesPackageReq(amountFree) : getDesPassengerReq(amountFree)}}</h3>
+                    <h3
+                      class="textgreen--text font-weight-regular"
+                      v-if="!isDriver"
+                    >
+                      {{
+                        isPackage
+                          ? getDesPackageReq(amountFree)
+                          : getDesPassengerReq(amountFree)
+                      }}
+                    </h3>
                   </v-flex>
                   <v-flex xs6 text-xs-left d-flex align-center py-0>
                     <ul class="kirk-itinerary--highlightRoad">
-                      <li class="kirk-itineraryLocation kirk-itineraryLocation--withTime sc-gzVnrw lgOTzR" itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+                      <li
+                        class="kirk-itineraryLocation kirk-itineraryLocation--withTime sc-gzVnrw lgOTzR"
+                        itemprop="location"
+                        itemscope=""
+                        itemtype="http://schema.org/Place"
+                      >
                         <div class="kirk-itineraryLocation-wrapper">
                           <!-- <time datetime="2020-10-01T08:00:00+02:00"> -->
-                          <div class="kirk-text kirk-text-titleStrong sc-ifAKCX
-                            cxprdv mr-2" style="width: 49px">{{tour.departure}}</div>
+                          <div
+                            class="kirk-text kirk-text-titleStrong sc-ifAKCX
+                            cxprdv mr-2"
+                            style="width: 49px"
+                          >
+                            {{ tour.departure }}
+                          </div>
+                          <!--
                           </time>
-                          <div class="kirk-itineraryLocation-roadContainer" aria-hidden="true">
-                            <div class="kirk-bullet kirk-bullet--default sc-bxivhb eCNXKr kirk-itineraryLocation-bullet" aria-hidden="true"></div>
+                          -->
+                          <div
+                            class="kirk-itineraryLocation-roadContainer"
+                            aria-hidden="true"
+                          >
+                            <div
+                              class="kirk-bullet kirk-bullet--default sc-bxivhb eCNXKr kirk-itineraryLocation-bullet"
+                              aria-hidden="true"
+                            ></div>
                             <div class="kirk-itineraryLocation-road"></div>
                           </div>
                           <div class="kirk-itineraryLocation-label">
-                            <p class="kirk-text kirk-text-titleStrong sc-ifAKCX cxprdv kirk-itineraryLocation-label-text" style="color: rgb(5, 71, 82);">{{tour.lugar_origen.city}}</p><br />
+                            <p
+                              class="kirk-text kirk-text-titleStrong sc-ifAKCX cxprdv kirk-itineraryLocation-label-text"
+                              style="color: rgb(5, 71, 82);"
+                            >
+                              {{ tour.lugar_origen.city }}
+                            </p>
+                            <br />
                             <!-- <p class="kirk-text kirk-text-caption sc-ifAKCX cxprdv kirk-itineraryLocation-label-text" style="color: rgb(5, 71, 82);">{{tour.lugar_origen.street}}</p> -->
                           </div>
                         </div>
                       </li>
-                      <li class="kirk-itineraryLocation kirk-itineraryLocation--withTime kirk-itineraryLocation--arrival sc-gzVnrw lgOTzR" itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+                      <li
+                        class="kirk-itineraryLocation kirk-itineraryLocation--withTime kirk-itineraryLocation--arrival sc-gzVnrw lgOTzR"
+                        itemprop="location"
+                        itemscope=""
+                        itemtype="http://schema.org/Place"
+                      >
                         <!-- <meta itemprop="name" content="Madrid"> -->
                         <!-- <meta itemprop="address" content="Madrid"> -->
                         <div class="kirk-itineraryLocation-wrapper">
                           <!-- <time datetime="2020-10-01T13:50:00+02:00"> -->
-                          <div class="kirk-text kirk-text-titleStrong sc-ifAKCX
-                            cxprdv mr-2" style="width: 49px">{{formattedTime(tour.arrival_time)}}</div>
+                          <div
+                            class="kirk-text kirk-text-titleStrong sc-ifAKCX
+                            cxprdv mr-2"
+                            style="width: 49px"
+                          >
+                            {{ formattedTime(tour.arrival_time) }}
+                          </div>
+                          <!--
                           </time>
-                          <div class="kirk-itineraryLocation-roadContainer" aria-hidden="true">
-                            <div class="kirk-bullet kirk-bullet--default sc-bxivhb eCNXKr kirk-itineraryLocation-bullet" aria-hidden="true"></div>
+                          -->
+                          <div
+                            class="kirk-itineraryLocation-roadContainer"
+                            aria-hidden="true"
+                          >
+                            <div
+                              class="kirk-bullet kirk-bullet--default sc-bxivhb eCNXKr kirk-itineraryLocation-bullet"
+                              aria-hidden="true"
+                            ></div>
                           </div>
                           <div class="kirk-itineraryLocation-label">
-                            <p class="kirk-text kirk-text-titleStrong sc-ifAKCX cxprdv kirk-itineraryLocation-label-text" style="color: rgb(5, 71, 82);">{{tour.lugar_destino.city}}</p>
-                            <p class="kirk-text kirk-text-caption sc-ifAKCX cxprdv kirk-itineraryLocation-label-text" style="color: rgb(5, 71, 82);"></p>
+                            <p
+                              class="kirk-text kirk-text-titleStrong sc-ifAKCX cxprdv kirk-itineraryLocation-label-text"
+                              style="color: rgb(5, 71, 82);"
+                            >
+                              {{ tour.lugar_destino.city }}
+                            </p>
+                            <p
+                              class="kirk-text kirk-text-caption sc-ifAKCX cxprdv kirk-itineraryLocation-label-text"
+                              style="color: rgb(5, 71, 82);"
+                            ></p>
                             <!-- <p class="kirk-text kirk-text-caption sc-ifAKCX cxprdv kirk-itineraryLocation-label-text" style="color: rgb(5, 71, 82);">{{tour.lugar_destino.street}}</p> -->
                           </div>
                         </div>
                       </li>
                     </ul>
                   </v-flex>
-                  <v-flex xs6 class="text-xs-right" py-0 align-center v-if="isDriver">
+                  <v-flex
+                    xs6
+                    class="text-xs-right"
+                    py-0
+                    align-center
+                    v-if="isDriver"
+                  >
                     <h4 class="textpres3--text" v-if="isPackage">Desde</h4>
-                    <h2 class="font-weight-bold textpres--text">{{currency}} {{isPackage ? getTotalPackage() : tour.prices.types[0].types.adult.value * adultos}}</h2>
+                    <h2 class="font-weight-bold textpres--text">
+                      {{ currency }}
+                      {{
+                        isPackage
+                          ? getTotalPackage()
+                          : tour.prices.types[0].types.adult.value * adultos
+                      }}
+                    </h2>
                   </v-flex>
                 </v-layout>
               </v-flex>
               <v-flex xs12 class="text-xs-left" v-if="isDriver">
                 <v-layout row wrap align-center>
                   <v-flex xs3 sm2>
-                    <router-link :to="'/user/profile/'+tour.company._id">
-                      <img :alt="tour.company.domain" width="48" :key="keyAvatar" height="48"
-                      class="avatar--image" :src="tour.company.logo" />
+                    <router-link :to="'/user/profile/' + tour.company._id">
+                      <img
+                        :alt="tour.company.domain"
+                        width="48"
+                        :key="keyAvatar"
+                        height="48"
+                        class="avatar--image"
+                        :src="tour.company.logo"
+                      />
                     </router-link>
                   </v-flex>
-                  <v-flex xs4 sm7 text-xs-left>
+                  <v-flex xs5 sm7 text-xs-left>
                     <v-layout row wrap>
                       <v-flex xs12 text-xs-left>
-                        <router-link :to="'/user/profile/'+tour.company._id">
-                          <span class="textpres--text font-weight-bold mb-1">{{tour.company.name}}</span><br />
-                          <v-icon v-if="tour.company.ranking.total > 0"
-                            color="textpres3" small class="pb-1">fas fa-star</v-icon>
-                          <span v-if="tour.company.ranking.total > 0"
-                            class="textpres3--text ml-1 font-weight-bold">{{tour.company.ranking.total}}</span>
-                          <span v-if="tour.company.ranking.total === 0"
-                            class="textpres3--text font-weight-regular">Usuario nuevo</span>
+                        <router-link :to="'/user/profile/' + tour.company._id">
+                          <span class="textpres--text font-weight-bold mb-1">{{
+                            tour.company.name
+                          }}</span
+                          ><br />
+                          <v-icon
+                            v-if="tour.company.ranking.total > 0"
+                            color="textpres3"
+                            small
+                            class="pb-1"
+                            >fas fa-star</v-icon
+                          >
+                          <span
+                            v-if="tour.company.ranking.total > 0"
+                            class="textpres3--text ml-1 font-weight-bold"
+                            >{{ tour.company.ranking.total }}</span
+                          >
+                          <span
+                            v-if="tour.company.ranking.total === 0"
+                            class="textpres3--text font-weight-regular"
+                            >Usuario nuevo</span
+                          >
+                          <br />
+                          <v-icon
+                            :color="love[ratingDone].color"
+                            small
+                            class="pb-1"
+                            >military_tech</v-icon
+                          >
+
+                          <span
+                            :class="
+                              love[ratingDone].color +
+                                '--text ml-1 font-weight-bold'
+                            "
+                            font-weight-regular
+                            >{{ love[ratingDone].text }}
+                          </span>
                         </router-link>
                       </v-flex>
                     </v-layout>
                   </v-flex>
-                  <v-flex xs5 sm3 text-xs-right>
+                  <v-flex xs4 sm3 text-xs-right>
                     <v-layout row wrap class="justify-end">
                       <v-flex xs12 v-if="tour.modal_tour == 'packages'">
-                        <h3 class="textgreen--text font-weight-regular">Sólo llevo encomiendas</h3>
+                        <h3 class="textgreen--text font-weight-regular">
+                          Sólo llevo encomiendas
+                        </h3>
                       </v-flex>
-                      <v-flex xs12 v-if="tour.modal_tour.includes('passangers-packages')">
-                        <h4 class="textpres3--text font-weight-regular">También llevo encomiendas</h4>
+                      <v-flex
+                        xs12
+                        v-if="tour.modal_tour.includes('passangers-packages')"
+                      >
+                        <h4 class="textpres3--text font-weight-regular">
+                          También llevo encomiendas
+                        </h4>
                       </v-flex>
-                      <v-flex xs12 text-xs-right v-if="tour.modal_tour.includes('passangers')">
-                        <h3 class="textgreen--text font-weight-regular">{{getDesPassenger(amountFree)}}</h3>
+                      <v-flex
+                        xs12
+                        text-xs-right
+                        v-if="tour.modal_tour.includes('passangers')"
+                      >
+                        <h3 class="textgreen--text font-weight-regular">
+                          {{ getDesPassenger(amountFree) }}
+                        </h3>
                         <!-- <v-icon small color="textpres3" v-if="tour.modal_tour.includes('passangers')">far fa-user</v-icon> -->
                       </v-flex>
                     </v-layout>
@@ -119,16 +261,29 @@
                   <v-flex xs9 sm10 text-xs-right>
                     <v-layout row wrap>
                       <v-flex xs12 text-xs-right>
-                        <router-link :to="'/user/profile/'+tour.company._id">
-                          <span class="textpres--text font-weight-black">{{tour.company.name}}</span><br />
-                          <v-icon color="textpres3" small>fas fa-star</v-icon><span class="textpres3--text ml-2 font-weight-black">{{tour.company.ranking.total}}</span>
+                        <router-link :to="'/user/profile/' + tour.company._id">
+                          <span class="textpres--text font-weight-black">{{
+                            tour.company.name
+                          }}</span
+                          ><br />
+                          <v-icon color="textpres3" small>fas fa-star</v-icon
+                          ><span
+                            class="textpres3--text ml-2 font-weight-black"
+                            >{{ tour.company.ranking.total }}</span
+                          >
                         </router-link>
                       </v-flex>
                     </v-layout>
                   </v-flex>
                   <v-flex xs3 sm2>
-                    <router-link :to="'/user/profile/'+tour.company._id">
-                      <img width="48" :key="keyAvatar" height="48" class="avatar--image" :src="tour.company.logo"></img>
+                    <router-link :to="'/user/profile/' + tour.company._id">
+                      <img
+                        width="48"
+                        :key="keyAvatar"
+                        height="48"
+                        class="avatar--image"
+                        :src="tour.company.logo"
+                      />
                     </router-link>
                   </v-flex>
                   <v-flex xs12 v-if="!isDriver" text-xs-left>
@@ -138,7 +293,7 @@
                           <div class="kirk-message-content">
                             <blockquote>
                               <div class="kirk-label">
-                                <p>{{tour.comment}}</p>
+                                <p>{{ tour.comment }}</p>
                               </div>
                             </blockquote>
                           </div>
@@ -152,10 +307,8 @@
           </v-card-title>
           <v-divider light></v-divider>
           <v-card-actions class="pa-0 ma-0">
-
             <v-list>
-              <template>
-              </template>
+              <template> </template>
             </v-list>
             <!-- Rate this album -->
             <v-spacer></v-spacer>
@@ -167,38 +320,98 @@
               <template>
                 <v-list-tile @click="dialog('user')" v-if="showItem('user')">
                   <v-list-tile-content class="text-xs-left">
-                    <v-list-tile-title class="textpres--text text-xs-left font-weigth-black">
+                    <v-list-tile-title
+                      class="textpres--text text-xs-left font-weigth-black"
+                    >
                       <h4 class="font-weigth-black">Invitar</h4>
                     </v-list-tile-title>
                   </v-list-tile-content>
                   <v-spacer></v-spacer>
                   <v-list-tile-action>
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="kirk-icon sc-bZQynM fUhqYW" width="24" height="24" aria-hidden="true">
-                      <polyline fill="none" stroke="#708C91" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="9 18 15 12 9 6"></polyline></svg>
+                    <svg
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="kirk-icon sc-bZQynM fUhqYW"
+                      width="24"
+                      height="24"
+                      aria-hidden="true"
+                    >
+                      <polyline
+                        fill="none"
+                        stroke="#708C91"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-miterlimit="10"
+                        points="9 18 15 12 9 6"
+                      ></polyline>
+                    </svg>
                   </v-list-tile-action>
                 </v-list-tile>
-                <v-list-tile @click="dialog('passangers')" v-if="showItem('passangers')">
+                <v-list-tile
+                  @click="dialog('passangers')"
+                  v-if="showItem('passangers')"
+                >
                   <v-list-tile-content class="text-xs-left">
-                    <v-list-tile-title class="textpres--text text-xs-left font-weigth-black">
+                    <v-list-tile-title
+                      class="textpres--text text-xs-left font-weigth-black"
+                    >
                       <h4 class="font-weigth-black">Reservar asientos</h4>
                     </v-list-tile-title>
                   </v-list-tile-content>
                   <v-spacer></v-spacer>
                   <v-list-tile-action>
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="kirk-icon sc-bZQynM fUhqYW" width="24" height="24" aria-hidden="true">
-                      <polyline fill="none" stroke="#708C91" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="9 18 15 12 9 6"></polyline></svg>
+                    <svg
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="kirk-icon sc-bZQynM fUhqYW"
+                      width="24"
+                      height="24"
+                      aria-hidden="true"
+                    >
+                      <polyline
+                        fill="none"
+                        stroke="#708C91"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-miterlimit="10"
+                        points="9 18 15 12 9 6"
+                      ></polyline>
+                    </svg>
                   </v-list-tile-action>
                 </v-list-tile>
-                <v-list-tile @click="dialog('packages')" v-if="showItem('packages')">
+                <v-list-tile
+                  @click="dialog('packages')"
+                  v-if="showItem('packages')"
+                >
                   <v-list-tile-content class="text-xs-left">
-                    <v-list-tile-title class="textpres--text text-xs-left font-weigth-black">
+                    <v-list-tile-title
+                      class="textpres--text text-xs-left font-weigth-black"
+                    >
                       <h4 class="font-weigth-black">Reservar encomiendas</h4>
                     </v-list-tile-title>
                   </v-list-tile-content>
                   <v-spacer></v-spacer>
                   <v-list-tile-action>
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="kirk-icon sc-bZQynM fUhqYW" width="24" height="24" aria-hidden="true">
-                      <polyline fill="none" stroke="#708C91" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="9 18 15 12 9 6"></polyline></svg>
+                    <svg
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="kirk-icon sc-bZQynM fUhqYW"
+                      width="24"
+                      height="24"
+                      aria-hidden="true"
+                    >
+                      <polyline
+                        fill="none"
+                        stroke="#708C91"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-miterlimit="10"
+                        points="9 18 15 12 9 6"
+                      ></polyline>
+                    </svg>
                   </v-list-tile-action>
                 </v-list-tile>
               </template>
@@ -210,21 +423,22 @@
   </div>
 </template>
 <script>
-import Vue from 'vue'
-import axios from 'axios';
+import Vue from "vue";
+import axios from "axios";
 import moment from "moment";
-import { HTTP, URLWEB, VALOR_SERVICIO } from '../app.config';
-
-
+import { HTTP, URLWEB, VALOR_SERVICIO } from "../app.config";
 
 export default {
-  components: {
-
-
-  },
-  props: ['adultos', 'tour', 'company'],
+  components: {},
+  props: ["adultos", "tour", "company"],
   data() {
     return {
+      ratingDone: 0,
+      love: [
+        { text: "Bronce", color: "yellowalg" },
+        { text: "Plata", color: "textpres3" },
+        { text: "Oro", color: "gold" },
+      ],
       packages: { box: 0, folder: 0 },
       keyCounterPackages: 81,
       keyPassangers: 98,
@@ -236,100 +450,102 @@ export default {
       isDriver: true,
       isVisibleDetalles: false,
       url: "../../upload/",
-      companyId: '',
-      currency: '',
+      companyId: "",
+      currency: "",
       keyAvatar: 0,
       pricePackage: 0,
       isPackage: false,
       autoOpenCounterSeats: true,
-    }
+    };
   },
-  watch: {
-
-  },
+  watch: {},
   methods: {
     getDesPassenger(val) {
-      let res = val == 1 ? 'asiento libre' : 'asientos libres'
-      return val + ' ' + res;
+      let res = val == 1 ? "asiento libre" : "asientos libres";
+      return val + " " + res;
     },
     getDesPassengerReq(val) {
-      let res = val == 1 ? 'asiento' : 'asientos'
-      return 'Necesito ' + val + ' ' + res;
+      let res = val == 1 ? "asiento" : "asientos";
+      return "Necesito " + val + " " + res;
     },
     getDesPackageReq(val) {
-      let res = val == 1 ? 'encomienda' : 'encomiendas'
-      return 'Necesito enviar ' + val + ' ' + res;
+      let res = val == 1 ? "encomienda" : "encomiendas";
+      return "Necesito enviar " + val + " " + res;
     },
     formattedDate(date) {
-      return moment(date).format('dddd D MMM');
+      return moment(date).format("dddd D MMM");
     },
     formattedTime(time) {
-      return time.split(":")[0] + ':' + time.split(":")[1]
+      return time.split(":")[0] + ":" + time.split(":")[1];
     },
     getTotalPackage() {
       let totalValPack = this.tour.packages.folder.price * 1;
       // console.log(this.tour.packages.box.price)
-      return totalValPack
+      return totalValPack;
     },
     getTimeArrived(val) {
-      return val.substring(0, 5)
+      return val.substring(0, 5);
     },
     showItem(type) {
-
-      if (this.tour.modal_tour.includes('-user') && type === "user") {
+      if (this.tour.modal_tour.includes("-user") && type === "user") {
         return true;
       } else {
-
-        if (this.tour.modal_tour === 'packages' && type === "packages") {
+        if (this.tour.modal_tour === "packages" && type === "packages") {
           return true;
         }
 
-        if (this.tour.modal_tour == 'passangers' && type === "passangers") {
+        if (this.tour.modal_tour == "passangers" && type === "passangers") {
           return true;
         }
 
-        if (this.tour.modal_tour == 'passangers-packages' 
-          && (type === "passangers" || type === "packages")) {
+        if (
+          this.tour.modal_tour == "passangers-packages" &&
+          (type === "passangers" || type === "packages")
+        ) {
           return true;
         }
 
         return false;
-
       }
     },
     dialog(type) {
-      if (this.tour.modal_tour.includes('-user') && type === "user") {
+      if (this.tour.modal_tour.includes("-user") && type === "user") {
         this.autoOpenCounterSeats = false;
       } else {
-        if (this.tour.modal_tour === 'packages' && type === "packages") {
+        if (this.tour.modal_tour === "packages" && type === "packages") {
           this.autoOpenCounterSeats = false;
         }
-        if (this.tour.modal_tour == 'passangers' && type === "passangers") {
+        if (this.tour.modal_tour == "passangers" && type === "passangers") {
           this.autoOpenCounterSeats = true;
         }
 
-        if (this.tour.modal_tour == 'passangers-packages' && type ===
-          "passangers"){
+        if (
+          this.tour.modal_tour == "passangers-packages" &&
+          type === "passangers"
+        ) {
           this.autoOpenCounterSeats = true;
         }
 
-        if (this.tour.modal_tour == 'passangers-packages' && type === "packages") {
+        if (
+          this.tour.modal_tour == "passangers-packages" &&
+          type === "packages"
+        ) {
           this.autoOpenCounterSeats = false;
         }
-      } 
-      if (this.tour.modal_tour.includes('-user')) {
+      }
+      if (this.tour.modal_tour.includes("-user")) {
         this.goToBooking();
       } else {
-        if (this.tour.modal_tour == 'packages') {
+        if (this.tour.modal_tour == "packages") {
           this.packages.box = 1;
           this.packages.folder = 0;
         }
-        if (this.tour.modal_tour == 'passangers') {
+        if (this.tour.modal_tour == "passangers") {
           this.totalPassangers = 1;
           this.packages.box = 0;
           this.packages.folder = 0;
         }
-        if (this.tour.modal_tour == 'passangers-packages') {
+        if (this.tour.modal_tour == "passangers-packages") {
           this.totalPassangers = 1;
           this.packages.box = 0;
           this.packages.folder = 0;
@@ -348,50 +564,66 @@ export default {
         // this.adultos = this.tour.unity.seats[0].number;
       }
       if (String(this.tour.prices.types[1].active) == String("true")) {
-        if (this.tour.company.web_shop == '') {
+        if (this.tour.company.web_shop == "") {
           const idTour = this.tour.idTour;
           const idTrack = this.tour.id;
           if (this.isPackage) {
-            this.$router.push(`/search/trip/info/${idTour}/track/${idTrack}/${this.totalBox}/${this.totalFolder}`);
+            this.$router.push(
+              `/search/trip/info/${idTour}/track/${idTrack}/${this.totalBox}/${this.totalFolder}`
+            );
           } else {
-            this.$router.push(`/search/trip/info/${idTour}/track/${idTrack}/${this.tour.unity.seats[0].number}`);
+            this.$router.push(
+              `/search/trip/info/${idTour}/track/${idTrack}/${this.tour.unity.seats[0].number}`
+            );
           }
         } else {
           // this.$router.go(this.tour.company.web_shop)
-          window.open(this.tour.company.web_shop, '_blank')
+          window.open(this.tour.company.web_shop, "_blank");
         }
       }
-    }
+    },
   },
   created() {
-    this.amountFree = this.tour.amount_seats_unity - this.tour.amount_seats_booking
+    this.amountFree =
+      this.tour.amount_seats_unity - this.tour.amount_seats_booking;
   },
   mounted() {
     // console.log(this.tour)
     this.currency = this.tour.prices.currency.symbol;
-    this.companyId = localStorage.getItem('companyId');
-    let urlweb = URLWEB + 'upload/';
-    this.tour.company.logo = this.tour.company.logo == urlweb ? (urlweb + 'company_default.svg') : this.tour.company.logo;
-    this.isDriver = !this.tour.modal_tour.includes('-user');
+    this.companyId = localStorage.getItem("companyId");
+    let urlweb = URLWEB + "upload/";
+    this.tour.company.logo =
+      this.tour.company.logo == urlweb
+        ? urlweb + "company_default.svg"
+        : this.tour.company.logo;
+
+    this.ratingDone = this.tour.company.ranking_donate.ranking
+      ? Math.floor(
+          this.tour.company.ranking_donate.ranking_donate.ranking / 100
+        )
+      : 0;
+
+    this.ratingDone =
+      this.ratingDone > 0 ? this.ratingDone - 1 : this.ratingDone;
+
+    this.isDriver = !this.tour.modal_tour.includes("-user");
 
     if (this.isDriver) {
-      this.isPackage = this.tour.modal_tour == 'packages'
+      this.isPackage = this.tour.modal_tour == "packages";
       // console.log("is only packages", this.isPackage)
     } else {
-      this.isPackage = this.tour.modal_tour == 'packages-user';
+      this.isPackage = this.tour.modal_tour == "packages-user";
     }
 
     // console.log(this.isPackage)
     if (this.isPackage) {
-      this.amountFree = this.tour.packages.box.total + this.tour.packages.folder.total;
+      this.amountFree =
+        this.tour.packages.box.total + this.tour.packages.folder.total;
     }
     // console.log(this.tour.company.logo, urlweb)
-    this.keyAvatar++
-
+    this.keyAvatar++;
   },
-
 };
-
 </script>
 <style scoped>
 .avatar--image {
