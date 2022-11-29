@@ -319,6 +319,7 @@ export default {
   },
   data() {
     return {
+      driverId: undefined,
       valid: true,
       isOwner: true,
       rules: {
@@ -651,7 +652,10 @@ export default {
         tour: this.horario,
         total: this.totalToPay,
         link: '',
-        affiliate: this.affiliate,
+        /*affiliate: this.affiliate,*/
+        affiliate: {
+          id: this.driverId
+        },
         token: localStorage.getItem('token'),
         url_service: APIENDPOINT,
         sender: localStorage.getItem('companyId'),
@@ -850,6 +854,7 @@ export default {
           this.folders = response.data.folders;
           this.tramo = response.data.tramo;
           this.horario = response.data.track;
+          this.driverId = response.data.track.company._id;
           this.isOwner = this.horario.company._id == localStorage.getItem('companyId');
           console.log('horario')
           this.horario.prices.types = [{

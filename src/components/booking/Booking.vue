@@ -238,6 +238,7 @@ export default {
   },
   data() {
     return {
+      driverId: undefined,
       isOwner: true,
       isPreBooking: false,
       automaticBooking: false,
@@ -642,7 +643,9 @@ export default {
         tour: this.horario,
         total: this.totalToPay,
         link: '',
-        affiliate: this.affiliate,
+        affiliate: {
+          id: this.driverId
+        },
         token: localStorage.getItem('token'),
         url_service: APIENDPOINT,
         sender: localStorage.getItem('companyId'),
@@ -860,6 +863,7 @@ export default {
           this.asientos = response.data.seats;
           this.tramo = response.data.tramo;
           this.horario = response.data.track;
+          this.driverId = response.data.track.company._id;
           this.isOwner = this.horario.company._id == localStorage.getItem('companyId');
           // console.log('horario')
           // console.log(this.horario)
@@ -882,6 +886,7 @@ export default {
             let minimalUnity = { seats: 20 }
             this.horario.unity = minimalUnity;
           }
+
           // this.getPaymentMethods();
 
           this.bookingManySeats();
