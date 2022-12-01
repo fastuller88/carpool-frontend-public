@@ -6,16 +6,18 @@
           <v-container fill-height>
             <v-layout row wrap full-width justify-center>
               <v-flex xs12 pt-5 class="text-xs-center">
-
-                              <span style="font-size:29px !important;
-                                            line-height:29px"  
-                                                             class="secondary--text
+                <span
+                  style="font-size:29px !important;
+                                            line-height:29px"
+                  class="secondary--text
                                         text-xs-left general-font
-                                        font-weight-regular">
-                                          conectando
-                                          <strong>VIAJES</strong>,<br/>creando<br
-                                          /><strong>EXPERIENCIAS</strong>
-                                          </span>
+                                        font-weight-regular"
+                >
+                  conectando
+                  <strong>VIAJES</strong>,<br />creando<br /><strong
+                    >EXPERIENCIAS</strong
+                  >
+                </span>
                 <!-- <span class="headline spa textpres3--text font-weight-thin">Proveer una platorma para facilitar los viajes</span><br />                 -->
               </v-flex>
             </v-layout>
@@ -46,73 +48,77 @@
           </v-flex>
           -->
           <v-flex xs12>
-            <blockquote class="line-height-42 blockquote mx-0 textpres2--text
-              px-0 mb-5 container-sm">
+            <blockquote
+              class="line-height-42 blockquote mx-0 textpres2--text
+              px-0 mb-5 container-sm"
+            >
               <strong>
-De dónde salió todo esto
+                ¿De dónde salió todo esto?
               </strong>
-<br />
-<br />
-Salió de necesidades propias de este tipo de viajes.
-<br />
-<br />
-Y de observar que no había una plataforma dónde se puedan contactar fácilmente viajeros que tienen carros, con viajeros que vayan al mismo lugar y necesiten asientos.
-<br />
-<br />
+              <br />
+              <br />
+              Salió de necesidades propias de este tipo de viajes.
+              <br />
+              <br />
+              Y de observar que no había una plataforma dónde se puedan
+              contactar fácilmente viajeros que tienen carros, con viajeros que
+              vayan al mismo lugar y necesiten asientos.
+              <br />
+              <br />
 
-Realmente es un viaje donde todos ganan. 
-<br />
-Y no solo es una frase bonita. Es un hecho real. 
-<br />
-<br />
+              Realmente es un viaje donde todos ganan.
+              <br />
+              Y no solo es una frase bonita. Es un hecho real.
+              <br />
+              <br />
 
-Salió de la mezcla de ideas y habilidades de personas que coincidieron en el momento y lugares justos.  
-<br />
-Donde cada una plantó un pilar, en los cuales se levantó la plataforma en la que estás ahora. 
-<br />
-<br />
+              Salió de la mezcla de ideas y habilidades de personas que
+              coincidieron en el momento y lugares justos.
+              <br />
+              Donde cada una plantó un pilar, en los cuales se levantó la
+              plataforma en la que estás ahora.
+              <br />
+              <br />
 
-Para nosotros es buenísima. 
-<br />
-¿Pero qué otra cosa te vamos a decir?
-<br />
- A ver.
-<br />
-Somos los creadores de esto. 
-<br />
-<br />
-Ahora te toca a ti ver si Kombicar te resulta útil.
-<br />
-Y si lo es.
-<br />
-Lo usarás.
-<br />
-Lo recomendarás.
-<br />
-Nos ayudarás a que crezca.
-<br />
-Y, sobre todo, a que se mantenga siéndote útil.
-<br />
+              Para nosotros es buenísima.
+              <br />
+              ¿Pero qué otra cosa te vamos a decir?
+              <br />
+              A ver.
+              <br />
+              Somos los creadores de esto.
+              <br />
+              <br />
+              Ahora te toca a ti ver si Kombicar te resulta útil.
+              <br />
+              Y si lo es.
+              <br />
+              Lo usarás.
+              <br />
+              Lo recomendarás.
+              <br />
+              Nos ayudarás a que crezca.
+              <br />
+              Y, sobre todo, a que se mantenga siéndote útil.
+              <router-link to="/we/donate" class="third--text
+                font-weight-regular">
+                PA LAS COLAS
+              </router-link>
+              <br />
 
-                                        <v-btn
-                                          @click="$router.push('/we/donate')"
-                                            dark
-                                            class="btn-third-round" 
-                                            color="third">
-                                               <v-icon left dark>favorite</v-icon>
-                                          Pa las colas
-                                        </v-btn>
-<br />
+              <br />
 
-<br />
-Si aún no estás dentro. 	
-<br />
+              <br />
+              Si aún no estás dentro.
+              <br />
+              <br />
 
-                                        <v-btn
-                                          @click="$router.push('/account/signup?step=0')"
-                                          dark
-                                          color="btn-pri-round"
-                                          >Regístrate aquí</v-btn>
+              <v-btn
+                @click="$router.push('/account/signup?step=0')"
+                dark
+                color="btn-pri-round"
+                >Regístrate aquí</v-btn
+              >
             </blockquote>
           </v-flex>
           <!--           <v-flex xs12>
@@ -129,7 +135,7 @@ Si aún no estás dentro.
         </v-layout>
       </v-container>
     </div>
-      <app_footer></app_footer>  
+    <app_footer mt-5></app_footer>
   </div>
 </template>
 <script>
@@ -150,8 +156,14 @@ export default {
   },
 };
 </script>
-</script>
 <style scoped>
+a {
+  text-decoration-line: none;
+}
+
+strong{
+  font-weight: 600;
+}
 .steps {
   background-image: url(/static/img/background/974defd5-6f52-4a31-befd-018ca36d652d.png);
   /*color: #484848 !important;*/

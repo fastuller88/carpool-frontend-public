@@ -367,8 +367,10 @@
             <br /><br />
             <span class="text-why textpres3--text"
               >Si necesitas un aventón rapidón.<br />
-              Para reservar un asiento necesitas antes buscar un viaje.</span
-            ><br /><br />
+              Para reservar un asiento necesitas antes buscar un viaje.<br />
+              Y si no hay uno creado, lo puedes solicitar.<br />
+              <br />
+            </span>
             <v-flex xs12 text-xs-left>
               <v-btn
                 @click="$router.push('/search/car/passenger')"
@@ -389,8 +391,8 @@
             </router-link>
             <br /><br />
             <span class="text-why textpres3--text"
-              >Por si quieres enviar una llama, primero debes buscar quien puede
-              llevarla.<br /><br />
+              >Por si quieres enviar una llama. <br />
+              Primero busca quién puede llevarla.<br /><br />
             </span>
             <v-flex xs12 text-xs-left>
               <v-btn
@@ -505,8 +507,10 @@
           <v-flex xs12 mb-5>
             <span class="text-why textpres3--text">
               Ah, se nos olvidaba. <br />
-              Registrarse es gratis, usar la plataforma también.</span
-            >
+              Registrarse es gratis, usar la plataforma también. <br />
+              Al menos por ahora.
+              <br />
+            </span>
 
             <v-btn
               @click="$router.push('/account/signup?step=0')"
@@ -755,7 +759,20 @@
               </strong>
               <br />
               <br />
-              Sí, totalmente.
+              Sí, totalmente.<br />
+
+              Y si te está gustando, pero sobre todo te está siendo útil,
+              colaborarnos pulsando
+
+              <router-link to="/we/donate" class="third--text">
+                PA LAS COLAS
+              </router-link>
+              <br />
+              La cantidad es irrelevante, tu acolite es lo que te hace chévere.
+              <br />
+              <router-link to="/we/donate" class="third--text">
+                PA LAS COLAS
+              </router-link>
             </span>
           </v-flex>
 
@@ -767,10 +784,12 @@
               </strong>
               <br />
               <br />
-              Seas el que conduce o el que pidió un aventón. Tienes que
-              calificar el viaje y contar tu experiencia. Como eres parte de la
-              comunidad, esa acción, ayuda a mantenerla segura y cómoda para ti
+              Seas el que conduce o el que pidió un aventón.<br />
+              Tienes que calificar el viaje y contar tu experiencia. <br />
+              Como eres parte de la comunidad, esa acción, ayuda a mantenerla segura y cómoda para ti
               y al resto de la comunidad.
+              <br />
+              <br />
             </span>
           </v-flex>
 
@@ -779,6 +798,7 @@
               <strong>
                 ¿Cómo se mantiene la plataforma?
               </strong>
+              <br />
               <br />
               Muy buena pregunta.
               <br />

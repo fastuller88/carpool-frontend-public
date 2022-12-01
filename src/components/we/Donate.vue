@@ -95,7 +95,7 @@
 
               <br />
               <br />
-              El que construyó el puente, cumplió su objetivo.
+              El que construyó el puente cumplió su objetivo.
 
               <br />
               <br />
@@ -116,7 +116,7 @@
               <br />
               Porque todos quieren seguir disfrutando de las nuevas ventajas.
               <br />
-
+              <br />
               Así mismo, puedes hacer que este puente que Kombicar hizo para
               vos, no desaparezca y siga siendo de entrada y uso libre (sin
               costo).
@@ -141,15 +141,22 @@
             <v_donate v-model="amount"></v_donate>
           </v-flex>
 
-          <v-flex xs12 mt-5>
+          <v-flex xs12 mt-5 ref="donate">
             <v-flex xs12 mt-5>
               <h2 class="mx-0 px-0 textpres--text">
-                Hay formas de proteger este puente.
+                Hay formas de proteger este puente
               </h2>
             </v-flex>
             <blockquote
               class="line-height-42 blockquote mx-0 textpres2--text px-0 mb-5"
             >
+              Y estas son las insignias de protector que podrías tener y la
+              forma de mantenerlas.<br /><br />
+              Son proporcionales en cuanto a viajes completados y valor
+              aportado. <br /><br />
+              Además, la insignia que adquieras estará en tu perfil.
+              <br />
+              <br />
               <br />
               <v-icon :color="love[0].color" class="pb-1"
                 >workspace_premium</v-icon
@@ -158,11 +165,12 @@
                 >Conocido</strong
               >
               <br /><br />
-              Cuando colaboras X de X viajes realizados, eres un conocido.<br />
+              Ejemplo: cuando has completado cuatro viajes y no has aportado
+              nada o el aporte ha sido de $1.<br /><br />
               Eres parte te este grupo, te conocemos.<br />
-              Sin embargo queremos una amistad con vos.<br />
-              Porque esto nos permitirá seguir con el puente firme.<br />
-              Para que lo cruces cada vez que te haga falta. <br />
+              Sin embargo queremos una amistad con vos. <br /><br />
+              Porque esto nos permitirá seguir con el puente firme.<br /><br />
+              Para que lo cruces cada vez que te haga falta.
               <br />
               <br />
               <v-icon :color="love[1].color" class="pb-1"
@@ -172,11 +180,14 @@
                 >Amigo</strong
               ><br />
               <br />
-              Al colaborar X de X viajes realizados, pasamos a tener una
-              amistad.<br />
-              Tú estás comprometido a que esto no caiga. <br />
+              Ejemplo: cuando has completado cuatro viajes y tu aporte ha sido
+              de $2.<br />
+              <br />
+              Tú estás comprometido a que esto no caiga.<br />
+              <br />
               Porque te caemos bien, porque te somos útiles o las dos
-              anteriores. <br />
+              anteriores.<br />
+              <br />
               Como sea, eres un pilar para nosotros. <br />
               <br />
               Y si llegas a ser familia…
@@ -190,8 +201,9 @@
                 >Familia</strong
               ><br />
               <br />
-              ¡Wow! Colaborar X de X viajes realizados es ser familia. <br />
-              Eres el pilar y el puente de esto. <br />
+              Ejemplo: cuando has completado cuatro viajes y tu aporte ha sido
+              de $3.<br /><br />
+              ¡Fascinante! Eres el pilar y el puente de esto. <br /><br />
               El café con pan de la tarde sabe mejor cuando se toma con la
               familia.<br />
               <br />
@@ -204,15 +216,26 @@
               >
               <br />
               <br />
-              No podemos decir mucho más, 100 de 100. <br />
-              Ya lo dice el distintivo. <br />
-              Eres el guardián de Kombicar. <br />
-              Este compromiso es de gran responsabilidad. <br />
-              Qué gusto haberte encontrado. <br />
+              Ejemplo: cuando has completado cuatro viajes y tu aporte ha sido
+              de $4. <br /><br />
+              ¡Wow! Ya lo dice el distintivo. <br /><br />
+              Eres el guardián de Kombicar. <br /><br />
+              Este compromiso es de gran responsabilidad. <br /><br />
+              Qué gusto haberte encontrado. <br /><br />
+
+              Podrías preguntarte ¿Qué pasa si completo un viaje y aporto con
+              $20? <br />
+              <br />
+
+              Pues que serás un Guardián de la Familia por 19 futuros viajes
+              más.
+              <br />
+              <br />
+              Y eso mostrará la insignia de tu perfil.
             </blockquote>
           </v-flex>
-          <v-flex xs12 mt-3>
-            <v_donate v-model="amount"></v_donate>
+          <v-flex xs12 mt-3 mb-5>
+            <v_donate v-model="amount" text="Proteger el puente"></v_donate>
           </v-flex>
           <!--           <v-flex xs12>
             <h1 class="mx-0 px-0 textpres--text">Somos únicos</h1>
@@ -266,7 +289,7 @@ export default {
   watch: {
     amount(val) {
       console.log(val);
-      this.$forceUpdate()
+      this.$forceUpdate();
     },
   },
   methods: {
@@ -311,7 +334,13 @@ export default {
   },
   created() {
     // Scrolls to top when view is displayed
+    const goto = this.$route.query.goto;
+    console.log(goto);
     window.scrollTo(0, 0);
+
+    if (goto) {
+      this.$vuetify.goTo(this.$refs.donate);
+    }
   },
 };
 </script>

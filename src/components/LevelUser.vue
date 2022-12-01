@@ -1,7 +1,7 @@
 <template>
   <v-layout row wrap :class="styleClass">
     <v-flex xs12 v-if="link">
-      <router-link to="/we/donate">
+      <router-link to="/we/donate?goto=donate">
         <v-icon :color="love[ratingDonate].color" small class="pb-1"
           >workspace_premium</v-icon
         >

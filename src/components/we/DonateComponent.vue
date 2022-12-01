@@ -18,8 +18,8 @@
         color="third"
       >
         <v-icon left dark>volunteer_activism</v-icon>
-        Dar amor
-      </v-btn>
+        {{ text ? text : "Tomen unas colas" }}
+              </v-btn>
     </v-flex>
   </v-layout>
 </template>
@@ -35,7 +35,7 @@ import {
 const uuidv4 = require("uuid/v4");
 
 export default {
-  props: ["value"],
+  props: ["value", "text"],
   data() {
     return {
       isLoading: false,
