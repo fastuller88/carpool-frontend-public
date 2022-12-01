@@ -8,11 +8,22 @@
           </v-flex> -->
           <!-- <div :class="getClass()"> -->
           <div style="width:950px">
-            <v-layout row wrap align-content-center align-content-space-between justify-center>
+            <v-layout
+              row
+              wrap
+              align-content-center
+              align-content-space-between
+              justify-center
+            >
               <v-flex xs12 pb-3>
                 <h2 class="textpres3--text">Panel de usuario</h2>
               </v-flex>
-              <v-flex md4 :class="$vuetify.breakpoint.xsOnly ? 'left-panel-phone' : 'left-panel'">
+              <v-flex
+                md4
+                :class="
+                  $vuetify.breakpoint.xsOnly ? 'left-panel-phone' : 'left-panel'
+                "
+              >
                 <v-card flat class="white">
                   <v-layout row wrap fluid fill-height>
                     <v-flex>
@@ -26,86 +37,225 @@
                                     <span>Añadir foto</span>
                                   </router-link>
                                 </span>
-                                <img v-else :src="avatar" class="avatar-logo"></img>
+                                <img v-else :src="avatar" class="avatar-logo" />
+                              </v-flex>
+
+                              <v-flex xs12 text-xs-center>
+                                <LevelUser
+                                  v-model="ratingDonate"
+                                  :key="keyLevelUser"
+                                  :link="true"
+                                ></LevelUser>
                               </v-flex>
                             </v-layout>
                           </v-flex>
                           <v-flex xs8 text-xs-left pl-2>
-                            <span class="subheading font-weight-bold">Hola, {{user}}</span><br />
+                            <span class="subheading font-weight-bold"
+                              >Hola, {{ user }}</span
+                            ><br />
                             <router-link to="admin/settings/profile">
                               <span class="bluelight--text">Editar perfil</span>
                             </router-link>
                             <br />
-                            <router-link :to="'/user/profile/'+idUser">
-                              <span class="bluelight--text">Ver perfil público</span>
+                            <router-link :to="'/user/profile/' + idUser">
+                              <span class="bluelight--text"
+                                >Ver perfil público</span
+                              >
                             </router-link>
                           </v-flex>
                           <v-flex xs12 mt-2>
                             <v-divider></v-divider>
                           </v-flex>
                           <v-flex xs12 text-xs-left mt-2>
-                            <span class="subheading font-weight-bold">Preferencias</span>
+                            <span class="subheading font-weight-bold"
+                              >Preferencias</span
+                            >
                           </v-flex>
                           <v-flex xs12 text-xs-left>
                             <v-layout row wrap>
                               <v-flex xs12 px-2>
-                                <v-tooltip bottom max-width="200" :color="smoke.color">
-                                  <span slot="activator" class="px-1 highlighted">
-                                    <v-icon size="24" :color="smoke.color">{{smoke.icon}}</v-icon>
+                                <v-tooltip
+                                  bottom
+                                  max-width="200"
+                                  :color="smoke.color"
+                                >
+                                  <span
+                                    slot="activator"
+                                    class="px-1 highlighted"
+                                  >
+                                    <v-icon size="24" :color="smoke.color">{{
+                                      smoke.icon
+                                    }}</v-icon>
                                   </span>
-                                  <span>{{smoke.text}}</span>
+                                  <span>{{ smoke.text }}</span>
                                 </v-tooltip>
-                                <v-tooltip bottom max-width="200" :color="petFriendly.color">
-                                  <span slot="activator" class="px-1 highlighted">
-                                    <v-icon size="24" :color="petFriendly.color">{{petFriendly.icon}}</v-icon>
+                                <v-tooltip
+                                  bottom
+                                  max-width="200"
+                                  :color="petFriendly.color"
+                                >
+                                  <span
+                                    slot="activator"
+                                    class="px-1 highlighted"
+                                  >
+                                    <v-icon
+                                      size="24"
+                                      :color="petFriendly.color"
+                                      >{{ petFriendly.icon }}</v-icon
+                                    >
                                   </span>
-                                  <span>{{petFriendly.text}}</span>
+                                  <span>{{ petFriendly.text }}</span>
                                 </v-tooltip>
-                                <v-tooltip bottom max-width="200" :color="music.color">
-                                  <span slot="activator" class="px-1 highlighted">
-                                    <v-icon size="24" :color="music.color">{{music.icon}}</v-icon>
+                                <v-tooltip
+                                  bottom
+                                  max-width="200"
+                                  :color="music.color"
+                                >
+                                  <span
+                                    slot="activator"
+                                    class="px-1 highlighted"
+                                  >
+                                    <v-icon size="24" :color="music.color">{{
+                                      music.icon
+                                    }}</v-icon>
                                   </span>
-                                  <span>{{music.text}}</span>
+                                  <span>{{ music.text }}</span>
                                 </v-tooltip>
-                                <v-tooltip bottom max-width="200" :color="talk.color">
-                                  <span slot="activator" class="px-1 highlighted">
-                                    <v-icon size="24" :color="talk.color">{{talk.icon}}</v-icon>
+                                <v-tooltip
+                                  bottom
+                                  max-width="200"
+                                  :color="talk.color"
+                                >
+                                  <span
+                                    slot="activator"
+                                    class="px-1 highlighted"
+                                  >
+                                    <v-icon size="24" :color="talk.color">{{
+                                      talk.icon
+                                    }}</v-icon>
                                   </span>
-                                  <span>{{talk.text}}</span>
+                                  <span>{{ talk.text }}</span>
                                 </v-tooltip>
                               </v-flex>
                               <v-flex xs12 px-2>
                                 <router-link to="admin/settings/preferences">
-                                  <span class="bluelight--text">Editar preferencias</span>
+                                  <span class="bluelight--text"
+                                    >Editar preferencias</span
+                                  >
                                 </router-link>
                               </v-flex>
-                              <v-flex xs6 px-2>
-                              </v-flex>
+                              <v-flex xs6 px-2> </v-flex>
                             </v-layout>
                           </v-flex>
                         </v-layout>
                       </v-flex>
                       <v-flex xs12 mt-2>
                         <v-divider></v-divider>
-                      </v-flex my-1>
+                      </v-flex>
                       <v-flex xs12 mt-2>
-                        <span class="subheading font-weight-bold">Certificaciones</span>
+                        <span class="subheading font-weight-bold"
+                          >Certificaciones</span
+                        >
                       </v-flex>
                       <v-flex xs12 text-xs-left v-if="data.email">
                         <v-layout row wrap>
                           <v-flex xs12 px-2>
-                            <v-icon small class="pr-2" :color="getColorCertifcation(data.email.valid)">{{data.email.valid == 'valid' ? 'fas fa-check-circle' : 'fas fa-exclamation-circle'}}</v-icon>
-                            <span :class="getColorCertifcation(data.email.valid)+'--text'">{{getDescriptions('email', data.email.valid)}}</span><br />
-                            <v-icon small class="pr-2" :color="getColorCertifcation(data.phone.valid)">{{data.phone.valid == 'valid' ? 'fas fa-check-circle' : 'fas fa-exclamation-circle'}}</v-icon>
-                            <span :class="getColorCertifcation(data.phone.valid)+'--text'">{{getDescriptions('phone', data.phone.valid)}}</span><br />
-                            <v-icon small class="pr-2" :color="getColorCertifcation(data.idetification_document.valid)">{{data.idetification_document.valid == 'valid' ? 'fas fa-check-circle' : 'fas fa-exclamation-circle'}}</v-icon>
-                            <span :class="getColorCertifcation(data.idetification_document.valid)+'--text'">{{getDescriptions('idetification_document', data.idetification_document.valid)}}</span><br />
-                            <v-icon small class="pr-2" :color="getColorCertifcation(data.driving_license.valid)">{{data.driving_license.valid == 'valid' ? 'fas fa-check-circle' : 'fas fa-exclamation-circle'}}</v-icon>
-                            <span :class="getColorCertifcation(data.driving_license.valid)+'--text'">{{getDescriptions('driving_license', data.driving_license.valid)}}</span><br />
+                            <v-icon
+                              small
+                              class="pr-2"
+                              :color="getColorCertifcation(data.email.valid)"
+                              >{{
+                                data.email.valid == "valid"
+                                  ? "fas fa-check-circle"
+                                  : "fas fa-exclamation-circle"
+                              }}</v-icon
+                            >
+                            <span
+                              :class="
+                                getColorCertifcation(data.email.valid) +
+                                  '--text'
+                              "
+                              >{{
+                                getDescriptions("email", data.email.valid)
+                              }}</span
+                            ><br />
+                            <v-icon
+                              small
+                              class="pr-2"
+                              :color="getColorCertifcation(data.phone.valid)"
+                              >{{
+                                data.phone.valid == "valid"
+                                  ? "fas fa-check-circle"
+                                  : "fas fa-exclamation-circle"
+                              }}</v-icon
+                            >
+                            <span
+                              :class="
+                                getColorCertifcation(data.phone.valid) +
+                                  '--text'
+                              "
+                              >{{
+                                getDescriptions("phone", data.phone.valid)
+                              }}</span
+                            ><br />
+                            <v-icon
+                              small
+                              class="pr-2"
+                              :color="
+                                getColorCertifcation(
+                                  data.idetification_document.valid
+                                )
+                              "
+                              >{{
+                                data.idetification_document.valid == "valid"
+                                  ? "fas fa-check-circle"
+                                  : "fas fa-exclamation-circle"
+                              }}</v-icon
+                            >
+                            <span
+                              :class="
+                                getColorCertifcation(
+                                  data.idetification_document.valid
+                                ) + '--text'
+                              "
+                              >{{
+                                getDescriptions(
+                                  "idetification_document",
+                                  data.idetification_document.valid
+                                )
+                              }}</span
+                            ><br />
+                            <v-icon
+                              small
+                              class="pr-2"
+                              :color="
+                                getColorCertifcation(data.driving_license.valid)
+                              "
+                              >{{
+                                data.driving_license.valid == "valid"
+                                  ? "fas fa-check-circle"
+                                  : "fas fa-exclamation-circle"
+                              }}</v-icon
+                            >
+                            <span
+                              :class="
+                                getColorCertifcation(
+                                  data.driving_license.valid
+                                ) + '--text'
+                              "
+                              >{{
+                                getDescriptions(
+                                  "driving_license",
+                                  data.driving_license.valid
+                                )
+                              }}</span
+                            ><br />
                           </v-flex>
                           <v-flex xs12 px-2>
                             <router-link to="admin/settings/certifications">
-                              <span class="bluelight--text">Completar certificaciones</span>
+                              <span class="bluelight--text"
+                                >Completar certificaciones</span
+                              >
                             </router-link>
                           </v-flex>
                         </v-layout>
@@ -120,7 +270,9 @@
               <v-flex md8 class="text-xs-left" px-2 order-xs2 order-md1>
                 <v-layout row wrap>
                   <v-flex xs12 text-xs-left>
-                    <h2 class="textpres--text font-weight-bold">Nuevos mensajes ({{messages.length}})</h2>
+                    <h2 class="textpres--text font-weight-bold">
+                      Nuevos mensajes ({{ messages.length }})
+                    </h2>
                   </v-flex>
                   <!--                   <v-flex xs12>
                     <v-divider></v-divider>
@@ -129,7 +281,9 @@
                     <!-- <v-progress-circular :size="42" color="greenintense" indeterminate></v-progress-circular> -->
                   </v-flex>
                   <v-flex xs12 v-if="messages.length > 0">
-                    <ListMessagesUnReadButtons :items="messages"></ListMessagesUnReadButtons>
+                    <ListMessagesUnReadButtons
+                      :items="messages"
+                    ></ListMessagesUnReadButtons>
                   </v-flex>
                   <v-flex xs12 mt-3 v-else>
                     <h2 class="textpres3--text">No tienes nuevos mensajes</h2>
@@ -141,8 +295,17 @@
         </v-layout>
       </v-container>
     </div>
-    <v-dialog v-model="showValidPhone" transition="dialog-bottom-transition" :fullscreen="true">
-      <v-card flat class="pa-4 text-xs-center justify-center" color="white" v-if="data">
+    <v-dialog
+      v-model="showValidPhone"
+      transition="dialog-bottom-transition"
+      :fullscreen="true"
+    >
+      <v-card
+        flat
+        class="pa-4 text-xs-center justify-center"
+        color="white"
+        v-if="data"
+      >
         <v-layout row wrap align-center justify-center class="py-5 px-2">
           <v-flex xs12 text-xs-center py-2 mt-5>
             <h1 class="textpres2--text">Certifica tu número de teléfono</h1>
@@ -150,22 +313,52 @@
           <v-flex xs12 md5 lg4>
             <v-layout row wrap align-center justify-center>
               <v-flex xs12 text-xs-center mt-3 d-flex>
-                <v-select style="width:100px" outline disabled hide-details v-model='dialcode' item-text="country" single-line :items="dialcodes" return-object></v-select>
-                <v-text-field disabled autofocus validate-on-blur outline single-line mask="##########" placeholder="0983809918" label="Celular" v-model="data.phone.number"></v-text-field>
+                <v-select
+                  style="width:100px"
+                  outline
+                  disabled
+                  hide-details
+                  v-model="dialcode"
+                  item-text="country"
+                  single-line
+                  :items="dialcodes"
+                  return-object
+                ></v-select>
+                <v-text-field
+                  disabled
+                  autofocus
+                  validate-on-blur
+                  outline
+                  single-line
+                  mask="##########"
+                  placeholder="0983809918"
+                  label="Celular"
+                  v-model="data.phone.number"
+                ></v-text-field>
               </v-flex>
               <v-flex xs12 class="text-xs-center">
                 <v-list>
                   <template>
                     <v-list-tile @click="closeDialogPhone">
                       <v-list-tile-content class="text-xs-left">
-                        <v-list-tile-title class="textpres3--text font-weight-bold">Lo haré luego</v-list-tile-title>
+                        <v-list-tile-title
+                          class="textpres3--text font-weight-bold"
+                          >Lo haré luego</v-list-tile-title
+                        >
                       </v-list-tile-content>
                     </v-list-tile>
                   </template>
                 </v-list>
               </v-flex>
               <v-flex xs12 mt-5 text-xs-center>
-                <v-btn large style="height:56px;" dark @click="sendPhoneValidate(data.phone.valid)" color="btn-pri-round">Continuar</v-btn>
+                <v-btn
+                  large
+                  style="height:56px;"
+                  dark
+                  @click="sendPhoneValidate(data.phone.valid)"
+                  color="btn-pri-round"
+                  >Continuar</v-btn
+                >
               </v-flex>
             </v-layout>
           </v-flex>
@@ -173,16 +366,17 @@
       </v-card>
     </v-dialog>
   </div>
-  </div>
 </template>
 <script>
 require("../../../static/css/style.css");
-import * as _ from 'underscore';
+import * as _ from "underscore";
+
 // import PanelRoutes from './panelDashboard/PanelRoutes';
 // import PanelTimeTables from './panelDashboard/PanelTimeTables';
 // import PanelStatistics from './panelDashboard/PanelStatistics';
 // import PanelSteps from './panelDashboard/PanelSteps';
 import ListMessagesUnReadButtons from "../myComponents/ListMessagesUnReadButtons";
+import LevelUser from "../LevelUser.vue";
 
 import store from "../../store";
 import { APIENDPOINT, URLWEB, HTTP } from "../../app.config";
@@ -193,9 +387,12 @@ export default {
   components: {
     Menu,
     ListMessagesUnReadButtons,
+    LevelUser,
   },
   data() {
     return {
+      ratingDonate: 0,
+      keyLevelUser: 0,
       dialcode: "",
       dialcodes: [{ value: "593", country: "Ecuador", countrycode: "ec" }],
       COMPANY_DOMAIN: "/" + localStorage.getItem("domain"),
@@ -239,11 +436,13 @@ export default {
   },
   methods: {
     configPage(infoCompany) {
-      console.log("conf daas", infoCompany)
+      console.log("conf daas", infoCompany);
       if (infoCompany) {
         this.data = infoCompany;
         this.user = infoCompany.name;
         this.idUser = this.data._id;
+        this.ratingDonate = this.data.ranking_donate.ranking;
+        this.keyLevelUser++;
         this.setPrefereces();
       }
     },
@@ -421,14 +620,14 @@ export default {
         this.data.preferences.smoke == "no"
           ? "textpres3"
           : this.data.preferences.smoke == "sometimes"
-            ? "textyellow"
-            : "textgreen";
+          ? "textyellow"
+          : "textgreen";
       this.smoke.text =
         this.data.preferences.smoke == "no"
           ? "Por favor, no fumar en el auto"
           : this.data.preferences.smoke == "sometimes"
-            ? "Puedo hacer paradas para fumar"
-            : "No hay problema con fumar";
+          ? "Puedo hacer paradas para fumar"
+          : "No hay problema con fumar";
 
       this.petFriendly.icon =
         this.data.preferences.pet_friendly == "no"
@@ -438,14 +637,14 @@ export default {
         this.data.preferences.pet_friendly == "no"
           ? "textpres3"
           : this.data.preferences.pet_friendly == "sometimes"
-            ? "textyellow"
-            : "textgreen";
+          ? "textyellow"
+          : "textgreen";
       this.petFriendly.text =
         this.data.preferences.pet_friendly == "no"
           ? "Lo siento, prefiero no viajar con mascotas"
           : this.data.preferences.pet_friendly == "sometimes"
-            ? "Depende de la mascota"
-            : "Amo las mascotas";
+          ? "Depende de la mascota"
+          : "Amo las mascotas";
 
       this.music.icon =
         this.data.preferences.music == "no" ? "fas fa-music" : "fas fa-music";
@@ -453,14 +652,14 @@ export default {
         this.data.preferences.music == "no"
           ? "textpres3"
           : this.data.preferences.music == "sometimes"
-            ? "textyellow"
-            : "textgreen";
+          ? "textyellow"
+          : "textgreen";
       this.music.text =
         this.data.preferences.music == "no"
           ? "Prefiero el silencio"
           : this.data.preferences.music == "sometimes"
-            ? "Escucho música dependiendo del día"
-            : "Con música a todas partes";
+          ? "Escucho música dependiendo del día"
+          : "Con música a todas partes";
 
       this.talk.icon =
         this.data.preferences.talk == "no"
@@ -470,14 +669,14 @@ export default {
         this.data.preferences.talk == "no"
           ? "textpres3"
           : this.data.preferences.talk == "sometimes"
-            ? "textyellow"
-            : "textgreen";
+          ? "textyellow"
+          : "textgreen";
       this.talk.text =
         this.data.preferences.talk == "no"
           ? "No soy de los que hablan mucho"
           : this.data.preferences.talk == "sometimes"
-            ? "Hablo cuando me interesa el tema"
-            : "Me encanta hablar de cualquier tema";
+          ? "Hablo cuando me interesa el tema"
+          : "Me encanta hablar de cualquier tema";
     },
   },
   mounted() {

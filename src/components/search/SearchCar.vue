@@ -89,7 +89,7 @@ export default {
   },
   created(){
     this.isPackage = this.$route.params.isPackage == 'package' ? true : false;
-    this.title = this.isPackage ? '¿A dónde quires enviar?' : '¿A dónde quires ir?'
+    this.title = this.isPackage ? '¿A dónde quieres enviar?' : '¿A dónde quieres ir?'
     // console.log(this.isPackage);
   }
 };

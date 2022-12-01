@@ -7,23 +7,87 @@
             <v-card max-width="620" flat class="mx-auto">
               <v-layout row wrap>
                 <v-flex xs12 text-xs-left v-if="!isEcomiendas">
-                  <div role="presentation" class="sc-kgoBCf eRzrPS bg-white requestRecap-container u-transitionTop">
+                  <div
+                    role="presentation"
+                    class="sc-kgoBCf eRzrPS bg-white requestRecap-container u-transitionTop"
+                  >
                     <div>
-                      <router-link :to="`/search/car/passenger?departure=${dateSalida}&seats=${numeroPasajeros}`" class="request-recap-link">
+                      <router-link
+                        :to="
+                          `/search/car/passenger?departure=${dateSalida}&seats=${numeroPasajeros}`
+                        "
+                        class="request-recap-link"
+                      >
                         <div class="kirk-searchRecap sc-kgAjT bLrKgt">
-                          <div class="kirk-uneditableTextField sc-TOsTZ jONpwv"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="kirk-icon sc-bZQynM fUhqYW" width="24" height="24" aria-hidden="true">
-                              <g fill="none" stroke="#708C91" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10">
-                                <line x1="22" y1="22" x2="16.4" y2="16.4"></line>
+                          <div class="kirk-uneditableTextField sc-TOsTZ jONpwv">
+                            <svg
+                              viewBox="0 0 24 24"
+                              xmlns="http://www.w3.org/2000/svg"
+                              class="kirk-icon sc-bZQynM fUhqYW"
+                              width="24"
+                              height="24"
+                              aria-hidden="true"
+                            >
+                              <g
+                                fill="none"
+                                stroke="#708C91"
+                                stroke-width="1"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-miterlimit="10"
+                              >
+                                <line
+                                  x1="22"
+                                  y1="22"
+                                  x2="16.4"
+                                  y2="16.4"
+                                ></line>
                                 <circle cx="10" cy="10" r="9"></circle>
                               </g>
                             </svg>
-                            <div class="kirk-uneditableTextField-label kirk-uneditableTextField-label--ellipsis">
-                              <p class="kirk-text kirk-text-body sc-ifAKCX cxprdv kirk-requestRecap-route" style="color: rgb(5, 71, 82);"><span class="sc-kjoXOD hpTAeq"><span>{{streetFrom}} {{seleccionado_lugar_desde.city}}</span><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="kirk-icon sc-bZQynM fUhqYW sc-cHGsZl hkFaxe" width="24" height="24" aria-hidden="true">
-                                    <g fill="none" stroke="#708C91" stroke-width="2" stroke-miterlimit="10" stroke-linejoin="round" stroke-linecap="round" transform="rotate(180 12 12)">
+                            <div
+                              class="kirk-uneditableTextField-label kirk-uneditableTextField-label--ellipsis"
+                            >
+                              <p
+                                class="kirk-text kirk-text-body sc-ifAKCX cxprdv kirk-requestRecap-route"
+                                style="color: rgb(5, 71, 82);"
+                              >
+                                <span class="sc-kjoXOD hpTAeq"
+                                  ><span
+                                    >{{ streetFrom }}
+                                    {{ seleccionado_lugar_desde.city }}</span
+                                  ><svg
+                                    viewBox="0 0 24 24"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    class="kirk-icon sc-bZQynM fUhqYW sc-cHGsZl hkFaxe"
+                                    width="24"
+                                    height="24"
+                                    aria-hidden="true"
+                                  >
+                                    <g
+                                      fill="none"
+                                      stroke="#708C91"
+                                      stroke-width="2"
+                                      stroke-miterlimit="10"
+                                      stroke-linejoin="round"
+                                      stroke-linecap="round"
+                                      transform="rotate(180 12 12)"
+                                    >
                                       <path d="M9 19l-7-7 7-7"></path>
                                       <path d="M22 12H2"></path>
-                                    </g>
-                                  </svg><span>{{streetTo}} {{seleccionado_lugar_hasta.city}}</span></span></p><span class="kirk-text kirk-text-body sc-ifAKCX cxprdv kirk-requestRecap-info">{{computedDateFormattedMomentjs}}, {{numeroPasajeros}} {{decriptionPassanger}}</span>
+                                    </g></svg
+                                  ><span
+                                    >{{ streetTo }}
+                                    {{ seleccionado_lugar_hasta.city }}</span
+                                  ></span
+                                >
+                              </p>
+                              <span
+                                class="kirk-text kirk-text-body sc-ifAKCX cxprdv kirk-requestRecap-info"
+                                >{{ computedDateFormattedMomentjs }},
+                                {{ numeroPasajeros }}
+                                {{ decriptionPassanger }}</span
+                              >
                             </div>
                           </div>
                         </div>
@@ -32,23 +96,86 @@
                   </div>
                 </v-flex>
                 <v-flex xs12 text-xs-left v-else>
-                  <div role="presentation" class="sc-kgoBCf eRzrPS bg-white requestRecap-container u-transitionTop">
+                  <div
+                    role="presentation"
+                    class="sc-kgoBCf eRzrPS bg-white requestRecap-container u-transitionTop"
+                  >
                     <div>
-                      <router-link :to="`/search/car/package?departure=${dateSalida}&boxes=${$route.query.boxes}&folders=${$route.query.folders}`" class="request-recap-link">
+                      <router-link
+                        :to="
+                          `/search/car/package?departure=${dateSalida}&boxes=${$route.query.boxes}&folders=${$route.query.folders}`
+                        "
+                        class="request-recap-link"
+                      >
                         <div class="kirk-searchRecap sc-kgAjT bLrKgt">
-                          <div class="kirk-uneditableTextField sc-TOsTZ jONpwv"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="kirk-icon sc-bZQynM fUhqYW" width="24" height="24" aria-hidden="true">
-                              <g fill="none" stroke="#708C91" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10">
-                                <line x1="22" y1="22" x2="16.4" y2="16.4"></line>
+                          <div class="kirk-uneditableTextField sc-TOsTZ jONpwv">
+                            <svg
+                              viewBox="0 0 24 24"
+                              xmlns="http://www.w3.org/2000/svg"
+                              class="kirk-icon sc-bZQynM fUhqYW"
+                              width="24"
+                              height="24"
+                              aria-hidden="true"
+                            >
+                              <g
+                                fill="none"
+                                stroke="#708C91"
+                                stroke-width="1"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-miterlimit="10"
+                              >
+                                <line
+                                  x1="22"
+                                  y1="22"
+                                  x2="16.4"
+                                  y2="16.4"
+                                ></line>
                                 <circle cx="10" cy="10" r="9"></circle>
                               </g>
                             </svg>
-                            <div class="kirk-uneditableTextField-label kirk-uneditableTextField-label--ellipsis">
-                              <p class="kirk-text kirk-text-body sc-ifAKCX cxprdv kirk-requestRecap-route" style="color: rgb(5, 71, 82);"><span class="sc-kjoXOD hpTAeq"><span>{{streetFrom}} {{seleccionado_lugar_desde.city}}</span><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="kirk-icon sc-bZQynM fUhqYW sc-cHGsZl hkFaxe" width="24" height="24" aria-hidden="true">
-                                    <g fill="none" stroke="#708C91" stroke-width="2" stroke-miterlimit="10" stroke-linejoin="round" stroke-linecap="round" transform="rotate(180 12 12)">
+                            <div
+                              class="kirk-uneditableTextField-label kirk-uneditableTextField-label--ellipsis"
+                            >
+                              <p
+                                class="kirk-text kirk-text-body sc-ifAKCX cxprdv kirk-requestRecap-route"
+                                style="color: rgb(5, 71, 82);"
+                              >
+                                <span class="sc-kjoXOD hpTAeq"
+                                  ><span
+                                    >{{ streetFrom }}
+                                    {{ seleccionado_lugar_desde.city }}</span
+                                  ><svg
+                                    viewBox="0 0 24 24"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    class="kirk-icon sc-bZQynM fUhqYW sc-cHGsZl hkFaxe"
+                                    width="24"
+                                    height="24"
+                                    aria-hidden="true"
+                                  >
+                                    <g
+                                      fill="none"
+                                      stroke="#708C91"
+                                      stroke-width="2"
+                                      stroke-miterlimit="10"
+                                      stroke-linejoin="round"
+                                      stroke-linecap="round"
+                                      transform="rotate(180 12 12)"
+                                    >
                                       <path d="M9 19l-7-7 7-7"></path>
                                       <path d="M22 12H2"></path>
-                                    </g>
-                                  </svg><span>{{streetTo}} {{seleccionado_lugar_hasta.city}}</span></span></p><span class="kirk-text kirk-text-body sc-ifAKCX cxprdv kirk-requestRecap-info">{{computedDateFormattedMomentjs}}, {{decriptionPackages()}}</span>
+                                    </g></svg
+                                  ><span
+                                    >{{ streetTo }}
+                                    {{ seleccionado_lugar_hasta.city }}</span
+                                  ></span
+                                >
+                              </p>
+                              <span
+                                class="kirk-text kirk-text-body sc-ifAKCX cxprdv kirk-requestRecap-info"
+                                >{{ computedDateFormattedMomentjs }},
+                                {{ decriptionPackages() }}</span
+                              >
                             </div>
                           </div>
                         </div>
@@ -60,45 +187,109 @@
             </v-card>
           </v-flex>
           <v-flex xs12 mt-3 text-xs-center v-if="horarios.length > 0">
-            <h1 class="textpres--text">{{horarios.length + (horarios.length == 1 ? ' viaje disponible' : ' viajes disponibles')}} </h1>
+            <h1 class="textpres--text">
+              {{
+                horarios.length +
+                  (horarios.length == 1
+                    ? " viaje disponible"
+                    : " viajes disponibles")
+              }}
+            </h1>
           </v-flex>
           <v-flex xs12 mt-3>
             <v-card max-width="520" flat class="mx-auto">
               <!--             <MenuTabs @change="handlerChangeValue" :data="summary" class="my-1" :active="0"></MenuTabs> -->
-              <ScheduleGroup :company="companyData" :adultos="numeroPasajeros" :horarios="horarios" :fechaSalida="$route.params.fecha_salida" :isOneCompany="isSearchForCompany" />
+              <ScheduleGroup
+                :company="companyData"
+                :adultos="numeroPasajeros"
+                :horarios="horarios"
+                :fechaSalida="$route.params.fecha_salida"
+                :isOneCompany="isSearchForCompany"
+              />
               <!-- <v-layout v-if="horarios.length==0 && isBuscar && !isLoading" my-3 justify-center align-center row wrap class="box-no-result"> -->
-              <v-layout v-if="horarios.length==0 && isBuscar && !isLoading" my-3 justify-center align-center row wrap>
+              <v-layout
+                v-if="horarios.length == 0 && isBuscar && !isLoading"
+                my-3
+                justify-center
+                align-center
+                row
+                wrap
+              >
                 <v-flex xs12 text-xs-center mt-5>
-                  <img src="../../../../static/img/ilustrations/undraw_towing_re_wesa.svg" height="180px"></img>
+                  <img
+                    src="../../../../static/img/ilustrations/undraw_towing_re_wesa.svg"
+                    height="180px"
+                  />
                   <!-- <v-icon size='40' color="textpres3"> sentiment_very_dissatisfied</v-icon> -->
                 </v-flex>
                 <v-flex xs12 text-xs-center mt-4 style="max-width:300px">
                   <!-- <h3 class="textpres3--text">Lo sentimos, no hay quien te pueda llevar para estos datos de viaje.</h3> -->
-                  <h1 class="textpres--text">Parece que nadie viaja el
-                    {{computedDateFormattedMomentjs}} en tu ruta</h1><br />
-                  <div class="kirk-uneditableTextField-label kirk-uneditableTextField-label--ellipsis">
-                    <p class="kirk-text kirk-text-body sc-ifAKCX cxprdv kirk-requestRecap-route" style="color: rgb(5, 71, 82);"><span class="sc-kjoXOD hpTAeq"><span class="textpres3--text">{{streetFrom}} {{seleccionado_lugar_desde.city}}</span><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="kirk-icon sc-bZQynM fUhqYW sc-cHGsZl hkFaxe" width="24" height="24" aria-hidden="true">
-                          <g fill="none" stroke="#708C91" stroke-width="2" stroke-miterlimit="10" stroke-linejoin="round" stroke-linecap="round" transform="rotate(180 12 12)">
+                  <h1 class="textpres--text">
+                    Parece que nadie viaja el
+                    {{ computedDateFormattedMomentjs }} en tu ruta
+                  </h1>
+                  <br />
+                  <div
+                    class="kirk-uneditableTextField-label kirk-uneditableTextField-label--ellipsis"
+                  >
+                    <p
+                      class="kirk-text kirk-text-body sc-ifAKCX cxprdv kirk-requestRecap-route"
+                      style="color: rgb(5, 71, 82);"
+                    >
+                      <span class="sc-kjoXOD hpTAeq"
+                        ><span class="textpres3--text"
+                          >{{ streetFrom }}
+                          {{ seleccionado_lugar_desde.city }}</span
+                        ><svg
+                          viewBox="0 0 24 24"
+                          xmlns="http://www.w3.org/2000/svg"
+                          class="kirk-icon sc-bZQynM fUhqYW sc-cHGsZl hkFaxe"
+                          width="24"
+                          height="24"
+                          aria-hidden="true"
+                        >
+                          <g
+                            fill="none"
+                            stroke="#708C91"
+                            stroke-width="2"
+                            stroke-miterlimit="10"
+                            stroke-linejoin="round"
+                            stroke-linecap="round"
+                            transform="rotate(180 12 12)"
+                          >
                             <path d="M9 19l-7-7 7-7"></path>
                             <path d="M22 12H2"></path>
-                          </g>
-                        </svg><span class="textpres3--text">{{streetTo}} {{seleccionado_lugar_hasta.city}}</span>
-                      </span></p>
+                          </g></svg
+                        ><span class="textpres3--text"
+                          >{{ streetTo }}
+                          {{ seleccionado_lugar_hasta.city }}</span
+                        >
+                      </span>
+                    </p>
                   </div>
                 </v-flex>
                 <v-flex xs12 text-xs-center mt-3>
-                  <v-btn @click="searchNextDay" dark class="btn-pri-round">Ve el día siguiente</v-btn>
+                  <v-btn @click="searchNextDay" dark class="btn-pri-round"
+                    >Ve el día siguiente</v-btn
+                  >
                 </v-flex>
                 <v-flex xs12 px-2 text-xs-center mt-4>
-                  <h2 class="textpres3--text font-weight-black general-font">¿No encuentras el viaje que buscas?</h2>
+                  <h2 class="textpres3--text font-weight-black general-font">
+                    ¿No encuentras el viaje que buscas?
+                  </h2>
                   <br />
-                  <h3 class="textpres3--text  font-weight-bold
-                    general-font">Solicita a la comunidad<br />tu viaje, así
-                    animas a que alguien comparta su vehículo.</h3>
+                  <h3
+                    class="textpres3--text  font-weight-bold
+                    general-font"
+                  >
+                    Solicita a la comunidad<br />tu viaje, así animas a que
+                    alguien comparta su vehículo.
+                  </h3>
                 </v-flex>
                 <v-flex xs12 px2 text-xs-center>
-                  <v-btn @click="gotoOptionsReq" dark
-                    color="btn-pri-round">Solicitar viaje</v-btn>
+                  <v-btn @click="gotoOptionsReq" dark color="btn-pri-round"
+                    >Solicitar viaje</v-btn
+                  >
                 </v-flex>
               </v-layout>
               <!-- <v-layout v-if="isLoading" justify-center align-center row wrap> -->
@@ -116,8 +307,7 @@
             </v-card>
           </v-flex>
         </v-layout>
-        <v-layout row justify-center>
-        </v-layout>
+        <v-layout row justify-center> </v-layout>
         <v-layout row justify-center>
           <v-dialog v-model="dialogFechas" persistent max-width="600">
             <v-card flat class="pa-2">
@@ -126,13 +316,23 @@
                   <v-icon color="gray" size="140px">access_time</v-icon>
                 </v-flex>
                 <v-flex xs12 sm9 class="text-xs-center px-5 mt-2">
-                  <span class="title-dialog">{{ $t('results-expire-title') }}</span><br /><br />
-                  <span class="subheading negrita grey--text">{{ $t('results-expire-descrption') }}</span>
+                  <span class="title-dialog">{{
+                    $t("results-expire-title")
+                  }}</span
+                  ><br /><br />
+                  <span class="subheading negrita grey--text">{{
+                    $t("results-expire-descrption")
+                  }}</span>
                 </v-flex>
                 <v-flex hidden-xs-only xs12 sm3 class="text-xs-center">
                 </v-flex>
                 <v-flex xs12 sm5 text-xs-center px-5>
-                  <v-btn block @click="$router.replace('/')" color="buscar white--text mt-3">{{ $t('goto-home') }}</v-btn>
+                  <v-btn
+                    block
+                    @click="$router.replace('/')"
+                    color="buscar white--text mt-3"
+                    >{{ $t("goto-home") }}</v-btn
+                  >
                 </v-flex>
               </v-layout>
             </v-card>
@@ -140,11 +340,23 @@
         </v-layout>
       </v-container>
     </div>
-    <v-dialog v-model="showSearch" scrollable fullscreen persistent :overlay="false" transition="slide-y-transition">
+    <v-dialog
+      v-model="showSearch"
+      scrollable
+      fullscreen
+      persistent
+      :overlay="false"
+      transition="slide-y-transition"
+    >
       <v-layout row wrap v-show="showSearch">
         <v-flex xs12>
           <v-card class="elevation-0 white">
-            <v-toolbar flat height="55px" class="textpres--text py-2" color="white">
+            <v-toolbar
+              flat
+              height="55px"
+              class="textpres--text py-2"
+              color="white"
+            >
               <v-flex style="margin:auto" pr-3>
                 <router-link to="/">
                   <v-layout row wrap>
@@ -156,7 +368,12 @@
               <v-spacer></v-spacer>
               <v-flex xs12 text-xs-right>
                 <v-btn flat icon large>
-                  <v-icon large color="grey lighten-1" @click="showSearch=!showSearch">close</v-icon>
+                  <v-icon
+                    large
+                    color="grey lighten-1"
+                    @click="showSearch = !showSearch"
+                    >close</v-icon
+                  >
                 </v-btn>
               </v-flex>
             </v-toolbar>
@@ -164,55 +381,128 @@
               <v-container grid-list-md class="mb-0 pb-1 mt-0 pt-0">
                 <v-layout row wrap class="mb-2">
                   <v-flex xs12>
-                    <v-card flat class='pa-1 elevation-0'>
+                    <v-card flat class="pa-1 elevation-0">
                       <v-layout row wrap>
                         <v-flex xs12>
-                          <v-card flat class='section-gray-dark '>
+                          <v-card flat class="section-gray-dark ">
                             <v-container>
                               <v-layout row wrap>
                                 <v-flex>
-                                  <v-divider class='mt-2 mb-2'></v-divider>
+                                  <v-divider class="mt-2 mb-2"></v-divider>
                                 </v-flex>
                                 <v-flex xs12>
-                                  <span class="texto-titulos-filtros body-2">{{ $t('stations-filter')}}</span>
+                                  <span class="texto-titulos-filtros body-2">{{
+                                    $t("stations-filter")
+                                  }}</span>
                                 </v-flex>
                                 <v-flex xs12>
-                                  <span class="texto-titulos-filtros body-2 text-capitalize">{{placeOriginSelected !=null ? placeOriginSelected.county : ''}}</span>
+                                  <span
+                                    class="texto-titulos-filtros body-2 text-capitalize"
+                                    >{{
+                                      placeOriginSelected != null
+                                        ? placeOriginSelected.county
+                                        : ""
+                                    }}</span
+                                  >
                                 </v-flex>
                                 <v-flex xs12 mb-1 py-0>
-                                  <div v-for="(item, index) in salidas" style="max-width: 300px;" class="pr-2" :key="`fil${index}`">
-                                    <el-checkbox v-model="salidas.length == 1 ? true: item.checked" @change="filtrarTodo" :disabled="salidas.length == 1 ? true : false"></el-checkbox><span class="caption gris--text text-capitalize"> {{item.lugar_origen.name}}</span>
+                                  <div
+                                    v-for="(item, index) in salidas"
+                                    style="max-width: 300px;"
+                                    class="pr-2"
+                                    :key="`fil${index}`"
+                                  >
+                                    <el-checkbox
+                                      v-model="
+                                        salidas.length == 1
+                                          ? true
+                                          : item.checked
+                                      "
+                                      @change="filtrarTodo"
+                                      :disabled="
+                                        salidas.length == 1 ? true : false
+                                      "
+                                    ></el-checkbox
+                                    ><span
+                                      class="caption gris--text text-capitalize"
+                                    >
+                                      {{ item.lugar_origen.name }}</span
+                                    >
                                   </div>
                                 </v-flex>
                                 <v-flex xs12>
-                                  <span class="texto-titulos-filtros body-2 text-capitalize">{{placeFinishSelected!=null ? placeFinishSelected.county : ''}}</span>
+                                  <span
+                                    class="texto-titulos-filtros body-2 text-capitalize"
+                                    >{{
+                                      placeFinishSelected != null
+                                        ? placeFinishSelected.county
+                                        : ""
+                                    }}</span
+                                  >
                                 </v-flex>
                                 <v-flex xs12 mb-1 py-0>
-                                  <div v-for="(item, index) in llegadas" style="max-width: 300px;" class="pr-2" :key="`fil2${index}`">
-                                    <el-checkbox v-model="llegadas.length == 1 ? true: item.checked" @change="filtrarTodo" :disabled="llegadas.length == 1 ? true : false"></el-checkbox><span class="caption gris--text text-capitalize"> {{item.lugar_destino.name}}</span>
+                                  <div
+                                    v-for="(item, index) in llegadas"
+                                    style="max-width: 300px;"
+                                    class="pr-2"
+                                    :key="`fil2${index}`"
+                                  >
+                                    <el-checkbox
+                                      v-model="
+                                        llegadas.length == 1
+                                          ? true
+                                          : item.checked
+                                      "
+                                      @change="filtrarTodo"
+                                      :disabled="
+                                        llegadas.length == 1 ? true : false
+                                      "
+                                    ></el-checkbox
+                                    ><span
+                                      class="caption gris--text text-capitalize"
+                                    >
+                                      {{ item.lugar_destino.name }}</span
+                                    >
                                   </div>
                                 </v-flex>
                                 <v-flex>
-                                  <v-divider class='mt-2 mb-2'></v-divider>
+                                  <v-divider class="mt-2 mb-2"></v-divider>
                                 </v-flex>
                                 <v-flex xs12>
-                                  <span class="texto-titulos-filtros body-2">{{ $t('timers-filter')}}</span>
+                                  <span class="texto-titulos-filtros body-2">{{
+                                    $t("timers-filter")
+                                  }}</span>
                                 </v-flex>
                                 <v-flex xs12>
-                                  <span class="texto-titulos-filtros body-2">{{ $t('time-departure-filter')}}</span>
+                                  <span class="texto-titulos-filtros body-2">{{
+                                    $t("time-departure-filter")
+                                  }}</span>
                                 </v-flex>
                                 <v-flex xs6 my-0 py-0>
-                                  <span class="caption">{{tiempoInicioSalida}}</span>
+                                  <span class="caption">{{
+                                    tiempoInicioSalida
+                                  }}</span>
                                 </v-flex>
                                 <v-flex xs6 my-0 py-0 text-xs-right>
-                                  <span class="caption">{{tiempoFinSalida == "24:00" ? "23:59" : tiempoFinSalida}}</span>
+                                  <span class="caption">{{
+                                    tiempoFinSalida == "24:00"
+                                      ? "23:59"
+                                      : tiempoFinSalida
+                                  }}</span>
                                 </v-flex>
                                 <v-flex xs12 my-0 py-0>
-                                  <el-slider v-model="timeDeparture" range @change="changeTimeDeparture" :show-tooltip="true" :max="24" :format-tooltip="formatTooltipTime">
+                                  <el-slider
+                                    v-model="timeDeparture"
+                                    range
+                                    @change="changeTimeDeparture"
+                                    :show-tooltip="true"
+                                    :max="24"
+                                    :format-tooltip="formatTooltipTime"
+                                  >
                                   </el-slider>
                                 </v-flex>
                                 <v-flex>
-                                  <v-divider class='mt-2 mb-2'></v-divider>
+                                  <v-divider class="mt-2 mb-2"></v-divider>
                                 </v-flex>
                               </v-layout>
                             </v-container>
@@ -231,25 +521,31 @@
   </div>
 </template>
 <script>
-require('../../../../static/css/style.css')
+require("../../../../static/css/style.css");
 // import Logo from "../../../../static/img/icons/buscarfly.vue"
 // import LoadingCard from '../../cards/Loading'
-import store from '../../../store'
+import store from "../../../store";
 // import HTTP from 'HTTP';
 // import SelectForPhones from '../../myComponents/SelectForPhones'
 // import CalendarForPhones from '../../myComponents/CalendarForPhones'
-import { HTTP, MBOX_ACC_TOKEN, SERVICE_TOURS, TOKEN_BCF } from '../../../app.config';
+import {
+  HTTP,
+  MBOX_ACC_TOKEN,
+  SERVICE_TOURS,
+  TOKEN_BCF,
+} from "../../../app.config";
 // import MenuTabs from "./MenuTabs";
 
-const ScheduleGroup = () => import(
-  /* webpackChunkName: "schedule_group" */
-  './ScheduleGroup'
-);
+const ScheduleGroup = () =>
+  import(
+    /* webpackChunkName: "schedule_group" */
+    "./ScheduleGroup"
+  );
 
-import moment from 'moment'
+import moment from "moment";
 // import VueTimers from 'vue-timers/mixin'
 moment.locale("es");
-var _ = require('underscore');
+var _ = require("underscore");
 
 export default {
   components: {
@@ -260,22 +556,21 @@ export default {
     // CalendarForPhones,
     // Logo,
     // MenuTabs
-
   },
   props: ["lugar_salida", "lugar_llegada"],
   data() {
     return {
       isEcomiendas: false,
-      streetFrom: '',
-      streetTo: '',
-      decriptionPassanger: 'viajero',
+      streetFrom: "",
+      streetTo: "",
+      decriptionPassanger: "viajero",
       keyAll: 0,
       keyTours: 0,
       summary: [],
       showSearch: false,
       isLoadingPlaces: false,
       listServiceTours: [],
-      COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
+      COMPANY_DOMAIN: "/" + localStorage.getItem("domain"),
       isSearchForCompany: false,
       copiaHoraiosFiltrados: null,
       salidas: [],
@@ -293,36 +588,36 @@ export default {
       dialog: false,
       dialogFechas: false,
       horarios: [],
-      domain: '',
+      domain: "",
       horariosMicroBus: [],
       horariosBus: [],
       resultado_lugares: [],
       latlon_lug_destino: null,
       latlon_lug_salida: null,
-      tabPosition: 'hora',
+      tabPosition: "hora",
       value8: null,
       origen: null,
       destino: null,
       dateSalida: null,
-      minDate: '2018-02-20',
+      minDate: "2018-02-20",
       menuDateSalida: false,
       dateVueltaFormatted: null,
       dateSalidaFormatted: null,
       dateVuelta: null,
       styleIcon: {
-        "color": '#007D83',
-        "height": '40px',
-        "width": '40px'
+        color: "#007D83",
+        height: "40px",
+        width: "40px",
       },
       styleSelectMomentoActivo: {
-        "color": '#6666',
-        "height": '24px',
-        "width": '24px'
+        color: "#6666",
+        height: "24px",
+        width: "24px",
       },
       styleSelectMomentoInactivo: {
-        "color": '#fff',
-        "height": '24px',
-        "width": '24px'
+        color: "#fff",
+        height: "24px",
+        width: "24px",
       },
       isManana: true,
       isTarde: true,
@@ -340,90 +635,101 @@ export default {
       toursBuseta: [],
       toursBus: [],
       numeroPasajeros: 1,
-      serviceTour: '',
+      serviceTour: "",
       companyData: {},
-      config: '',
-      idexType: 'bus',
-      styleContainerSearch: { 'max-width': '1012px' },
+      config: "",
+      idexType: "bus",
+      styleContainerSearch: { "max-width": "1012px" },
       pickerOptionsSalida: {
         disabledDate(time) {
           return time.getTime() < Date.now() - 3600 * 1000 * 24;
-        }
+        },
       },
       pickerOptionsVuelta: {
         disabledDate(time) {
           return time.getTime() < Date.now() - 3600 * 1000 * 24;
-        }
+        },
       },
       rules: {
-        salida: [
-          { required: true, message: 'Requerido', trigger: 'blur' },
-        ],
+        salida: [{ required: true, message: "Requerido", trigger: "blur" }],
       },
-    }
+    };
   },
   computed: {
     computedDateFormattedMomentjs() {
-      return this.dateSalida ? moment(this.dateSalida).format('ddd D MMM') : ''
+      return this.dateSalida ? moment(this.dateSalida).format("ddd D MMM") : "";
     },
   },
   watch: {
     $route(to, from) {
-      if (to.query.departure && from.fullPath != '/search?dialog=true')
+      if (to.query.departure && from.fullPath != "/search?dialog=true")
         this.buscar();
-      else
-        this.clear();
+      else this.clear();
     },
     valorWidth(val) {
       //console.log("val")
-      this.styleContainerSearch = { "max-width": val }
+      this.styleContainerSearch = { "max-width": val };
     },
   },
   methods: {
     gotoOptionsReq() {
-      let linkModalTourUser = '/' + localStorage.getItem('domain') + '/admin/routes/new/modal-tour-user';
+      let linkModalTourUser =
+        "/" +
+        localStorage.getItem("domain") +
+        "/admin/routes/new/modal-tour-user";
       // alert(this.linkModalTourUser)
-      this.$router.push(linkModalTourUser)
-    },    
+      this.$router.push(linkModalTourUser);
+    },
     decriptionPackages() {
-      let result = ''
-      let totalFolder = Number(this.$route.query.folders)
-      let totalBox = Number(this.$route.query.boxes)
-      let descFolder = totalFolder == 1 ? totalFolder + ' sobre ' : totalFolder + ' sobres ';
-      let descBox = totalBox == 1 ? totalBox + ' paquete ' : totalBox + ' paquetes ';
-      result = totalFolder > 0 ? descFolder : ''
-      result += totalBox > 0 ? descBox : ''
+      let result = "";
+      let totalFolder = Number(this.$route.query.folders);
+      let totalBox = Number(this.$route.query.boxes);
+      let descFolder =
+        totalFolder == 1 ? totalFolder + " sobre " : totalFolder + " sobres ";
+      let descBox =
+        totalBox == 1 ? totalBox + " paquete " : totalBox + " paquetes ";
+      result = totalFolder > 0 ? descFolder : "";
+      result += totalBox > 0 ? descBox : "";
       return result;
     },
     goToSearch() {
-      this.$route.push('/search/car/passanger')
+      this.$route.push("/search/car/passanger");
     },
     filterTypes() {
       // console.log(this.horarios)
-      this.toursBus = _.filter(this.horarios, tour => { return tour.company.type == "bus" })
-      this.toursBuseta = _.filter(this.horarios, tour => { return tour.company.type == "buseta" })
-      let pricesBus = _.map(this.toursBus, tour => { return tour.prices.types[0].types.adult.value })
-      let pricesBuseta = _.map(this.toursBuseta, tour => { return tour.prices.types[0].types.adult.value })
-      let minPriceBus = pricesBus.length > 0 ? _.min(pricesBus) : 0.00;
-      let minPriceBuseta = pricesBuseta > 0 ? _.min(pricesBuseta) : 0.00;
+      this.toursBus = _.filter(this.horarios, (tour) => {
+        return tour.company.type == "bus";
+      });
+      this.toursBuseta = _.filter(this.horarios, (tour) => {
+        return tour.company.type == "buseta";
+      });
+      let pricesBus = _.map(this.toursBus, (tour) => {
+        return tour.prices.types[0].types.adult.value;
+      });
+      let pricesBuseta = _.map(this.toursBuseta, (tour) => {
+        return tour.prices.types[0].types.adult.value;
+      });
+      let minPriceBus = pricesBus.length > 0 ? _.min(pricesBus) : 0.0;
+      let minPriceBuseta = pricesBuseta > 0 ? _.min(pricesBuseta) : 0.0;
       let currency = this.horarios[0].prices.currency.symbol;
-      this.summary = [{ amount: this.toursBus.length, price: currency + ' ' + minPriceBus },
-        { amount: this.toursBuseta.length, price: currency + ' ' + minPriceBuseta }
+      this.summary = [
+        { amount: this.toursBus.length, price: currency + " " + minPriceBus },
+        {
+          amount: this.toursBuseta.length,
+          price: currency + " " + minPriceBuseta,
+        },
       ];
       this.handlerChangeValue(this.idexType);
-
-
     },
     handlerChangeValue(index) {
-      this.idexType = index
-      if (index == 'bus') {
+      this.idexType = index;
+      if (index == "bus") {
         this.horarios = this.toursBus;
       } else {
         this.horarios = this.toursBuseta;
       }
 
-      this.keyTours++
-
+      this.keyTours++;
     },
     handlerAppendEvent() {
       this.invertPlaces();
@@ -440,20 +746,28 @@ export default {
       this.isBuscar = false;
     },
     filtrarTodo() {
-      this.horarios = []
+      this.horarios = [];
       //console.log(this.horarioOriginal)
-      this.filtrarOrigen()
+      this.filtrarOrigen();
       //this.filtrarDestino()
       //console.log(this.horarios)
     },
     filtrarOrigen() {
-      let filtroSalidas = _.filter(this.salidas, function(o) { return o.checked; });
+      let filtroSalidas = _.filter(this.salidas, function(o) {
+        return o.checked;
+      });
       if (filtroSalidas.length == 0)
-        filtroSalidas = _.filter(this.salidas, function(o) { return !o.checked; });
+        filtroSalidas = _.filter(this.salidas, function(o) {
+          return !o.checked;
+        });
 
-      let filtroLlegadas = _.filter(this.llegadas, function(o) { return o.checked; });
+      let filtroLlegadas = _.filter(this.llegadas, function(o) {
+        return o.checked;
+      });
       if (filtroLlegadas.length == 0)
-        filtroLlegadas = _.filter(this.llegadas, function(o) { return !o.checked; });
+        filtroLlegadas = _.filter(this.llegadas, function(o) {
+          return !o.checked;
+        });
 
       let horario;
       let vm = this;
@@ -461,10 +775,13 @@ export default {
         _.each(filtroLlegadas, function(l) {
           horario = _.filter(vm.horarioOriginal, function(h) {
             //console.log(s.lugar_origen)
-            return (s.lugar_origen.name == h.lugar_origen.name) && (l.lugar_destino.name == h.lugar_destino.name);
+            return (
+              s.lugar_origen.name == h.lugar_origen.name &&
+              l.lugar_destino.name == h.lugar_destino.name
+            );
           });
           _.each(horario, function(horario) {
-            vm.horarios.push(horario)
+            vm.horarios.push(horario);
           });
         });
       });
@@ -488,104 +805,134 @@ export default {
     //   },
     searchNextDay() {
       let currentQuery = this.$route.query;
-      currentQuery.departure_date = moment(currentQuery.departure_date, "DD-MM-YYYY").add(1, "days").format("DD-MM-YYYY");
-      currentQuery.return_date = moment(currentQuery.departure_date, "DD-MM-YYYY").add(1, "days").format("DD-MM-YYYY");
+      currentQuery.departure_date = moment(
+        currentQuery.departure_date,
+        "DD-MM-YYYY"
+      )
+        .add(1, "days")
+        .format("DD-MM-YYYY");
+      currentQuery.return_date = moment(
+        currentQuery.departure_date,
+        "DD-MM-YYYY"
+      )
+        .add(1, "days")
+        .format("DD-MM-YYYY");
       if (this.isEcomiendas) {
         let newPath = `/search?departure=${currentQuery.departure}&dcountry=${currentQuery.dcountry}&arrival=${currentQuery.arrival}&acountry=${currentQuery.acountry}&departure_date=${currentQuery.departure_date}&boxes=${currentQuery.boxes}&folders=${currentQuery.folders}&type_departure=${currentQuery.type_departure}&type_arrival=${currentQuery.type_arrival}&city_departure=${currentQuery.city_departure}&city_arrival=${currentQuery.city_arrival}&street_departure=${currentQuery.street_departure}&street_arrival=${currentQuery.street_arrival}`;
-        newPath = `${newPath}&+${currentQuery.departure_date}=true`
+        newPath = `${newPath}&+${currentQuery.departure_date}=true`;
         this.$router.push(newPath);
       } else {
         let newPath = `/search?departure=${currentQuery.departure}&dcountry=${currentQuery.dcountry}&arrival=${currentQuery.arrival}&acountry=${currentQuery.acountry}&departure_date=${currentQuery.departure_date}&isreturn=${currentQuery.isreturn}&return_date=${currentQuery.return_date}&adult=${currentQuery.adult}&type_departure=${currentQuery.type_departure}&type_arrival=${currentQuery.type_arrival}&city_departure=${currentQuery.city_departure}&city_arrival=${currentQuery.city_arrival}&street_departure=${currentQuery.street_departure}&street_arrival=${currentQuery.street_arrival}`;
-        newPath = `${newPath}&+${currentQuery.departure_date}=true`
+        newPath = `${newPath}&+${currentQuery.departure_date}=true`;
         this.$router.push(newPath);
-
       }
       this.buscar();
     },
     getPlacesForFilter() {
       //console.log(this.horarioOriginal)
       let placesOriginForFilter = _.uniq(this.horarioOriginal, function(h) {
-        return h.lugar_origen.name
+        return h.lugar_origen.name;
       });
       placesOriginForFilter = _.map(placesOriginForFilter, function(o) {
         return { lugar_origen: o.lugar_origen, checked: false };
       });
 
-      this.salidas = placesOriginForFilter
+      this.salidas = placesOriginForFilter;
 
       let placesFinishForFilter = _.uniq(this.horarioOriginal, function(h) {
-        return h.lugar_destino.name
+        return h.lugar_destino.name;
       });
 
       placesFinishForFilter = _.map(placesFinishForFilter, function(o) {
         return { lugar_destino: o.lugar_destino, checked: false };
       });
 
-      this.llegadas = placesFinishForFilter
-
+      this.llegadas = placesFinishForFilter;
     },
     changeTimeDeparture(val) {
-
       //console.log(this.horariosBus)
-      let format = "HH:mm"
-      let inicio = this.tiempoInicioSalida = moment(val[0], "HH").format(format)
-      let fin = this.tiempoFinSalida = val[1] == "24" ? moment("23:59", "HH:mm").format(format) : moment(val[1] + ":59", "HH:mm").format(format)
+      let format = "HH:mm";
+      let inicio = (this.tiempoInicioSalida = moment(val[0], "HH").format(
+        format
+      ));
+      let fin = (this.tiempoFinSalida =
+        val[1] == "24"
+          ? moment("23:59", "HH:mm").format(format)
+          : moment(val[1] + ":59", "HH:mm").format(format));
       this.horarios = _.filter(this.horarioOriginal, function(h) {
         return h.departure >= inicio && h.departure <= fin;
-      })
-      this.filterTypes()
+      });
+      this.filterTypes();
     },
     formatTooltipTime(val) {
-      return val == "24" ? "23:59" : (val + ":00")
+      return val == "24" ? "23:59" : val + ":00";
     },
     onResize() {
       var widthWindows = window.innerWidth;
-      if (widthWindows > 1196) this.valorWidth = "1012px"
-      else if (widthWindows <= 1196 && widthWindows > 780) this.valorWidth = "95%"
-      else if (widthWindows <= 780 && widthWindows > 400) this.valorWidth = "98%"
-      else if (widthWindows <= 400) this.valorWidth = "100%"
+      if (widthWindows > 1196) this.valorWidth = "1012px";
+      else if (widthWindows <= 1196 && widthWindows > 780)
+        this.valorWidth = "95%";
+      else if (widthWindows <= 780 && widthWindows > 400)
+        this.valorWidth = "98%";
+      else if (widthWindows <= 400) this.valorWidth = "100%";
     },
     buscarAll() {
-
       this.seleccionado_lugar_hasta = {
-        type: this.$route.query.type_arrival == 'city' ? 'city' : 'street',
+        type: this.$route.query.type_arrival == "city" ? "city" : "street",
         name: this.$route.query.arrival,
         country: this.$route.query.dcountry,
         city: this.$route.query.city_arrival,
         county: this.$route.query.city_arrival,
         street: this.$route.query.street_arrival,
-      }
+      };
 
       this.seleccionado_lugar_desde = {
-        type: this.$route.query.type_departure == 'city' ? 'city' : 'street',
+        type: this.$route.query.type_departure == "city" ? "city" : "street",
         name: this.$route.query.departure,
         country: this.$route.query.dcountry,
         city: this.$route.query.city_departure,
         county: this.$route.query.city_departure,
         street: this.$route.query.street_departure,
-      }
+      };
 
-      clearInterval(this.$options.interval)
-      this.$options.interval = setInterval(this.log, 60000)
+      clearInterval(this.$options.interval);
+      this.$options.interval = setInterval(this.log, 60000);
       this.isLoading = true;
-      this.timeDeparture = [0, 24]
+      this.timeDeparture = [0, 24];
 
       this.placeOriginSelected = this.seleccionado_lugar_desde;
       this.placeFinishSelected = this.seleccionado_lugar_hasta;
 
       // console.log("buscar", this.seleccionado_lugar_desde)
 
+      this.streetFrom =
+        this.seleccionado_lugar_desde.type == "city"
+          ? ""
+          : this.seleccionado_lugar_desde.street + ", ";
+      this.streetTo =
+        this.seleccionado_lugar_hasta.type == "city"
+          ? ""
+          : this.seleccionado_lugar_hasta.street + ", ";
 
-      this.streetFrom = this.seleccionado_lugar_desde.type == 'city' ? '' : this.seleccionado_lugar_desde.street + ', ';
-      this.streetTo = this.seleccionado_lugar_hasta.type == 'city' ? '' : this.seleccionado_lugar_hasta.street + ', ';
-
-      localStorage.setItem('seleccionado_lugar_desde', JSON.stringify(this.placeOriginSelected));
-      localStorage.setItem('seleccionado_lugar_hasta', JSON.stringify(this.placeFinishSelected));
+      localStorage.setItem(
+        "seleccionado_lugar_desde",
+        JSON.stringify(this.placeOriginSelected)
+      );
+      localStorage.setItem(
+        "seleccionado_lugar_hasta",
+        JSON.stringify(this.placeFinishSelected)
+      );
 
       try {
-        this.dateSalida = moment(this.$route.query.departure_date, "DD-MM-YYYY").format("YYYY-MM-DD");
-        let companyId = localStorage.getItem('companyId')
-        let fechaEnviar = moment(this.$route.query.departure_date, "DD-MM-YYYY").format("DD-MM-YYYY")
+        this.dateSalida = moment(
+          this.$route.query.departure_date,
+          "DD-MM-YYYY"
+        ).format("YYYY-MM-DD");
+        let companyId = localStorage.getItem("companyId");
+        let fechaEnviar = moment(
+          this.$route.query.departure_date,
+          "DD-MM-YYYY"
+        ).format("DD-MM-YYYY");
 
         let data = {
           salida: this.placeOriginSelected,
@@ -593,41 +940,43 @@ export default {
           date_salida: fechaEnviar,
           global: true,
           numberSeatsRequest: this.numeroPasajeros,
-          shipment: { is: this.isEcomiendas, box: this.$route.query.boxes, folder: this.$route.query.folders }
-        }
-        let endpoint = this.isEcomiendas ? 'schedule/packages/find' : 'schedule/find/'
+          shipment: {
+            is: this.isEcomiendas,
+            box: this.$route.query.boxes,
+            folder: this.$route.query.folders,
+          },
+        };
+        let endpoint = this.isEcomiendas
+          ? "schedule/packages/find"
+          : "schedule/find/";
         HTTP.post(endpoint, data, this.config)
-          .then(response => {
-            let tours = response.data
+          .then((response) => {
+            let tours = response.data;
             this.horarios = tours;
-            this.filterTypes()
-            this.horarioOriginal = tours
-            this.getPlacesForFilter()
+            this.filterTypes();
+            this.horarioOriginal = tours;
+            this.getPlacesForFilter();
             this.isLoading = false;
           })
-          .catch(e => {
-            console.log(e)
+          .catch((e) => {
+            console.log(e);
             this.isLoading = false;
-          })
-
+          });
       } catch (err) {
-        this.horarios = []
+        this.horarios = [];
       }
-      this.isBuscar = true
+      this.isBuscar = true;
     },
     buscar() {
       this.buscarAll();
-
     },
-    mapInitialized(map) {
-
-    },
+    mapInitialized(map) {},
 
     log() {
-      this.contadorMin += 1
+      this.contadorMin += 1;
       let tiempoMinutos = 5;
       if (this.contadorMin == tiempoMinutos) {
-        this.$router.go()
+        this.$router.go();
       }
     },
     loadDataAllComapies() {
@@ -637,73 +986,71 @@ export default {
     },
     loadSearches() {
       this.isLoadingPlaces = true;
-      this.isEcomiendas = this.$route.query.boxes ? true : false && this.$route.query.folders ? true : false;
+      this.isEcomiendas = this.$route.query.boxes
+        ? true
+        : false && this.$route.query.folders
+        ? true
+        : false;
       this.loadDataAllComapies();
-
-    }
+    },
   },
   metaInfo() {
-    let company = ''
+    let company = "";
     if (this.companyData && this.companyData.name !== undefined) {
-      company = this.companyData.name
+      company = this.companyData.name;
     } else {
-      company = 'Viajes'
+      company = "Viajes";
     }
     return {
       title: `${company}`,
-      meta: [{
-        name: `Horarios y precios de bus de la empresas ${company}`
-      }]
-    }
+      meta: [
+        {
+          name: `Horarios y precios de bus de la empresas ${company}`,
+        },
+      ],
+    };
   },
-  mounted() {
-
-  },
+  mounted() {},
   created() {
     // this.getServiceTours();
     //TODO: cambiar para que con un token de admin se puedan consultar
     this.loadSearches();
-    this.summary = [{ amount: 0, low: 0 }, { amount: 0, low: 0 }];
-    this.$options.interval = setInterval(this.log, 60000)
+    this.summary = [
+      { amount: 0, low: 0 },
+      { amount: 0, low: 0 },
+    ];
+    this.$options.interval = setInterval(this.log, 60000);
     // L.mapbox.accessToken = MBOX_ACC_TOKEN;
     window.scrollTo(0, 0);
-    this.domain = this.$route.params.domain
+    this.domain = this.$route.params.domain;
     let departure_date = this.$route.query.departure_date;
-    this.isSearchForCompany = this.domain == 'search' ? false : true;
+    this.isSearchForCompany = this.domain == "search" ? false : true;
     this.numeroPasajeros = this.$route.query.adult;
-    this.decriptionPassanger = this.numeroPasajeros == 1 ? 'viajero' : 'viajeros'
+    this.decriptionPassanger =
+      this.numeroPasajeros == 1 ? "viajero" : "viajeros";
     this.dateSalida = moment(departure_date, "DD-MM-YYYY").format("YYYY-MM-DD");
     this.minDate = moment().format("YYYY-MM-DD");
 
-    const ahora = moment().format("YYYY-MM-DD")
+    const ahora = moment().format("YYYY-MM-DD");
     // console.log(this.$route.query)
-
-
-
-
-
   },
   beforeRouteLeave(to, from, next) {
-    clearInterval(this.$options.interval)
+    clearInterval(this.$options.interval);
     next();
-  },  
+  },
   beforeDestroy() {
     // clearInterval(this.$options.interval)
-  }
+  },
 };
-
 </script>
 <style>
 .theme--light.v-icon {
-  color: rgba(0, 0, 0, .34);
+  color: rgba(0, 0, 0, 0.34);
 }
 
 .v-menu__content {
-  z-index: 99999 ! important;
+  z-index: 99999 !important;
 }
-
-
-
 
 /*.btn-pri {
   background: linear-gradient(#aeb7ff, #5468ff);
@@ -747,7 +1094,7 @@ export default {
 }
 
 .texto-opciones-filtros {
-  color: #9B9FA2;
+  color: #9b9fa2;
   margin-top: 10px;
 }
 
@@ -762,7 +1109,7 @@ export default {
 }
 
 .mat-icon svg {
-  height: 30px ! important;
+  height: 30px !important;
   width: 30px;
 }
 
@@ -772,18 +1119,18 @@ export default {
 }
 
 .texto-opaco {
-  color: rgba(0, 0, 0, 0.6) ! important
+  color: rgba(0, 0, 0, 0.6) !important;
 }
 
 .card-resultado {
   border-style: solid;
   border-width: 1px;
-  border-color: rgba(0, 0, 0, .2) ! important;
+  border-color: rgba(0, 0, 0, 0.2) !important;
   border-radius: 5px;
 }
 
-.slider__thumb--label {}
-
+.slider__thumb--label {
+}
 
 .bLrKgt .kirk-uneditableTextField {
   width: 100%;
@@ -875,7 +1222,7 @@ export default {
 }
 
 .request-recap-link {
-  text-decoration: none ! important;
+  text-decoration: none !important;
 }
 
 /*.messaging-thread-header {
@@ -885,5 +1232,4 @@ export default {
   z-index: 1 ! important;
   top: 0px ! important;
 }*/
-
 </style>

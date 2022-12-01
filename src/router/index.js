@@ -8,6 +8,7 @@ const routerOptions = [
   {
     path: "/",
     meta: "both",
+    name: "home",
     component: "Home",
   },
   {

@@ -415,7 +415,16 @@ router.beforeEach(async function(to, from, next) {
       next("/account/login?page=" + path);
     }
   }
+
+  const originalPush = router.push;
+  router.push = function push(location) {
+    return originalPush.call(this, location).catch(err => {
+      console.warn("router>index.js>push()", err);
+    });
+  };
 });
+
+//HANDLE ROUTE ERRORS HERE
 
 /* eslint-disable no-new */
 // new Vue({

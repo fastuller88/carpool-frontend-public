@@ -1,18 +1,17 @@
 <template>
-  <v-content class="textgreen" style="margin-top:-70px; z-index:1">
+  <v-content class="textgreen" style="margin-top:-10px; z-index:1">
     <v-container fill-height>
       <v-layout align-center justify-center row wrap fill-height>
         <v-flex xs12 md5 text-xs-center align-center>
-          <img :src="notify.img" width="100%" /><br />
+          <img :src="notify.img" width="90%" /><br />
         </v-flex>
 
         <v-flex xs12 md7 text-xs-center>
           <span
             class="highlighted white--text"
-            style="font-size:22px"
+            style="font-size:20px"
             v-html="notify.body"
           ></span>
-          <br />
           <br />
           <br />
           <v-btn
@@ -61,11 +60,11 @@ export default {
         this.notify = {
           title: "",
           /*body:*/
-            /*"Gracias por evaluar. Tus opiniones son muy importantes para la Comunidad. Permite que las demás personas puedan basar su confianza en tu antigua experiencia.",*/
+          /*"Gracias por evaluar. Tus opiniones son muy importantes para la Comunidad. Permite que las demás personas puedan basar su confianza en tu antigua experiencia.",*/
           body:
             "Gracias por evaluar. Tus opiniones son muy importantes para la Comunidad.<br /><br />Si Kombicar te está siendo útil, te dejamos un enlace para que nos colabores.",
           link: "/admin/settings/out-comments",
-          img: "../../../../../static/img/ilustrations/undraw_reviews_lp8w.svg",
+          img: "../../../../../static/img/ilustrations/undraw_for_review_eqxk.svg",
           button: "En otro momento",
         };
         break;

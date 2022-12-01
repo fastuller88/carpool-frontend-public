@@ -193,21 +193,10 @@
                             >Usuario nuevo</span
                           >
                           <br />
-                          <v-icon
-                            :color="love[ratingDone].color"
-                            small
-                            class="pb-1"
-                            >military_tech</v-icon
-                          >
-
-                          <span
-                            :class="
-                              love[ratingDone].color +
-                                '--text ml-1 font-weight-bold'
-                            "
-                            font-weight-regular
-                            >{{ love[ratingDone].text }}
-                          </span>
+                          <LevelUser
+                            :key="keyLevelUser"
+                            v-model="ratingDone"
+                          ></LevelUser>
                         </router-link>
                       </v-flex>
                     </v-layout>
@@ -427,18 +416,16 @@ import Vue from "vue";
 import axios from "axios";
 import moment from "moment";
 import { HTTP, URLWEB, VALOR_SERVICIO } from "../app.config";
+import LevelUser from "./LevelUser.vue";
 
 export default {
-  components: {},
+  components: {
+    LevelUser,
+  },
   props: ["adultos", "tour", "company"],
   data() {
     return {
       ratingDone: 0,
-      love: [
-        { text: "Bronce", color: "yellowalg" },
-        { text: "Plata", color: "textpres3" },
-        { text: "Oro", color: "gold" },
-      ],
       packages: { box: 0, folder: 0 },
       keyCounterPackages: 81,
       keyPassangers: 98,
@@ -456,6 +443,7 @@ export default {
       pricePackage: 0,
       isPackage: false,
       autoOpenCounterSeats: true,
+      keyLevelUser: 0,
     };
   },
   watch: {},
@@ -597,14 +585,9 @@ export default {
         ? urlweb + "company_default.svg"
         : this.tour.company.logo;
 
-    this.ratingDone = this.tour.company.ranking_donate.ranking
-      ? Math.floor(
-          this.tour.company.ranking_donate.ranking_donate.ranking / 100
-        )
-      : 0;
+    this.ratingDone = this.tour.company.ranking_donate.ranking;
 
-    this.ratingDone =
-      this.ratingDone > 0 ? this.ratingDone - 1 : this.ratingDone;
+    this.keyLevelUser++;
 
     this.isDriver = !this.tour.modal_tour.includes("-user");
 
@@ -829,15 +812,6 @@ a {
 
 .fUhqYW {
   fill: rgb(112, 140, 145);
-}
-
-polyline[Attributes Style] {
-  fill: none;
-  stroke: rgb(112, 140, 145);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-miterlimit: 10;
 }
 
 .lgOTzR a.kirk-itineraryLocation-wrapper {

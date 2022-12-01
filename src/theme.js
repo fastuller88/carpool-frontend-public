@@ -22,6 +22,7 @@ export default {
   bronce: "#CD7F32",
   silver : "#A6A6A6",
   gold: "#e8b923",
+  guardian: "#8E1CD4",
   // primary: '#007eff',
   // primary: '##175AE2',
   primary: "#00aff5", // logo blabla

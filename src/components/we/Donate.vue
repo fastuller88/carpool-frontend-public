@@ -38,122 +38,182 @@
             </blockquote>
           </v-flex> -->
           <v-flex xs12 mt-5>
-            <h2 class="mx-0 px-0 textpres--text">Selecciona la cantidad que acolas</h2 >
+            <h2 class="mx-0 px-0 textpres--text">
+              Selecciona la cantidad que acolas
+            </h2>
           </v-flex>
-          <v-flex xs12  mt-3 >
-  <el-radio-group v-model="amount" style="margin-bottom: 30px;">
-    <el-radio-button label="2">$2</el-radio-button>
-    <el-radio-button label="5">$5</el-radio-button>
-    <el-radio-button label="10">$10</el-radio-button>
-    <el-radio-button label="20">$20</el-radio-button>
-  </el-radio-group>
+          <v-flex xs12 mt-3>
+            <v_donate v-model="amount"></v_donate>
           </v-flex>
-
-                                      <v-flex xs12 text-xs-left>
-                                        <v-btn
-                                          @click.native="donateWithPayPhone()"
-                                            dark
-                                            :loading="isLoading"
-                                            class="button-completion" 
-                                            color="third">
-                                               <v-icon left dark>volunteer_activism</v-icon>
-                                               Dar amor
-                                        </v-btn>
-                                      </v-flex>
           <v-flex xs12 class="text-xs-center" mt-5>
-            <img height="200px" src="../../../static/img/ilustrations/undraw_appreciation_re_q28r.svg"></img>
+            <img
+              height="200px"
+              src="../../../static/img/ilustrations/undraw_appreciation_re_q28r.svg"
+            />
           </v-flex>
           <v-flex xs12>
-
-          <v-flex xs12 mt-5>
-            <h2 class="mx-0 px-0 textpres--text">Lo que hoy es gratis, mañana puede desaparecer</h2 >
-          </v-flex>
-            <blockquote class="line-height-42 blockquote mx-0 textpres2--text px-0 mb-5">
-              Es ley de vida. 
+            <v-flex xs12 mt-5>
+              <h2 class="mx-0 px-0 textpres--text">
+                Lo que hoy es gratis, mañana puede desaparecer
+              </h2>
+            </v-flex>
+            <blockquote
+              class="line-height-42 blockquote mx-0 textpres2--text px-0 mb-5"
+            >
+              Es ley de vida.
               <br />
               <br />
-Imagina esto.
+              Imagina esto.
               <br />
               <br />
-Hay dos lugares separados por un río. 
-
-              <br />
-Los productos que produce el uno, el otro no lo hace.
-              <br />
-El uno tiene un delicioso café. 
-              <br />
-En el otro hay un pan buenísimo, que solo verlo se te hace agua la boca. 
-              <br />
-Gran ironía, dos manjares en diferentes sitios con incómodo acceso. 
-              <br />
-              <br />
-
-Pero un día, una persona estudió y aprendió a hacer puentes. 
+              Hay dos lugares separados por un río.
 
               <br />
-Se las arregla y consigue hacer uno que conecta a estos dos lugares.
-
+              Los productos que produce el uno, el otro no lo hace.
               <br />
-Así, pueden intercambiar y disfrutar de muchas cosas. 
-
+              El uno tiene un delicioso café.
               <br />
-Sobre todo, de un buen café con pan al atardecer.
-
+              En el otro hay un pan buenísimo, que solo verlo se te hace agua la
+              boca.
               <br />
+              Gran ironía, dos manjares en diferentes sitios con incómodo
+              acceso.
               <br />
-El que construyó el puente, cumplió su objetivo.
-
-              <br />
-              <br />
-Y como la gente de ambos lugares son muy observadores, saben que ese puente necesita mantenimiento. 
-              <br />
-Saben que si lo descuidan no solo se caerá, también ya no podrán intercambiar productos. 
-              <br />
-Y, además, tampoco podrán disfrutar cómodamente del gran café con pan de la tarde. 
               <br />
 
+              Pero un día, una persona estudió y aprendió a hacer puentes.
 
               <br />
-Así que todos van a una.
-              <br />
-Porque son una comunidad, un grupo.
-              <br />
-Porque todos quieren seguir disfrutando de las nuevas ventajas. 
-              <br />
+              Se las arregla y consigue hacer uno que conecta a estos dos
+              lugares.
 
-Así mismo, puedes hacer que este puente que Kombicar hizo para vos, no desaparezca y siga siendo de entrada y uso libre (sin costo).
+              <br />
+              Así, pueden intercambiar y disfrutar de muchas cosas.
+
+              <br />
+              Sobre todo, de un buen café con pan al atardecer.
+
+              <br />
+              <br />
+              El que construyó el puente, cumplió su objetivo.
+
+              <br />
+              <br />
+              Y como la gente de ambos lugares son muy observadores, saben que
+              ese puente necesita mantenimiento.
+              <br />
+              Saben que si lo descuidan no solo se caerá, también ya no podrán
+              intercambiar productos.
+              <br />
+              Y, además, tampoco podrán disfrutar cómodamente del gran café con
+              pan de la tarde.
               <br />
 
               <br />
-Tu aporte ayudará a que Kombicar pueda seguir conectando viajes y creando experiencias…
+              Así que todos van a una.
+              <br />
+              Porque son una comunidad, un grupo.
+              <br />
+              Porque todos quieren seguir disfrutando de las nuevas ventajas.
+              <br />
+
+              Así mismo, puedes hacer que este puente que Kombicar hizo para
+              vos, no desaparezca y siga siendo de entrada y uso libre (sin
+              costo).
+              <br />
+
+              <br />
+              Tu aporte ayudará a que Kombicar pueda seguir conectando viajes y
+              creando experiencias…
               <br />
               <br />
-…Y una de ellas puede ser que disfrutes del café con pan de la tarde del lugar a donde vayas. 
+              …Y una de ellas puede ser que disfrutes del café con pan de la
+              tarde del lugar a donde vayas.
             </blockquote>
           </v-flex>
 
           <v-flex xs12 mt-2>
-            <h2 class="mx-0 px-0 textpres--text">Selecciona la cantidad que acolas</h2 >
+            <h2 class="mx-0 px-0 textpres--text">
+              Selecciona la cantidad que acolas
+            </h2>
           </v-flex>
-          <v-flex xs12  mt-3 >
-  <el-radio-group v-model="amount" style="margin-bottom: 30px;">
-    <el-radio-button label="2">$2</el-radio-button>
-    <el-radio-button label="5">$5</el-radio-button>
-    <el-radio-button label="10">$10</el-radio-button>
-    <el-radio-button label="20">$20</el-radio-button>
-  </el-radio-group>
+          <v-flex xs12 mt-3>
+            <v_donate v-model="amount"></v_donate>
           </v-flex>
 
-                                      <v-flex xs12 text-xs-left mb-5>
-                                        <v-btn
-                                          @click="$router.push('/we/donate')"
-                                            dark
-                                            class="button-completion" 
-                                            color="third">
-                                               <v-icon left dark>volunteer_activism</v-icon>
-                                               Dar amor
-                                        </v-btn>
-                                      </v-flex>
+          <v-flex xs12>
+            <v-flex xs12 mt-5>
+              <h2 class="mx-0 px-0 textpres--text">
+                Hay formas de proteger este puente.
+              </h2>
+            </v-flex>
+            <blockquote
+              class="line-height-42 blockquote mx-0 textpres2--text px-0 mb-5"
+            >
+              <br />
+              <v-icon :color="love[0].color" class="pb-1"
+                >workspace_premium</v-icon
+              >
+              <strong :class="love[0].color + '--text ml-1 font-weight-bold'"
+                >Conocido</strong
+              >
+              <br /><br />
+              Cuando colaboras X de X viajes realizados, eres un conocido.<br />
+              Eres parte te este grupo, te conocemos.<br />
+              Sin embargo queremos una amistad con vos.<br />
+              Porque esto nos permitirá seguir con el puente firme.<br />
+              Para que lo cruces cada vez que te haga falta. <br />
+              <br />
+              <br />
+              <v-icon :color="love[1].color" class="pb-1"
+                >workspace_premium</v-icon
+              >
+              <strong :class="love[1].color + '--text ml-1 font-weight-bold'"
+                >Amigo</strong
+              ><br />
+              <br />
+              Al colaborar X de X viajes realizados, pasamos a tener una
+              amistad.<br />
+              Tú estás comprometido a que esto no caiga. <br />
+              Porque te caemos bien, porque te somos útiles o las dos
+              anteriores. <br />
+              Como sea, eres un pilar para nosotros. <br />
+              <br />
+              Y si llegas a ser familia…
+              <br />
+              <br />
+
+              <v-icon :color="love[2].color" class="pb-1"
+                >workspace_premium</v-icon
+              >
+              <strong :class="love[2].color + '--text ml-1 font-weight-bold'"
+                >Familia</strong
+              ><br />
+              <br />
+              ¡Wow! Colaborar X de X viajes realizados es ser familia. <br />
+              Eres el pilar y el puente de esto. <br />
+              El café con pan de la tarde sabe mejor cuando se toma con la
+              familia.<br />
+              <br />
+
+              <v-icon :color="love[3].color" class="pb-1"
+                >workspace_premium</v-icon
+              >
+              <strong :class="love[3].color + '--text ml-1 font-weight-bold'"
+                >Guardián de la Familia</strong
+              >
+              <br />
+              <br />
+              No podemos decir mucho más, 100 de 100. <br />
+              Ya lo dice el distintivo. <br />
+              Eres el guardián de Kombicar. <br />
+              Este compromiso es de gran responsabilidad. <br />
+              Qué gusto haberte encontrado. <br />
+            </blockquote>
+          </v-flex>
+          <v-flex xs12 mt-3>
+            <v_donate v-model="amount"></v_donate>
+          </v-flex>
           <!--           <v-flex xs12>
             <h1 class="mx-0 px-0 textpres--text">Somos únicos</h1>
           </v-flex>
@@ -168,7 +228,9 @@ Tu aporte ayudará a que Kombicar pueda seguir conectando viajes y creando exper
         </v-layout>
       </v-container>
     </div>
-      <app_footer></app_footer>  
+    <!--
+    <app_footer></app_footer>
+    -->
   </div>
 </template>
 <script>
@@ -183,16 +245,29 @@ import {
   RESPONSE_URL_PAYMENT,
 } from "../../app.config";
 import app_footer from "../Footer";
+import v_donate from "./DonateComponent.vue";
 const uuidv4 = require("uuid/v4");
 
 export default {
-  components: { app_footer },
+  components: { app_footer, v_donate },
   data() {
     return {
-      amount: "2",
+      love: [
+        { text: "Conocido", color: "textpres3" },
+        { text: "Amigo", color: "yellowalg" },
+        { text: "Familia", color: "gold" },
+        { text: "Guardián", color: "guardian" },
+      ],
+      amount: "1",
       APP_NAME: APP_NAME,
       isLoading: false,
     };
+  },
+  watch: {
+    amount(val) {
+      console.log(val);
+      this.$forceUpdate()
+    },
   },
   methods: {
     donateWithPayPhone() {
@@ -240,7 +315,6 @@ export default {
   },
 };
 </script>
-</script>
 <style scoped>
 .steps {
   background-image: url(/static/img/background/bgkombicar3-min.png);
@@ -275,5 +349,9 @@ blockquote {
 
 .container {
   max-width: 1012px !important;
+}
+
+strong {
+  font-weight: 800;
 }
 </style>

@@ -451,7 +451,6 @@ export default {
         "/" +
         localStorage.getItem("domain") +
         "/admin/routes/new/modal-tour-user";
-      // alert(this.linkModalTourUser)
       this.$router.push(this.linkModalTourUser);
     },
     click() {
