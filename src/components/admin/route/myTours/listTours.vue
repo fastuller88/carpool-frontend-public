@@ -12,18 +12,45 @@
                 <v-flex xs12 v-if="tours.length > 0">
                   <v-layout row wrap>
                     <v-flex xs12 v-for="tour in tours">
-                      <v-card @click="gotoTour(tour._id)" hover class="white radius-15 px-2 pb-2">
+                      <v-card
+                        @click="gotoTour(tour._id)"
+                        hover
+                        class="white radius-15 px-2 pb-2"
+                      >
                         <v-card-title>
                           <v-layout align-center row wrap>
-                            <v-flex xs6>
-                              <h2 class="textpres--text">{{convertDate(tour.date)}} a las {{tour.departure}}</h2>
-                            </v-flex>
-                            <v-flex xs6 text-xs-right>
-                              <h3 style="color: rgb(5, 71, 82);" :class="tour.modal_tour.includes('-user') ? 'textpres2--text' : 'textpres2--text'">{{!tour.modal_tour.includes('-user') ? '!Te llevo!' : (tour.modal_tour == 'passangers-user' ? '¿Me llevas?' : '¿Me das llevando?')}}
+                            <v-flex xs8>
+                              <h3 class="textpres--text">
+                                {{ convertDate(tour.date) }} a las
+                                {{ tour.departure }}
                               </h3>
-                            </v-flex>                            
+                            </v-flex>
+                            <v-flex xs4 text-xs-right>
+                              <h3
+                                style="color: rgb(5, 71, 82);"
+                                :class="
+                                  tour.modal_tour.includes('-user')
+                                    ? 'textpres2--text'
+                                    : 'textpres2--text'
+                                "
+                              >
+                                {{
+                                  !tour.modal_tour.includes("-user")
+                                    ? "!Te llevo!"
+                                    : tour.modal_tour == "passangers-user"
+                                    ? "¿Me llevas?"
+                                    : "¿Me das llevando?"
+                                }}
+                              </h3>
+                            </v-flex>
                             <v-flex xs12>
-                              <VerticalTimeLine :departure="tour.route.stops[0].city" :arrival="tour.route.stops[tour.route.stops.length - 1].city"></VerticalTimeLine>
+                              <VerticalTimeLine
+                                :departure="tour.route.stops[0].city"
+                                :arrival="
+                                  tour.route.stops[tour.route.stops.length - 1]
+                                    .city
+                                "
+                              ></VerticalTimeLine>
                             </v-flex>
                           </v-layout>
                         </v-card-title>
@@ -35,7 +62,14 @@
                   <h2 class="textpres3--text">No tienes viajes activos</h2>
                 </v-flex>
                 <v-flex xs12 mt-3>
-                  <ListButtons :items="[{text: 'Historial de viajes', link: '/admin/tours/history/list'}]"></ListButtons>
+                  <ListButtons
+                    :items="[
+                      {
+                        text: 'Historial de viajes',
+                        link: '/admin/tours/history/list',
+                      },
+                    ]"
+                  ></ListButtons>
                 </v-flex>
               </v-layout>
             </v-card>
@@ -46,81 +80,70 @@
   </div>
 </template>
 <script>
-require('../../../../../static/css/style.css')
-import store from '../../../../store'
-import axios from 'axios';
-import { HTTP, MBOX_ACC_TOKEN, SERVICE_TOURS, TOKEN_BCF } from '../../../../app.config';
-import moment from 'moment'
-moment.locale('es')
-import VerticalTimeLine from '../../../myComponents/VerticalTimeLine'
-import ListButtons from '../../../myComponents/ListButtons'
+require("../../../../../static/css/style.css");
+import store from "../../../../store";
+import axios from "axios";
+import {
+  HTTP,
+  MBOX_ACC_TOKEN,
+  SERVICE_TOURS,
+  TOKEN_BCF,
+} from "../../../../app.config";
+import moment from "moment";
+moment.locale("es");
+import VerticalTimeLine from "../../../myComponents/VerticalTimeLine";
+import ListButtons from "../../../myComponents/ListButtons";
 export default {
-  name: 'list-active-tours',
+  name: "list-active-tours",
   components: {
     VerticalTimeLine,
-    ListButtons
+    ListButtons,
   },
   data() {
     return {
-      tours: []
-
-    }
+      tours: [],
+    };
   },
-  watch: {
-
-
-  },
-  computed: {
-
-  },
+  watch: {},
+  computed: {},
   methods: {
     convertDate(date) {
-      return moment(date).format('ddd DD MMM');
+      return moment(date).format("ddd DD MMM");
     },
     gotoTour(idTour) {
       this.$router.push(idTour);
-
     },
     getTours() {
       this.isCompleted = false;
-      let companyId = localStorage.getItem('companyId');
+      let companyId = localStorage.getItem("companyId");
       let now = moment();
 
       let data = {
         companyId: companyId,
         active: true,
-        cancelled: false
-      }
-      HTTP.post('schedule/find/tours/filter', data)
-        .then(response => {
-          this.tours = response.data
+        cancelled: false,
+      };
+      HTTP.post("schedule/find/tours/filter", data)
+        .then((response) => {
+          this.tours = response.data;
           // console.log(this.tours)
           this.isCompleted = true;
-
         })
-        .catch(e => {
-          console.log(e)
+        .catch((e) => {
+          console.log(e);
           this.isCompleted = true;
-
-        })
-    }
-
-
-
+        });
+    },
   },
   created: function() {
     this.getTours();
   },
-  mounted() {
-
-  }
+  mounted() {},
 };
-
 </script>
 <style scoped>
 .radius-15 {
-  border-radius: 15px ! important;
-  margin-top: 3px ! important;
+  border-radius: 15px !important;
+  margin-top: 3px !important;
 }
-
 </style>

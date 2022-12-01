@@ -20,14 +20,13 @@
                       <v-flex xs12 text-xs-center>
                         <LevelUser
                           v-model="ratingDonate"
-                          :key="keyLevelUser"
-                          :link="true"
+                          :styleClass="text-xs-center"
                         ></LevelUser>
                       </v-flex>
-                      <v-flex xs12 text-xs-center>
-                        <h1 class="textpres--text font-weight-bold">
+                      <v-flex xs12 text-xs-center mt-3>
+                        <span class="display-1 textpres--text font-weight-bold">
                           {{ user.name }}
-                        </h1>
+                        </span>
                       </v-flex>
                       <v-flex xs12 text-xs-center>
                         <h3 class="textpres3--text font-weight-bold">
@@ -394,11 +393,8 @@ export default {
             moment().diff(moment(this.user.birthday, "DD-MM-YYYY"), "years") +
             " años";
           this.since = moment(this.user.since).format("MMMM YYYY");
-          console.log(user);
-          this.ratingDonate = this.user.ranking_donate.ranking;
-          this.keyLevelUser++;
           this.setPrefereces();
-          // console.log(this.user)
+          this.ratingDonate = user.ranking_donate.ranking;
         })
         .catch((e) => {
           console.log(e);

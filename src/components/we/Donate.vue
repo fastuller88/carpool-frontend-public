@@ -141,7 +141,7 @@
             <v_donate v-model="amount"></v_donate>
           </v-flex>
 
-          <v-flex xs12>
+          <v-flex xs12 mt-5>
             <v-flex xs12 mt-5>
               <h2 class="mx-0 px-0 textpres--text">
                 Hay formas de proteger este puente.

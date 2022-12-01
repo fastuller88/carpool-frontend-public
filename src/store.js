@@ -214,11 +214,15 @@ export default new Vuex.Store({
       }
     },
     setStatusNotifications({ commit, state }, companyId) {
-      //HTTP.get("user/token/" + state.idToken)
-      HTTP.get("admin/company/" + companyId)
+      let data = {
+        receiver: companyId,
+        amount: "all",
+      };
+      HTTP.post("setstatusmessages")
         .then((response) => {
-          if (response.data) {
-            let isNotifications = response.data.company.messages;
+          console.log("data from setStatusNotifications on store", response);
+          if (response.data.data) {
+            let isNotifications = response.data.data.messages;
             commit("setShowNotifications", isNotifications);
           }
         })

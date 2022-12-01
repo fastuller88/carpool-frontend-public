@@ -436,7 +436,7 @@ export default {
   },
   methods: {
     configPage(infoCompany) {
-      console.log("conf daas", infoCompany);
+      /*console.log("conf daas", infoCompany);*/
       if (infoCompany) {
         this.data = infoCompany;
         this.user = infoCompany.name;

@@ -185,7 +185,7 @@ import axios from "axios";
 import moment from "moment";
 import io from "socket.io-client";
 moment.locale("es");
-import * as _ from 'underscore';
+import * as _ from "underscore";
 require("../../../../static/css/style.css");
 import store from "../../../store";
 import { HTTP, APIENDPOINT, URLWEB, APP_NAME } from "../../../app.config";
@@ -232,7 +232,6 @@ export default {
       this.onResize();
     },
   },
-
   created() {
     let urlRealtime = APIENDPOINT;
     urlRealtime =
@@ -322,7 +321,6 @@ export default {
         idUsuario: localStorage.getItem("companyId"),
       })
         .then((response) => {
-
           this.$store.dispatch(
             "setStatusNotifications",
             localStorage.getItem("companyId")
@@ -359,9 +357,7 @@ export default {
     gotoPlanTrip() {
       // console.log(this.chat)
       this.$router.push(
-        `/search/trip/info/${this.chat.tour.id}/track/${
-          this.chat.tour.track.id
-        }/1`
+        `/search/trip/info/${this.chat.tour.id}/track/${this.chat.tour.track.id}/1`
       );
     },
     gotoProfile(idProfile) {
