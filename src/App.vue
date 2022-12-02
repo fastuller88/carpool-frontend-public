@@ -51,6 +51,11 @@ export default {
     },
   },
   created() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const registrationToken = urlParams.get("registrationToken");
+    if (registrationToken !== undefined) {
+      localStorage.setItem("registrationToken", registrationToken);
+    }
     /*console.log(this.$router.currentRoute.query)*/
     /*const isClientWebview = this.$route.query.webview ? true : false;*/
     /*alert(!isClientWebview)*/
@@ -98,11 +103,6 @@ export default {
 
   mounted() {
     // this.configNotifications();
-    const urlParams = new URLSearchParams(window.location.search);
-    const registrationToken = urlParams.get("registrationToken");
-    if (registrationToken !== undefined) {
-      localStorage.setItem("registrationToken", registrationToken);
-    }
   },
 };
 </script>
