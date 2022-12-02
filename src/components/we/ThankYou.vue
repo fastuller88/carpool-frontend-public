@@ -81,9 +81,11 @@
 </template>
 <script>
 import axios from "axios";
+import store from "../../store";
 require("../../../static/css/style.css");
 import app_footer from "../Footer";
 const uuidv4 = require("uuid/v4");
+const actionScope = `loader`;
 import {
   TOKEN_PAYPHONE,
   URL_REDIRECT_PAYMENT_CONFIRM,
@@ -103,7 +105,7 @@ export default {
       this.$router.replace("/none/dashboard");
     },
     postRedirectPayment() {
-      this.$Progress.start();
+      this.$store.dispatch(`${actionScope}/show`);
       let vm = this;
       const transaction = this.$route.query.id;
       const clientTransactionId = this.$route.query.clientTransactionId;
@@ -111,7 +113,7 @@ export default {
       if (!transaction || !clientTransactionId) {
         this.error = true;
         this.finishDonate = true;
-        this.$Progress.finish();
+        this.$store.dispatch(`${actionScope}/hide`);
         vm.$notify({
           title: "Error",
           message: "Transacción cancelada",
@@ -135,7 +137,7 @@ export default {
         .then(function(res) {
           vm.finishDonate = true;
           console.log(res);
-          vm.$Progress.start();
+          vm.$store.dispatch(`${actionScope}/hide`);
           const transactionStatusCode = res.data.statusCode;
           if (transactionStatusCode === 2) {
             vm.error = true;
@@ -151,6 +153,7 @@ export default {
           }
         })
         .catch(function(error) {
+          vm.$store.dispatch(`${actionScope}/hide`);
           vm.finishDonate = true;
           vm.error = true;
           console.log(error);
@@ -162,6 +165,8 @@ export default {
         });
     },
     addDonateToCompany() {
+      this.$store.dispatch(`${actionScope}/show`);
+      const vm = this;
       const companyId = localStorage.getItem("companyId");
       const amount = localStorage.getItem("donate");
 
@@ -176,9 +181,12 @@ export default {
 
       HTTP.post("newdonate", data)
         .then((response) => {
+          vm.$store.dispatch(`${actionScope}/hide`);
           console.log(response);
+          this.$store.commit("setCompany", response.data.data);
         })
         .catch((e) => {
+          vm.$store.dispatch(`${actionScope}/hide`);
           console.log(e);
         });
     },
@@ -188,6 +196,7 @@ export default {
     // Scrolls to top when view is displayed
     window.scrollTo(0, 0);
     this.postRedirectPayment();
+    /*this.addDonateToCompany();*/
   },
 };
 </script>

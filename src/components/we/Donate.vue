@@ -270,6 +270,7 @@ import {
 import app_footer from "../Footer";
 import v_donate from "./DonateComponent.vue";
 const uuidv4 = require("uuid/v4");
+const actionScope = `loader`;
 
 export default {
   components: { app_footer, v_donate },
@@ -296,8 +297,8 @@ export default {
     donateWithPayPhone() {
       localStorage.setItem("donate", this.amount);
       this.isLoading = true;
+      this.$store.dispatch(`${actionScope}/show`);
       const vm = this;
-      this.$Progress.start();
       const dataForPayphone = {
         amount: this.amount * 100,
         amountWithoutTax: this.amount * 100,
@@ -317,7 +318,7 @@ export default {
         })
         .then(function(res) {
           vm.isLoading = false;
-          vm.$Progress.finish();
+          /*vm.$store.dispatch(`${actionScope}/hide`);*/
           const urlRedirect = res.data.payWithCard;
           window.location.href = urlRedirect;
         })

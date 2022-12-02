@@ -4,9 +4,13 @@
     <MainMenu class="menu mb-5 pb-3" :move="move"></MainMenu>
     <!-- <transition name="fade" @after-leave="$root.$emit('scrollBeforeEnter')"> -->
     <!-- <transition enter-active-class="animated fadeIn" leave-active-class="animated fadeOut" mode="out-in" :duration="200" @after-leave="$root.$emit('scrollBeforeEnter')"> -->
-    <transition name="fade-down" mode="out-in" appear @after-leave="$root.$emit('scrollBeforeEnter')">
-      <router-view>
-      </router-view>
+    <transition
+      name="fade-down"
+      mode="out-in"
+      appear
+      @after-leave="$root.$emit('scrollBeforeEnter')"
+    >
+      <router-view> </router-view>
     </transition>
   </v-app>
 </template>
@@ -55,8 +59,7 @@ export default {
 
     if (!this.isNativeApp() && !isSafari) {
       try {
-        window.location.href =
-          `intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.url=${currentUrl};end`;
+        window.location.href = `intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.url=${currentUrl};end`;
       } catch (err) {
         console.log(err);
       }

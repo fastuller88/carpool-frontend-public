@@ -82,7 +82,8 @@ export default new Vuex.Store({
     signup({ commit, dispatch }, authData) {
       HTTP.post("user", authData)
         .then((res) => {
-          // console.log(res)
+          console.log("response signup", res);
+
           commit("authUser", {
             token: res.data.idToken,
             userId: res.data.localId,
@@ -94,10 +95,9 @@ export default new Vuex.Store({
             isAuthenticated: true,
           });
 
-          commit("setShowNotifications", res.data.notifications);
-
           const now = new Date();
           const expirationDate = new Date(res.data.expiresIn * 1000);
+
           localStorage.setItem("token", res.data.idToken);
           localStorage.setItem("role", res.data.role);
           localStorage.setItem("userId", res.data.localId);
@@ -123,7 +123,14 @@ export default new Vuex.Store({
           // dispatch('storeUser', authData)
           // dispatch('setLogoutTimer', res.data.expiresIn)
           // console.log("-------[" + authData.domain);
-          router.replace("/" + authData.domain + "/dashboard");
+
+          dispatch("tryAutoLogin")
+            .then(() => {
+              router.replace("/" + authData.domain + "/dashboard");
+            })
+            .catch((err) => {
+              console.log(err);
+            });
           // router.replace('/' + authData.domain + '/dashboard?phone=true')
         })
         .catch((error) => console.log(error));
