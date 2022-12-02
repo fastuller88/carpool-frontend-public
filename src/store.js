@@ -238,8 +238,12 @@ export default new Vuex.Store({
 
     tryAutoLogin({ commit }) {
       return new Promise((resolve, reject) => {
-        const token = localStorage.getItem("token");
-        const registrationToken = localStorage.getItem("registrationToken");
+        const token = localStorage.getItem("token")
+          ? localStorage.getItem("token")
+          : null;
+        const registrationToken = localStorage.getItem("registrationToken")
+          ? localStorage.getItem("registrationToken")
+          : null;
 
         if (!token && !registrationToken) {
           HTTP.get(`user/logout/${token}/${registrationToken}`)
@@ -258,7 +262,8 @@ export default new Vuex.Store({
         const expirationDate = localStorage.getItem("expirationDate");
         const now = new Date();
 
-        if (now >= expirationDate) {
+        //Check if add !registrationToken is safe
+        if (now >= expirationDate && !registrationToken) {
           HTTP.get(`user/logout/${token}/${registrationToken}`)
             .then((response) => {
               console.log("logout for expiration token");
@@ -280,13 +285,15 @@ export default new Vuex.Store({
         const userEmail = localStorage.getItem("userEmail");
         const domain = localStorage.getItem("domain");
 
-        Vue.prototype.$http.defaults.headers.common["Authorization"] =
-          "Bearer " + token;
-
         HTTP.get(`user/token/${token}/${registrationToken}`)
           .then((response) => {
             let res = response.data.data;
             if (res) {
+              console.log(res);
+
+              Vue.prototype.$http.defaults.headers.common["Authorization"] =
+                "Bearer " + res.idToken;
+
               localStorage.setItem("token", res.idToken);
               localStorage.setItem("role", res.role);
               localStorage.setItem("userId", res.localId);
