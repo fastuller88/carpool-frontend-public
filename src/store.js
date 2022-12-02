@@ -241,7 +241,7 @@ export default new Vuex.Store({
         const token = localStorage.getItem("token");
         const registrationToken = localStorage.getItem("registrationToken");
 
-        if (!token) {
+        if (!token && !registrationToken) {
           HTTP.get(`user/logout/${token}/${registrationToken}`)
             .then((response) => {
               console.log("logout for missign token");
@@ -283,7 +283,7 @@ export default new Vuex.Store({
         Vue.prototype.$http.defaults.headers.common["Authorization"] =
           "Bearer " + token;
 
-        HTTP.get("user/token/" + token)
+        HTTP.get(`user/token/${token}/${registrationToken}`)
           .then((response) => {
             let res = response.data.data;
             if (res) {
