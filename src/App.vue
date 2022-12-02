@@ -98,6 +98,11 @@ export default {
 
   mounted() {
     // this.configNotifications();
+    const urlParams = new URLSearchParams(window.location.search);
+    const registrationToken = urlParams.get("registrationToken");
+    if (registrationToken !== undefined) {
+      localStorage.setItem("registrationToken", registrationToken);
+    }
   },
 };
 </script>

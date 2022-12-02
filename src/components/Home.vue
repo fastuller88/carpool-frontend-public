@@ -569,10 +569,10 @@ export default {
       /*window.location.href =*/
         /*"intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.msg_from_browser=Launched%20from%20Browser;end";*/
     /*}*/
-    var registrationToken = this.$route.query.registrationToken;
-    if (registrationToken !== undefined) {
-      localStorage.setItem("registrationToken", registrationToken);
-    }
+    /*var registrationToken = this.$route.query.registrationToken;*/
+    /*if (registrationToken !== undefined) {*/
+      /*localStorage.setItem("registrationToken", registrationToken);*/
+    /*}*/
     clearInterval(this.$options.interval);
     this.$options.interval = setInterval(this.log, 60000);
     this.getNextTours();
