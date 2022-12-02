@@ -25,6 +25,7 @@
 </template>
 <script>
 require("../../../static/css/style.css");
+import store from "../../store";
 import axios from "axios";
 import {
   TOKEN_PAYPHONE,
@@ -33,6 +34,7 @@ import {
 } from "../../app.config";
 
 const uuidv4 = require("uuid/v4");
+const actionScope = `loader`;
 
 export default {
   props: ["value", "text"],
@@ -60,11 +62,11 @@ export default {
   /*},*/
   methods: {
     donateWithPayPhone() {
+      this.$store.dispatch(`${actionScope}/show`);
       this.amount = this.localValue;
       localStorage.setItem("donate", this.amount);
       this.isLoading = true;
       const vm = this;
-      this.$Progress.start();
       const dataForPayphone = {
         amount: this.amount * 100,
         amountWithoutTax: this.amount * 100,
@@ -84,12 +86,13 @@ export default {
         })
         .then(function(res) {
           vm.isLoading = false;
-          vm.$Progress.finish();
+          vm.$store.dispatch(`${actionScope}/hide`);
           const urlRedirect = res.data.payWithCard;
           window.location.href = urlRedirect;
         })
         .catch(function(error) {
           vm.isLoading = false;
+          vm.$store.dispatch(`${actionScope}/hide`);
           vm.$notify({
             title: "Error",
             message: "Transacción cancelada",

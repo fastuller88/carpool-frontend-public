@@ -39,20 +39,18 @@
                                 </span>
                                 <img v-else :src="avatar" class="avatar-logo" />
                               </v-flex>
-
-                              <v-flex xs12 text-xs-center>
-                                <LevelUser
-                                  v-model="ratingDonate"
-                                  :key="keyLevelUser"
-                                  :link="true"
-                                ></LevelUser>
-                              </v-flex>
                             </v-layout>
                           </v-flex>
                           <v-flex xs8 text-xs-left pl-2>
                             <span class="subheading font-weight-bold"
                               >Hola, {{ user }}</span
                             ><br />
+
+                            <LevelUser
+                              v-model="ratingDonate"
+                              :key="keyLevelUser"
+                              :link="true"
+                            ></LevelUser>
                             <router-link to="admin/settings/profile">
                               <span class="bluelight--text">Editar perfil</span>
                             </router-link>

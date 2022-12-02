@@ -141,7 +141,7 @@
             <v_donate v-model="amount"></v_donate>
           </v-flex>
 
-          <v-flex xs12 mt-5 ref="donate">
+          <v-flex xs12 mt-5 ref="donate" id="donate">
             <v-flex xs12 mt-5>
               <h2 class="mx-0 px-0 textpres--text">
                 Hay formas de proteger este puente
@@ -258,19 +258,9 @@
 </template>
 <script>
 require("../../../static/css/style.css");
-import axios from "axios";
-import {
-  APP_NAME,
-  TOKEN_PAYPHONE,
-  URL_REDIRECT_PAYMENT_PREPARE,
-  URL_REDIRECT_PAYMENT_CONFIRM,
-  RESPONSE_URL_PAYMENT_DONATE,
-  RESPONSE_URL_PAYMENT,
-} from "../../app.config";
+import { APP_NAME } from "../../app.config";
 import app_footer from "../Footer";
 import v_donate from "./DonateComponent.vue";
-const uuidv4 = require("uuid/v4");
-const actionScope = `loader`;
 
 export default {
   components: { app_footer, v_donate },
@@ -293,55 +283,16 @@ export default {
       this.$forceUpdate();
     },
   },
-  methods: {
-    donateWithPayPhone() {
-      localStorage.setItem("donate", this.amount);
-      this.isLoading = true;
-      this.$store.dispatch(`${actionScope}/show`);
-      const vm = this;
-      const dataForPayphone = {
-        amount: this.amount * 100,
-        amountWithoutTax: this.amount * 100,
-        /*amountWithoutTax: this.amount * 100 - this.amount * 100 * 12 / 100,*/
-        clientTransactionId: uuidv4(),
-        responseUrl: `${RESPONSE_URL_PAYMENT_DONATE}`,
-        cancellationUrl: `${RESPONSE_URL_PAYMENT_DONATE}`,
-      };
-
-      console.log(dataForPayphone);
-
-      axios
-        .post(URL_REDIRECT_PAYMENT_PREPARE, dataForPayphone, {
-          headers: {
-            Authorization: `Bearer ${TOKEN_PAYPHONE}`,
-          },
-        })
-        .then(function(res) {
-          vm.isLoading = false;
-          /*vm.$store.dispatch(`${actionScope}/hide`);*/
-          const urlRedirect = res.data.payWithCard;
-          window.location.href = urlRedirect;
-        })
-        .catch(function(error) {
-          vm.isLoading = false;
-          vm.$notify({
-            title: "Error",
-            message: "Transacción cancelada",
-            type: "error",
-          });
-          console.log(error);
-        });
-    },
+  methods: {},
+  mounted() {
+    const goto = this.$route.query.goto;
+    window.scrollTo(0, 0);
+    if (goto) {
+      this.$vuetify.goTo("#donate");
+    }
   },
   created() {
     // Scrolls to top when view is displayed
-    const goto = this.$route.query.goto;
-    console.log(goto);
-    window.scrollTo(0, 0);
-
-    if (goto) {
-      this.$vuetify.goTo(this.$refs.donate);
-    }
   },
 };
 </script>

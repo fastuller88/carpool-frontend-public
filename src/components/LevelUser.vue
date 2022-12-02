@@ -58,6 +58,9 @@ export default {
 
     this.ratingDonateRaw = this.value * 100;
 
+    this.ratingDonateRaw =
+      this.ratingDonateRaw > 100 ? 100 : this.ratingDonateRaw;
+
     this.ratingDonate =
       this.ratingDonate > 0 ? this.ratingDonate - 1 : this.ratingDonate;
 

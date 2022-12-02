@@ -66,7 +66,10 @@
                             <span class="textpres3--text"
                               >Enviada. Revisa tu correo</span
                             >
-                            <el-button type="text" @click="sendEmailValidate"
+                            <el-button
+                              v-if="showSendEmailAgain"
+                              type="text"
+                              @click="sendEmailValidate"
                               >Volver a enviar</el-button
                             >
                           </div>
@@ -341,6 +344,7 @@ export default {
       urlEndPoint: APIENDPOINT + "upload",
       nameFile: "",
       imageUrl: "",
+      showSendEmailAgain: true,
     };
   },
   filters: {},
@@ -570,11 +574,15 @@ export default {
         });
     },
     sendEmailValidate() {
+      this.$store.dispatch(`${actionScope}/show`);
       let data = {
         company: this.companyId,
       };
+      this.showSendEmailAgain = false;
       HTTP.post("emailvalidationrequest", data)
         .then((response) => {
+          this.$store.dispatch(`${actionScope}/hide`);
+
           // console.log(response)
           // this.showInfo("Te hemos enviado el link de validación. Por favor, revisa el correo electrónico");
           this.loadData();
