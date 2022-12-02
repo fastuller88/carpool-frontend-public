@@ -1,98 +1,132 @@
 <!DOCTYPE html>
 <html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="google-site-verification"
+      content="1tNmJoUlglApO-lGwHAbpHyH8xEqBLrCuXVtLh9eaS4"
+    />
+    <link
+      rel="shortcut icon"
+      type="image/png"
+      href="/static/img/fav_icon_companys/favicon.png"
+    />
+    <title>Kombicar</title>
+    <meta name="author" content="Kombicar" />
+    <meta
+      name="keywords"
+      content="Viaje, coche compartido, auto compartido, transporte"
+    />
 
-<head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="google-site-verification" content="1tNmJoUlglApO-lGwHAbpHyH8xEqBLrCuXVtLh9eaS4">
-  <link rel="shortcut icon" type="image/png" href="/static/img/fav_icon_companys/icon.png" />
-  <title>Kombicar</title>
-  <meta name="author" content="Kombicar" /> <meta name="keywords" content="Viaje, coche compartido, auto compartido, transporte" />
-
-  <!--
+    <!--
   <link rel="preload" as="style" href="/static/css/icons/icons.css" onload="this.onload=null;this.rel='stylesheet'" >
   <noscript>
     <link rel="stylesheet" href="/static/css/icons/icons.css">
   </noscript>
   -->
-<link href="https://fonts.googleapis.com/icon?family=Material+Icons"
-      rel="stylesheet">
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
 
-  <!--<link href="/static/css/icons/icons.css" rel="stylesheet">-->
+    <!--<link href="/static/css/icons/icons.css" rel="stylesheet">-->
 
+    <link
+      rel="preload"
+      as="style"
+      href="/static/css/fonts/fonts.css"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link rel="stylesheet" href="/static/css/fonts/fonts.css" />
+    </noscript>
 
-  <link rel="preload" as="style" href="/static/css/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'" >
-  <noscript>
-    <link rel="stylesheet" href="/static/css/fonts/fonts.css">
-  </noscript>
+    <link
+      rel="preload"
+      as="style"
+      href="/static/css/mapbox.css"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link rel="stylesheet" href="/static/css/mapbox.css" />
+    </noscript>
 
-  <link  rel="preload" as="style" href='/static/css/mapbox.css' onload="this.onload=null;this.rel='stylesheet'" /> 
-  <noscript>
-    <link rel="stylesheet" href="/static/css/mapbox.css">
-  </noscript>
+    <link
+      rel="preload"
+      as="style"
+      href="/static/css/mapbox-gl.css"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link rel="stylesheet" href="/static/css/mapbox-gl.css" />
+    </noscript>
 
-  <link rel='preload' as="style" href='/static/css/mapbox-gl.css' onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript>
-    <link rel="stylesheet" href="/static/css/mapbox-gl.css">
-  </noscript>
+    <script async defer src="/static/js/mapbox-gl-directions.js"></script>
 
-  <script async defer src="/static/js/mapbox-gl-directions.js"></script>
+    <script
+      async
+      defer
+      src="https://maps.googleapis.com/maps/api/js?key=EXAMPLE_CREDENTIAL_89E4E0DC_NOT_VALID&libraries=places&callback=initMap"
+    ></script>
 
-  <script async defer src="https://maps.googleapis.com/maps/api/js?key=EXAMPLE_CREDENTIAL_89E4E0DC_NOT_VALID&libraries=places&callback=initMap"> </script>
+    <!--<script async defer src="https://www.googletagmanager.com/gtag/js?id=UA-177444292-1"></script>-->
 
-  <!--<script async defer src="https://www.googletagmanager.com/gtag/js?id=UA-177444292-1"></script>-->
+    <script async defer>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "UA-177444292-1");
+    </script>
+  </head>
 
-  <script async defer> 
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'UA-177444292-1');
-  </script>
-</head>
+  <body>
+    <div id="app"></div>
+    <!--<link defer href="/static/css/fonts/fonts.css" rel="stylesheet">-->
+    <!--<link async defer href='https://api.tiles.mapbox.com/mapbox-gl-js/v0.44.1/mapbox-gl.css' rel='stylesheet' media="none" onload="if(media!='all')media='all'" />-->
+    <!--<link async defer href='https://api.mapbox.com/mapbox.js/v3.0.1/mapbox.css' rel='stylesheet' media="none" onload="if(media!='all')media='all'">-->
+    <!--<link async defer href="https://api.mapbox.com/mapbox-gl-js/v1.7.0/mapbox-gl.css" rel="stylesheet" media="none" onload="if(media!='all')media='all'" />-->
+    <!--<script async defer src="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-directions/v4.0.2/mapbox-gl-directions.js"></script>-->
 
+    <!--<link async defer href='/static/css/mapbox.css' rel='stylesheet' media="none" onload="if(media!='all')media='all'" /> -->
+    <!--<link async defer href='/static/css/mapbox-gl.css' rel='stylesheet' media="none" onload="if(media!='all')media='all'" />-->
 
-<body>
-  <div id="app"></div>
-  <!--<link defer href="/static/css/fonts/fonts.css" rel="stylesheet">-->
-  <!--<link async defer href='https://api.tiles.mapbox.com/mapbox-gl-js/v0.44.1/mapbox-gl.css' rel='stylesheet' media="none" onload="if(media!='all')media='all'" />-->
-  <!--<link async defer href='https://api.mapbox.com/mapbox.js/v3.0.1/mapbox.css' rel='stylesheet' media="none" onload="if(media!='all')media='all'">-->
-  <!--<link async defer href="https://api.mapbox.com/mapbox-gl-js/v1.7.0/mapbox-gl.css" rel="stylesheet" media="none" onload="if(media!='all')media='all'" />-->
-  <!--<script async defer src="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-directions/v4.0.2/mapbox-gl-directions.js"></script>-->
+    <!--<script async defer src="/static/js/mapbox-gl-directions.js"></script>-->
+    <!--<script async defer src="https://maps.googleapis.com/maps/api/js?key=EXAMPLE_CREDENTIAL_89E4E0DC_NOT_VALID&libraries=places&callback=initMap"> </script>-->
+    <!--<script async defer src="https://www.googletagmanager.com/gtag/js?id=UA-177444292-1"></script>-->
 
-
-
-  <!--<link async defer href='/static/css/mapbox.css' rel='stylesheet' media="none" onload="if(media!='all')media='all'" /> -->
-  <!--<link async defer href='/static/css/mapbox-gl.css' rel='stylesheet' media="none" onload="if(media!='all')media='all'" />-->
-
-  <!--<script async defer src="/static/js/mapbox-gl-directions.js"></script>-->
-  <!--<script async defer src="https://maps.googleapis.com/maps/api/js?key=EXAMPLE_CREDENTIAL_89E4E0DC_NOT_VALID&libraries=places&callback=initMap"> </script>-->
-  <!--<script async defer src="https://www.googletagmanager.com/gtag/js?id=UA-177444292-1"></script>-->
-
-  <!--<script> -->
+    <!--<script> -->
     <!--window.dataLayer = window.dataLayer || [];-->
     <!--function gtag() { dataLayer.push(arguments); }-->
     <!--gtag('js', new Date());-->
     <!--gtag('config', 'UA-177444292-1');-->
-  <!--</script>-->
-
-</body>
-
+    <!--</script>-->
+  </body>
 </html>
 <style>
+  body {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    width: 100%;
+  }
 
-body {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  width: 100%
-}
+  .application {
+    font-family: "Poppins", sans-serif !important;
+  }
 
-.application {
-  font-family: 'Poppins', sans-serif ! important;
-}
-
-.body .subehading .title .headline .display-1 .display-2 .display-3 .display-4 .display-5 .title {
-  font-family: 'Poppins', sans-serif ! important;
-}
-
+  .body
+    .subehading
+    .title
+    .headline
+    .display-1
+    .display-2
+    .display-3
+    .display-4
+    .display-5
+    .title {
+    font-family: "Poppins", sans-serif !important;
+  }
 </style>
