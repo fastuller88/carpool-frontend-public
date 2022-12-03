@@ -170,7 +170,10 @@ export default {
       const companyId = localStorage.getItem("companyId");
       const amount = localStorage.getItem("donate");
 
-      if (!companyId || !amount) return;
+      if (!companyId || !amount) {
+        this.$store.dispatch(`${actionScope}/hide`);
+        return;
+      }
 
       let data = {
         companyId,
