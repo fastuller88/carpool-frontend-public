@@ -53,6 +53,7 @@ export default {
   created() {
     const urlParams = new URLSearchParams(window.location.search);
     const registrationToken = urlParams.get("registrationToken");
+
     if (registrationToken !== undefined) {
       localStorage.setItem("registrationToken", registrationToken);
     }

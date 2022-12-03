@@ -408,10 +408,22 @@ router.beforeEach(async function(to, from, next) {
       next();
     }
   } else {
-    if (
-      localStorage.getItem("token") ||
-      localStorage.getItem("registrationToken")
-    ) {
+    const registrationToken = localStorage.getItem("token");
+    const token = localStorage.getItem("token");
+
+    const isRegistrationToken =
+      registrationToken !== null &&
+      registrationToken !== undefined &&
+      registrationToken !== "null" &&
+      registrationToken !== "";
+
+    const isToken =
+      token !== null && token !== undefined && token !== "null" && token !== "";
+
+    console.log(token, registrationToken);
+    console.log(isToken, isRegistrationToken);
+
+    if (isToken || isRegistrationToken) {
       //store.dispatch('fillData')
       next();
     } else {

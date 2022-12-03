@@ -22,7 +22,6 @@
     </v-alert>   -->
 
                 <el-alert
-                  show-icon
                   title="Usa el chat para acordar algunos detalles del viaje. Cuando estés listo, reserva para recibir el número de teléfono del conductor."
                   type="info"
                   :closable="false"
