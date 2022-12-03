@@ -408,7 +408,10 @@ router.beforeEach(async function(to, from, next) {
       next();
     }
   } else {
-    if (localStorage.getItem("token")) {
+    if (
+      localStorage.getItem("token") ||
+      localStorage.getItem("registrationToken")
+    ) {
       //store.dispatch('fillData')
       next();
     } else {
@@ -418,7 +421,7 @@ router.beforeEach(async function(to, from, next) {
 
   const originalPush = router.push;
   router.push = function push(location) {
-    return originalPush.call(this, location).catch(err => {
+    return originalPush.call(this, location).catch((err) => {
       console.warn("router>index.js>push()", err);
     });
   };
