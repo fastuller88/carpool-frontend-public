@@ -12,71 +12,81 @@
                       <v-layout column>
                         <v-flex xs12>
                           <v-card flat class="white">
-                            <v-img 
+                            <v-img
                               src="static/img/background/bgkombicar9-min.png"
                             >
-                                        <!--
+                              <!--
                                         <h1 class="secondary--text
                                             font-weight-bold text-xs-left general-font"
                                         >Kombicar</h1>
    -->
-                                        <!--
+                              <!--
                                         <span class="third--text subheading
                                               font-weight-regular text-xs-left general-font"
                                               >Plataforma de viajes compartidos.                                         
                                               </span>
                                               -->
-                                            
 
-                              <span style="font-size:19px !important;
-                                           line-height:29px"  class="textpres--text
+                              <span
+                                style="font-size:19px !important;
+                                           line-height:29px"
+                                class="textpres--text
                                         text-xs-left general-font
-                                        font-weight-regular">
-                                          conectando
-                                          <strong>VIAJES</strong>,<br/>creando<br
-                                          /><strong>EXPERIENCIAS</strong>
-                                          </span>
+                                        font-weight-regular"
+                              >
+                                conectando
+                                <strong>VIAJES</strong
+                                >,<br />creando<br /><strong
+                                  >EXPERIENCIAS</strong
+                                >
+                              </span>
                             </v-img>
                           </v-card>
                         </v-flex>
 
                         <v-flex xs12 style="margin-top:-10px; z-index:1">
-                              <v-container fill-height fluid class="px-0">
-                                <v-layout fill-height>
-                                  <v-flex xs12 align-end flexbox class="px-0">
-                                    <v-layout justify-center row wrap>
-                                      <v-flex xs12 px-2>
-                                        <span class="textpres3--text subheading 
+                          <v-container fill-height fluid class="px-0">
+                            <v-layout fill-height>
+                              <v-flex xs12 align-end flexbox class="px-0">
+                                <v-layout justify-center row wrap>
+                                  <v-flex xs12 px-2>
+                                    <span
+                                      class="textpres3--text subheading 
                                               font-weight-regular text-xs-left"
-                                        >Conectamos personas que viajan en su auto y tienen asientos libres, con aquellas que viajan al mismo lugar y necesitan esos asientos. 
-                                        </span>
-                                      </v-flex>
+                                      >Conectamos personas que viajan en su auto
+                                      y tienen asientos libres, con aquellas que
+                                      viajan al mismo lugar y necesitan esos
+                                      asientos.
+                                    </span>
+                                  </v-flex>
 
-                                      <v-flex xs12 text-xs-right flexbox>
-                                        <v-btn
-                                          @click="$router.push('/we/donate')"
-                                            small
-                                            flat
-                                            class="btn-third-round" 
-                                            color="third">
-                                               <v-icon left dark>favorite</v-icon>
-                                          Pa las colas
-                                        </v-btn>
-                                        <v-btn
-                                          @click="$router.push('/we/more')"
-                                          dark
-                                          color="btn-pri-round"
-                                          >Explícame más</v-btn>
-                                      </v-flex>
-                                      <!--
+                                  <v-flex xs12 text-xs-right flexbox>
+                                    <v-btn
+                                      @click="$router.push('/we/donate')"
+                                      small
+                                      flat
+                                      class="btn-third-round"
+                                      color="third"
+                                    >
+                                      <v-icon left dark>favorite</v-icon>
+                                      Pa las colas
+                                    </v-btn>
+                                    <v-btn
+                                      @click="$router.push('/we/more')"
+                                      dark
+                                      color="btn-pri-round"
+                                      >Explícame más</v-btn
+                                    >
+                                  </v-flex>
+                                  <!--
                                       <v-flex xs12 px2 text-xs-right>
 <a href="intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.msg_from_browser=Launched%20from%20Browser;end">Click this link to launch you app from web</a>
                                       </v-flex>
                                       -->
-                                    </v-layout>
-                                  </v-flex>
                                 </v-layout>
-                              </v-container>
+                              </v-flex>
+                            </v-layout>
+                          </v-container>
                         </v-flex>
                         <!--                   <v-flex xs12 class="messaging-thread-header" px-0 mb-3 mt-3>
                           <div role="presentation" class="sc-kgoBCf eRzrPS bg-white requestRecap-container u-transitionTop" style="z-index:1 ! important">
@@ -105,7 +115,7 @@
                           </div>
                         </v-flex> -->
                         <!-- <v-flex xs12 class="messaging-thread-header" px-0 mb-3 mt-3> -->
-                        <v-flex xs12 px-0 mb-3 >
+                        <v-flex xs12 px-0 mb-3>
                           <div
                             role="presentation"
                             class="sc-kgoBCf eRzrPS bg-white requestRecap-container u-transitionTop"
@@ -128,9 +138,11 @@
                                         style="color: rgb(5, 71, 82);"
                                       >
                                         <span class="sc-kjoXOD hpTAeq">
-                                          <span class="textpres3--text
+                                          <span
+                                            class="textpres3--text
                                                 subheading"
-                                            >¿Te gustaría publicar un viaje?</span
+                                            >¿Te gustaría publicar un
+                                            viaje?</span
                                           >
                                         </span>
                                       </p>
@@ -163,55 +175,56 @@
       </div>
           </v-flex>
           -->
-                          <v-flex
-                            xs12
-                            text-xs-center
-                            v-if="tours.length > 0"
-                            mb-2
-                            mt-2
+                        <v-flex
+                          xs12
+                          text-xs-center
+                          v-if="tours.length > 0"
+                          mb-2
+                          mt-2
+                        >
+                          <span
+                            class="headline secondary--text font-weight-regular"
+                            >Próximos viajes</span
                           >
-                          <span class="headline secondary--text font-weight-regular">Próximos viajes</span>
-                          </v-flex>
+                        </v-flex>
 
+                        <v-flex xs12 text-xs-right v-if="tours.length > 0" mb-2>
+                          <v-tabs grow color="transparent" v-model="activated">
+                            <v-tab>
+                              <span class="textpres2--text"
+                                >Viajes disponibles</span
+                              >
+                            </v-tab>
+                            <v-tab>
+                              <span class="textpres2--text">
+                                Viajes solicitados</span
+                              >
+                            </v-tab>
+                          </v-tabs>
+                        </v-flex>
 
-                          <v-flex
-                            xs12
-                            text-xs-right
-                            v-if="tours.length > 0"
-                            mb-2
+                        <v-flex
+                          xs12
+                          text-xs-left
+                          v-if="tours.length > 0 && showDriver === true"
+                          my-3
+                        >
+                          <router-link
+                            to="/search/options"
+                            class="request-recap-link"
                           >
-
-<v-tabs grow color="transparent" v-model="activated">
-        <v-tab >
-          <span class="textpres2--text">Viajes disponibles</span>
-        </v-tab>
-        <v-tab>
-          <span class="textpres2--text">
-            Viajes solicitados</span>
-        </v-tab>
-      </v-tabs>
-                          </v-flex>
-
-                          <v-flex
-                            xs12
-                            text-xs-left
-                            v-if="tours.length > 0 && showDriver === true"
-                            my-3
-                          >
-                            <router-link
-                              to="/search/options"
-                              class="request-recap-link"
-                            >
-                              <h3>Filtrar</h3>
-                            </router-link>
-                          </v-flex>
+                            <h3>Filtrar</h3>
+                          </router-link>
+                        </v-flex>
                         <v-flex
                           v-for="(tour, index) in tours"
                           xs12
                           mt-0
                           pt-0
                           :key="`tour${index}`"
-                          v-if="tours.length > 0 && tour.isDriver === showDriver"
+                          v-if="
+                            tours.length > 0 && tour.isDriver === showDriver
+                          "
                         >
                           <transition name="fade-down" mode="out-in" appear>
                             <TripCard
@@ -266,7 +279,7 @@
         </v-container>
       </div>
     </div>
-<!--
+    <!--
     <v-dialog
       v-model="showDialog"
       width="500"
@@ -325,22 +338,22 @@
       </v-card>
     </v-dialog>
 -->
-            <Counter
-              :auto="autoOpenCounterSeats && showDialog"
-              style="max-width:360px"
-              :key="keyPassangers"
-              v-model="totalPassangers"
-              :path="path"
-              @click="click"
-            ></Counter>
-            <CounterPackages
-              :auto="!autoOpenCounterSeats && showDialog"
-              style="max-width:360px"
-              :key="keyCounterPackages"
-              v-model="packages"
-              :tour="tour"
-              @click="click"
-            ></CounterPackages>
+    <Counter
+      :auto="autoOpenCounterSeats && showDialog"
+      style="max-width:360px"
+      :key="keyPassangers"
+      v-model="totalPassangers"
+      :path="path"
+      @click="click"
+    ></Counter>
+    <CounterPackages
+      :auto="!autoOpenCounterSeats && showDialog"
+      style="max-width:360px"
+      :key="keyCounterPackages"
+      v-model="packages"
+      :tour="tour"
+      @click="click"
+    ></CounterPackages>
   </div>
 </template>
 <script>
@@ -356,25 +369,18 @@ import { HTTPFREE, APP_NAME } from "../app.config";
 /*const isWebview = require('is-ua-webview');*/
 
 /*const SearchMain = () => import(*/
-  /*'./search/SearchMain'*/
+/*'./search/SearchMain'*/
 /*);*/
 
 /*import TripCard from "./TripCard";*/
 /*import CounterPackages from "./myComponents/CounterPackagesCompress";*/
 /*import Counter from "./myComponents/CounterSeatsCompress";*/
 
-const TripCard = () => import(
-  './TripCard'
-);
+const TripCard = () => import("./TripCard");
 
-const CounterPackages= () => import(
-  './myComponents/CounterPackagesCompress'
-);
+const CounterPackages = () => import("./myComponents/CounterPackagesCompress");
 
-const Counter = () => import(
-  './myComponents/CounterSeatsCompress'
-);
-
+const Counter = () => import("./myComponents/CounterSeatsCompress");
 
 export default {
   components: {
@@ -385,7 +391,7 @@ export default {
   },
   data() {
     return {
-      autoOpenCounterSeats: true, 
+      autoOpenCounterSeats: true,
       activated: null,
       firstLoad: undefined,
       contadorMin: 0,
@@ -402,18 +408,16 @@ export default {
       tour: { modal_tour: "" },
       path: "/",
       keyTours: 1,
-      showDriver: true
+      showDriver: true,
     };
   },
   watch: {
     activated(val) {
-      if(val === 0) this.showDriver = true;
+      if (val === 0) this.showDriver = true;
       else this.showDriver = false;
     },
     totalPassangers(val) {
-      this.path = `/search/trip/info/${this.tour.idTour}/track/${
-        this.tour.id
-      }/${this.totalPassangers}`;
+      this.path = `/search/trip/info/${this.tour.idTour}/track/${this.tour.id}/${this.totalPassangers}`;
     },
     "$route.query"(val) {
       if (val.dialog) {
@@ -461,13 +465,9 @@ export default {
     },
     gotoInfoTrip() {
       if (this.tour.modal_tour == "packages") {
-        this.path = `/search/trip/info/${this.tour.idTour}/track/${
-          this.tour.id
-        }/${this.packages.box}/${this.packages.folder}`;
+        this.path = `/search/trip/info/${this.tour.idTour}/track/${this.tour.id}/${this.packages.box}/${this.packages.folder}`;
       } else {
-        this.path = `/search/trip/info/${this.tour.idTour}/track/${
-          this.tour.id
-        }/${this.totalPassangers}`;
+        this.path = `/search/trip/info/${this.tour.idTour}/track/${this.tour.id}/${this.totalPassangers}`;
       }
       if (this.$vuetify.breakpoint.xsOnly) {
         this.$router.replace(this.path);
@@ -482,9 +482,7 @@ export default {
     showCounters(val, autoOpenCounterSeats) {
       this.tour = val;
       this.autoOpenCounterSeats = autoOpenCounterSeats;
-      this.path = `/search/trip/info/${this.tour.idTour}/track/${
-        this.tour.id
-      }/${this.totalPassangers}`;
+      this.path = `/search/trip/info/${this.tour.idTour}/track/${this.tour.id}/${this.totalPassangers}`;
       if (this.tour.modal_tour == "packages") {
         this.packages.box = 1;
         this.packages.folder = 0;
@@ -499,7 +497,7 @@ export default {
         this.packages.box = 0;
         this.packages.folder = 0;
       }
-      if(!autoOpenCounterSeats){
+      if (!autoOpenCounterSeats) {
         this.packages.box = 1;
       }
 
@@ -529,7 +527,7 @@ export default {
 
           this.tours = res.data;
 
-          this.tours = this.tours.map(tour => {
+          this.tours = this.tours.map((tour) => {
             tour.isDriver = !tour.modal_tour.includes("-user");
             return tour;
           });
@@ -566,12 +564,12 @@ export default {
   created() {
     /*const isClientWebview = this.$route.query.webview ? true : false;*/
     /*if (isMobile && isAndroid && !isClientWebview) {*/
-      /*window.location.href =*/
-        /*"intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.msg_from_browser=Launched%20from%20Browser;end";*/
+    /*window.location.href =*/
+    /*"intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.msg_from_browser=Launched%20from%20Browser;end";*/
     /*}*/
     /*var registrationToken = this.$route.query.registrationToken;*/
     /*if (registrationToken !== undefined) {*/
-      /*localStorage.setItem("registrationToken", registrationToken);*/
+    /*localStorage.setItem("registrationToken", registrationToken);*/
     /*}*/
     clearInterval(this.$options.interval);
     this.$options.interval = setInterval(this.log, 60000);
