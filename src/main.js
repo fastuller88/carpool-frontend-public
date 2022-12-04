@@ -106,7 +106,7 @@ import Vuetify, {
   VAvatar,
 } from "vuetify/lib";
 
-import { Ripple } from "vuetify/lib/directives";
+import { Ripple, Touch } from "vuetify/lib/directives";
 
 import "vuetify/dist/vuetify.min.css"; // Ensure you are using css-loader
 import "./stylus/main.styl"; //override vuetify styles
@@ -321,6 +321,7 @@ Vue.use(Vuetify, {
   },
   directives: {
     Ripple,
+    Touch
   },
 });
 

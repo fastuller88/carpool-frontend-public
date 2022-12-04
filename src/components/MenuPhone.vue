@@ -12,8 +12,11 @@
       <v-toolbar style="background-color:transparent;" class="elevation-0">
         <v-toolbar-title>
           <v-layout row wrap align-center>
-            <!-- <Logo size="32px" :fillColor="mainColor"></Logo> -->
-            <img alt="kombicarLogoPhone" @click="gotoHome" src="../../static/img/logos/kombicarphone.svg" height="34"
+            <img
+              alt="kombicarLogoPhone"
+              @click="gotoHome"
+              src="../../static/img/logos/kombicarphone.svg"
+              height="34"
             /><br />
           </v-layout>
         </v-toolbar-title>
@@ -102,7 +105,11 @@
       <v-toolbar-title>
         <v-layout @click="gotoHome" row wrap align-center>
           <!-- <Logo size="32px" :fillColor="mainColor"></Logo> -->
-          <img alt="kombicarLogoPhoneMenu" src="../../static/img/logos/kombicarphone.svg" height="34" /><br />
+          <img
+            alt="kombicarLogoPhoneMenu"
+            src="../../static/img/logos/kombicarphone.svg"
+            height="34"
+          /><br />
         </v-layout>
       </v-toolbar-title>
       <v-spacer></v-spacer>
@@ -168,8 +175,11 @@
         </svg>
       </div>
       <v-btn flat icon large @click.stop="changeView" id="userButtonAction">
-        <v-badge overlap color="textredintense" 
-                          v-model='$store.state.showNofifications'>
+        <v-badge
+          overlap
+          color="textredintense"
+          v-model="$store.state.showNofifications"
+        >
           <template v-slot:badge>
             <v-icon dark small> notifications </v-icon>
           </template>
@@ -208,6 +218,7 @@ export default {
     move: { default: false, type: Boolean },
     color: { default: "#00aff5", type: String },
     logoPartner: { default: "none", type: String },
+    open: { default: false, type: Boolean },
   },
   components: {
     Logo,
@@ -319,14 +330,20 @@ export default {
     };
   },
   watch: {
+    open: function(val) {
+      /*this.changeView();*/
+      /*this.$root.$emit("menuPhoneClosed", !val);*/
+    },
     "$store.state.showNofifications": function(val) {
-      console.log("showNofifications", val)
+      console.log("showNofifications", val);
       this.itemsListButtons[2].notification = this.$store.state.showNofifications;
     },
     $route(to, from) {
       // console.log(to)
       let isOpen = to.query.dialogMenu;
-      if (isOpen !== "true") this.close();
+      if (isOpen !== "true") {
+        this.close();
+      }
     },
   },
   methods: {
@@ -479,6 +496,10 @@ export default {
     this.logo = localStorage.getItem("logo")
       ? localStorage.getItem("logo")
       : "company_default.svg";
+
+    this.$root.$on("menuPhoneStatus", (val) => {
+      this.changeView()
+    });
   },
   mounted() {
     this.wid = window.innerWidth + "px";

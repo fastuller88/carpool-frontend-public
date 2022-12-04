@@ -1,7 +1,12 @@
 <template>
   <v-app class="white">
     <Loader :visible="loading" />
-    <MainMenu class="menu mb-5 pb-3" :move="move"></MainMenu>
+    <MainMenu
+      :ref="refMenu"
+      class="menu mb-5 pb-3"
+      :move="move"
+      :open="open"
+    ></MainMenu>
     <!-- <transition name="fade" @after-leave="$root.$emit('scrollBeforeEnter')"> -->
     <!-- <transition enter-active-class="animated fadeIn" leave-active-class="animated fadeOut" mode="out-in" :duration="200" @after-leave="$root.$emit('scrollBeforeEnter')"> -->
     <transition
@@ -10,7 +15,15 @@
       appear
       @after-leave="$root.$emit('scrollBeforeEnter')"
     >
-      <router-view> </router-view>
+      <router-view
+        v-touch="{
+          left: () => swipe('Left'),
+          right: () => swipe('Right'),
+          up: () => swipe('Up'),
+          down: () => swipe('Down'),
+        }"
+      >
+      </router-view>
     </transition>
   </v-app>
 </template>
@@ -31,6 +44,8 @@ export default {
   name: "app",
   data() {
     return {
+      refMenu: 1,
+      open: false,
       move: false,
       companyId: "",
     };
@@ -41,6 +56,16 @@ export default {
   watch: {},
 
   methods: {
+    swipe(direction) {
+      this.swipeDirection = direction;
+      if (this.swipeDirection === "Left") {
+        this.$root.$emit("menuPhoneStatus");
+        this.open = true;
+      }
+      if (this.swipeDirection === "Right") {
+        this.$router.push("/nobody/admin/messages/list")
+      }
+    },
     onScroll(e) {
       var scrollPos = window.scrollY;
       this.move = scrollPos !== 0;

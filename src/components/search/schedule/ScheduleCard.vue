@@ -22,7 +22,7 @@
                         <div class="kirk-itineraryLocation-wrapper">
                           <!-- <time datetime="2020-10-01T08:00:00+02:00"> -->
                           <div
-                            class="kirk-text kirk-text-titleStrong sc-ifAKCX cxprdv mr-2"
+                            class="kirk-text kirk-text-titleStrong sc-ifAKCX cxprdv"
                           >
                             {{ horario.departure }}
                           </div>
@@ -62,7 +62,7 @@
                         <div class="kirk-itineraryLocation-wrapper">
                           <!-- <time datetime="2020-10-01T13:50:00+02:00"> -->
                           <div
-                            style="width: 51px"
+                            style="width: 52px !important"
                             class="kirk-text kirk-text-titleStrong sc-ifAKCX cxprdv mr-2"
                           >
                             {{ formattedTime(horario.arrival_time) }}
@@ -113,7 +113,7 @@
                 <v-layout row wrap align-center>
                   <v-flex xs3 sm2>
                     <img
-                      width="48"
+                      width="52"
                       :key="keyAvatar"
                       height="48"
                       class="avatar--image"

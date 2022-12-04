@@ -42,7 +42,7 @@
 <script>
 import * as _ from 'underscore';
 export default {
-  props: ['value', 'path', 'auto'],
+  props: ['value', 'path', 'auto', "seats"],
   data() {
     return {
       keyTextTotalPassengers: 99,
@@ -113,6 +113,8 @@ export default {
     }
   },
   created: function() {
+    if(this.seats) this.max = this.seats;
+
     this.passanger = this.value
 
     if(this.auto) {

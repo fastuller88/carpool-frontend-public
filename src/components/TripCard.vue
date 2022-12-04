@@ -58,8 +58,8 @@
                           <!-- <time datetime="2020-10-01T08:00:00+02:00"> -->
                           <div
                             class="kirk-text kirk-text-titleStrong sc-ifAKCX
-                            cxprdv mr-2"
-                            style="width: 49px"
+                            cxprdv"
+                            style="width: 52px"
                           >
                             {{ tour.departure }}
                           </div>
@@ -100,8 +100,8 @@
                           <!-- <time datetime="2020-10-01T13:50:00+02:00"> -->
                           <div
                             class="kirk-text kirk-text-titleStrong sc-ifAKCX
-                            cxprdv mr-2"
-                            style="width: 49px"
+                            cxprdv"
+                            style="width: 52px"
                           >
                             {{ formattedTime(tour.arrival_time) }}
                           </div>
@@ -155,11 +155,10 @@
               </v-flex>
               <v-flex xs12 class="text-xs-left" v-if="isDriver">
                 <v-layout row wrap align-center>
-                  <v-flex xs3 sm2>
+                  <v-flex xs2 sm2>
                     <router-link :to="'/user/profile/' + tour.company._id">
                       <img
                         :alt="tour.company.domain"
-                        width="48"
                         :key="keyAvatar"
                         height="48"
                         class="avatar--image"
@@ -201,7 +200,7 @@
                       </v-flex>
                     </v-layout>
                   </v-flex>
-                  <v-flex xs4 sm3 text-xs-right>
+                  <v-flex xs5 sm3 text-xs-right>
                     <v-layout row wrap class="justify-end">
                       <v-flex xs12 v-if="tour.modal_tour == 'packages'">
                         <h3 class="textgreen--text font-weight-regular">
@@ -538,7 +537,12 @@ export default {
           this.packages.box = 0;
           this.packages.folder = 0;
         }
-        this.$emit("showCounters", this.tour, this.autoOpenCounterSeats);
+        this.$emit(
+          "showCounters",
+          this.tour,
+          this.autoOpenCounterSeats,
+          this.amountFree
+        );
       }
     },
 

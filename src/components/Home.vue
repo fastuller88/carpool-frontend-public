@@ -11,83 +11,79 @@
                     <v-card max-width="520" flat class="mx-auto">
                       <v-layout column>
                         <v-flex xs12>
-                          <v-card flat class="white">
-                            <v-img
-                              src="static/img/background/bgkombicar9-min.png"
-                            >
-                              <!--
-                                        <h1 class="secondary--text
-                                            font-weight-bold text-xs-left general-font"
-                                        >Kombicar</h1>
-   -->
-                              <!--
-                                        <span class="third--text subheading
-                                              font-weight-regular text-xs-left general-font"
-                                              >Plataforma de viajes compartidos.                                         
-                                              </span>
-                                              -->
-
-                              <span
-                                style="font-size:19px !important;
+                          <v-expansion-panel popout class="elevation-0">
+                            <v-expansion-panel-content class="elevation-0">
+                              <template v-slot:header>
+                                <div>
+                                  <span class="title secondary--text"
+                                    >Explícame más</span
+                                  >
+                                </div>
+                              </template>
+                              <v-flex xs12>
+                                <v-card flat class="white">
+                                  <v-img
+                                    src="static/img/background/bgkombicar9-min.png"
+                                  >
+                                    <span
+                                      style="font-size:19px !important;
                                            line-height:29px"
-                                class="textpres--text
+                                      class="textpres--text
                                         text-xs-left general-font
                                         font-weight-regular"
-                              >
-                                conectando
-                                <strong>VIAJES</strong
-                                >,<br />creando<br /><strong
-                                  >EXPERIENCIAS</strong
-                                >
-                              </span>
-                            </v-img>
-                          </v-card>
-                        </v-flex>
-
-                        <v-flex xs12 style="margin-top:-10px; z-index:1">
-                          <v-container fill-height fluid class="px-0">
-                            <v-layout fill-height>
-                              <v-flex xs12 align-end flexbox class="px-0">
-                                <v-layout justify-center row wrap>
-                                  <v-flex xs12 px-2>
-                                    <span
-                                      class="textpres3--text subheading 
-                                              font-weight-regular text-xs-left"
-                                      >Conectamos personas que viajan en su auto
-                                      y tienen asientos libres, con aquellas que
-                                      viajan al mismo lugar y necesitan esos
-                                      asientos.
+                                    >
+                                      conectando
+                                      <strong>VIAJES</strong
+                                      >,<br />creando<br /><strong
+                                        >EXPERIENCIAS</strong
+                                      >
                                     </span>
-                                  </v-flex>
-
-                                  <v-flex xs12 text-xs-right flexbox>
-                                    <v-btn
-                                      @click="$router.push('/we/donate')"
-                                      small
-                                      flat
-                                      class="btn-third-round"
-                                      color="third"
-                                    >
-                                      <v-icon left dark>favorite</v-icon>
-                                      Pa las colas
-                                    </v-btn>
-                                    <v-btn
-                                      @click="$router.push('/we/more')"
-                                      dark
-                                      color="btn-pri-round"
-                                      >Explícame más</v-btn
-                                    >
-                                  </v-flex>
-                                  <!--
-                                      <v-flex xs12 px2 text-xs-right>
-<a href="intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.msg_from_browser=Launched%20from%20Browser;end">Click this link to launch you app from web</a>
-                                      </v-flex>
-                                      -->
-                                </v-layout>
+                                  </v-img>
+                                </v-card>
                               </v-flex>
-                            </v-layout>
-                          </v-container>
+
+                              <v-flex xs12 style="margin-top:-10px; z-index:1">
+                                <v-container fill-height fluid class="px-0">
+                                  <v-layout fill-height>
+                                    <v-flex xs12 align-end flexbox class="px-0">
+                                      <v-layout justify-center row wrap>
+                                        <v-flex xs12 px-2>
+                                          <span
+                                            class="textpres3--text subheading 
+                                              font-weight-regular text-xs-left"
+                                            >Conectamos personas que viajan en
+                                            su auto y tienen asientos libres,
+                                            con aquellas que viajan al mismo
+                                            lugar y necesitan esos asientos.
+                                          </span>
+                                        </v-flex>
+
+                                        <v-flex xs12 text-xs-right flexbox>
+                                          <v-btn
+                                            @click="$router.push('/we/donate')"
+                                            small
+                                            flat
+                                            class="btn-third-round"
+                                            color="third"
+                                          >
+                                            Pa las colas
+                                          </v-btn>
+                                          <v-btn
+                                            @click="$router.push('/we/more')"
+                                            dark
+                                            color="btn-pri-round"
+                                            >Saber más</v-btn
+                                          >
+                                        </v-flex>
+                                      </v-layout>
+                                    </v-flex>
+                                  </v-layout>
+                                </v-container>
+                              </v-flex>
+                            </v-expansion-panel-content>
+                          </v-expansion-panel>
                         </v-flex>
+
                         <!--                   <v-flex xs12 class="messaging-thread-header" px-0 mb-3 mt-3>
                           <div role="presentation" class="sc-kgoBCf eRzrPS bg-white requestRecap-container u-transitionTop" style="z-index:1 ! important">
                             <div>
@@ -115,7 +111,7 @@
                           </div>
                         </v-flex> -->
                         <!-- <v-flex xs12 class="messaging-thread-header" px-0 mb-3 mt-3> -->
-                        <v-flex xs12 px-0 mb-3>
+                        <v-flex xs12 px-0 mb-3 mt-2>
                           <div
                             role="presentation"
                             class="sc-kgoBCf eRzrPS bg-white requestRecap-container u-transitionTop"
@@ -340,6 +336,7 @@
 -->
     <Counter
       :auto="autoOpenCounterSeats && showDialog"
+      :seats="availableSeats"
       style="max-width:360px"
       :key="keyPassangers"
       v-model="totalPassangers"
@@ -391,6 +388,7 @@ export default {
   },
   data() {
     return {
+      availableSeats: 1,
       autoOpenCounterSeats: true,
       activated: null,
       firstLoad: undefined,
@@ -479,8 +477,9 @@ export default {
       if (this.$vuetify.breakpoint.xsOnly) this.$router.go(-1);
       else this.showDialog = false;
     },
-    showCounters(val, autoOpenCounterSeats) {
+    showCounters(val, autoOpenCounterSeats, amountFree) {
       this.tour = val;
+      this.availableSeats = amountFree;
       this.autoOpenCounterSeats = autoOpenCounterSeats;
       this.path = `/search/trip/info/${this.tour.idTour}/track/${this.tour.id}/${this.totalPassangers}`;
       if (this.tour.modal_tour == "packages") {
@@ -503,6 +502,7 @@ export default {
 
       this.keyCounterPackages++;
       this.keyPassangers++;
+
       if (this.$vuetify.breakpoint.xsOnly) {
         this.$router.push("?dialog=true");
       } else {
@@ -578,7 +578,11 @@ export default {
   },
 };
 </script>
-<style scoped>
+<style>
+.v-expansion-panel__header {
+  padding: 0px 0px !important;
+}
+
 .radius-15 {
   border-radius: 15px !important;
   margin-top: 3px !important;
@@ -666,19 +670,6 @@ export default {
   margin: 0px 8px;
 }
 
-@media (min-width: 800px) .requestRecap-container {
-  top: 72px;
-  height: 76px;
-  padding-top: 0;
-  padding-bottom: 0;
-  justify-content: flex-start;
-}
-
-@media (min-width: 800px) <style>.eRzrPS .section-content {
-  margin-left: auto;
-  margin-right: auto;
-  max-width: 662px;
-}
 
 .eRzrPS .section-content {
   padding-left: 24px;
@@ -718,4 +709,5 @@ export default {
   animation-name: fadeOutUp;
   animation-duration: 0.3s;
 }
+
 </style>

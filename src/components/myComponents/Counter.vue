@@ -101,7 +101,6 @@
                 :disabled="passanger >= max"
               >
                 <v-icon
-                  color="primary"
                   large
                   :color="passanger < max ? 'primary' : 'gris'"
                   >fas fa-plus</v-icon
