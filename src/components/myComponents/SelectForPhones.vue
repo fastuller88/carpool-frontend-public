@@ -44,7 +44,7 @@
             </v-list-tile-title>
           </v-list-tile>
         </template>
-        <template slot="item" slot-scope="{ item, tile }">
+        <template slot="item" slot-scope="{ item }">
           <!-- <v-list two-line> -->
           <v-list-tile-avatar>
             <v-icon height="30" color="textpres3">{{
@@ -297,4 +297,9 @@ export default {
 .v-autocomplete__content.v-menu__content .v-card {
   border-radius: 16px !important;
 }
+
+.v-autocomplete:not(.v-input--is-disabled).v-select.v-text-field input:hover {
+    border: 0px solid rgba(0,0,0,0.54);
+}
+
 </style>

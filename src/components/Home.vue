@@ -15,11 +15,16 @@
                             <v-expansion-panel-content class="elevation-0">
                               <template v-slot:header>
                                 <div>
-                                  <span class="title secondary--text"
-                                    >Explícame más</span
-                                  >
+                                  <span class="title secondary--text">
+                                    conectando
+                                    <strong>VIAJES</strong
+                                    >,<br />creando<br /><strong
+                                      >EXPERIENCIAS</strong
+                                    >
+                                  </span>
                                 </div>
                               </template>
+                              <!--
                               <v-flex xs12>
                                 <v-card flat class="white">
                                   <v-img
@@ -41,6 +46,7 @@
                                   </v-img>
                                 </v-card>
                               </v-flex>
+                                -->
 
                               <v-flex xs12 style="margin-top:-10px; z-index:1">
                                 <v-container fill-height fluid class="px-0">
@@ -72,7 +78,7 @@
                                             @click="$router.push('/we/more')"
                                             dark
                                             color="btn-pri-round"
-                                            >Saber más</v-btn
+                                            >Explícame más</v-btn
                                           >
                                         </v-flex>
                                       </v-layout>
@@ -82,6 +88,18 @@
                               </v-flex>
                             </v-expansion-panel-content>
                           </v-expansion-panel>
+                        </v-flex>
+                        <v-flex mt-1>
+                          <div class="gris5">
+                            <v-layout justify-center row wrap>
+                              <v-flex>
+                                <SearchGeneral
+                                  :isFlat="true"
+                                  key="searchPhone"
+                                ></SearchGeneral>
+                              </v-flex>
+                            </v-layout>
+                          </div>
                         </v-flex>
 
                         <!--                   <v-flex xs12 class="messaging-thread-header" px-0 mb-3 mt-3>
@@ -111,6 +129,8 @@
                           </div>
                         </v-flex> -->
                         <!-- <v-flex xs12 class="messaging-thread-header" px-0 mb-3 mt-3> -->
+
+                        <!--
                         <v-flex xs12 px-0 mb-3 mt-2>
                           <div
                             role="presentation"
@@ -149,6 +169,7 @@
                             </div>
                           </div>
                         </v-flex>
+                        -->
                         <v-flex xs12>
                           <v-flex xs12 v-if="isLoadingNextTours" text-xs-center>
                             <v-progress-circular
@@ -159,27 +180,15 @@
                           </v-flex>
                         </v-flex>
 
-                        <!---
-          <v-flex>
-
-      <div class="gris5">
-        <v-layout justify-center row wrap>
-          <v-flex px-3 class="v-sheet--offset">
-            <SearchMain :isFlat="isFlat" key="searchPhone" :origen="origen" :destino="destino" :fechaSalida="fechaSalida"></SearchMain>
-          </v-flex>
-        </v-layout>
-      </div>
-          </v-flex>
-          -->
                         <v-flex
                           xs12
-                          text-xs-center
+                          text-xs-left
                           v-if="tours.length > 0"
                           mb-2
                           mt-2
                         >
                           <span
-                            class="headline secondary--text font-weight-regular"
+                            class="title secondary--text font-weight-regular"
                             >Próximos viajes</span
                           >
                         </v-flex>
@@ -199,6 +208,7 @@
                           </v-tabs>
                         </v-flex>
 
+                        <!--
                         <v-flex
                           xs12
                           text-xs-left
@@ -212,6 +222,7 @@
                             <h3>Filtrar</h3>
                           </router-link>
                         </v-flex>
+                        -->
                         <v-flex
                           v-for="(tour, index) in tours"
                           xs12
@@ -275,6 +286,15 @@
         </v-container>
       </div>
     </div>
+<!--
+    <div class="flex justify-center sticky-bottom py-l u-separator-top">
+      <v-flex xs12 text-xs-center>
+        <v-btn round @click="updateInfoCompany" small class="button-completion"
+          >Actualizar información</v-btn
+        >
+      </v-flex>
+    </div>
+    -->
     <!--
     <v-dialog
       v-model="showDialog"
@@ -365,9 +385,7 @@ import { HTTPFREE, APP_NAME } from "../app.config";
 /*import { isMobile, isAndroid, isIOS, isChromium } from "mobile-device-detect";*/
 /*const isWebview = require('is-ua-webview');*/
 
-/*const SearchMain = () => import(*/
-/*'./search/SearchMain'*/
-/*);*/
+const SearchGeneral = () => import("./search/SearchGeneral");
 
 /*import TripCard from "./TripCard";*/
 /*import CounterPackages from "./myComponents/CounterPackagesCompress";*/
@@ -381,7 +399,7 @@ const Counter = () => import("./myComponents/CounterSeatsCompress");
 
 export default {
   components: {
-    /*SearchMain,*/
+    SearchGeneral,
     TripCard,
     Counter,
     CounterPackages,
@@ -670,7 +688,6 @@ export default {
   margin: 0px 8px;
 }
 
-
 .eRzrPS .section-content {
   padding-left: 24px;
   padding-right: 24px;
@@ -710,4 +727,20 @@ export default {
   animation-duration: 0.3s;
 }
 
+.sticky-bottom {
+  position: -webkit-sticky;
+  position: sticky;
+  flex: 1 100%;
+  bottom: 0;
+  background: #fff;
+  z-index: 1000;
+}
+
+.u-separator-top {
+  border-top: 1px solid #ddd;
+}
+
+.justify-center {
+  justify-content: center !important;
+}
 </style>
