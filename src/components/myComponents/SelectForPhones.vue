@@ -297,9 +297,4 @@ export default {
 .v-autocomplete__content.v-menu__content .v-card {
   border-radius: 16px !important;
 }
-
-.v-autocomplete:not(.v-input--is-disabled).v-select.v-text-field input:hover {
-    border: 0px solid rgba(0,0,0,0.54);
-}
-
 </style>

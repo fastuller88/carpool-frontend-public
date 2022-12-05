@@ -11,83 +11,89 @@
                     <v-card max-width="520" flat class="mx-auto">
                       <v-layout column>
                         <v-flex xs12>
-                          <v-expansion-panel popout class="elevation-0">
-                            <v-expansion-panel-content class="elevation-0">
-                              <template v-slot:header>
-                                <div>
-                                  <span class="title secondary--text">
-                                    conectando
-                                    <strong>VIAJES</strong
-                                    >,<br />creando<br /><strong
-                                      >EXPERIENCIAS</strong
-                                    >
-                                  </span>
-                                </div>
-                              </template>
-                              <!--
-                              <v-flex xs12>
-                                <v-card flat class="white">
-                                  <v-img
-                                    src="static/img/background/bgkombicar9-min.png"
-                                  >
-                                    <span
-                                      style="font-size:19px !important;
+                          <v-card flat white>
+                            <v-img
+                              src="static/img/background/bgkombicar9-min.png"
+                            >
+                              <span
+                                style="font-size:19px !important;
                                            line-height:29px"
-                                      class="textpres--text
+                                class="textpres--text
                                         text-xs-left general-font
                                         font-weight-regular"
-                                    >
-                                      conectando
-                                      <strong>VIAJES</strong
-                                      >,<br />creando<br /><strong
-                                        >EXPERIENCIAS</strong
+                              >
+                                conectando
+                                <strong>VIAJES</strong
+                                >,<br />creando<br /><strong
+                                  >EXPERIENCIAS</strong
+                                >
+                              </span>
+                            </v-img>
+
+                            <v-card-actions class="px-0">
+                              <v-spacer></v-spacer>
+                              <v-btn class="primary--text" icon @click="show = !show">
+                                <v-icon color="primary" large>{{
+                                  show
+                                    ? "keyboard_arrow_up"
+                                    : "keyboard_arrow_down"
+                                }}</v-icon>
+                              </v-btn>
+                            </v-card-actions>
+
+                            <v-slide-y-transition>
+                              <v-card-text v-show="show">
+                                <v-flex
+                                  xs12
+                                  style="margin-top:-10px; z-index:1"
+                                >
+                                  <v-container fill-height fluid class="px-0">
+                                    <v-layout fill-height>
+                                      <v-flex
+                                        xs12
+                                        align-end
+                                        flexbox
+                                        class="px-0"
                                       >
-                                    </span>
-                                  </v-img>
-                                </v-card>
-                              </v-flex>
-                                -->
-
-                              <v-flex xs12 style="margin-top:-10px; z-index:1">
-                                <v-container fill-height fluid class="px-0">
-                                  <v-layout fill-height>
-                                    <v-flex xs12 align-end flexbox class="px-0">
-                                      <v-layout justify-center row wrap>
-                                        <v-flex xs12 px-2>
-                                          <span
-                                            class="textpres3--text subheading 
+                                        <v-layout justify-center row wrap>
+                                          <v-flex xs12 px-2>
+                                            <span
+                                              class="textpres3--text subheading 
                                               font-weight-regular text-xs-left"
-                                            >Conectamos personas que viajan en
-                                            su auto y tienen asientos libres,
-                                            con aquellas que viajan al mismo
-                                            lugar y necesitan esos asientos.
-                                          </span>
-                                        </v-flex>
+                                              >Conectamos personas que viajan en
+                                              su auto y tienen asientos libres,
+                                              con aquellas que viajan al mismo
+                                              lugar y necesitan esos asientos.
+                                            </span>
+                                          </v-flex>
 
-                                        <v-flex xs12 text-xs-right flexbox>
-                                          <v-btn
-                                            @click="$router.push('/we/donate')"
-                                            small
-                                            flat
-                                            class="btn-third-round"
-                                            color="third"
-                                          >
-                                            Pa las colas
-                                          </v-btn>
-                                          <v-btn
-                                            @click="$router.push('/we/more')"
-                                            dark
-                                            color="btn-pri-round"
-                                            >Explícame más</v-btn
-                                          >
-                                        </v-flex>
-                                      </v-layout>
-                                    </v-flex>
-                                  </v-layout>
-                                </v-container>
-                              </v-flex>
-                            </v-expansion-panel-content>
-                          </v-expansion-panel>
+                                          <v-flex xs12 text-xs-right flexbox>
+                                            <v-btn
+                                              @click="
+                                                $router.push('/we/donate')
+                                              "
+                                              small
+                                              flat
+                                              class="btn-third-round"
+                                              color="third"
+                                            >
+                                              Pa las colas
+                                            </v-btn>
+                                            <v-btn
+                                              @click="$router.push('/we/more')"
+                                              dark
+                                              color="btn-pri-round"
+                                              >Explícame más</v-btn
+                                            >
+                                          </v-flex>
+                                        </v-layout>
+                                      </v-flex>
+                                    </v-layout>
+                                  </v-container>
+                                </v-flex>
+                              </v-card-text>
+                            </v-slide-y-transition>
+                          </v-card>
                         </v-flex>
                         <v-flex mt-1>
                           <div class="gris5">
@@ -286,7 +292,7 @@
         </v-container>
       </div>
     </div>
-<!--
+    <!--
     <div class="flex justify-center sticky-bottom py-l u-separator-top">
       <v-flex xs12 text-xs-center>
         <v-btn round @click="updateInfoCompany" small class="button-completion"
@@ -425,6 +431,7 @@ export default {
       path: "/",
       keyTours: 1,
       showDriver: true,
+      show: false,
     };
   },
   watch: {
@@ -742,5 +749,9 @@ export default {
 
 .justify-center {
   justify-content: center !important;
+}
+
+.v-card__text{
+  padding: 0px !important;
 }
 </style>

@@ -449,7 +449,11 @@ export default {
   border-bottom: 1px solid #e1e4e8 ! important;
 }*/
 .theme--light.v-text-field--outline > .v-input__control > .v-input__slot {
-    border: 0px solid rgba(0,0,0,0.54);
+    border: 0px solid rgba(0,0,0,0.54) !important;
+}
+
+.theme--light.v-text-field--outline > .v-input__control > .v-input__slot:not{
+    border: 0px solid rgba(0,0,0,0.54) !important;
 }
 
 </style>
