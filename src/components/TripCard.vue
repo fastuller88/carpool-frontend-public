@@ -155,7 +155,7 @@
               </v-flex>
               <v-flex xs12 class="text-xs-left" v-if="isDriver">
                 <v-layout row wrap align-center>
-                  <v-flex xs2 sm2>
+                  <v-flex xs3 sm2 text-xs-center>
                     <router-link :to="'/user/profile/' + tour.company._id">
                       <img
                         :alt="tour.company.domain"
@@ -166,7 +166,7 @@
                       />
                     </router-link>
                   </v-flex>
-                  <v-flex xs5 sm7 text-xs-left>
+                  <v-flex xs4 sm7 text-xs-left>
                     <v-layout row wrap>
                       <v-flex xs12 text-xs-left>
                         <router-link :to="'/user/profile/' + tour.company._id">

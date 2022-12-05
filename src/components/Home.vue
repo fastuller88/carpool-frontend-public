@@ -190,8 +190,8 @@
                           xs12
                           text-xs-left
                           v-if="tours.length > 0"
-                          mb-2
-                          mt-2
+                          mb-3
+                          mt-4
                         >
                           <span
                             class="title secondary--text font-weight-regular"
@@ -199,7 +199,7 @@
                           >
                         </v-flex>
 
-                        <v-flex xs12 text-xs-right v-if="tours.length > 0" mb-2>
+                        <v-flex xs12 text-xs-right v-if="tours.length > 0" mb-4>
                           <v-tabs grow color="transparent" v-model="activated">
                             <v-tab>
                               <span class="textpres2--text"

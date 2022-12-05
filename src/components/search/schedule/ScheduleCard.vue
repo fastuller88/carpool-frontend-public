@@ -23,6 +23,8 @@
                           <!-- <time datetime="2020-10-01T08:00:00+02:00"> -->
                           <div
                             class="kirk-text kirk-text-titleStrong sc-ifAKCX cxprdv"
+
+                            style="width: 52px !important"
                           >
                             {{ horario.departure }}
                           </div>
@@ -63,7 +65,7 @@
                           <!-- <time datetime="2020-10-01T13:50:00+02:00"> -->
                           <div
                             style="width: 52px !important"
-                            class="kirk-text kirk-text-titleStrong sc-ifAKCX cxprdv mr-2"
+                            class="kirk-text kirk-text-titleStrong sc-ifAKCX cxprdv"
                           >
                             {{ formattedTime(horario.arrival_time) }}
                           </div>
@@ -111,9 +113,8 @@
               </v-flex>
               <v-flex xs12 class="text-xs-left">
                 <v-layout row wrap align-center>
-                  <v-flex xs3 sm2>
+                  <v-flex xs3 sm2 text-xs-center>
                     <img
-                      width="52"
                       :key="keyAvatar"
                       height="48"
                       class="avatar--image"
