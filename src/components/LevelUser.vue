@@ -18,19 +18,29 @@
       </router-link>
     </v-flex>
     <v-flex xs12 v-else>
-      <v-icon :color="love[ratingDonate].color" small class="pb-1"
-        >workspace_premium</v-icon
-      >
-      <span
-        :class="love[ratingDonate].color + '--text ml-1 font-weight-bold'"
-        font-weight-regular
-        >{{ love[ratingDonate].text }}
-      </span>
+      <v-tooltip bottom color="primary">
+        <template v-slot:activator="{ on }">
+          <div v-on="on">
+            <v-icon :color="love[ratingDonate].color" small class="pb-1"
+              >workspace_premium</v-icon
+            >
+            <span
+              :class="love[ratingDonate].color + '--text ml-1 font-weight-bold'"
+              font-weight-regular
+              >{{ love[ratingDonate].text }}
+            </span>
+          </div>
+        </template>
+        <span>
+          {{ love[ratingDonate].description}}
+        </span>
+      </v-tooltip>
     </v-flex>
   </v-layout>
 </template>
 
 <script>
+const descrption = "Insignia de protector";
 export default {
   props: ["value", "link", "styleClass"],
   data() {
@@ -38,10 +48,10 @@ export default {
       ratingDonateRaw: 0,
       ratingDonate: 0,
       love: [
-        { text: "Conocido", color: "textpres3" },
-        { text: "Amigo", color: "yellowalg" },
-        { text: "Familia", color: "gold" },
-        { text: "Guardián", color: "guardian" },
+        { text: "Conocido", color: "textpres3", description : descrption },
+        { text: "Amigo", color: "yellowalg", description : descrption },
+        { text: "Familia", color: "gold", description : descrption },
+        { text: "Guardián", color: "guardian", description : descrption },
       ],
     };
   },

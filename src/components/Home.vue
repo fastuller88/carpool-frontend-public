@@ -11,89 +11,7 @@
                     <v-card max-width="520" flat class="mx-auto">
                       <v-layout column>
                         <v-flex xs12>
-                          <v-card flat white>
-                            <v-img
-                              src="static/img/background/bgkombicar9-min.png"
-                            >
-                              <span
-                                style="font-size:19px !important;
-                                           line-height:29px"
-                                class="textpres--text
-                                        text-xs-left general-font
-                                        font-weight-regular"
-                              >
-                                conectando
-                                <strong>VIAJES</strong
-                                >,<br />creando<br /><strong
-                                  >EXPERIENCIAS</strong
-                                >
-                              </span>
-                            </v-img>
-
-                            <v-card-actions class="px-0">
-                              <v-spacer></v-spacer>
-                              <v-btn class="primary--text" icon @click="show = !show">
-                                <v-icon color="primary" large>{{
-                                  show
-                                    ? "keyboard_arrow_up"
-                                    : "keyboard_arrow_down"
-                                }}</v-icon>
-                              </v-btn>
-                            </v-card-actions>
-
-                            <v-slide-y-transition>
-                              <v-card-text v-show="show">
-                                <v-flex
-                                  xs12
-                                  style="margin-top:-10px; z-index:1"
-                                >
-                                  <v-container fill-height fluid class="px-0">
-                                    <v-layout fill-height>
-                                      <v-flex
-                                        xs12
-                                        align-end
-                                        flexbox
-                                        class="px-0"
-                                      >
-                                        <v-layout justify-center row wrap>
-                                          <v-flex xs12 px-2>
-                                            <span
-                                              class="textpres3--text subheading 
-                                              font-weight-regular text-xs-left"
-                                              >Conectamos personas que viajan en
-                                              su auto y tienen asientos libres,
-                                              con aquellas que viajan al mismo
-                                              lugar y necesitan esos asientos.
-                                            </span>
-                                          </v-flex>
-
-                                          <v-flex xs12 text-xs-right flexbox>
-                                            <v-btn
-                                              @click="
-                                                $router.push('/we/donate')
-                                              "
-                                              small
-                                              flat
-                                              class="btn-third-round"
-                                              color="third"
-                                            >
-                                              Pa las colas
-                                            </v-btn>
-                                            <v-btn
-                                              @click="$router.push('/we/more')"
-                                              dark
-                                              color="btn-pri-round"
-                                              >Explícame más</v-btn
-                                            >
-                                          </v-flex>
-                                        </v-layout>
-                                      </v-flex>
-                                    </v-layout>
-                                  </v-container>
-                                </v-flex>
-                              </v-card-text>
-                            </v-slide-y-transition>
-                          </v-card>
+                          <HeaderHome />
                         </v-flex>
                         <v-flex mt-1>
                           <div class="gris5">
@@ -403,8 +321,11 @@ const CounterPackages = () => import("./myComponents/CounterPackagesCompress");
 
 const Counter = () => import("./myComponents/CounterSeatsCompress");
 
+const HeaderHome = () => import("./HeaderHome");
+
 export default {
   components: {
+    HeaderHome,
     SearchGeneral,
     TripCard,
     Counter,
@@ -432,6 +353,7 @@ export default {
       keyTours: 1,
       showDriver: true,
       show: false,
+      visibleIcon: false,
     };
   },
   watch: {
@@ -587,6 +509,9 @@ export default {
     },
   },
   created() {
+    setTimeout(()=>{
+      this.visibleIcon = true;
+    }, 100)
     /*const isClientWebview = this.$route.query.webview ? true : false;*/
     /*if (isMobile && isAndroid && !isClientWebview) {*/
     /*window.location.href =*/
@@ -734,18 +659,20 @@ export default {
   animation-duration: 0.3s;
 }
 
+/*
 .sticky-bottom {
   position: -webkit-sticky;
   position: sticky;
   flex: 1 100%;
   bottom: 0;
   background: #fff;
-  z-index: 1000;
 }
 
 .u-separator-top {
   border-top: 1px solid #ddd;
 }
+
+*/
 
 .justify-center {
   justify-content: center !important;

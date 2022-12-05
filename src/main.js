@@ -321,7 +321,7 @@ Vue.use(Vuetify, {
   },
   directives: {
     Ripple,
-    Touch
+    Touch,
   },
 });
 
@@ -421,8 +421,8 @@ router.beforeEach(async function(to, from, next) {
     const isToken =
       token !== null && token !== undefined && token !== "null" && token !== "";
 
-    console.log(token, registrationToken);
-    console.log(isToken, isRegistrationToken);
+    //console.log(token, registrationToken);
+    //console.log(isToken, isRegistrationToken);
 
     if (isToken || isRegistrationToken) {
       //store.dispatch('fillData')

@@ -744,7 +744,7 @@
               El segundo es cumplir con requisitos de seguridad como la
               verificación del: email, teléfono, CI, Licencia de conducir, Foto
               de perfil y placa del vehículo.<br />
-              Estos datos no serán púbicos. Solo serán verificados por Kombicar
+              Estos datos no serán públicos. Solo serán verificados por Kombicar
               y en el perfil asomará que están validados, cuando lo estén.<br />
               Cuando reserven tu viaje, los pasajeros podrán ver la placa de tu
               carro y tu teléfono para cuadrar mejor detalles del viaje.

@@ -42,24 +42,32 @@
                             </v-layout>
                           </v-flex>
                           <v-flex xs8 text-xs-left pl-2>
-                            <span class="subheading font-weight-bold"
-                              >Hola, {{ user }}</span
-                            ><br />
-
-                            <LevelUser
-                              v-model="ratingDonate"
-                              :key="keyLevelUser"
-                              :link="true"
-                            ></LevelUser>
-                            <router-link to="admin/settings/profile">
-                              <span class="bluelight--text">Editar perfil</span>
-                            </router-link>
-                            <br />
-                            <router-link :to="'/user/profile/' + idUser">
-                              <span class="bluelight--text"
-                                >Ver perfil público</span
+                            <v-flex>
+                              <span class="subheading font-weight-bold"
+                                >Hola, {{ user }}</span
                               >
-                            </router-link>
+                            </v-flex>
+                            <v-flex>
+                              <LevelUser
+                                v-model="ratingDonate"
+                                :key="keyLevelUser"
+                                :link="true"
+                              ></LevelUser>
+                            </v-flex>
+                            <v-flex>
+                              <router-link to="admin/settings/profile">
+                                <span class="bluelight--text"
+                                  >Editar perfil</span
+                                >
+                              </router-link>
+                            </v-flex>
+                            <v-flex>
+                              <router-link :to="'/user/profile/' + idUser">
+                                <span class="bluelight--text"
+                                  >Ver perfil público</span
+                                >
+                              </router-link>
+                            </v-flex>
                           </v-flex>
                           <v-flex xs12 mt-2>
                             <v-divider></v-divider>

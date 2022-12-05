@@ -274,6 +274,7 @@
                       :on-success="handleAvatarSuccess"
                       :on-error="handlerErrorUpload"
                       :before-upload="beforeAvatarUpload"
+                      :data="{ typeDoc }"
                     >
                       <img v-if="imageUrl" :src="imageUrl" class="avatar" />
                       <i v-else class="el-icon-plus avatar-uploader-icon"></i>

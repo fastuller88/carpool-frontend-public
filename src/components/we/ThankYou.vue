@@ -4,6 +4,11 @@
       <v-layout justify-center row wrap align-center class="container-sm">
         <v-flex xs12 text-xs-center align-center>
           <img
+            v-if="!finishDonate"
+            src="../../../static/img/ilustrations/undraw_happy_music_g6wc.svg"
+            width="300px"
+          />
+          <img
             v-if="finishDonate && !error"
             src="../../../static/img/ilustrations/undraw_appreciation_re_q28r.svg"
             width="300px"

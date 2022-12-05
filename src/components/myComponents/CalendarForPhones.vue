@@ -96,11 +96,11 @@ export default {
   },
   watch: {
     "$i18n.locale"(val) {
-      console.log(val);
+      /*console.log(val);*/
       this.dateFormatted = this.formatDate(this.value);
     },
     $route(to, from) {
-      console.log(to.fullPath, from.fullPath);
+      /*console.log(to.fullPath, from.fullPath);*/
 
       if (from.fullPath === to.fullPath) {
         return;
