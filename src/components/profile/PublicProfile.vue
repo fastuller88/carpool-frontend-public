@@ -20,7 +20,7 @@
                       <v-flex xs12 text-xs-center>
                         <LevelUser
                           v-model="ratingDonate"
-                          :styleClass="text-xs-center"
+                          styleClass="text-xs-center"
                         ></LevelUser>
                       </v-flex>
                       <v-flex xs12 text-xs-center mt-3>
