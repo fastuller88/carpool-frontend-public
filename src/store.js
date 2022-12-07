@@ -46,7 +46,7 @@ export default new Vuex.Store({
       state.private = userData.private;
       state.office = userData.office;
       state.accounting = userData.accounting;
-      state.isAuthenticated = userData.ksAuthenticated;
+      state.isAuthenticated = userData.isAuthenticated;
     },
     storeUser(state, user) {
       state.user = user;
