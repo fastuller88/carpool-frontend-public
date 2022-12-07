@@ -63,7 +63,15 @@ export default {
       keyPlace: 500,
       isVisibleAddStopOvers: false,
       schedules: [],
-      isTour: false
+      isTour: false,
+      route: {
+        stopover: [
+          {
+            search: {},
+            meeting: {},
+          },
+        ],
+      },
     }
   },
   filters: {
@@ -73,21 +81,24 @@ export default {
 
   },
   beforeRouteEnter(to, from, next) {
-    if (from.name !== 'type-tour' && from.name !== 'modal-tour-user' &&
-      from.name !== 'arrival' && from.name !== 'offer-trip-passenger' &&
-      from.name !== 'offer-trip-package') {
-      localStorage.setItem("route", {});
-      next('/' + localStorage.getItem('domain') + '/admin/routes/new/type-tour')
-    } else {
-      next()
-    }
+    /*next();*/
+    /*if (from.name !== 'type-tour' && from.name !== 'modal-tour-user' &&*/
+      /*from.name !== 'arrival' && from.name !== 'offer-trip-passenger' &&*/
+      /*from.name !== 'offer-trip-package'*/
+    /*) {*/
+      /*localStorage.setItem("route", {});*/
+      /*next('/' + localStorage.getItem('domain') + '/admin/routes/new/type-tour')*/
+    /*} else {*/
+      /*next()*/
+    /*}*/
+    next();
+
   },
   watch: {
 
   },
   created() {
-    this.route = JSON.parse(localStorage.getItem('route'));
-    this.showNext = this.route.departure.search.name ? true : false;
+    this.submit();
 
   },
   mounted() {
@@ -95,6 +106,108 @@ export default {
     this.keyBtnFab++;
   },
   methods: {
+    setTemplateDriver(){
+    let templateRoute = {
+      departure: {
+        search: { value: "" },
+        meeting: {
+          place: { name: "" },
+        },
+      },
+      arrival: {
+        search: { value: "" },
+        meeting: {
+          place: { name: "" },
+        },
+      },
+      stopover: [],
+      tour: [],
+      stops: [],
+      departureDate: "",
+      departureTime: "08:00",
+      seats: 3,
+      automaticBooking: false,
+      money: false,
+      modalPayment: {
+        money: 0,
+        oil: 0,
+        snacks: 0,
+        culture: 0,
+        conversation: 0,
+      },
+      comment: "",
+      modalTour: "passangers",
+      moneyForPackages: false,
+      packages: { box: { total: 0, price: 0 }, folder: { total: 0, price: 0 } },
+    };
+
+    templateRoute = JSON.stringify(templateRoute);
+    localStorage.setItem("route", templateRoute);
+    },
+    setTemplatePassenger(){
+        let templateRoute = {
+          departure: {
+            search: { value: "" },
+            meeting: {
+              place: { name: "" },
+            },
+          },
+          arrival: {
+            search: { value: "" },
+            meeting: {
+              place: { name: "" },
+            },
+          },
+          stopover: [],
+          tour: [],
+          stops: [],
+          departureDate: "",
+          departureTime: "08:00",
+          seats: 1,
+          automaticBooking: false,
+          money: false,
+          modalPayment: {
+            money: 0,
+            oil: 0,
+            snacks: 0,
+            culture: 0,
+            conversation: 0,
+          },
+          comment: "",
+          modalTour: "user",
+          moneyForPackages: false,
+          packages: {
+            box: { total: 0, price: 0 },
+            folder: { total: 0, price: 0 },
+          },
+        };
+
+        templateRoute = JSON.stringify(templateRoute);
+
+        localStorage.setItem("route", templateRoute);
+    },
+    submit() {
+      const type = this.$store.state.isDriver;
+      if (type == "driver") {
+        this.setTemplateDriver();
+        this.route = json.parse(localstorage.getitem("route"));
+        localStorage.setItem("route", JSON.stringify(this.route));
+        console.log("is driver")
+      } else {
+        /*this.setTemplatePassenger();*/
+        /*this.route = json.parse(localstorage.getitem("route"));*/
+        /*this.route.seats = 1;*/
+        /*this.packages = {*/
+          /*box: { total: 1, price: 0 },*/
+          /*folder: { total: 0, price: 0 },*/
+        /*};*/
+      }
+
+
+      this.route = JSON.parse(localStorage.getItem('route'));
+
+      this.showNext = this.route.departure.search.name ? true : false;
+    },
     next() {
       if (MEETING_PLACE) {
         this.$router.push(this.COMPANY_DOMAIN + '/admin/routes/new/departure/meeting')

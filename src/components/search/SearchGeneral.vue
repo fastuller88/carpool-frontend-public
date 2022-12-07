@@ -8,7 +8,7 @@
     >
       <v-tabs grow color="transparent" v-model="activated" class="mb-3">
         <v-tab>
-          <span class="textpres2--text">Viajes</span>
+          <span class="textpres2--text">Asientos</span>
         </v-tab>
         <v-tab>
           <span class="textpres2--text">

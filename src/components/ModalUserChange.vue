@@ -1,0 +1,62 @@
+<template>
+  <v-btn round @click="updateModalUser" class="button-completion">{{
+    modeUserText
+  }}</v-btn>
+</template>
+
+<script>
+const actionScope = `loader`;
+import { HTTP} from "../app.config";
+
+export default {
+  data() {
+    return {
+      data: {},
+      modeUserText: null,
+    };
+  },
+  watch: {
+    "$store.state.company": function(val) {
+      this.configPage(this.$store.state.company);
+    },
+  },
+  methods: {
+    configPage(dataFromState) {
+      if (!dataFromState) return;
+      this.data = { ...dataFromState };
+      this.modeUserText = !this.data.is_driver
+        ? "Modo conductor"
+        : "Modo pasajero";
+    },
+    updateModalUser() {
+      this.$store.dispatch(`${actionScope}/show`);
+      const data = {
+        idCompany: this.data._id,
+        isDriver: !this.data.is_driver,
+      };
+
+      HTTP.post("modaluser", data)
+        .then((response) => {
+          const data = response.data.data;
+          this.$store.commit("setCompany", data);
+          this.$store.commit("setIsDriver", data.is_driver);
+          this.$store.dispatch(`${actionScope}/hide`);
+
+          if(this.$route.query.dialogMenu) {
+            this.$router.replace("/");
+          }
+
+        })
+        .catch((e) => {
+          this.$store.dispatch(`${actionScope}/hide`);
+          this.$store.dispatch("emitError", e);
+        });
+    },
+  },
+  created() {
+    this.configPage(this.$store.state.company);
+  },
+};
+</script>
+
+<style></style>

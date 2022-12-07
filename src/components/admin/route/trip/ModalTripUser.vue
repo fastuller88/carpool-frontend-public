@@ -88,18 +88,19 @@ export default {
     };
   },
   beforeRouteEnter(to, from, next) {
-    if (
-      from.name !== "type-tour" &&
-      from.name !== "departure" &&
-      from.name !== "home" &&
-      from.name !== "search"
-    ) {
-      localStorage.setItem("route", {});
-      next(
-        "/" + localStorage.getItem("domain") + "/admin/routes/new/type-tour"
-      );
-    } else {
-      if (from.name == "home" || from.name == "search") {
+    /*if (*/
+      /*from.name !== "type-tour" &&*/
+      /*from.name !== "departure" &&*/
+      /*from.name !== "home" &&*/
+      /*from.name !== "search"*/
+    /*) {*/
+      /*localStorage.setItem("route", {});*/
+      /*next(*/
+        /*"/" + localStorage.getItem("domain") +*/
+        /*"/admin/routes/new/modal-tour-user"*/
+      /*);*/
+    /*} else {*/
+      /*if (from.name == "home" || from.name == "search") {*/
         let templateRoute = {
           departure: {
             search: { value: "" },
@@ -138,9 +139,9 @@ export default {
         };
         templateRoute = JSON.stringify(templateRoute);
         localStorage.setItem("route", templateRoute);
-      }
+      /*}*/
       next();
-    }
+    /*}*/
   },
   filters: {},
   computed: {},

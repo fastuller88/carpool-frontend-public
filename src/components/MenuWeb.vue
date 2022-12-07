@@ -1,83 +1,146 @@
 <template>
   <div id="menu">
     <div class="head" :key="keyMenu">
-      <v-toolbar color="white" :permanent="true" :style="move ? styleShowLine : styleNormal" fixed class="elevation-0">
+      <v-toolbar
+        color="white"
+        :permanent="true"
+        :style="move ? styleShowLine : styleNormal"
+        fixed
+        class="elevation-0"
+      >
         <v-toolbar-title>
           <router-link :to="pathHome" @click.native="gotoHome">
-              <!-- <Logo size="36px" :fillColor="mainColor"></Logo> -->
-              <img alt="kombicarLogoWeb" src="../../static/img/logos/kombicarweb.svg" height="36" /><br />
-          </router-link> 
-        </v-toolbar-title> 
-                <v-spacer></v-spacer>
-                <div class="px-3">
-                  <router-link to="/search/options">
-                    <v-layout row wrap align-center>
-                      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="kirk-icon sc-bZQynM jLitmr mr-m" width="24" height="24" aria-hidden="true">
-                        <g fill="none" stroke="#00AFF5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10">
-                          <line x1="22" y1="22" x2="16.4" y2="16.4"></line>
-                          <circle cx="10" cy="10" r="9"></circle>
-                        </g>
-                      </svg>
-                      <span class="subheading primary--text ml-2">Busca un viaje</span>
-                    </v-layout>
-                  </router-link>
+            <!-- <Logo size="36px" :fillColor="mainColor"></Logo> -->
+            <img
+              alt="kombicarLogoWeb"
+              src="../../static/img/logos/kombicarweb.svg"
+              height="36"
+            /><br />
+          </router-link>
+        </v-toolbar-title>
+        <v-spacer></v-spacer>
+        <div class="px-3">
+          <router-link to="/search/options">
+            <v-layout row wrap align-center>
+              <svg
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+                class="kirk-icon sc-bZQynM jLitmr mr-m"
+                width="24"
+                height="24"
+                aria-hidden="true"
+              >
+                <g
+                  fill="none"
+                  stroke="#00AFF5"
+                  stroke-width="1"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-miterlimit="10"
+                >
+                  <line x1="22" y1="22" x2="16.4" y2="16.4"></line>
+                  <circle cx="10" cy="10" r="9"></circle>
+                </g>
+              </svg>
+              <span class="subheading primary--text ml-2">Busca un viaje</span>
+            </v-layout>
+          </router-link>
+        </div>
+        <div class="px-3">
+          <router-link :to="linkPublishTrip">
+            <v-layout row wrap align-center>
+              <!-- <v-icon color="primary" @click="gotoPublishTrip">fas fa-plus-circle</v-icon> -->
+              <!-- <v-icon size="30" color="primary" @click="gotoPublishTrip">add_circle_outline</v-icon> -->
+              <svg
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+                class="kirk-icon sc-bZQynM jLitmr mr-m"
+                width="24"
+                height="24"
+                aria-hidden="true"
+              >
+                <g
+                  fill="none"
+                  stroke="#00AFF5"
+                  stroke-width="1"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-miterlimit="10"
+                >
+                  <circle cx="12" cy="12" r="11"></circle>
+                  <path d="M12 7v10M17 12H7"></path>
+                </g>
+              </svg>
+              <!-- <v-icon color="primary" @click="gotoPublishTrip">fas fa-car</v-icon> -->
+              <span class="subheading primary--text ml-2"
+                >Publica tu viaje</span
+              >
+            </v-layout>
+          </router-link>
+        </div>
+        <div v-if="!session" class="px-3">
+          <router-link to="/account/signup?step=0">
+            <span class="subheading primary--text">
+              Regístrate
+            </span>
+          </router-link>
+        </div>
+        <div v-if="!session" class="px-3">
+          <!-- <router-link to="/account/login"> -->
+          <router-link to="/account/login?modal=email">
+            <span class="subheading primary--text">
+              Inicia sesión
+            </span>
+          </router-link>
+        </div>
+        <div class="pl-3 alig-center" v-if="session">
+          <div class="text-xs-center">
+            <v-menu
+              :nudge-width="300"
+              v-model="menu"
+              transition="scale-transition"
+              offset-y
+            >
+              <template v-slot:activator="{ on }">
+                <div v-on="on">
+                  <span class="textpres--text subheading pr-3">{{ user }}</span>
+                  <v-badge
+                    overlap
+                    color="textredintense"
+                    v-model="$store.state.showNofifications"
+                  >
+                    <template v-slot:badge>
+                      <v-icon dark small>
+                        notifications
+                      </v-icon>
+                    </template>
+                    <img
+                      alt="kombicarLogoWeb2"
+                      id="v-step-0"
+                      v-show="isLogo"
+                      height="45px"
+                      width="45px"
+                      :src="logo"
+                      class="avatar-logo"
+                    />
+                  </v-badge>
+                  <v-icon color="texpres3" class="ml-2">{{
+                    menu ? "fas fa-angle-up" : "fas fa-angle-down"
+                  }}</v-icon>
                 </div>
-                <div class="px-3">
-                  <router-link :to="linkPublishTrip">
-                    <v-layout row wrap align-center>
-                      <!-- <v-icon color="primary" @click="gotoPublishTrip">fas fa-plus-circle</v-icon> -->
-                      <!-- <v-icon size="30" color="primary" @click="gotoPublishTrip">add_circle_outline</v-icon> -->
-                      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="kirk-icon sc-bZQynM jLitmr mr-m" width="24" height="24" aria-hidden="true">
-                        <g fill="none" stroke="#00AFF5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10">
-                          <circle cx="12" cy="12" r="11"></circle>
-                          <path d="M12 7v10M17 12H7"></path>
-                        </g>
-                      </svg>
-                      <!-- <v-icon color="primary" @click="gotoPublishTrip">fas fa-car</v-icon> -->
-                      <span class="subheading primary--text ml-2">Publica tu viaje</span>
-                    </v-layout>
-                  </router-link>
-                </div>
-                <div v-if="!session" class="px-3">
-                  <router-link to="/account/signup?step=0">
-                    <span class="subheading primary--text">
-                      Regístrate
-                    </span>
-                  </router-link>
-                </div>
-                <div v-if="!session" class="px-3">
-                  <!-- <router-link to="/account/login"> -->
-                  <router-link to="/account/login?modal=email">
-                    <span class="subheading primary--text">
-                      Inicia sesión
-                    </span>
-                  </router-link>
-                </div>
-                <div class="pl-3 alig-center" v-if="session">
-                  <div class="text-xs-center">
-                    <v-menu :nudge-width="300" v-model="menu" transition="scale-transition" offset-y>
-                      <template v-slot:activator="{ on }">
-                        <div v-on="on">
-                        <span class="textpres--text subheading pr-3">{{user}}</span>
-                        <v-badge overlap color="textredintense"
-                          v-model='$store.state.showNofifications'>
-                          <template v-slot:badge>
-                            <v-icon dark small>
-                              notifications
-                            </v-icon>
-                          </template>
-                          <img alt="kombicarLogoWeb2" id="v-step-0" v-show="isLogo" height="45px"
-                          width="45px" :src="logo" class="avatar-logo" />
-                        </v-badge>
-                        <v-icon color="texpres3" class="ml-2">{{menu ? 'fas fa-angle-up' : 'fas fa-angle-down'}}</v-icon>
-                        </div>
-                      </template>
-                      <v-card flat>
-                        <ListMenuButtons :items="itemsListButtons" @clickButton="clickButton($event)"></ListMenuButtons>
-                      </v-card>
-                    </v-menu>
-                  </div>
-                  <!--           <el-dropdown class="ma-0 pa-0">
+              </template>
+              <v-card flat>
+                <ListMenuButtons
+                  :items="itemsListButtons"
+                  @clickButton="clickButton($event)"
+                ></ListMenuButtons>
+                <v-flex xs12 text-xs-center pb-4>
+                  <ModalUserChange />
+                </v-flex>
+              </v-card>
+            </v-menu>
+          </div>
+          <!--           <el-dropdown class="ma-0 pa-0">
             <v-layout row wrap align-center>
               <span class="textpres3--text font-weight-black pr-3">{{user}}</span>
               <v-badge overlap color="redintense" v-model='isNotifications'>
@@ -92,7 +155,7 @@
             </v-layout>
             <el-dropdown-menu slot="dropdown" class="my-2" style="width:300px">
               <ListMenuButtons :items="itemsListButtons" @clickButton="clickButton($event)"></ListMenuButtons> -->
-                  <!-- 
+          <!-- 
               <div @click="$router.push(COMPANY_DOMAIN+'/dashboard')">
                 <el-dropdown-item>
                   <el-button size="medium" @click="$router.push(COMPANY_DOMAIN+'/dashboard')" type="text">Panel de usuario</el-button>
@@ -132,9 +195,9 @@
                   <el-button size="medium" @click="logout" type="text">Cerrar sesión</el-button>
                 </el-dropdown-item>
               </div> -->
-                  <!--             </el-dropdown-menu>
+          <!--             </el-dropdown-menu>
           </el-dropdown> -->
-                </div>
+        </div>
       </v-toolbar>
     </div>
   </div>
@@ -144,6 +207,7 @@ require("../../static/css/style.css");
 import Logo from "../../static/img/icons/tururuta.vue";
 import { URLWEB, APP_NAME } from "../app.config";
 import ListMenuButtons from "./myComponents/ListMenuButtons";
+import ModalUserChange from "./ModalUserChange";
 import store from "../store";
 import _ from "underscore";
 
@@ -156,6 +220,7 @@ export default {
   },
   components: {
     Logo,
+    ModalUserChange,
     ListMenuButtons,
   },
   data() {
@@ -241,8 +306,7 @@ export default {
       isNotifications: false,
       mainColor: this.$vuetify.theme.logovy,
       keyMenu: 901,
-      linkPublishTrip:
-        "/" + localStorage.getItem("domain") + "/admin/routes/new/type-tour",
+      linkPublishTrip: undefined,
       user: "",
       idMenu: 1,
       wid: "",
@@ -277,7 +341,7 @@ export default {
       this.menu = false;
     },
     "$store.state.showNofifications": function(val) {
-      console.log("showNofifications", val)
+      console.log("showNofifications", val);
       this.itemsListButtons[2].notification = this.$store.state.showNofifications;
     },
     "$store.getters.isAuthenticated"(val) {
@@ -403,6 +467,17 @@ export default {
 
     this.user = localStorage.getItem("name");
     this.COMPANY_DOMAIN = "/" + localStorage.getItem("domain");
+    const isDriver = this.$store.state.company
+      ? this.$store.state.company.is_driver
+      : false;
+    if (isDriver) {
+      this.linkPublishTrip =
+        this.COMPANY_DOMAIN + "/admin/routes/new/departure";
+    } else {
+      this.linkPublishTrip =
+        this.COMPANY_DOMAIN + "/admin/routes/new/modal-tour-user";
+      /*this.$router.push("/search/options");*/
+    }
     this.keyMenu++;
     // this.session = this.$store.getters.isAuthenticated
     // console.log(this.styleNaigation)

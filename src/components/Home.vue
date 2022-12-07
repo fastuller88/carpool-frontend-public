@@ -10,7 +10,7 @@
                   <v-flex xs12>
                     <v-card max-width="520" flat class="mx-auto">
                       <v-layout column>
-                        <v-flex xs12>
+                        <v-flex xs12 v-if="!$store.state.isAuthenticated">
                           <HeaderHome />
                         </v-flex>
                         <v-flex mt-1>
@@ -84,10 +84,15 @@
                         >
                           <span
                             class="title secondary--text font-weight-regular"
-                            >Próximos viajes</span
+                            >{{
+                              isDriverModal
+                                ? "Gente necesitando viajes"
+                                : "Próximos viajes"
+                            }}</span
                           >
                         </v-flex>
 
+                        <!--
                         <v-flex xs12 text-xs-right v-if="tours.length > 0" mb-4>
                           <v-tabs grow color="transparent" v-model="activated">
                             <v-tab>
@@ -102,6 +107,7 @@
                             </v-tab>
                           </v-tabs>
                         </v-flex>
+                        -->
 
                         <!--
                         <v-flex
@@ -125,7 +131,7 @@
                           pt-0
                           :key="`tour${index}`"
                           v-if="
-                            tours.length > 0 && tour.isDriver === showDriver
+                            tours.length > 0 && tour.isDriver != isDriverModal
                           "
                         >
                           <transition name="fade-down" mode="out-in" appear>
@@ -136,7 +142,11 @@
                             ></TripCard>
                           </transition>
                         </v-flex>
-                        <v-flex xs12 v-if="!isLoadingNextTours">
+                        <!--
+                        <v-flex
+                          xs12
+                          v-if="!isLoadingNextTours && !isDriverModal"
+                        >
                           <v-card hover class="white radius-15">
                             <v-container fill-height fluid>
                               <v-layout fill-height>
@@ -171,6 +181,7 @@
                             </v-container>
                           </v-card>
                         </v-flex>
+                        -->
                       </v-layout>
                     </v-card>
                   </v-flex>
@@ -179,17 +190,34 @@
             </v-flex>
           </v-layout>
         </v-container>
+
+        <div
+          class="flex justify-center sticky-bottom py-l u-separator-top"
+          v-if="$vuetify.breakpoint.xsOnly"
+        >
+          <v-layout wrap>
+            <v-flex xs12 text-xs-center>
+            <v-bottom-nav
+              :active.sync="bottomNav"
+              :value="true"
+              absolute
+              color="transparent"
+            >
+              <v-btn color="primary" flat>
+                <v-icon>history</v-icon>
+                <span>Recent</span>
+              </v-btn>
+
+              <v-btn color="primary" flat >
+                <v-icon>favorite</v-icon>
+                <span>Favorites</span>
+              </v-btn>
+            </v-bottom-nav>
+            </v-flex>
+          </v-layout>
+        </div>
       </div>
     </div>
-    <!--
-    <div class="flex justify-center sticky-bottom py-l u-separator-top">
-      <v-flex xs12 text-xs-center>
-        <v-btn round @click="updateInfoCompany" small class="button-completion"
-          >Actualizar información</v-btn
-        >
-      </v-flex>
-    </div>
-    -->
     <Counter
       :auto="autoOpenCounterSeats && showDialog"
       :seats="availableSeats"
@@ -246,6 +274,8 @@ export default {
   },
   data() {
     return {
+      bottomNav: 1,
+      isDriverModal: false,
       availableSeats: 1,
       autoOpenCounterSeats: true,
       activated: null,
@@ -266,6 +296,7 @@ export default {
       keyTours: 1,
       showDriver: true,
       show: false,
+      data: {},
       visibleIcon: false,
     };
   },
@@ -284,6 +315,9 @@ export default {
         this.showDialog = false;
       }
     },
+    "$store.state.company": function(val) {
+      this.configPage(this.$store.state.company);
+    },
     /*"$route"(to, from) {*/
     /*console.log("=====")*/
     /*this.firstLoad = from.name == null ? true : false*/
@@ -295,6 +329,11 @@ export default {
     next();
   },
   methods: {
+    configPage(dataFromState) {
+      if (!dataFromState) return;
+      this.data = { ...dataFromState };
+      this.isDriverModal = this.data.is_driver;
+    },
     changeMode(isDriver) {
       this.showDriver = isDriver;
     },
@@ -434,6 +473,7 @@ export default {
 
     /*clearInterval(this.$options.interval);*/
     /*this.$options.interval = setInterval(this.log, 60000);*/
+    this.configPage(this.$store.state.company);
     this.getNextTours();
     this.listenRefreshTours();
   },
@@ -570,7 +610,6 @@ export default {
   animation-duration: 0.3s;
 }
 
-/*
 .sticky-bottom {
   position: -webkit-sticky;
   position: sticky;
@@ -582,8 +621,6 @@ export default {
 .u-separator-top {
   border-top: 1px solid #ddd;
 }
-
-*/
 
 .justify-center {
   justify-content: center !important;

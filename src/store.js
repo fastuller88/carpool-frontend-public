@@ -15,6 +15,7 @@ export default new Vuex.Store({
   state: {
     showNofifications: false,
     isAuthenticated: false,
+    isDriver: false,
     idToken: null,
     userId: null,
     companyId: null,
@@ -26,6 +27,9 @@ export default new Vuex.Store({
     company: null,
   },
   mutations: {
+    setIsDriver (state, isDriver) {
+      state.isDriver = isDriver;
+    },
     setShowNotifications(state, isNoti) {
       state.showNofifications = isNoti;
     },
@@ -47,6 +51,7 @@ export default new Vuex.Store({
       state.office = userData.office;
       state.accounting = userData.accounting;
       state.isAuthenticated = userData.isAuthenticated;
+      state.isDriver = userData.isDriver;
     },
     storeUser(state, user) {
       state.user = user;
@@ -93,6 +98,7 @@ export default new Vuex.Store({
             private: res.data.private,
             office: res.data.office,
             isAuthenticated: true,
+            isDriver: false,
           });
 
           const now = new Date();
@@ -174,14 +180,15 @@ export default new Vuex.Store({
             Vue.prototype.$http.defaults.headers.common["Authorization"] =
               "Bearer " + res.data.idToken;
 
-            commit("authUser", {
-              token: res.data.idToken,
-              userId: res.data.localId,
-              companyId: res.data.companyId,
-              domain: res.data.domain,
-              private: res.data.private,
-              isAuthenticated: true,
-            });
+            //commit("authUser", {
+            //token: res.data.idToken,
+            //userId: res.data.localId,
+            //companyId: res.data.companyId,
+            //domain: res.data.domain,
+            //private: res.data.private,
+            //isAuthenticated: true,
+            //isDriver: res.data.isDriver,
+            //});
 
             commit("setShowNotifications", res.data.notifications);
 
@@ -191,6 +198,15 @@ export default new Vuex.Store({
               .then((response) => {
                 //console.log("login", resonse.data)
                 console.log("get compartan", response.data);
+                commit("authUser", {
+                  token: res.data.idToken,
+                  userId: res.data.localId,
+                  companyId: res.data.companyId,
+                  domain: res.data.domain,
+                  private: res.data.private,
+                  isAuthenticated: true,
+                  isDriver: response.data.company.is_driver,
+                });
                 commit("setCompany", response.data.company);
                 resolve();
               })
@@ -296,7 +312,6 @@ export default new Vuex.Store({
           .then((response) => {
             let res = response.data.data;
             if (res) {
-
               Vue.prototype.$http.defaults.headers.common["Authorization"] =
                 "Bearer " + res.idToken;
 
@@ -317,18 +332,17 @@ export default new Vuex.Store({
                 JSON.stringify(res.accounting)
               );
 
-              commit("authUser", {
-                token: res.idToken,
-                userId: res.localId,
-                companyId: res.companyId,
-                domain: res.domain,
-                role: res.role,
-                logo: res.logo,
-                private: res.private,
-                isAuthenticated: true,
-              });
-
-              commit("setShowNotifications", res.notifications);
+              //commit("authUser", {
+              //token: res.idToken,
+              //userId: res.localId,
+              //companyId: res.companyId,
+              //domain: res.domain,
+              //role: res.role,
+              //logo: res.logo,
+              //private: res.private,
+              //isAuthenticated: true,
+              //isDriver: res.data.isDriver,
+              //});
 
               if (router.history.current.meta == "public") {
                 router.replace("/" + res.domain + "/dashboard");
@@ -338,6 +352,17 @@ export default new Vuex.Store({
                 .then((response) => {
                   //console.log("get compartan", response)
                   commit("setCompany", response.data.company);
+                  commit("authUser", {
+                    token: res.idToken,
+                    userId: res.localId,
+                    companyId: res.companyId,
+                    domain: res.domain,
+                    role: res.role,
+                    logo: res.logo,
+                    private: res.private,
+                    isAuthenticated: true,
+                    isDriver: response.data.company.is_driver,
+                  });
                   resolve();
                 })
                 .catch((e) => {

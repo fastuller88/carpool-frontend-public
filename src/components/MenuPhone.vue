@@ -93,6 +93,10 @@
             :items="itemsListButtons"
             @clickButton="clickButton($event)"
           ></ListMenuButtons>
+
+          <v-flex xs12 text-xs-center>
+            <ModalUserChange />
+          </v-flex>
         </v-flex>
       </v-layout>
     </v-navigation-drawer>
@@ -207,10 +211,12 @@
 <script>
 require("../../static/css/style.css");
 import Logo from "../../static/img/icons/tururuta.vue";
-import { URLWEB, APP_NAME } from "../app.config";
+import { URLWEB, APP_NAME, HTTP} from "../app.config";
 import ListMenuButtons from "./myComponents/ListMenuButtons";
+import ModalUserChange from "./ModalUserChange";
 import store from "../store";
 import _ from "underscore";
+const actionScope = `loader`;
 
 export default {
   props: {
@@ -223,9 +229,12 @@ export default {
   components: {
     Logo,
     ListMenuButtons,
+    ModalUserChange
   },
   data() {
     return {
+      data: {},
+      modeUserText: null,
       styleNormal: {
         margin: "auto",
         "background-color": "white ! important",
@@ -335,11 +344,11 @@ export default {
       /*this.$root.$emit("menuPhoneClosed", !val);*/
     },
     "$store.state.showNofifications": function(val) {
-      console.log("showNofifications", val);
       this.itemsListButtons[2].notification = this.$store.state.showNofifications;
     },
+    "$store.state.company": function(val) {
+    },
     $route(to, from) {
-      // console.log(to)
       let isOpen = to.query.dialogMenu;
       if (isOpen !== "true") {
         this.close();
@@ -364,7 +373,17 @@ export default {
       this.close();
     },
     gotoAddTrip() {
-      this.$router.push(this.COMPANY_DOMAIN + "/admin/routes/new/type-tour");
+      /*this.$router.push(this.COMPANY_DOMAIN + "/admin/routes/new/type-tour");*/
+      const isDriver = 
+        this.$store.state.company ?
+        this.$store.state.company.is_driver : 
+        false;
+      if(isDriver){
+        this.$router.push(this.COMPANY_DOMAIN + "/admin/routes/new/departure");
+      }else{
+        this.$router.push(this.COMPANY_DOMAIN + "/admin/routes/new/modal-tour-user");
+        /*this.$router.push("/search/options");*/
+      }
       this.close();
     },
     clickButton(link) {
@@ -397,7 +416,6 @@ export default {
       }
     },
     cambiarIdioma(command) {
-      // console.log(command)
       this.idiomaSeleccionado = command;
       const locale = _.filter(this.idioma, (idioma) => {
         return idioma.nombre == command;
@@ -405,7 +423,6 @@ export default {
 
       this.$i18n.locale = locale[0].valor;
       localStorage.setItem("locale", this.$i18n.locale);
-      // console.log(this.$i18n.locale)
     },
     cambiarIdiomaDecrip(command) {
       this.idiomaSeleccionado = command;
@@ -424,7 +441,6 @@ export default {
 
       this.session = localStorage.getItem("token") != null;
 
-      // console.log("Salir")
     },
     goToDashboard() {
       this.$router.push(this.COMPANY_DOMAIN + "/dashboard");
@@ -490,6 +506,7 @@ export default {
 
   created() {
     // console.log(this.$store.getters.isAuthenticated)
+    /*this.configPage(this.$store.state.company);*/
     this.session = localStorage.getItem("token") != null;
     this.$i18n.locale = localStorage.getItem("locale") || "es";
     this.cambiarIdiomaDecrip(this.$i18n.locale);
@@ -498,7 +515,7 @@ export default {
       : "company_default.svg";
 
     this.$root.$on("menuPhoneStatus", (val) => {
-      this.changeView()
+      this.changeView();
     });
   },
   mounted() {
