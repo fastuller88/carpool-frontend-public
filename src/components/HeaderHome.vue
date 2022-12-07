@@ -12,12 +12,8 @@
 
     <v-card-actions class="px-0">
       <v-spacer></v-spacer>
-      <v-btn
-        class="primary--text"
-        icon
-        @click="show = !show"
-      >
-        <v-icon color="primary" large>
+      <v-btn class="primary--text" icon @click="show = !show">
+        <v-icon color="primary" large v-show="visibleIcon">
           {{ show ? "expand_less" : "expand_more" }}
         </v-icon>
       </v-btn>
@@ -32,8 +28,7 @@
                 <v-layout justify-center row wrap>
                   <v-flex xs12 px-2>
                     <span
-                      class="textpres3--text subheading 
-                                              font-weight-regular text-xs-left"
+                      class="textpres3--text subheading font-weight-regular text-xs-left"
                       >Conectamos personas que viajan en su auto y tienen
                       asientos libres, con aquellas que viajan al mismo lugar y
                       necesitan esos asientos.
@@ -73,7 +68,13 @@ export default {
   data() {
     return {
       show: false,
+      visibleIcon: false,
     };
+  },
+  created() {
+    setTimeout(() => {
+      this.visibleIcon = true;
+    }, 300);
   },
 };
 </script>

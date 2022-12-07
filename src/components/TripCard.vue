@@ -59,7 +59,7 @@
                           <div
                             class="kirk-text kirk-text-titleStrong sc-ifAKCX
                             cxprdv"
-                            style="width: 52px"
+                            style="width: 58px"
                           >
                             {{ tour.departure }}
                           </div>
@@ -101,7 +101,7 @@
                           <div
                             class="kirk-text kirk-text-titleStrong sc-ifAKCX
                             cxprdv"
-                            style="width: 52px"
+                            style="width: 58px"
                           >
                             {{ formattedTime(tour.arrival_time) }}
                           </div>

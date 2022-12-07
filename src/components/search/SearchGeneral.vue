@@ -276,6 +276,10 @@ export default {
       return moment(date).format("ddd D MMM");
     },
     buscarViajes() {
+
+      if(!this.seleccionado_lugar_desde || !this.seleccionado_lugar_hasta) {
+        return;
+      }
       // console.log(this.seleccionado_lugar_desde)
       // console.log(this.seleccionado_lugar_desde)
       this.numeroPasajeros = this.totalPassangers;

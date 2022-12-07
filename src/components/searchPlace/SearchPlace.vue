@@ -78,7 +78,7 @@ export default {
       }
     },
     fillInAddress(place) {
-      console.log(place);
+      /*console.log(place);*/
       this.response.latlng.lat = place.geometry.location.lat();
       this.response.latlng.lng = place.geometry.location.lng();
       this.response.type = "street";

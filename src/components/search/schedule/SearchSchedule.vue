@@ -413,11 +413,7 @@
                                     :key="`fil${index}`"
                                   >
                                     <el-checkbox
-                                      v-model="
-                                        salidas.length == 1
-                                          ? true
-                                          : item.checked
-                                      "
+                                      v-model="salidas.length == 1 ? true : item.checked"
                                       @change="filtrarTodo"
                                       :disabled="
                                         salidas.length == 1 ? true : false
@@ -1020,7 +1016,6 @@ export default {
       { amount: 0, low: 0 },
     ];
     this.$options.interval = setInterval(this.log, 60000);
-    // L.mapbox.accessToken = MBOX_ACC_TOKEN;
     window.scrollTo(0, 0);
     this.domain = this.$route.params.domain;
     let departure_date = this.$route.query.departure_date;

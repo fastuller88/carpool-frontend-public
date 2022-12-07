@@ -167,7 +167,7 @@ export default {
         this.$router.push(this.COMPANY_DOMAIN + '/admin/routes/new/arrival')
     },
     handleChangePlace(val) {
-      console.log("este es el resultado", val)
+      /*console.log("este es el resultado", val)*/
       this.showNext = false;
       if (val.name) {
         try {

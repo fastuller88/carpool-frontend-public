@@ -25,36 +25,7 @@
                             </v-layout>
                           </div>
                         </v-flex>
-
-                        <!--                   <v-flex xs12 class="messaging-thread-header" px-0 mb-3 mt-3>
-                          <div role="presentation" class="sc-kgoBCf eRzrPS bg-white requestRecap-container u-transitionTop" style="z-index:1 ! important">
-                            <div>
-                              <router-link to="/search/options" class="request-recap-link">
-                                <div class="kirk-searchRecap sc-kgAjT bLrKgt">
-                                  <div class="kirk-uneditableTextField sc-TOsTZ jONpwv"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="kirk-icon sc-bZQynM fUhqYW" width="24" height="24" aria-hidden="true">
-                                      <g fill="none" stroke="#708C91" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10">
-                                        <line x1="22" y1="22" x2="16.4" y2="16.4"></line>
-                                        <circle cx="10" cy="10" r="9"></circle>
-                                      </g>
-                                    </svg>
-                                    <div class="kirk-uneditableTextField-label
-                                    kirk-uneditableTextField-label--ellipsis">f
-                                      <p class="kirk-text kirk-text-body sc-ifAKCX cxprdv kirk-requestRecap-route" style="color: rgb(5, 71, 82);"><span class="sc-kjoXOD hpTAeq"><span>Todo origen</span><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="kirk-icon sc-bZQynM fUhqYW sc-cHGsZl hkFaxe" width="24" height="24" aria-hidden="true">
-                                            <g fill="none" stroke="#708C91" stroke-width="2" stroke-miterlimit="10" stroke-linejoin="round" stroke-linecap="round" transform="rotate(180 12 12)">
-                                              <path d="M9 19l-7-7 7-7"></path>
-                                              <path d="M22 12H2"></path>
-                                            </g>
-                                          </svg><span>Todo destino</span></span></p><span class="kirk-text kirk-text-body sc-ifAKCX cxprdv kirk-requestRecap-info">Cualquier fecha, 1 Pasajero</span>
-                                    </div>
-                                  </div>
-                                </div>
-                              </router-link>
-                            </div>
-                          </div>
-                        </v-flex> -->
-                        <!-- <v-flex xs12 class="messaging-thread-header" px-0 mb-3 mt-3> -->
-
-                        <!--
+                        <!-- Te gustaria publicar un viaje
                         <v-flex xs12 px-0 mb-3 mt-2>
                           <div
                             role="presentation"
@@ -219,65 +190,6 @@
       </v-flex>
     </div>
     -->
-    <!--
-    <v-dialog
-      v-model="showDialog"
-      width="500"
-      :fullscreen="$vuetify.breakpoint.xsOnly"
-      hide-overlay
-      transition="slide-x-reverse-transition"
-    >
-      <v-card flat class="pa-4" color="white">
-        <v-layout row wrap align-center justify-center class="py-5">
-          <v-flex xs12 text-xs-center pb-5 pt-3 px-1>
-            <h1 class="textpres--text">Ver disponibilidad para</h1>
-          </v-flex>
-          <div
-            v-if="
-              tour.modal_tour.includes('passangers') &&
-                tour.amount_seats_unity - tour.amount_seats_booking > 0
-            "
-          >
-            <Counter
-              style="max-width:360px"
-              :key="keyPassangers"
-              v-model="totalPassangers"
-              :path="path"
-              @click="click"
-            ></Counter>
-          </div>
-          <div class="mt-3 px-5" v-if="tour.modal_tour.includes('packages')">
-            <CounterPackages
-              style="max-width:360px"
-              :key="keyCounterPackages"
-              v-model="packages"
-              :tour="tour"
-              @click="click"
-            ></CounterPackages>
-          </div>
-          <v-flex xs12 class="text-xs-center" px-3 mt-5 py-4>
-            <v-btn
-              @click="closeDialog"
-              color="white"
-              style="height:48px; width:48px;"
-              fab
-              dark
-            >
-              <v-icon color="primary">close</v-icon>
-            </v-btn>
-            <v-btn
-              large
-              style="height:56px;"
-              dark
-              @click="gotoInfoTrip"
-              color="btn-pri-round"
-              >Continuar</v-btn
-            >
-          </v-flex>
-        </v-layout>
-      </v-card>
-    </v-dialog>
--->
     <Counter
       :auto="autoOpenCounterSeats && showDialog"
       :seats="availableSeats"
@@ -309,8 +221,9 @@ import { HTTPFREE, APP_NAME } from "../app.config";
 /*import { isMobile, isAndroid, isIOS, isChromium } from "mobile-device-detect";*/
 /*const isWebview = require('is-ua-webview');*/
 
-const SearchGeneral = () => import("./search/SearchGeneral");
+/*const SearchGeneral = () => import("./search/SearchGeneral");*/
 
+import SearchGeneral from "./search/SearchGeneral";
 /*import TripCard from "./TripCard";*/
 /*import CounterPackages from "./myComponents/CounterPackagesCompress";*/
 /*import Counter from "./myComponents/CounterSeatsCompress";*/
@@ -459,7 +372,7 @@ export default {
     async getNextTours(goToPosition = true) {
       this.contadorMin = 0;
       clearInterval(this.$options.interval);
-      this.$options.interval = setInterval(this.log, 60000);
+      /*this.$options.interval = setInterval(this.log, 60000);*/
       this.isLoadingNextTours = true;
       let data = {
         global: true,
@@ -509,9 +422,6 @@ export default {
     },
   },
   created() {
-    setTimeout(()=>{
-      this.visibleIcon = true;
-    }, 100)
     /*const isClientWebview = this.$route.query.webview ? true : false;*/
     /*if (isMobile && isAndroid && !isClientWebview) {*/
     /*window.location.href =*/
@@ -521,8 +431,9 @@ export default {
     /*if (registrationToken !== undefined) {*/
     /*localStorage.setItem("registrationToken", registrationToken);*/
     /*}*/
-    clearInterval(this.$options.interval);
-    this.$options.interval = setInterval(this.log, 60000);
+
+    /*clearInterval(this.$options.interval);*/
+    /*this.$options.interval = setInterval(this.log, 60000);*/
     this.getNextTours();
     this.listenRefreshTours();
   },
@@ -678,7 +589,7 @@ export default {
   justify-content: center !important;
 }
 
-.v-card__text{
+.v-card__text {
   padding: 0px !important;
 }
 </style>

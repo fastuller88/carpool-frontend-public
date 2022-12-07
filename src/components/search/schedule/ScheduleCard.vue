@@ -23,8 +23,7 @@
                           <!-- <time datetime="2020-10-01T08:00:00+02:00"> -->
                           <div
                             class="kirk-text kirk-text-titleStrong sc-ifAKCX cxprdv"
-
-                            style="width: 52px !important"
+                            style="width: 58px !important"
                           >
                             {{ horario.departure }}
                           </div>
@@ -64,7 +63,7 @@
                         <div class="kirk-itineraryLocation-wrapper">
                           <!-- <time datetime="2020-10-01T13:50:00+02:00"> -->
                           <div
-                            style="width: 52px !important"
+                            style="width: 58px !important"
                             class="kirk-text kirk-text-titleStrong sc-ifAKCX cxprdv"
                           >
                             {{ formattedTime(horario.arrival_time) }}
