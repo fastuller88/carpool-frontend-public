@@ -1,5 +1,5 @@
 <template>
-  <v-btn round @click="updateModalUser" class="button-completion">{{
+  <v-btn round @click="updateModalUser" class="button-completion mb-5">{{
     modeUserText
   }}</v-btn>
 </template>

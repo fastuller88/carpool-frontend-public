@@ -193,13 +193,13 @@
 
         <div
           xs12
-          text-xs-center
-          class="flex justify-center sticky-bottom py-l u-separator-top"
+          class="sticky-bottom-home u-separator-top-home
+          text-xs-center"
           v-if="$vuetify.breakpoint.xsOnly && !isLoadingNextTours"
         >
-          <v-card class="text-xs-center">
             <v-btn
               flat
+              small
               color="secondary"
               @click="
                 $store.state.isDriver
@@ -217,6 +217,7 @@
 
             <v-btn
               flat
+              small
               color="secondary"
               @click="$router.push('/none/admin/tours/list-tours')"
             >
@@ -227,7 +228,6 @@
                 }}
               </span>
             </v-btn>
-          </v-card>
         </div>
       </div>
     </div>
@@ -623,7 +623,7 @@ export default {
   animation-duration: 0.3s;
 }
 
-.sticky-bottom {
+.sticky-bottom-home {
   position: fixed;
   flex: 1 100%;
   width: 100%;
@@ -632,7 +632,7 @@ export default {
   z-index: 2;
 }
 
-.u-separator-top {
+.u-separator-top-home {
   border-top: 1px solid #ddd;
 }
 
