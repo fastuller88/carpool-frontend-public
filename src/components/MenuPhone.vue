@@ -35,11 +35,11 @@
   C12.259,13.957,12.379,14,12.5,14c0.12,0,0.241-0.043,0.336-0.13L23,4.63V21H2z"></path>
           </svg>
         </div> -->
-        <div class="px-3">
+        <div class="px-3" v-if="!$store.state.isDriver">
           <!-- <v-icon @click="gotoSearchOptions" large color="primary">search</v-icon> -->
           <svg
             viewBox="0 0 24 24"
-            @click="gotoSearchOptions"
+              @click="gotoHome"
             xmlns="http://www.w3.org/2000/svg"
             class="kirk-icon sc-bZQynM jLitmr mr-m"
             width="24"
@@ -59,8 +59,7 @@
             </g>
           </svg>
         </div>
-        <div class="px-3">
-          <!-- <v-icon @click="gotoAddTrip" large color="primary">add_circle_outline</v-icon> -->
+        <div class="px-3" v-if="!$vuetify.breakpoint.xsOnly">
           <svg
             viewBox="0 0 24 24"
             @click="gotoAddTrip"
@@ -130,10 +129,10 @@
   C12.259,13.957,12.379,14,12.5,14c0.12,0,0.241-0.043,0.336-0.13L23,4.63V21H2z"></path>
         </svg>
       </div> -->
-      <div class="px-3">
+      <div class="px-3" v-if="!$store.state.isDriver">
         <!-- <v-icon @click="gotoSearchOptions" large color="primary">search</v-icon> -->
         <svg
-          @click="gotoSearchOptions"
+          @click="gotoHome"
           viewBox="0 0 24 24"
           xmlns="http://www.w3.org/2000/svg"
           class="kirk-icon sc-bZQynM jLitmr mr-m"
@@ -154,7 +153,7 @@
           </g>
         </svg>
       </div>
-      <div class="px-3">
+      <div class="px-3" v-if="!$vuetify.breakpoint.xsOnly">
         <!-- <v-icon @click="gotoAddTrip" large color="primary">add_circle_outline</v-icon> -->
         <svg
           @click="gotoAddTrip"
@@ -211,7 +210,7 @@
 <script>
 require("../../static/css/style.css");
 import Logo from "../../static/img/icons/tururuta.vue";
-import { URLWEB, APP_NAME, HTTP} from "../app.config";
+import { URLWEB, APP_NAME, HTTP } from "../app.config";
 import ListMenuButtons from "./myComponents/ListMenuButtons";
 import ModalUserChange from "./ModalUserChange";
 import store from "../store";
@@ -229,7 +228,7 @@ export default {
   components: {
     Logo,
     ListMenuButtons,
-    ModalUserChange
+    ModalUserChange,
   },
   data() {
     return {
@@ -346,8 +345,7 @@ export default {
     "$store.state.showNofifications": function(val) {
       this.itemsListButtons[2].notification = this.$store.state.showNofifications;
     },
-    "$store.state.company": function(val) {
-    },
+    "$store.state.company": function(val) {},
     $route(to, from) {
       let isOpen = to.query.dialogMenu;
       if (isOpen !== "true") {
@@ -365,7 +363,8 @@ export default {
       this.close();
     },
     gotoSearchOptions() {
-      this.$router.push("/search/options");
+      /*this.$router.push("/search/options");*/
+      this.$router.push("/");
       this.close();
     },
     gotoSearchShipment() {
@@ -374,14 +373,15 @@ export default {
     },
     gotoAddTrip() {
       /*this.$router.push(this.COMPANY_DOMAIN + "/admin/routes/new/type-tour");*/
-      const isDriver = 
-        this.$store.state.company ?
-        this.$store.state.company.is_driver : 
-        false;
-      if(isDriver){
+      const isDriver = this.$store.state.company
+        ? this.$store.state.company.is_driver
+        : false;
+      if (isDriver) {
         this.$router.push(this.COMPANY_DOMAIN + "/admin/routes/new/departure");
-      }else{
-        this.$router.push(this.COMPANY_DOMAIN + "/admin/routes/new/modal-tour-user");
+      } else {
+        this.$router.push(
+          this.COMPANY_DOMAIN + "/admin/routes/new/modal-tour-user"
+        );
         /*this.$router.push("/search/options");*/
       }
       this.close();
@@ -440,7 +440,6 @@ export default {
       this.$store.dispatch("logout");
 
       this.session = localStorage.getItem("token") != null;
-
     },
     goToDashboard() {
       this.$router.push(this.COMPANY_DOMAIN + "/dashboard");

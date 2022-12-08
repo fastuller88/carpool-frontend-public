@@ -67,7 +67,7 @@ require("../../static/css/style.css");
 export default {
   data() {
     return {
-      show: false,
+      show: true,
       visibleIcon: false,
     };
   },

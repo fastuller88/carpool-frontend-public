@@ -19,8 +19,8 @@
           </router-link>
         </v-toolbar-title>
         <v-spacer></v-spacer>
-        <div class="px-3">
-          <router-link to="/search/options">
+        <div class="px-3" v-if="!$store.state.isDriver">
+          <router-link to="/" @click.native="gotoHome">
             <v-layout row wrap align-center>
               <svg
                 viewBox="0 0 24 24"

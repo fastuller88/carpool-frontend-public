@@ -6,12 +6,12 @@
       style="background-color:white; margin:auto"
       class="pa-1 radius"
     >
-      <v-tabs grow color="transparent" v-model="activated" class="mb-3">
+      <v-tabs grow color="secondary"  slider-color="third" v-model="activated" class="mb-3">
         <v-tab>
-          <span class="textpres2--text">Asientos</span>
+          <span class="white--text">Asientos</span>
         </v-tab>
         <v-tab>
-          <span class="textpres2--text">
+          <span class="white--text">
             Encomiendas</span>
         </v-tab>
       </v-tabs> 
@@ -76,7 +76,7 @@
                 style="height:35px;"
                 round
                 class="btn-pri-round"
-                >Buscar</v-btn
+                >Buscar viajes</v-btn
               >
             </v-flex>
                 <!--

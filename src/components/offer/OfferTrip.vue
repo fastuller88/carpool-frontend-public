@@ -86,7 +86,7 @@
         </v-flex>
         <v-flex xs12 text-xs-center v-else>
           <v-btn @click="gotoCreateTrip()" color="btn-pri-medium" dark>
-            Crear viaje para ir llevando
+            Crear viaje para invitar
           </v-btn>
         </v-flex>
       </div>

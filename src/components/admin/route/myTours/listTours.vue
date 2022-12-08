@@ -11,7 +11,7 @@
                 </v-flex>
                 <v-flex xs12 v-if="tours.length > 0">
                   <v-layout row wrap>
-                    <v-flex xs12 v-for="tour in tours">
+                    <v-flex xs12 v-for="tour in tours" :key="tour._id">
                       <v-card
                         @click="gotoTour(tour._id)"
                         hover

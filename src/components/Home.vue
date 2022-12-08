@@ -1,5 +1,5 @@
 <template>
-  <div class="page">
+  <div>
     <div id="serachSchedule" class="gris5">
       <div class="container-xl mx-auto mt-3">
         <v-container grid-list-md class="mt-0 pt-0">
@@ -13,8 +13,8 @@
                         <v-flex xs12 v-if="!$store.state.isAuthenticated">
                           <HeaderHome />
                         </v-flex>
-                        <v-flex mt-1>
-                          <div class="gris5">
+                        <v-flex v-if="!$store.state.isDriver">
+                          <div>
                             <v-layout justify-center row wrap>
                               <v-flex>
                                 <SearchGeneral
@@ -80,14 +80,14 @@
                           text-xs-left
                           v-if="tours.length > 0"
                           mb-3
-                          mt-4
+                          :class="isDriverModal ? 'mt-0' : 'mt-4'"
                         >
                           <span
                             class="title secondary--text font-weight-regular"
                             >{{
                               isDriverModal
                                 ? "Gente necesitando viajes"
-                                : "Próximos viajes"
+                                : "Próximas salidas"
                             }}</span
                           >
                         </v-flex>
@@ -192,29 +192,42 @@
         </v-container>
 
         <div
+          xs12
+          text-xs-center
           class="flex justify-center sticky-bottom py-l u-separator-top"
-          v-if="$vuetify.breakpoint.xsOnly"
+          v-if="$vuetify.breakpoint.xsOnly && !isLoadingNextTours"
         >
-          <v-layout wrap>
-            <v-flex xs12 text-xs-center>
-            <v-bottom-nav
-              :active.sync="bottomNav"
-              :value="true"
-              absolute
-              color="transparent"
+          <v-card class="text-xs-center">
+            <v-btn
+              flat
+              color="secondary"
+              @click="
+                $store.state.isDriver
+                  ? $router.push('/none/admin/routes/new/departure')
+                  : $router.push('/none/admin/routes/new/modal-tour-user')
+              "
             >
-              <v-btn color="primary" flat>
-                <v-icon>history</v-icon>
-                <span>Recent</span>
-              </v-btn>
+              <v-icon left>add_circle</v-icon>
+              <span class="text-lowercase">
+                {{
+                  this.$store.state.isDriver ? "Nuevo viaje" : "Solictar viaje"
+                }}
+              </span>
+            </v-btn>
 
-              <v-btn color="primary" flat >
-                <v-icon>favorite</v-icon>
-                <span>Favorites</span>
-              </v-btn>
-            </v-bottom-nav>
-            </v-flex>
-          </v-layout>
+            <v-btn
+              flat
+              color="secondary"
+              @click="$router.push('/none/admin/tours/list-tours')"
+            >
+              <v-icon left>reorder</v-icon>
+              <span class="text-lowercase">
+                {{
+                  this.$store.state.isDriver ? "Mis viajes" : "Mis solicitudes "
+                }}
+              </span>
+            </v-btn>
+          </v-card>
         </div>
       </div>
     </div>
@@ -611,11 +624,12 @@ export default {
 }
 
 .sticky-bottom {
-  position: -webkit-sticky;
-  position: sticky;
+  position: fixed;
   flex: 1 100%;
+  width: 100%;
   bottom: 0;
-  background: #fff;
+  background-color: #fff !important;
+  z-index: 2;
 }
 
 .u-separator-top {
@@ -628,5 +642,8 @@ export default {
 
 .v-card__text {
   padding: 0px !important;
+}
+.page {
+  min-height: 100%;
 }
 </style>
