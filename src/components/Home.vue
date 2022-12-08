@@ -25,7 +25,6 @@
                             </v-layout>
                           </div>
                         </v-flex>
-
                         <v-flex
                           xs12
                           class="text-xs-left"
@@ -49,61 +48,25 @@
                               </h2>
                             </v-flex>
                           </v-layout>
+                          <v-divider />
                         </v-flex>
-                        <v-divider />
+
                         <v-flex xs12 v-if="isDriverModal" mt-3>
                           <MyNextPlanTour></MyNextPlanTour>
+                          <v-divider />
                         </v-flex>
-                        <v-divider />
 
-                        <!-- Te gustaria publicar un viaje
-                          <v-flex xs12 px-0 mb-3 mt-2>
-                          <div
-                          role="presentation"
-                          class="sc-kgoBCf eRzrPS bg-white requestRecap-container u-transitionTop"
-                          style="z-index:1 ! important"
-                          >
-                          <div>
-                          <router-link
-                          :to="linkPublishTrip"
-                          class="request-recap-link"
-                          >
-                          <div class="kirk-searchRecap sc-kgAjT bLrKgt">
-                          <div
-                          class="kirk-uneditableTextField sc-TOsTZ jONpwv"
-                          >
-                          <div
-                          class="kirk-uneditableTextField-label kirk-uneditableTextField-label--ellipsis"
-                          >
-                          <p
-                          class="kirk-text kirk-text-body sc-ifAKCX cxprdv kirk-requestRecap-route"
-                          style="color: rgb(5, 71, 82);"
-                          >
-                          <span class="sc-kjoXOD hpTAeq">
-                          <span
-                          class="textpres3--text
-                          subheading"
-                          >¿Te gustaría publicar un
-                          viaje?</span
-                          >
-                          </span>
-                          </p>
-                          </div>
-                          </div>
-                          </div>
-                          </router-link>
-                          </div>
-                          </div>
-                          </v-flex>
-                        -->
                         <v-flex xs12 v-if="!isDriverModal">
-                          <v-flex xs12 v-if="isLoadingNextTours" text-xs-center>
-                            <v-progress-circular
-                              :size="50"
-                              color="textgreen"
-                              indeterminate
-                            ></v-progress-circular>
-                          </v-flex>
+                          <v-layout row wrap>
+                            <v-flex xs12 my-3>
+                              <span
+                                  class="title secondary--text font-weight-regular">Próximas salidas
+                              </span>
+                            </v-flex>
+                            <v-flex xs12>
+                              <NextDepartures></NextDepartures>
+                            </v-flex>
+                          </v-layout>
                         </v-flex>
 
                         <v-flex
@@ -122,46 +85,13 @@
                             }}</span
                           >
                         </v-flex>
-
-                        <!--
-                                <v-flex xs12 text-xs-right v-if="tours.length > 0" mb-4>
-                                <v-tabs grow color="transparent" v-model="activated">
-                                <v-tab>
-                                <span class="textpres2--text"
-                                >Viajes disponibles</span
-                                >
-                                </v-tab>
-                                <v-tab>
-                                <span class="textpres2--text">
-                                Viajes solicitados</span
-                                >
-                                </v-tab>
-                                </v-tabs>
-                                </v-flex>
-                              -->
-
-                        <!--
-                                <v-flex
-                                xs12
-                                text-xs-left
-                                v-if="tours.length > 0 && showDriver === true"
-                                my-3
-                                >
-                                <router-link
-                                to="/search/options"
-                                class="request-recap-link"
-                                >
-                                <h3>Filtrar</h3>
-                                </router-link>
-                                </v-flex>
-                              -->
                         <v-flex
                           xs12
                           mt-0
                           pt-0
                           v-if="tours.length && !isDriverModal"
                         >
-                          <v-layout>
+                          <v-layout row wrap>
                             <v-flex
                               v-for="tour in tours"
                               xs12
@@ -179,47 +109,6 @@
                             </v-flex>
                           </v-layout>
                         </v-flex>
-
-                        <!--
-                                <v-flex
-                                xs12
-                                v-if="!isLoadingNextTours && !isDriverModal"
-                                >
-                                <v-card hover class="white radius-15">
-                                <v-container fill-height fluid>
-                                <v-layout fill-height>
-                                <v-flex xs12 align-end flexbox>
-                                <v-layout justify-center row wrap>
-                                <v-flex xs12 px-2>
-                                <h2
-                                class="textpres3--text text-xs-left
-                                font-weight-regular general-font"
-                                >
-                                ¿No encuentras el viaje que buscas?
-                                </h2>
-                                <br />
-                                <h3
-                                class="textpres3--text text-xs-left
-                                font-weight-regular general-font"
-                                >
-                                Solicita a la comunidad<br />un aventón
-                                </h3>
-                                </v-flex>
-                                <v-flex xs12 px2 text-xs-right>
-                                <v-btn
-                                @click="gotoOptionsReq"
-                                dark
-                                color="btn-pri-round"
-                                >Solicitar viaje</v-btn
-                                >
-                                </v-flex>
-                                </v-layout>
-                                </v-flex>
-                                </v-layout>
-                                </v-container>
-                                </v-card>
-                                </v-flex>
-                              -->
                       </v-layout>
                     </v-card>
                   </v-flex>
@@ -317,7 +206,9 @@ const Counter = () => import("./myComponents/CounterSeatsCompress");
 
 const HeaderHome = () => import("./HeaderHome");
 
-const MyNextPlanTour = () => import(".//admin/route/myTours/MyNextPlanTour");
+const MyNextPlanTour = () => import("./admin/route/myTours/MyNextPlanTour");
+
+const NextDepartures = () => import("./NextDepartures");
 
 export default {
   components: {
@@ -328,6 +219,7 @@ export default {
     Counter,
     CounterPackages,
     MyNextPlanTour,
+    NextDepartures,
   },
   data() {
     return {
@@ -573,17 +465,17 @@ export default {
           this.tours = [];
         });
     },
-    listenRefreshTours() {
-      this.$root.$on("refreshNextTours", (text) => {
-        this.$vuetify.goTo(0, {
-          duration: 300,
-          offset: 0,
-          easing: "easeInOutCubic",
-        });
-        this.tours = [];
-        this.getNextTours(false);
-      });
-    },
+    /*listenRefreshTours() {*/
+    /*this.$root.$on("refreshNextTours", (text) => {*/
+    /*this.$vuetify.goTo(0, {*/
+    /*duration: 300,*/
+    /*offset: 0,*/
+    /*easing: "easeInOutCubic",*/
+    /*});*/
+    /*this.tours = [];*/
+    /*this.getNextTours(false);*/
+    /*});*/
+    /*},*/
   },
   created() {
     /*const isClientWebview = this.$route.query.webview ? true : false;*/
@@ -600,8 +492,8 @@ export default {
     /*this.$options.interval = setInterval(this.log, 60000);*/
     this.configPage(this.$store.state.company);
 
-    this.getNextTours();
-    this.listenRefreshTours();
+    /*this.getNextTours();*/
+    /*this.listenRefreshTours();*/
   },
 };
 </script>

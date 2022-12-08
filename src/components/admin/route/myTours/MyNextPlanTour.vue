@@ -175,6 +175,8 @@ export default {
           return track.master_path;
         });
         this.idTrack = track[0].id;
+        this.objectListButton.link =
+          `/admin/tours/${this.tour._id}/options`;
         this.isDriver = !this.tour.modal_tour.includes("-user");
         // console.log(this.tour, this.idTrack)
         this.populateBookings();

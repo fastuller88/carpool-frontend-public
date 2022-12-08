@@ -457,25 +457,25 @@ router.beforeEach(async function(to, from, next) {
 // })
 //
 
-//store
-//.dispatch("tryAutoLogin")
-//.then(() => {
-new Vue({
-  el: "#app",
-  render: (h) => h(App),
-  created() {
-    setupInterceptors(store);
-  },
-  i18n,
-  store,
-  router,
-  components: { App },
-  template: "<App/>",
-}).$mount("#app");
-//})
-//.catch((err) => {
-//console.log(err);
-//});
+store
+  .dispatch("tryAutoLogin")
+  .then(() => {
+    new Vue({
+      el: "#app",
+      render: (h) => h(App),
+      created() {
+        setupInterceptors(store);
+      },
+      i18n,
+      store,
+      router,
+      components: { App },
+      template: "<App/>",
+    }).$mount("#app");
+  })
+  .catch((err) => {
+    console.log(err);
+  });
 
 // Hot updates
 if (module.hot) {

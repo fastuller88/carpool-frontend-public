@@ -7,13 +7,14 @@
             <v-layout row wrap>
               <v-flex xs12>
                 <v-card max-width="520" flat class="mx-auto">
-                  <v-flex
-                    v-for="(tour) in tours"
-                    xs12
-                    mt-0
-                    pt-0
-                    :key="tour._id"
-                  >
+                  <v-flex xs12 v-if="isLoadingNextTours" text-xs-center>
+                    <v-progress-circular
+                      :size="50"
+                      color="textgreen"
+                      indeterminate
+                    ></v-progress-circular>
+                  </v-flex>
+                  <v-flex v-for="tour in tours" xs12 mt-0 pt-0 :key="tour._id">
                     <transition name="fade-down" mode="out-in" appear>
                       <TripCard adultos="1" :tour="tour"></TripCard>
                     </transition>
@@ -69,7 +70,6 @@ export default {
               return !el.isDriver;
             });
 
-          /*this.toursDrivers = this.tours.*/
           if (goToPosition) {
             this.$root.$emit("scrollAfterLoadData");
           } else {

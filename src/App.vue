@@ -15,14 +15,7 @@
       appear
       @after-leave="$root.$emit('scrollBeforeEnter')"
     >
-      <router-view
-        v-touch="{
-          left: () => swipe('Left'),
-          right: () => swipe('Right'),
-          up: () => swipe('Up'),
-          down: () => swipe('Down'),
-        }"
-      >
+      <router-view>
       </router-view>
     </transition>
   </v-app>
@@ -98,14 +91,14 @@ export default {
 
     window.addEventListener("scroll", this.onScroll);
 
-    this.$store
-      .dispatch("tryAutoLogin")
-      .then(() => {
-        this.$root.$emit("refreshMenu", "reload");
-      })
-      .catch((err) => {
-        console.log(err);
-      });
+    /*this.$store*/
+      /*.dispatch("tryAutoLogin")*/
+      /*.then(() => {*/
+        /*this.$root.$emit("refreshMenu", "reload");*/
+      /*})*/
+      /*.catch((err) => {*/
+        /*console.log(err);*/
+      /*});*/
   },
   destroyed: function() {
     window.removeEventListener("scroll", this.onScroll);
@@ -189,4 +182,10 @@ export default {
   animation-name: fadeOutUp;
   animation-duration: 0.3s;
 }
+        /*v-touch="{*/
+          /*left: () => swipe('Left'),*/
+          /*right: () => swipe('Right'),*/
+          /*up: () => swipe('Up'),*/
+          /*down: () => swipe('Down'),*/
+        /*}"*/
 </style>
