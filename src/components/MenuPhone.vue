@@ -35,7 +35,7 @@
   C12.259,13.957,12.379,14,12.5,14c0.12,0,0.241-0.043,0.336-0.13L23,4.63V21H2z"></path>
           </svg>
         </div> -->
-        <div class="px-3" v-if="!$store.state.isDriver">
+        <div class="px-3">
           <!-- <v-icon @click="gotoSearchOptions" large color="primary">search</v-icon> -->
           <svg
             viewBox="0 0 24 24"
@@ -129,7 +129,7 @@
   C12.259,13.957,12.379,14,12.5,14c0.12,0,0.241-0.043,0.336-0.13L23,4.63V21H2z"></path>
         </svg>
       </div> -->
-      <div class="px-3" v-if="!$store.state.isDriver">
+      <div class="px-3">
         <!-- <v-icon @click="gotoSearchOptions" large color="primary">search</v-icon> -->
         <svg
           @click="gotoHome"
