@@ -152,7 +152,7 @@
           >
             <v-icon left>reorder</v-icon>
             <span class="text-lowercase">
-              {{ this.$store.state.isDriver ? "Econtrar" : "Mis solicitudes" }}
+              {{ this.$store.state.isDriver ? "Encontrar" : "Mis solicitudes" }}
             </span>
           </v-btn>
         </div>
