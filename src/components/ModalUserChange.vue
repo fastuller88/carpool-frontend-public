@@ -1,12 +1,15 @@
 <template>
-  <v-btn round @click="updateModalUser" class="button-completion mb-5">{{
-    modeUserText
-  }}</v-btn>
+  <div>
+    <v-divider />
+    <v-btn round @click="updateModalUser" class="button-completion mb-3 mt-4">{{
+      modeUserText
+    }}</v-btn>
+  </div>
 </template>
 
 <script>
 const actionScope = `loader`;
-import { HTTP} from "../app.config";
+import { HTTP } from "../app.config";
 
 export default {
   data() {
@@ -42,10 +45,9 @@ export default {
           this.$store.commit("setIsDriver", data.is_driver);
           this.$store.dispatch(`${actionScope}/hide`);
 
-          if(this.$route.query.dialogMenu) {
+          if (this.$route.query.dialogMenu) {
             this.$router.replace("/");
           }
-
         })
         .catch((e) => {
           this.$store.dispatch(`${actionScope}/hide`);

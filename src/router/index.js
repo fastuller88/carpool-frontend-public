@@ -11,6 +11,13 @@ const routerOptions = [
     name: "home",
     component: "Home",
   },
+
+  {
+    path: "/:company/admin/request/tours",
+    meta: "both",
+    name: "request",
+    component: "RequestTours",
+  },
   {
     path: "/we/more",
     meta: "both",
