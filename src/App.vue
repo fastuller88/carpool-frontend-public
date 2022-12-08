@@ -21,6 +21,7 @@
   </v-app>
 </template>
 <script>
+
 import MainMenu from "./components/Menu";
 import { mapState } from "vuex";
 import Loader from "./components/Loader";
