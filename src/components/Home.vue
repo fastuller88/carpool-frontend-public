@@ -48,12 +48,10 @@
                               </h2>
                             </v-flex>
                           </v-layout>
-                          <v-divider />
                         </v-flex>
 
                         <v-flex xs12 v-if="isDriverModal" mt-3>
                           <MyNextPlanTour></MyNextPlanTour>
-                          <v-divider />
                         </v-flex>
 
                         <v-flex xs12 v-if="!isDriverModal">

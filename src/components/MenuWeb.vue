@@ -42,7 +42,7 @@
                   <circle cx="10" cy="10" r="9"></circle>
                 </g>
               </svg>
-              <span class="subheading primary--text ml-2">Busca un viaje</span>
+              <span class="subheading primary--text ml-2">Actividad</span>
             </v-layout>
           </router-link>
         </div>
