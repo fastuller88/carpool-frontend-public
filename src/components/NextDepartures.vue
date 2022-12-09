@@ -10,7 +10,11 @@
       </v-flex>
       <v-flex v-for="tour in tours" xs12 mt-0 pt-0 :key="tour._id">
         <transition name="fade-down" mode="out-in" appear>
-          <TripCard adultos="1" :tour="tour"></TripCard>
+          <TripCard
+            adultos="1"
+            :tour="tour"
+            @showCounters="showCounters"
+          ></TripCard>
         </transition>
       </v-flex>
     </v-flex>
@@ -34,6 +38,14 @@ export default {
     };
   },
   methods: {
+    showCounters(tour, autoOpenCounterSeats, amountFree) {
+      this.$emit(
+        "showCounters",
+        tour,
+        autoOpenCounterSeats,
+        amountFree
+      );
+    },
     async getNextTours(goToPosition = true) {
       this.isLoadingNextTours = true;
 

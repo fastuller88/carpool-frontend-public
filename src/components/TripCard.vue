@@ -520,6 +520,7 @@ export default {
           this.autoOpenCounterSeats = false;
         }
       }
+
       if (this.tour.modal_tour.includes("-user")) {
         this.goToBooking();
       } else {
@@ -527,16 +528,19 @@ export default {
           this.packages.box = 1;
           this.packages.folder = 0;
         }
+
         if (this.tour.modal_tour == "passangers") {
           this.totalPassangers = 1;
           this.packages.box = 0;
           this.packages.folder = 0;
         }
+
         if (this.tour.modal_tour == "passangers-packages") {
           this.totalPassangers = 1;
           this.packages.box = 0;
           this.packages.folder = 0;
         }
+
         this.$emit(
           "showCounters",
           this.tour,

@@ -474,6 +474,18 @@ store
     }).$mount("#app");
   })
   .catch((err) => {
+    new Vue({
+      el: "#app",
+      render: (h) => h(App),
+      created() {
+        setupInterceptors(store);
+      },
+      i18n,
+      store,
+      router,
+      components: { App },
+      template: "<App/>",
+    }).$mount("#app");
     console.log(err);
   });
 

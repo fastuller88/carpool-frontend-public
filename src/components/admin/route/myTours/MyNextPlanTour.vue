@@ -3,12 +3,12 @@
     <div v-if="!showMap" class="mt-2">
       <v-slide-y-transition>
         <div class="container-xxl">
-          <v-layout wrap justify-center row fill-height>
-            <v-flex xs12 text-xs-left>
+          <v-layout wrap row fill-height>
+            <div text-xs-left>
               <h2 class="textpres--text font-weight-bold">
                 Tu próximo viaje
               </h2>
-            </v-flex>
+            </div>
             <v-flex xs12 text-xs-center v-if="!isCompleted">
               <v-progress-circular
                 :size="50"
@@ -16,18 +16,11 @@
                 indeterminate
               ></v-progress-circular>
             </v-flex>
-            <v-flex xs12 v-if="tour.route">
+            <v-flex xs12 v-if="tour.route" mt-3>
               <v-slide-y-transition>
                 <v-layout wrap justify-center row fill-height>
                   <v-card width="630" class="transparent" flat>
                     <v-layout row wrap>
-                      <v-flex xs12>
-                        <div class="text-xs-left subhead">
-                          <h2 class="textpres2--text font-weight-bold">
-                            Tu próxima salida
-                          </h2>
-                        </div>
-                      </v-flex>
                       <v-flex xs12 v-if="tour.cancelled">
                         <v-layout row wrap aling-center>
                           <v-icon color="textpres3" class="mr-2"
@@ -44,6 +37,9 @@
                       </v-flex>
                       <v-flex xs12>
                         <VerticalLineTour :tour="tour"></VerticalLineTour>
+                      </v-flex>
+                      <v-flex xs12 v-if="isDriver">
+                        <v-divider></v-divider>
                       </v-flex>
                       <v-flex xs12 my-3 v-if="isDriver">
                         <v-layout row wrap>

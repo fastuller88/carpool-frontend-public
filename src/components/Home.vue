@@ -58,11 +58,14 @@
                           <v-layout row wrap>
                             <v-flex xs12 my-3>
                               <span
-                                  class="title secondary--text font-weight-regular">Próximas salidas
+                                class="title secondary--text font-weight-regular"
+                                >Próximas salidas
                               </span>
                             </v-flex>
                             <v-flex xs12>
-                              <NextDepartures></NextDepartures>
+                              <NextDepartures
+                                @showCounters="showCounters"
+                              ></NextDepartures>
                             </v-flex>
                           </v-layout>
                         </v-flex>
@@ -387,8 +390,8 @@ export default {
       if (this.$vuetify.breakpoint.xsOnly) this.$router.go(-1);
       else this.showDialog = false;
     },
-    showCounters(val, autoOpenCounterSeats, amountFree) {
-      this.tour = val;
+    showCounters(tour, autoOpenCounterSeats, amountFree) {
+      this.tour = tour;
       this.availableSeats = amountFree;
       this.autoOpenCounterSeats = autoOpenCounterSeats;
       this.path = `/search/trip/info/${this.tour.idTour}/track/${this.tour.id}/${this.totalPassangers}`;
