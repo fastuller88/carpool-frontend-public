@@ -18,8 +18,6 @@
 </template>
 
 <script>
-import moment from "moment";
-moment.locale("es");
 import { HTTPFREE } from "../app.config";
 const TourCard = () => import("./TourCard.vue");
 
@@ -52,11 +50,8 @@ export default {
       this.isLoadingNextTours = true;
 
       let data = {
+        next: true,
         global: true,
-        departure: moment().format("DD-MM-YYYY"),
-        dateEnd: moment()
-          .add("30", "days")
-          .format("DD-MM-YYYY"),
       };
 
       HTTPFREE.post("global/all/tracks", data, this.config)

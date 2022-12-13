@@ -1,37 +1,64 @@
 <template>
   <div>
-    <div class="text-xs-center">
-    </div>
-    <v-dialog v-model="dialog" :fullscreen="$vuetify.breakpoint.xsOnly" width="500" hide-overlay transition="slide-x-reverse-transition">
+    <div class="text-xs-center"></div>
+    <v-dialog
+      v-model="dialog"
+      :fullscreen="$vuetify.breakpoint.xsOnly"
+      width="500"
+      hide-overlay
+      transition="slide-x-reverse-transition"
+    >
       <v-card>
-        <v-toolbar height="55px" class="elevation-0 textpres--text" color="white">
+        <v-toolbar
+          height="55px"
+          class="elevation-0 textpres--text"
+          color="white"
+        >
           <v-btn flat icon large v-if="$vuetify.breakpoint.xsOnly">
-            <v-icon large color="gris" @click="closeDialog">arrow_back_ios</v-icon>
+            <v-icon large color="gris" @click="closeDialog"
+              >arrow_back_ios</v-icon
+            >
           </v-btn>
           <v-flex xs12 text-xs-left>
-            <span class="font-weight-black subheading">Número de viajeros</span><br />
+            <span class="font-weight-black subheading">Número de viajeros</span
+            ><br />
           </v-flex>
         </v-toolbar>
         <v-layout row wrap mt-3>
           <v-layout pa-2 row wrap justify-space-between mt-2 align-center>
             <v-flex xs4 text-xs-center>
-              <v-btn fab outline color="primary" @click.native="less" :disabled="passanger <= 1">
-                <v-icon :color="passanger > 1 ? 'primary' : 'gris'" large>fas fa-minus</v-icon>
+              <v-btn
+                fab
+                outline
+                color="primary"
+                @click.native="less"
+                :disabled="passanger <= 1"
+              >
+                <v-icon :color="passanger > 1 ? 'primary' : 'gris'" large
+                  >fas fa-minus</v-icon
+                >
               </v-btn>
             </v-flex>
             <v-flex xs4 text-xs-center>
-              <span class="display-4 textpres2--text">{{passanger}}</span>
+              <span class="display-4 textpres2--text">{{ passanger }}</span>
             </v-flex>
             <v-flex xs4 text-xs-center>
-              <v-btn fab outline color="primary" @click.native="add" :disabled="passanger >= max">
-                <v-icon large :color="passanger < max ? 'primary' : 'gris'">fas fa-plus</v-icon>
+              <v-btn
+                fab
+                outline
+                color="primary"
+                @click.native="add"
+                :disabled="passanger >= max"
+              >
+                <v-icon large :color="passanger < max ? 'primary' : 'gris'"
+                  >fas fa-plus</v-icon
+                >
               </v-btn>
             </v-flex>
             <v-flex xs12 text-xs-center mt-5>
-<!--             <v-btn @click="closeDialog" color="white" style="height:48px; width:48px;" fab dark>
-              <v-icon color="primary">close</v-icon>
-            </v-btn>      -->         
-              <v-btn dark large color="btn-pri" @click="gotoInfoTrip">Continuar</v-btn>
+              <v-btn dark large color="btn-pri" @click="gotoInfoTrip"
+                >Continuar</v-btn
+              >
             </v-flex>
           </v-layout>
         </v-layout>
@@ -40,92 +67,74 @@
   </div>
 </template>
 <script>
-import * as _ from 'underscore';
 export default {
-  props: ['value', 'path', 'auto', "seats"],
+  props: ["value", "path", "auto", "seats"],
   data() {
     return {
       keyTextTotalPassengers: 99,
       passanger: 1,
       max: 4,
-      totalPassanger: '1 Viajero',
-      description: 'Viajero',
+      totalPassanger: "1 Viajero",
+      description: "Viajero",
       dialog: false,
-    }
+    };
   },
   watch: {
     passanger(val) {
-      this.description = val == 1 ? 'Viajero' : 'Viajeros'
-      this.$emit('input', val)
-      this.totalPassanger = val + ' ' + this.description;
-      this.keyTextTotalPassengers++
+      this.description = val == 1 ? "Viajero" : "Viajeros";
+      this.$emit("input", val);
+      this.totalPassanger = val + " " + this.description;
+      this.keyTextTotalPassengers++;
     },
-    '$route'(to, from) {
-      // console.log(to)
+    $route(to, from) {
       let isOpen = to.query.dialog;
-      if (isOpen !== "true")
-        this.closeDialog(false);
+      if (isOpen !== "true") this.closeDialog(false);
     },
-
   },
-  computed: {
-
-  },
+  computed: {},
   methods: {
-    gotoInfoTrip(){
-      // alert(this.path)
-
-      // this.$router.replace(this.path);
+    gotoInfoTrip() {
       if (this.$vuetify.breakpoint.xsOnly) {
         this.$router.replace(this.path);
       } else {
         this.$router.push(this.path);
-      }      
+      }
     },
     closeDialog(back = true) {
-      // console.log("closing")
-      this.$emit('click')
+      this.$emit("click");
       this.dialog = false;
-      if (back)
-        this.$router.go(-1)
-      // this.$router.replace(this.path);
+      if (back) this.$router.go(-1);
     },
     openDialog() {
-      if(this.$vuetify.breakpoint.xsOnly){
-         // console.log("opening in mobil")
-         this.dialog = true;
-         this.$router.push("?dialog=true");
-      }else{
-        this.$emit('click')
+      if (this.$vuetify.breakpoint.xsOnly) {
         this.dialog = true;
-      }         
+        this.$router.push("?dialog=true");
+      } else {
+        this.$emit("click");
+        this.dialog = true;
+      }
     },
     add() {
       if (this.passanger < this.max) {
-        this.passanger++
-        // console.log(this.passanger)
+        this.passanger++;
       }
     },
     less() {
       if (this.passanger > 1) {
-        this.passanger--
+        this.passanger--;
       }
-    }
+    },
   },
   created: function() {
-    if(this.seats) this.max = this.seats;
+    if (this.seats) this.max = this.seats;
 
-    this.passanger = this.value
+    this.passanger = this.value;
 
-    if(this.auto) {
+    if (this.auto) {
       this.openDialog();
     }
-
   },
-  mounted() {
-  }
+  mounted() {},
 };
-
 </script>
-<style scoped>
-</style>
+<style scoped></style>
