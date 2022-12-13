@@ -291,18 +291,6 @@ const routerOptions = [
     name: "search-options",
     component: "search/SearchOptions",
   },
-  // {
-  //  path: '/docs',
-  //  meta: 'both',
-  //  component: 'Docs'
-  // }
-
-  {
-    path: "/we/faq",
-    meta: "both",
-    component: "Faq",
-    name: "faq",
-  },
   {
     path: "/:company/booking/tour/:idTour/track/:idTrack",
     component: "admin/booking/Booking",

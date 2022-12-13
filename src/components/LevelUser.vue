@@ -32,7 +32,7 @@
           </div>
         </template>
         <span>
-          {{ love[ratingDonate].description}}
+          {{ love[ratingDonate].description }}
         </span>
       </v-tooltip>
     </v-flex>
@@ -48,10 +48,10 @@ export default {
       ratingDonateRaw: 0,
       ratingDonate: 0,
       love: [
-        { text: "Conocido", color: "textpres3", description : descrption },
-        { text: "Amigo", color: "yellowalg", description : descrption },
-        { text: "Familia", color: "gold", description : descrption },
-        { text: "Guardián", color: "guardian", description : descrption },
+        { text: "Conocido", color: "textpres3", description: descrption },
+        { text: "Amigo", color: "yellowalg", description: descrption },
+        { text: "Familia", color: "gold", description: descrption },
+        { text: "Guardián", color: "guardian", description: descrption },
       ],
     };
   },

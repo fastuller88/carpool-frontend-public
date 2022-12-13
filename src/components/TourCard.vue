@@ -16,7 +16,12 @@
                     </h3>
                   </v-flex>
 
-                  <v-flex xs6 text-xs-right mb-2> </v-flex>
+                  <v-flex xs6 text-xs-right mb-2>
+                    <h4 class="textpres3--text" v-if="tour.isPackage">Desde</h4>
+                    <h2 class="font-weight-bold textpres--text">
+                      {{ tour.currency }} {{ tour.total }}
+                    </h2>
+                  </v-flex>
 
                   <v-flex xs6 text-xs-left d-flex align-center py-0>
                     <ul class="kirk-itinerary--highlightRoad">
@@ -111,13 +116,7 @@
                       </li>
                     </ul>
                   </v-flex>
-                  <v-flex xs6 class="text-xs-right" py-0 align-center>
-                    <h4 class="textpres3--text" v-if="isPackage">Desde</h4>
-                    <h2 class="font-weight-bold textpres--text">
-                      {{ tour.currency }}
-                      {{ tour.total }}
-                    </h2>
-                  </v-flex>
+                  <v-flex xs6 class="text-xs-right" py-0 align-center> </v-flex>
                 </v-layout>
               </v-flex>
               <v-flex xs12 class="text-xs-left">
@@ -298,7 +297,7 @@ export default {
   watch: {},
   methods: {
     dialog(type) {
-      if (this.tour.isOnlyPassengers && type === "packages") {
+      if (this.tour.isOnlyPackages && type === "packages") {
         this.autoOpenCounterSeats = false;
       }
 
@@ -331,34 +330,19 @@ export default {
         this.packages.folder = 0;
       }
 
+      const defaultValuesCounters = {
+        box: this.packages.box,
+        folder: this.packages.folder,
+        passenger: this.totalPassangers,
+      };
+
       this.$emit(
         "showCounters",
         this.tour,
         this.autoOpenCounterSeats,
-        this.tour.amountFree
+        this.tour.amountFree,
+        defaultValuesCounters
       );
-    },
-    goToBooking() {
-      this.totalFolder = 0;
-      this.totalBox = 1;
-
-      this.totalFolder = this.tour.packages.folder.total;
-      this.totalBox = this.tour.packages.box.total;
-
-      if (String(this.tour.prices.types[1].active) == String("true")) {
-        const idTour = this.tour.idTour;
-        const idTrack = this.tour.id;
-
-        if (this.isPackage) {
-          this.$router.push(
-            `/search/trip/info/${idTour}/track/${idTrack}/${this.totalBox}/${this.totalFolder}`
-          );
-        } else {
-          this.$router.push(
-            `/search/trip/info/${idTour}/track/${idTrack}/${this.tour.unity.seats[0].number}`
-          );
-        }
-      }
     },
   },
   created() {},

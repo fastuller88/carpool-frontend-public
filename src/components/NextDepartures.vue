@@ -34,8 +34,19 @@ export default {
     };
   },
   methods: {
-    showCounters(tour, autoOpenCounterSeats, amountFree) {
-      this.$emit("showCounters", tour, autoOpenCounterSeats, amountFree);
+    showCounters(
+      tour,
+      autoOpenCounterSeats,
+      amountFree,
+      defaultValuesCounters
+    ) {
+      this.$emit(
+        "showCounters",
+        tour,
+        autoOpenCounterSeats,
+        amountFree,
+        defaultValuesCounters
+      );
     },
     async getNextTours(goToPosition = true) {
       this.isLoadingNextTours = true;

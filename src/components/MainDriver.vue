@@ -108,8 +108,6 @@ const HeaderHome = () => import("./HeaderHome");
 
 const MyNextPlanTour = () => import("./admin/route/myTours/MyNextPlanTour");
 
-const NextDepartures = () => import("./NextDepartures");
-
 export default {
   components: {
     HeaderHome,
@@ -119,7 +117,6 @@ export default {
     Counter,
     CounterPackages,
     MyNextPlanTour,
-    NextDepartures,
   },
   data() {
     return {
