@@ -2,7 +2,6 @@
   <div id="tours" style="width:100%">
     <v-layout column>
       <v-flex xs12>
-        <!-- <v-card @click="dialog" hover :class="isDriver ? 'white radius-15 pb-1 pt-2 px-1' : 'white radius-15 pb-1 pt-2 px-1'"> -->
         <v-card
           :class="
             isDriver
@@ -14,6 +13,7 @@
             <v-layout justify-center align-center row wrap>
               <v-flex xs12 class="text-xs-left">
                 <v-layout row wrap>
+
                   <v-flex xs6 text mb-2>
                     <h3
                       style="color: rgb(5, 71, 82);"
@@ -22,7 +22,9 @@
                       {{ formattedDate(tour.shortdate) }}
                     </h3>
                   </v-flex>
+
                   <v-flex xs6 text-xs-right mb-2>
+<!--
                     <h3
                       style="color: rgb(5, 71, 82);"
                       :class="isDriver ? 'textpres2--text' : 'textpres2--text'"
@@ -35,6 +37,8 @@
                           : "¿Me das llevando?"
                       }}
                     </h3>
+                    -->
+
                     <h3
                       class="textgreen--text font-weight-regular"
                       v-if="!isDriver"
@@ -46,6 +50,7 @@
                       }}
                     </h3>
                   </v-flex>
+
                   <v-flex xs6 text-xs-left d-flex align-center py-0>
                     <ul class="kirk-itinerary--highlightRoad">
                       <li

@@ -10,11 +10,7 @@
       </v-flex>
       <v-flex v-for="tour in tours" xs12 mt-0 pt-0 :key="tour._id">
         <transition name="fade-down" mode="out-in" appear>
-          <TripCard
-            adultos="1"
-            :tour="tour"
-            @showCounters="showCounters"
-          ></TripCard>
+          <TourCard :tour="tour" @showCounters="showCounters"></TourCard>
         </transition>
       </v-flex>
     </v-flex>
@@ -25,11 +21,11 @@
 import moment from "moment";
 moment.locale("es");
 import { HTTPFREE } from "../app.config";
-const TripCard = () => import("./TripCard");
+const TourCard = () => import("./TourCard.vue");
 
 export default {
   components: {
-    TripCard,
+    TourCard,
   },
   data() {
     return {
@@ -39,12 +35,7 @@ export default {
   },
   methods: {
     showCounters(tour, autoOpenCounterSeats, amountFree) {
-      this.$emit(
-        "showCounters",
-        tour,
-        autoOpenCounterSeats,
-        amountFree
-      );
+      this.$emit("showCounters", tour, autoOpenCounterSeats, amountFree);
     },
     async getNextTours(goToPosition = true) {
       this.isLoadingNextTours = true;
