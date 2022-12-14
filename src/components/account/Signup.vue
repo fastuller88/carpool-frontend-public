@@ -814,7 +814,7 @@ export default {
       console.log(this.registro.telefono);
 
       this.$store.dispatch(`${actionScope}/show`);
-      let stupidCod = "vy" + moment().format("DDYY");
+      let stupidCod = "kc" + moment().format("DDYY");
       let domain = this.registro.email.split("@")[0].toLowerCase() + stupidCod;
       this.birthDayParse = this.modalFb
         ? this.registro.birthDay

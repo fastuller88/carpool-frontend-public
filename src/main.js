@@ -1,7 +1,6 @@
 // The Vue build version to load with the `import` command
 // (runtime-only or standalone) has been set in webpack.base.conf with an alias.
 import Vue from "vue";
-import VueResource from "vue-resource";
 import App from "./App";
 import router from "./router";
 import "@fortawesome/fontawesome-free/css/all.css";
@@ -16,9 +15,9 @@ import { setupInterceptors } from "./httpInterceptors";
 // import i18n from 'voo-i18n'
 // import ElementUI from 'element-ui'
 // import locale from 'element-ui/lib/locale/lang/es'
-import moment from "moment";
+//import moment from "moment";
 // progress bar
-import VueProgressBar from "vue-progressbar";
+//import VueProgressBar from "vue-progressbar";
 
 import VueI18n from "vue-i18n";
 
@@ -136,18 +135,6 @@ axios.create({
 Vue.prototype.$http = axios;
 Vue.prototype.$http.defaults.baseURL = APIENDPOINT;
 
-const translations = {
-  en: {
-    "Horarios de Buses y Busetas": "Locaso",
-  },
-  fr: {
-    "Horarios de Buses y Busetas": "Horaires d'autobus et de shuffles",
-  },
-  pirate: {
-    "Hello world": "Land ho!",
-  },
-};
-
 // Vue.prototype.$ELEMENT = { size: 'small', zIndex: 3000 };
 
 import {
@@ -214,11 +201,12 @@ Vue.directive("mask", {
 // import locale from 'element-ui/lib/locale/lang/es'
 // Vue.use(ElementUI, { locale })
 
-Vue.use(VueProgressBar, {
-  color: "#007eff",
-  failedColor: "red",
-  height: "2px",
-});
+//Vue.use(VueProgressBar, {
+  //color: "#007eff",
+  //failedColor: "red",
+  //height: "2px",
+//});
+
 
 const numberFormats = {
   "en-US": {

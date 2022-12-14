@@ -105,8 +105,6 @@
 <script>
 require('../../../static/css/style.css')
 import * as _ from 'underscore';
-import moment from 'moment'
-moment.locale("es")
 import {
   HTTP,
   URLWEB

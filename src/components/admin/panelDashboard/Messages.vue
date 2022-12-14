@@ -28,10 +28,6 @@
 </template>
 <script>
 require('../../../../static/css/style.css');
-import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config';
-import store from '../../../store'
-import moment from 'moment'
-moment.locale("es");
 
 export default {
   props: ['date'],

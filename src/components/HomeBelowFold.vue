@@ -825,8 +825,7 @@
 </template>
 <script>
 // import LeafletGeocoder from 'leaflet-control-geocoder';
-import { HTTPFREE, APP_NAME } from "../app.config";
-import moment from "moment";
+import {  APP_NAME } from "../app.config";
 // import app_footer from './Footer'
 
 // const LoadingCard = () => import(
@@ -873,19 +872,6 @@ export default {
     };
   },
   methods: {
-    gotoSearch(item) {
-      let nameDeparture = item.lugar_origen.city;
-      let departureCountry = item.lugar_origen.country;
-      let nameArrival = item.lugar_destino.city;
-      let arrivalCountry = item.lugar_destino.country;
-      let departureDate = moment(item.shortdate, "YYYY-MM-DD").format(
-        "DD-MM-YYYY"
-      );
-
-      this.$router.push(
-        `/search?departure=${nameDeparture}&dcountry=${departureCountry}&arrival=${nameArrival}&acountry=${arrivalCountry}&departure_date=${departureDate}&isreturn=false&return_date=${departureDate}&adult=1&type_departure=city&type_arrival=city&city_departure=${nameDeparture}&city_arrival=${nameArrival}&street_departure=${nameDeparture}&street_arrival=${nameArrival}`
-      );
-    },
     getLinkTrip(trip) {
       return trip.type + "/" + trip.departure.city + "/" + trip.arrival.city;
     },
@@ -899,36 +885,12 @@ export default {
     getTimeArrived(val) {
       return val.substring(0, 5);
     },
-    async getNextTours() {
-      this.isLoadingNextTours = true;
-      let data = {
-        global: true,
-        departure: moment().format("DD-MM-YYYY"),
-        dateEnd: moment()
-          .add("3", "days")
-          .format("DD-MM-YYYY"),
-      };
-
-      HTTPFREE.post("global/all/tours", data, this.config)
-        .then((res) => {
-          // console.log(res)
-          this.isLoadingNextTours = false;
-          this.listNextTours = res.data;
-        })
-        .catch((err) => {
-          console.log(err);
-          this.isLoadingNextTours = false;
-          this.listNextTours = [];
-        });
-    },
   },
   created() {
     this.linkPublishTrip = this.COMPANY_DOMAIN + "/admin/routes/new/departure";
     this.isLogin = localStorage.getItem("token") ? true : false;
   },
   mounted: function() {
-    //add this to show the next tours
-    /*this.getNextTours();*/
   },
 };
 </script>

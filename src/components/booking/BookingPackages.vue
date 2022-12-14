@@ -305,7 +305,6 @@ const Passang = () => import(
 import VueTimers from "vue-timers/mixin";
 const uuidv4 = require('uuid/v4');
 import * as _ from 'underscore';
-import moment from 'moment';
 
 
 export default {
@@ -1115,7 +1114,6 @@ export default {
 
   },
   created() {
-    moment.locale(this.lenguaje);
     this.$options.interval = setInterval(this.log, 60000);
 
   },

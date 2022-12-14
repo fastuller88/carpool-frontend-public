@@ -98,12 +98,7 @@
   </div>
 </template>
 <script>
-require("../../static/css/style.css");
-import * as _ from "underscore";
-
-import { HTTPFREE, HTTP } from "../app.config";
-
-import SearchGeneral from "./search/SearchGeneral";
+const SearchGeneral = () => import("./search/SearchGeneral");
 
 const TripCard = () => import("./TripCard");
 
@@ -126,9 +121,6 @@ export default {
   },
   data() {
     return {
-      fillingData: false,
-      messages: [],
-      isDriverModal: false,
       availableSeats: 1,
       autoOpenCounterSeats: true,
       isLoadingNextTours: false,
@@ -158,68 +150,9 @@ export default {
     },
   },
   methods: {
-    parseMessages(mess) {
-      return _.map(mess, (message) => {
-        return {
-          id: message._id,
-          title:
-            message.type == "chat"
-              ? message.sender._id == localStorage.getItem("companyId")
-                ? message.receiver.name
-                : message.sender.name
-              : message.content[0].body,
-          body: message.tour.track.origin + " - " + message.tour.track.arrival,
-          date: message.content[message.content.length - 1].date,
-          avatar:
-            message.sender._id == localStorage.getItem("companyId")
-              ? message.receiver.logo
-              : message.sender.logo,
-          type: message.type,
-          subtype: message.subtype,
-          booking: message.booking,
-          sender: message.sender,
-          read:
-            message.content[message.content.length - 1].receiver ==
-              localStorage.getItem("companyId") && message.status == "unread"
-              ? false
-              : true,
-        };
-      });
-    },
-    getMessages() {
-      this.fillingData = true;
-      let companyId = localStorage.getItem("companyId");
-
-      let data = {
-        receiver: companyId,
-        amount: "unread",
-      };
-
-      HTTP.post("usermessages", data)
-        .then((response) => {
-          this.message = _.filter(response.data.data, (mess) => {
-            return (
-              mess.status == "unread" &&
-              mess.content[mess.content.length - 1].receiver ==
-                localStorage.getItem("companyId")
-            );
-          });
-          this.messages = this.parseMessages(this.message);
-          this.messages = this.messages.reverse();
-          this.fillingData = false;
-        })
-        .catch((e) => {
-          console.log(e);
-          this.fillingData = false;
-        });
-    },
     configPage(dataFromState) {
       if (!dataFromState) return;
       this.data = { ...dataFromState };
-      this.isDriverModal = this.data.is_driver;
-      if (this.isDriverModal) {
-        this.getMessages();
-      }
     },
     click() {
       if (!this.$vuetify.breakpoint.xsOnly) {

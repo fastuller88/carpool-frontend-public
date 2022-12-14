@@ -224,7 +224,6 @@ const Passang = () => import(
 import VueTimers from "vue-timers/mixin";
 const uuidv4 = require('uuid/v4');
 import * as _ from 'underscore';
-import moment from 'moment';
 let socket = '';
 
 export default {
@@ -1073,7 +1072,6 @@ export default {
   created() {
     // console.log("------route--------")
     // console.log(this.$router)
-    moment.locale(this.lenguaje);
     // It looks OK for the first look
     // But imagine that you have more than one timer
     this.$options.interval = setInterval(this.log, 60000);
