@@ -14,12 +14,12 @@
                           width="100"
                           height="100"
                           class="avatar--image"
-                          :src="logo"
+                          :src="user.avatar"
                         />
                       </v-flex>
                       <v-flex xs12 text-xs-center>
                         <LevelUser
-                          v-model="ratingDonate"
+                          v-model="user.ratingDonate"
                           styleClass="text-xs-center"
                         ></LevelUser>
                       </v-flex>
@@ -30,7 +30,7 @@
                       </v-flex>
                       <v-flex xs12 text-xs-center>
                         <h3 class="textpres3--text font-weight-bold">
-                          {{ ages }}
+                          {{ user.ages }}
                         </h3>
                       </v-flex>
                       <v-flex xs12 text-xs-left mt-3 v-if="user.bio != ''">
@@ -40,7 +40,6 @@
                       </v-flex>
                       <v-flex xs12 text-xs-left mt-3>
                         <v-layout row wrap>
-                          <!-- <v-flex xs12 v-if="user.totalComments > 0"> -->
                           <v-flex xs12>
                             <v-list two-line>
                               <template>
@@ -73,48 +72,57 @@
                             v-if="user.ranking_driver.total > 0"
                           >
                             <span class="textpres--text font-weight-black"
-                              >{{ getLevelDriver(user.ranking_driver.total) }} –
+                              >{{ user.levelDriver }} –
                               {{ user.ranking_driver.total }}/3</span
                             ><br />
                           </v-flex>
                           <v-flex xs12 text-xs-left mt-3>
                             <h3 class="textpres3--text font-weight-regular">
-                              {{ user.total_tours }}
-                              {{ getWordsTours(user.total_tours) }}
+                              {{ user.totalTours }}
                             </h3>
                           </v-flex>
                           <v-flex xs12>
                             <v-divider></v-divider>
                           </v-flex>
                           <v-flex xs12 mt-3>
-                            <v-icon :color="smoke.color" class="mr-2">{{
-                              smoke.icon
-                            }}</v-icon>
+                            <v-icon
+                              :color="user.preferences.smoke.color"
+                              class="mr-2"
+                              >{{ user.preferences.smoke.icon }}</v-icon
+                            >
                             <span class="textpres3--text">{{
-                              smoke.text
+                              user.preferences.smoke.text
                             }}</span>
                           </v-flex>
                           <v-flex xs12 mt-3>
-                            <v-icon :color="petFriendly.color" class="mr-2">{{
-                              petFriendly.icon
-                            }}</v-icon>
+                            <v-icon
+                              :color="user.preferences.petFriendly.color"
+                              class="mr-2"
+                              >{{ user.preferences.petFriendly.icon }}</v-icon
+                            >
                             <span class="textpres3--text">{{
-                              petFriendly.text
+                              user.preferences.petFriendly.text
                             }}</span>
                           </v-flex>
                           <v-flex xs12 mt-3>
-                            <v-icon :color="music.color" class="mr-2">{{
-                              music.icon
-                            }}</v-icon>
+                            <v-icon
+                              :color="user.preferences.music.color"
+                              class="mr-2"
+                              >{{ user.preferences.music.icon }}</v-icon
+                            >
                             <span class="textpres3--text">{{
-                              music.text
+                              user.preferences.music.text
                             }}</span>
                           </v-flex>
                           <v-flex xs12 mt-3>
-                            <v-icon :color="talk.color" class="mr-2">{{
-                              talk.icon
-                            }}</v-icon>
-                            <span class="textpres3--text">{{ talk.text }}</span>
+                            <v-icon
+                              :color="user.preferences.talk.color"
+                              class="mr-2"
+                              >{{ user.preferences.talk.icon }}</v-icon
+                            >
+                            <span class="textpres3--text">{{
+                              user.preferences.talk.text
+                            }}</span>
                           </v-flex>
                           <v-flex xs12 my-3>
                             <v-divider></v-divider>
@@ -125,27 +133,61 @@
                                 <v-icon
                                   small
                                   class="pr-2"
-                                  :color="
-                                    user.email.valid == 'valid'
-                                      ? 'textgreen'
-                                      : 'textorange'
-                                  "
+                                  :color="user.certificationsFormat.email.color"
                                   >{{
-                                    user.email.valid == "valid"
-                                      ? "fas fa-check-circle"
-                                      : "fas fa-exclamation-circle"
+                                    user.certificationsFormat.email.icon
                                   }}</v-icon
                                 >
                                 <span
                                   :class="
-                                    user.email.valid == 'valid'
-                                      ? 'greenintense--text'
-                                      : 'textpres3--text'
+                                    user.certificationsFormat.email.color +
+                                      '--text'
                                   "
                                   >{{
-                                    user.email.valid == "valid"
-                                      ? "Email verificado"
-                                      : "Email no verificado"
+                                    user.certificationsFormat.email.text
+                                  }}</span
+                                ><br />
+                              </v-flex>
+                              <v-flex xs12 mt-2>
+                                <v-icon
+                                  small
+                                  class="pr-2"
+                                  :color="user.certificationsFormat.phone.color"
+                                >
+                                  {{ user.certificationsFormat.phone.icon }}
+                                </v-icon>
+                                <span
+                                  :class="
+                                    user.certificationsFormat.phone.color +
+                                      '--text'
+                                  "
+                                  >{{
+                                    user.certificationsFormat.phone.text
+                                  }}</span
+                                >
+                                <br />
+                              </v-flex>
+                              <v-flex xs12 mt-2>
+                                <v-icon
+                                  small
+                                  class="pr-2"
+                                  :color="
+                                    user.certificationsFormat.identification
+                                      .color
+                                  "
+                                  >{{
+                                    user.certificationsFormat.identification
+                                      .icon
+                                  }}</v-icon
+                                >
+                                <span
+                                  :class="
+                                    user.certificationsFormat.identification
+                                      .color + '--text'
+                                  "
+                                  >{{
+                                    user.certificationsFormat.identification
+                                      .text
                                   }}</span
                                 ><br />
                               </v-flex>
@@ -154,88 +196,22 @@
                                   small
                                   class="pr-2"
                                   :color="
-                                    user.phone.valid == 'valid'
-                                      ? 'textgreen'
-                                      : 'textorange'
+                                    user.certificationsFormat.license.color
                                   "
                                   >{{
-                                    user.phone.valid == "valid"
-                                      ? "fas fa-check-circle"
-                                      : "fas fa-exclamation-circle"
+                                    user.certificationsFormat.license.icon
                                   }}</v-icon
                                 >
                                 <span
                                   :class="
-                                    user.phone.valid == 'valid'
-                                      ? 'greenintense--text'
-                                      : 'textpres3--text'
+                                    user.certificationsFormat.license.color +
+                                      '--text'
                                   "
                                   >{{
-                                    user.phone.valid == "valid"
-                                      ? "Teléfono verificado"
-                                      : "Teléfono no verificado"
+                                    user.certificationsFormat.license.text
                                   }}</span
                                 ><br />
                               </v-flex>
-                              <v-flex xs12 mt-2>
-                                <v-icon
-                                  small
-                                  class="pr-2"
-                                  :color="
-                                    user.idetification_document.valid == 'valid'
-                                      ? 'textgreen'
-                                      : 'textorange'
-                                  "
-                                  >{{
-                                    user.idetification_document.valid == "valid"
-                                      ? "fas fa-check-circle"
-                                      : "fas fa-exclamation-circle"
-                                  }}</v-icon
-                                >
-                                <span
-                                  :class="
-                                    user.idetification_document.valid == 'valid'
-                                      ? 'greenintense--text'
-                                      : 'textpres3--text'
-                                  "
-                                  >{{
-                                    user.idetification_document.valid == "valid"
-                                      ? "Doc. identidad verificado"
-                                      : "Doc. identidad no verificado"
-                                  }}</span
-                                ><br />
-                              </v-flex>
-                              <v-flex xs12 mt-2>
-                                <v-icon
-                                  small
-                                  class="pr-2"
-                                  :color="
-                                    user.driving_license.valid == 'valid'
-                                      ? 'textgreen'
-                                      : 'textorange'
-                                  "
-                                  >{{
-                                    user.driving_license.valid == "valid"
-                                      ? "fas fa-check-circle"
-                                      : "fas fa-exclamation-circle"
-                                  }}</v-icon
-                                >
-                                <span
-                                  :class="
-                                    user.driving_license.valid == 'valid'
-                                      ? 'greenintense--text'
-                                      : 'textpres3--text'
-                                  "
-                                  >{{
-                                    user.driving_license.valid == "valid"
-                                      ? "Licencia de conducir verificada"
-                                      : "Licencia de conducir no verificada"
-                                  }}</span
-                                ><br />
-                              </v-flex>
-                              <!--                         <v-flex xs12 mt-3 text-xs-center>
-                          <v-btn @click="updateInfoCompany" class="button-completion">Actualizar información</v-btn>
-                        </v-flex> -->
                             </v-layout>
                           </v-flex>
                           <v-flex xs12 my-3>
@@ -243,7 +219,7 @@
                           </v-flex>
                           <v-flex xs12>
                             <span class="textpres3--text font-weight-bold"
-                              >Usuario desde {{ since }}</span
+                              >Usuario desde {{ user.since }}</span
                             >
                           </v-flex>
                         </v-layout>
@@ -262,26 +238,15 @@
 <script>
 require("../../../static/css/style.css");
 import LevelUser from "../LevelUser.vue";
-import * as _ from "underscore";
-import moment from "moment";
-moment.locale("es");
-import { HTTP, URLWEB } from "../../app.config";
-import store from "../../store";
+import { HTTP } from "../../app.config";
 
 export default {
   name: "public-profile",
   components: { LevelUser },
   data() {
     return {
-      ratingDonate: 0,
       user: {},
       logo: "",
-      ages: "0 años",
-      smoke: { icon: "", color: "", text: "" },
-      petFriendly: { icon: "", color: "", text: "" },
-      music: { icon: "", color: "", text: "" },
-      talk: { icon: "", color: "", text: "" },
-      since: "",
     };
   },
   filters: {},
@@ -297,108 +262,14 @@ export default {
         "/user/profile/" + this.$route.params.idCompany + "/reviews"
       );
     },
-    getWordsTours(val) {
-      let result = "";
-      if (val == 1) result = "viaje publicado";
-      else result = "viajes publicados";
-      return result;
-    },
-    getLevelDriver(val) {
-      let result = "";
-      val = Number(val);
-
-      if (val >= 0 && val <= 1) result = "Mal conductor";
-      else if (val > 1 && val <= 2) result = "Buen conductor";
-      else if (val > 2) result = "Excelente conductor";
-
-      return result;
-    },
-    setPrefereces() {
-      this.smoke.icon =
-        this.user.preferences.smoke == "no"
-          ? "fas fa-smoking-ban"
-          : "fas fa-smoking";
-      this.smoke.color =
-        this.user.preferences.smoke == "no"
-          ? "textpres3"
-          : this.user.preferences.smoke == "sometimes"
-          ? "textyellow"
-          : "textgreen";
-      this.smoke.text =
-        this.user.preferences.smoke == "no"
-          ? "Por favor, no fumar en el auto"
-          : this.user.preferences.smoke == "sometimes"
-          ? "Puedo hacer paradas para fumar"
-          : "No hay problema con fumar";
-
-      this.petFriendly.icon =
-        this.user.preferences.pet_friendly == "no"
-          ? "fas fa-paw"
-          : "fas fa-paw";
-      this.petFriendly.color =
-        this.user.preferences.pet_friendly == "no"
-          ? "textpres3"
-          : this.user.preferences.pet_friendly == "sometimes"
-          ? "textyellow"
-          : "textgreen";
-      this.petFriendly.text =
-        this.user.preferences.pet_friendly == "no"
-          ? "Lo siento, prefiero no viajar con mascotas"
-          : this.user.preferences.pet_friendly == "sometimes"
-          ? "Depende de la mascota"
-          : "Amo las mascotas";
-
-      this.music.icon =
-        this.user.preferences.music == "no" ? "fas fa-music" : "fas fa-music";
-      this.music.color =
-        this.user.preferences.music == "no"
-          ? "textpres3"
-          : this.user.preferences.music == "sometimes"
-          ? "textyellow"
-          : "textgreen";
-      this.music.text =
-        this.user.preferences.music == "no"
-          ? "Prefiero el silencio"
-          : this.user.preferences.music == "sometimes"
-          ? "Escucho música dependiendo del día"
-          : "Con música a todas partes";
-
-      this.talk.icon =
-        this.user.preferences.talk == "no"
-          ? "fas fa-comments"
-          : "fas fa-comments";
-      this.talk.color =
-        this.user.preferences.talk == "no"
-          ? "textpres3"
-          : this.user.preferences.talk == "sometimes"
-          ? "textyellow"
-          : "textgreen";
-      this.talk.text =
-        this.user.preferences.talk == "no"
-          ? "No soy de los que hablan mucho"
-          : this.user.preferences.talk == "sometimes"
-          ? "Hablo cuando me interesa el tema"
-          : "Me encanta hablar de cualquier tema";
-    },
     getUser() {
       let idCompany = this.$route.params.idCompany;
       HTTP.get("profile/" + idCompany)
         .then((response) => {
-          let user = response.data;
-          this.user = user;
-          this.logo =
-            this.user.avatar != "" ? this.user.avatar : "company_default.svg";
-          this.logo = URLWEB + "upload/" + this.logo;
-          this.ages =
-            moment().diff(moment(this.user.birthday, "DD-MM-YYYY"), "years") +
-            " años";
-          this.since = moment(this.user.since).format("MMMM YYYY");
-          this.setPrefereces();
-          this.ratingDonate = user.ranking_donate.ranking;
+          this.user = response.data;
         })
         .catch((e) => {
           console.log(e);
-          this.$Progress.fail();
         });
     },
   },
