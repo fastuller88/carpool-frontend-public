@@ -84,45 +84,8 @@
                           <v-flex xs12>
                             <v-divider></v-divider>
                           </v-flex>
-                          <v-flex xs12 mt-3>
-                            <v-icon
-                              :color="user.preferences.smoke.color"
-                              class="mr-2"
-                              >{{ user.preferences.smoke.icon }}</v-icon
-                            >
-                            <span class="textpres3--text">{{
-                              user.preferences.smoke.text
-                            }}</span>
-                          </v-flex>
-                          <v-flex xs12 mt-3>
-                            <v-icon
-                              :color="user.preferences.petFriendly.color"
-                              class="mr-2"
-                              >{{ user.preferences.petFriendly.icon }}</v-icon
-                            >
-                            <span class="textpres3--text">{{
-                              user.preferences.petFriendly.text
-                            }}</span>
-                          </v-flex>
-                          <v-flex xs12 mt-3>
-                            <v-icon
-                              :color="user.preferences.music.color"
-                              class="mr-2"
-                              >{{ user.preferences.music.icon }}</v-icon
-                            >
-                            <span class="textpres3--text">{{
-                              user.preferences.music.text
-                            }}</span>
-                          </v-flex>
-                          <v-flex xs12 mt-3>
-                            <v-icon
-                              :color="user.preferences.talk.color"
-                              class="mr-2"
-                              >{{ user.preferences.talk.icon }}</v-icon
-                            >
-                            <span class="textpres3--text">{{
-                              user.preferences.talk.text
-                            }}</span>
+                          <v-flex xs12>
+                            <Preferences :preferences="user.preferences"/>
                           </v-flex>
                           <v-flex xs12 my-3>
                             <v-divider></v-divider>
@@ -238,11 +201,12 @@
 <script>
 require("../../../static/css/style.css");
 import LevelUser from "../LevelUser.vue";
+import Preferences from "./Preferences.vue";
 import { HTTP } from "../../app.config";
 
 export default {
   name: "public-profile",
-  components: { LevelUser },
+  components: { LevelUser, Preferences},
   data() {
     return {
       user: {},

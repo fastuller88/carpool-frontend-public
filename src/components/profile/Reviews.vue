@@ -1,5 +1,5 @@
 <template>
-  <div id="serachSchedule">
+  <div id="publicRewiews">
     <div>
       <div class="container-xxl">
         <v-container grid-list-md fill-height>
@@ -10,79 +10,135 @@
                   <v-card width="580" class="transparent px-3" flat>
                     <v-layout row wrap>
                       <v-flex xs12 text-xs-center>
-                        <h1 class="textpres--text font-weight-bold">Opiniones</h1>
+                        <h1 class="textpres--text font-weight-bold">
+                          Opiniones
+                        </h1>
                       </v-flex>
                       <v-flex xs12 text-xs-left mt-3>
                         <v-layout row wrap>
-                          <!-- <v-flex xs12 v-if="user.totalComments > 0"> -->
                           <v-flex xs12>
-                            <v-icon color="textpres3">fas fa-star</v-icon><span class="subheading ml-2 textpres3--text">{{user.ranking.total}}/5.0</span>
-                            <span class="subheading textpres3--text"> – {{user.totalComments}} opiniones</span>
+                            <v-icon color="textpres3">fas fa-star</v-icon
+                            ><span class="subheading ml-2 textpres3--text"
+                              >{{ user.ranking.total }}/5.0</span
+                            >
+                            <span class="subheading textpres3--text">
+                              – {{ user.totalComments }} opiniones</span
+                            >
                           </v-flex>
-                          <v-flex xs12 mt-3 v-if="user.ranking_driver.bad > 0 || user.ranking_driver.regular > 0 || user.ranking_driver.great > 0">
-                            <span class="textpres3--text font-weight-black">{{getLevelDriver(user.ranking_driver.total)}} – {{user.ranking_driver.total}}/3</span><br />
+                          <v-flex
+                            xs12
+                            mt-3
+                            v-if="
+                              user.ranking_driver.bad > 0 ||
+                                user.ranking_driver.regular > 0 ||
+                                user.ranking_driver.great > 0
+                            "
+                          >
+                            <span class="textpres3--text font-weight-black"
+                              >{{ user.levelDriver }} –
+                              {{ user.ranking_driver.total }}/3</span
+                            ><br />
                           </v-flex>
                           <v-flex xs12 text-xs-left mt-3 v-if="user.ranking">
                             <v-layout row wrap>
                               <v-flex xs6>
-                                <h3 class="textpres3--text font-weight-regular">Genial</h3>
+                                <h3 class="textpres3--text font-weight-regular">
+                                  Genial
+                                </h3>
                               </v-flex>
                               <v-flex xs6 text-xs-right>
-                                <h2 class="textpres2--text">{{user.ranking.great}}</h2>
+                                <h2 class="textpres2--text">
+                                  {{ user.ranking.great }}
+                                </h2>
                               </v-flex>
                               <v-flex xs6 mt-2>
-                                <h3 class="textpres3--text font-weight-regular">Muy bien</h3>
+                                <h3 class="textpres3--text font-weight-regular">
+                                  Muy bien
+                                </h3>
                               </v-flex>
                               <v-flex xs6 text-xs-right mt-2>
-                                <h2 class="textpres2--text">{{user.ranking.very_good}}</h2>
+                                <h2 class="textpres2--text">
+                                  {{ user.ranking.very_good }}
+                                </h2>
                               </v-flex>
                               <v-flex xs6 mt-2>
-                                <h3 class="textpres3--text font-weight-regular">Bien</h3>
+                                <h3 class="textpres3--text font-weight-regular">
+                                  Bien
+                                </h3>
                               </v-flex>
                               <v-flex xs6 text-xs-right mt-2>
-                                <h2 class="textpres2--text">{{user.ranking.good}}</h2>
+                                <h2 class="textpres2--text">
+                                  {{ user.ranking.good }}
+                                </h2>
                               </v-flex>
                               <v-flex xs6 mt-2>
-                                <h3 class="textpres3--text font-weight-regular">Regular</h3>
+                                <h3 class="textpres3--text font-weight-regular">
+                                  Regular
+                                </h3>
                               </v-flex>
                               <v-flex xs6 text-xs-right mt-2>
-                                <h2 class="textpres2--text">{{user.ranking.regular}}</h2>
+                                <h2 class="textpres2--text">
+                                  {{ user.ranking.regular }}
+                                </h2>
                               </v-flex>
                               <v-flex xs6 mt-2>
-                                <h3 class="textpres3--text font-weight-regular">Mal</h3>
+                                <h3 class="textpres3--text font-weight-regular">
+                                  Mal
+                                </h3>
                               </v-flex>
                               <v-flex xs6 text-xs-right mt-2>
-                                <h2 class="textpres2--text">{{user.ranking.bad}}</h2>
+                                <h2 class="textpres2--text">
+                                  {{ user.ranking.bad }}
+                                </h2>
                               </v-flex>
                             </v-layout>
                           </v-flex>
                         </v-layout>
                       </v-flex>
-                      <v-flex xs12 v-for="(item, index) in comments" mt-2>
+                      <v-flex
+                        xs12
+                        v-for="(item, index) in comments"
+                        mt-2
+                        :key="index"
+                      >
                         <v-layout row wrap>
                           <v-flex xs12>
                             <v-list two-line>
                               <template>
-                                <v-list-tile @click="click(item.company_who_comment._id)">
+                                <v-list-tile
+                                  @click="click(item.company_who_comment._id)"
+                                >
                                   <v-list-tile-content class="text-xs-left">
-                                    <v-list-tile-title class="textpres--text text-xs-left">
-                                      <h4 class="font-weigth-black">{{item.company_who_comment.name}}</h4>
+                                    <v-list-tile-title
+                                      class="textpres--text text-xs-left"
+                                    >
+                                      <h4 class="font-weigth-black">
+                                        {{ item.company_who_comment.name }}
+                                      </h4>
                                     </v-list-tile-title>
                                   </v-list-tile-content>
                                   <v-list-tile-avatar>
-                                    <img key="keyAvatar" :src="avatar(item.company_who_comment.logo)">
+                                    <img key="keyAvatar" :src="item.logo" />
                                   </v-list-tile-avatar>
                                   <v-list-tile-action>
-                                    <v-icon color="textpres3">fas fa-angle-right</v-icon>
+                                    <v-icon color="textpres3"
+                                      >fas fa-angle-right</v-icon
+                                    >
                                   </v-list-tile-action>
                                 </v-list-tile>
                               </template>
                             </v-list>
                           </v-flex>
                           <v-flex xs12>
-                            <h2 class="textpres--text font-weight-regular">{{ratingWords[item.ranking]}}</h2>
-                            <h4 class="textpres3--text my-2 font-weight-regular">{{item.text}}</h4>
-                            <span class="textpres3--text">{{item.date}}</span>
+                            <h2 class="textpres--text font-weight-regular">
+                              {{ item.ratingWords }}
+                            </h2>
+                            <h4
+                              class="textpres3--text my-2 font-weight-regular"
+                            >
+                              {{ item.text }}
+                            </h4>
+                            <span class="textpres3--text">{{ item.date }}</span>
                           </v-flex>
                           <v-flex xs12>
                             <div class="sc-eNQAEJ ePfNDl" aria-hidden="true">
@@ -103,108 +159,66 @@
   </div>
 </template>
 <script>
-require('../../../static/css/style.css')
-import * as _ from 'underscore';
-import {
-  HTTP,
-  URLWEB
-
-} from '../../app.config';
-import store from '../../store'
-
+import { HTTP, URLWEB } from "../../app.config";
 
 export default {
-  name: 'public-profile',
+  name: "public-profile-reviews",
   components: {},
   data() {
     return {
       user: {},
-      logo: '',
-      ratingWords: ['none', 'Mal', 'Regular', 'Bien', 'Muy bien', 'Genial'],
-
       comments: [],
-    }
+    };
   },
-  filters: {
-
-  },
-  computed: {
-
-  },
-  watch: {
-
-  },
+  filters: {},
+  computed: {},
+  watch: {},
   created() {
     this.getUser();
-
   },
   mounted() {
     this.getCommets();
   },
   methods: {
-    getWordsTours(val) {
-      let result = ''
-      if (val == 1)
-        result = 'viaje publicado'
-      else
-        result = 'viajes publicados'
-      return result;
-    },
-    getLevelDriver(val) {
-      let result = ''
-      val = Number(val)
-
-      if (val >= 0 && val <= 1)
-        result = 'Mal conductor';
-      else if (val > 1 && val <= 2)
-        result = 'Buen conductor';
-      else if (val > 2)
-        result = 'Excelente conductor';
-
-      return result;
-    },
-
     avatar(item) {
-      // console.log('logo', item)
-      return item ? URLWEB + 'upload/' + item : URLWEB + 'upload/company_default.svg';
-      this.keyAvatar++
+      return item
+        ? URLWEB + "upload/" + item
+        : URLWEB + "upload/company_default.svg";
+      this.keyAvatar++;
     },
     gotoProfile() {
-      this.$router.push('/user/profile/' + this.$route.params.idCompany + '/reviews');
+      this.$router.push(
+        "/user/profile/" + this.$route.params.idCompany + "/reviews"
+      );
     },
     getCommets() {
-      let data = { company: this.$route.params.idCompany }
-      HTTP.post('receivedratings', data)
-        .then(response => {
-          let comments = response.data.data.comment;
-          this.comments = comments;
-          this.comments.reverse();
-          // console.log(comments)
-        }).catch(e => {
-          console.log(e)
+      let data = { company: this.$route.params.idCompany };
+      HTTP.post("receivedratings", data)
+        .then((response) => {
+          this.comments = response.data.data.comment;
+          console.log(this.comments);
+        })
+        .catch((e) => {
+          console.log(e);
           this.$Progress.fail();
         });
     },
     click(link) {
-      this.$router.push('/user/profile/' + link)
+      this.$router.push("/user/profile/" + link);
     },
     getUser() {
-      let idCompany = this.$route.params.idCompany
-      HTTP.get('profile/' + idCompany)
-        .then(response => {
-          let user = response.data;
-          this.user = user;
-          this.logo = this.user.avatar != '' ? this.user.avatar : 'company_default.svg';
-          this.logo = URLWEB + "upload/" + this.logo;
-          // console.log(this.user)
-        }).catch(e => {
-          console.log(e)
+      let idCompany = this.$route.params.idCompany;
+      HTTP.get("profile/" + idCompany)
+        .then((response) => {
+          this.user = response.data;
+        })
+        .catch((e) => {
+          console.log(e);
           this.$Progress.fail();
         });
-    }
-  }
+    },
+  },
 };
-
 </script>
 <style>
 .avatar--image {
@@ -224,7 +238,7 @@ export default {
   padding-right: 24px !important;
 }
 
-.ePfNDl>hr {
+.ePfNDl > hr {
   background-color: rgb(237, 237, 237);
   height: 1px;
   border-width: initial;
@@ -233,5 +247,4 @@ export default {
   border-image: initial;
   margin: 0px;
 }
-
 </style>

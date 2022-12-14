@@ -17,7 +17,7 @@ import { setupInterceptors } from "./httpInterceptors";
 // import locale from 'element-ui/lib/locale/lang/es'
 //import moment from "moment";
 // progress bar
-//import VueProgressBar from "vue-progressbar";
+import VueProgressBar from "vue-progressbar";
 
 import VueI18n from "vue-i18n";
 
@@ -201,11 +201,11 @@ Vue.directive("mask", {
 // import locale from 'element-ui/lib/locale/lang/es'
 // Vue.use(ElementUI, { locale })
 
-//Vue.use(VueProgressBar, {
-  //color: "#007eff",
-  //failedColor: "red",
-  //height: "2px",
-//});
+Vue.use(VueProgressBar, {
+  color: "#007eff",
+  failedColor: "red",
+  height: "2px",
+});
 
 
 const numberFormats = {

@@ -10,23 +10,15 @@
                   <v-layout wrap justify-center row fill-height>
                     <v-card width="630" class="transparent" flat>
                       <v-layout row wrap>
-                        <v-flex xs12 mt-4>
-                          <h2 class="textpres--text" v-if="isDriver">
-                            Te llevo
-                          </h2>
-                          <h2 class="textpres--text" v-else="isDriver">
-                            ¿Me llevas?
-                          </h2>
-                        </v-flex>
                         <v-flex xs12 mt-1>
                           <h2 class="textpres--text">
-                            {{ convertDate(tour.date) }}
+                            {{ tour.dapartureDate }}
                           </h2>
                         </v-flex>
                         <v-flex xs12 mt-3>
                           <VerticalTrackInTour
-                            :tour="tour"
-                            :idTrack="idTrack"
+                            :track="tour.trackInTour"
+                            :route="tour.route"
                           ></VerticalTrackInTour>
                         </v-flex>
                         <v-flex xs12 v-if="isDriver">
@@ -38,9 +30,11 @@
                             </v-flex>
                             <v-spacer></v-spacer>
                             <v-flex text-xs-right>
-                              <h1 class="textpres--text">
+                              <span
+                                class="display-1 textpres--text font-weight-bold"
+                              >
                                 {{ currency }} {{ total }}
-                              </h1>
+                              </span>
                             </v-flex>
                           </v-layout>
                         </v-flex>
@@ -83,32 +77,22 @@
                         <v-flex xs12 v-if="isDriver">
                           <v-divider></v-divider>
                         </v-flex>
-                        <v-flex xs12 my-3 px-3 v-if="isDriver">
+                        <v-flex xs12 my-3 v-if="isDriver">
                           <v-layout row wrap>
                             <v-flex xs12 mt-3>
-                              <v-icon :color="automatic.color" class="mr-4">{{
-                                automatic.icon
-                              }}</v-icon>
+                              <v-icon
+                                :color="tour.automatic.color"
+                                class="mr-3"
+                                >{{ tour.automatic.icon }}</v-icon
+                              >
                               <span class="textpres3--text">{{
-                                automatic.text
+                                tour.automatic.text
                               }}</span>
                             </v-flex>
-                            <v-flex xs12 mt-3 v-if="!isPackage">
-                              <v-icon :color="smoke.color" class="mr-3">{{
-                                smoke.icon
-                              }}</v-icon>
-                              <span class="textpres3--text">{{
-                                smoke.text
-                              }}</span>
-                            </v-flex>
-                            <v-flex xs12 mt-3 v-if="!isPackage">
-                              <v-icon :color="petFriendly.color" class="mr-3">{{
-                                petFriendly.icon
-                              }}</v-icon>
-                              <span class="textpres3--text">{{
-                                petFriendly.text
-                              }}</span>
-                            </v-flex>
+                            <Preferences
+                              v-if="!isPackage"
+                              :preferences="tour.userPreferences"
+                            />
                           </v-layout>
                         </v-flex>
                         <v-flex xs12> </v-flex>
@@ -119,14 +103,14 @@
                             </v-flex>
                             <v-flex xs12>
                               <v-layout row wrap>
-                                <v-flex xs12 v-if="listPassagers.length == 0">
+                                <v-flex xs12 v-if="tour.bktg.length == 0">
                                   <h3 class="textpres3--text">
                                     Aún no hay viajeros
                                   </h3>
                                 </v-flex>
                                 <v-flex xs12 v-else>
                                   <ListProfileButtons
-                                    :items="listPassagers"
+                                    :items="tour.bktg"
                                   ></ListProfileButtons>
                                 </v-flex>
                               </v-layout>
@@ -139,7 +123,11 @@
                 </v-slide-y-transition>
               </v-flex>
               <v-flex xs12 v-else text-xs-center>
-                <!-- <v-progress-circular :size="50" color="greenintense" indeterminate></v-progress-circular> -->
+                <v-progress-circular
+                  :size="50"
+                  color="greenintense"
+                  indeterminate
+                ></v-progress-circular>
               </v-flex>
             </v-layout>
           </v-container>
@@ -177,7 +165,6 @@
       <v-card flat class="pa-4" color="textpres">
         <v-layout row wrap align-center justify-center class="py-5">
           <v-flex xs12 text-xs-center mt-5>
-            <!-- <img src="../../../static/img/ilustrations/undraw_Letter_re_8m03.svg" height="300" /> -->
             <v-icon color="primary" size="100px">fas fa-info-circle</v-icon>
           </v-flex>
           <v-flex xs12 text-xs-center py-2 mt-5 px-3 style="max-width:360px">
@@ -199,18 +186,13 @@
   </div>
 </template>
 <script>
-import axios from "axios";
-require("../../../static/css/style.css");
-import * as _ from "underscore";
 import VerticalTrackInTour from "../myComponents/VerticalTrackInTour";
 import Map from "../admin/route/trip/MapWithRoute";
-import moment from "moment";
-moment.locale("es");
 import ListProfileButtons from "../myComponents/ListProfileButtons";
 import ListButtonsWriteTo from "../myComponents/ListButtonsWriteTo";
+import Preferences from "../profile/Preferences.vue";
 
 import { HTTP } from "../../app.config";
-import store from "../../store";
 export default {
   name: "info-trip",
   components: {
@@ -218,6 +200,7 @@ export default {
     Map,
     ListProfileButtons,
     ListButtonsWriteTo,
+    Preferences,
   },
   data() {
     return {
@@ -243,13 +226,6 @@ export default {
         link: "/admin/tours/history/list",
         tour: { id: "" },
       },
-      ages: "0 años",
-      smoke: { icon: "", color: "", text: "" },
-      petFriendly: { icon: "", color: "", text: "" },
-      music: { icon: "", color: "", text: "" },
-      talk: { icon: "", color: "", text: "" },
-      automatic: { icon: "", color: "", text: "" },
-      listPassagers: [],
       owner: true,
     };
   },
@@ -284,7 +260,6 @@ export default {
     },
   },
   created() {
-    // console.log(this.horario)
     this.isPackage =
       this.$route.params.totalFolder && this.$route.params.totalBox;
     this.totalFolder = Number(this.$route.params.totalFolder);
@@ -294,6 +269,7 @@ export default {
     this.totalPassangers = this.$route.params.totalPassangers;
     let data = {
       id: this.idTour,
+      trackId: this.idTrack,
       counter: this.$route.query.info ? "none" : "add",
       client: localStorage.getItem("companyId"),
     };
@@ -301,11 +277,14 @@ export default {
     HTTP.post("schedule/find/tours/getone", data)
       .then((response) => {
         this.tour = response.data;
+        console.log(this.tour);
         this.isDriver = !this.tour.modal_tour.includes("-user");
-        // console.log(this.tour)
         this.currency = this.tour.route.tracks[
           this.idTrack
         ].prices.currency.symbol;
+
+        //FIXME: total will be come from backend
+
         if (this.isPackage) {
           this.total =
             this.tour.packages.box.price * this.totalBox +
@@ -316,29 +295,13 @@ export default {
             this.tour.route.tracks[this.idTrack].prices.types[1].types.adult
               .value;
         }
-        // console.log( this.tour.packages.box.price * this.totalBox + this.tour.packages.folder.price * this.totalFolder);
+
         this.itemChat.text += this.tour.id_company.name;
         this.itemChat.link = `/admin/messages/chat/${this.tour._id}?id=${this.tour.id_company._id}&track=${this.idTrack}`;
         this.itemChat.tour = this.tour;
         this.user = this.tour.id_company;
         this.owner = this.user._id == localStorage.getItem("companyId");
 
-        // console.log(localStorage.getItem('companyId'))
-        // console.log('this.user')
-        // console.log(this.user)
-
-        // this.listPassagers = _.map(this.tour.seats, seat => {
-        //   let seatParse = {
-
-        //   }
-
-        //   return seatParse
-        // });
-        this.setPrefereces();
-        // console.log(this.tour.route.tracks[this.idTrack].prices)
-
-        // this.getTickets();
-        this.populateBookings();
         if (!this.isInfo) this.checkIfOverlapBooking();
       })
       .catch((e) => {
@@ -367,11 +330,9 @@ export default {
         idClient: localStorage.getItem("companyId"),
         idTrack: this.idTrack,
       };
-      // console.log("data to send", data)
+
       HTTP.post("/external/checkoverlapbooking", data)
         .then((response) => {
-          // console.log('is overlap')
-          // console.log(response)
           this.showOverlapDialog = response.data.isOverlapBooking;
           this.messageOverlaDialog =
             response.data.type == "bookingInTour"
@@ -380,130 +341,7 @@ export default {
         })
         .catch((e) => {
           console.log(e);
-          this.$Progress.fail();
         });
-    },
-    populateBookings() {
-      let bktg = [];
-      _.each(this.tour.seats, (seat) => {
-        _.each(seat.booking_tracks, (bkt, index) => {
-          // console.log(bkt.is_payment, bkt.status, index, this.idTrack)
-          if (
-            bkt.is_payment &&
-            bkt.status == "paid" &&
-            bkt.req_status == "ok"
-          ) {
-            bkt.main_passanger.track = bkt.track;
-            bkt.main_passanger.code = `${bkt.main_passanger._id}${bkt.track}`;
-            bktg.push(bkt.main_passanger);
-          }
-        });
-      });
-
-      bktg = _.uniq(bktg, "code");
-
-      this.listPassagers = bktg;
-    },
-    getTickets() {
-      let filters = {
-        companyId: this.tour.id_company._id,
-        since: "",
-        until: "",
-        track: "",
-        codeTicket: "",
-        passanger: "",
-        agent: "",
-        shortdate: "",
-        shortdateF: "",
-        unity: "",
-        tour: this.tour.idTour,
-      };
-      HTTP.post("admin/tickets/find", filters)
-        .then((response) => {
-          // console.log('tickets')
-          // console.log(response)
-        })
-        .catch((e) => {
-          console.log(e);
-          this.$Progress.fail();
-        });
-    },
-    setPrefereces() {
-      this.smoke.icon =
-        this.user.preferences.smoke == "no"
-          ? "fas fa-smoking-ban"
-          : "fas fa-smoking";
-      this.smoke.color =
-        this.user.preferences.smoke == "no"
-          ? "textpres3"
-          : this.user.preferences.smoke == "sometimes"
-          ? "textyellow"
-          : "textgreen";
-      this.smoke.text =
-        this.user.preferences.smoke == "no"
-          ? "No se fuma en el auto"
-          : this.user.preferences.smoke == "sometimes"
-          ? "Puedo hacer paradas para fumar"
-          : "Se puede fumar en el auto";
-
-      this.petFriendly.icon =
-        this.user.preferences.pet_friendly == "no"
-          ? "fas fa-paw"
-          : "fas fa-paw";
-      this.petFriendly.color =
-        this.user.preferences.pet_friendly == "no"
-          ? "textpres3"
-          : this.user.preferences.pet_friendly == "sometimes"
-          ? "textyellow"
-          : "textgreen";
-      this.petFriendly.text =
-        this.user.preferences.pet_friendly == "no"
-          ? "No se admiten mascotas"
-          : this.user.preferences.pet_friendly == "sometimes"
-          ? "Se admite, dependiendo de la mascota"
-          : "Se admiten mascotas";
-
-      this.music.icon =
-        this.user.preferences.music == "no" ? "fas fa-music" : "fas fa-music";
-      this.music.color =
-        this.user.preferences.music == "no"
-          ? "textpres3"
-          : this.user.preferences.music == "sometimes"
-          ? "textyellow"
-          : "textgreen";
-      this.music.text =
-        this.user.preferences.music == "no"
-          ? "Prefiero el silencio"
-          : this.user.preferences.music == "sometimes"
-          ? "Escucho música dependiendo del día"
-          : "Con música a todas partes";
-
-      this.talk.icon =
-        this.user.preferences.talk == "no"
-          ? "fas fa-comments"
-          : "fas fa-comments";
-      this.talk.color =
-        this.user.preferences.talk == "no"
-          ? "textpres3"
-          : this.user.preferences.talk == "sometimes"
-          ? "textyellow"
-          : "textgreen";
-      this.talk.text =
-        this.user.preferences.talk == "no"
-          ? "No soy de los que hablan mucho"
-          : this.user.preferences.talk == "sometimes"
-          ? "Hablo cuando me interesa el tema"
-          : "Me encanta hablar de cualquier tema";
-
-      this.automatic.icon = this.tour.automatic_booking
-        ? "fas fa-bolt"
-        : "fas fa-bolt";
-      this.automatic.color = this.tour.automatic_booking
-        ? "textgreen"
-        : "textpres3";
-      this.automatic.text = this.tour.automatic_booking
-        ? "Aceptación automática"
-        : "Respuesta manual a la reserva (el conductor tiene un tiempo límite para contestar)";
     },
     next() {
       if (this.isPackage) {
@@ -515,9 +353,6 @@ export default {
           `/booking/tour/${this.idTour}/track/${this.idTrack}/${this.totalPassangers}`
         );
       }
-    },
-    convertDate(date) {
-      return moment(date).format("dddd D MMM");
     },
   },
 };
