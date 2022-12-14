@@ -159,8 +159,8 @@
                           >
                           <br />
                           <LevelUser
-                            :key="keyLevelUser"
-                            v-model="tour.company.ranking_donate.ranking"
+                              :key="keyLevelUser"
+                              v-model="tour.company.ratingDonate"
                           ></LevelUser>
                         </router-link>
                       </v-flex>
