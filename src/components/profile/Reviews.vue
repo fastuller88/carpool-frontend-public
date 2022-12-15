@@ -138,7 +138,7 @@
                             >
                               {{ item.text }}
                             </h4>
-                            <span class="textpres3--text">{{ item.date }}</span>
+                            <span class="textpres3--text">{{ item.friendlyDate }}</span>
                           </v-flex>
                           <v-flex xs12>
                             <div class="sc-eNQAEJ ePfNDl" aria-hidden="true">
@@ -180,12 +180,6 @@ export default {
     this.getCommets();
   },
   methods: {
-    avatar(item) {
-      return item
-        ? URLWEB + "upload/" + item
-        : URLWEB + "upload/company_default.svg";
-      this.keyAvatar++;
-    },
     gotoProfile() {
       this.$router.push(
         "/user/profile/" + this.$route.params.idCompany + "/reviews"
@@ -195,7 +189,7 @@ export default {
       let data = { company: this.$route.params.idCompany };
       HTTP.post("receivedratings", data)
         .then((response) => {
-          this.comments = response.data.data.comment;
+          this.comments = response.data.data;
           console.log(this.comments);
         })
         .catch((e) => {

@@ -111,7 +111,7 @@
             <time>
               <!-- <time datetime="2020-10-01T08:00:00+02:00"> -->
               <div class="kirk-text kirk-text-titleStrong sc-ifAKCX cxprdv">
-                {{ formattedTime(track.stop.departure) }}
+                {{ formattedTime(stop.departure) }}
               </div>
             </time>
             <div
@@ -143,13 +143,13 @@
                 class="kirk-text kirk-text-titleStrong sc-ifAKCX cxprdv kirk-itineraryLocation-label-text"
                 style="color: rgb(5, 71, 82);"
               >
-                {{ track.stop.lugar_origen.city }}
+                {{ stop.lugar_origen.city }}
               </p>
               <p
                 class="kirk-text kirk-text-caption sc-ifAKCX cxprdv kirk-itineraryLocation-label-text"
                 style="color: rgb(5, 71, 82);"
               >
-                {{ track.stop.lugar_origen.street }}
+                {{ stop.lugar_origen.street }}
               </p>
             </div>
             <div class="kirk-itineraryLocation-chevron">
@@ -208,7 +208,7 @@
                 class="kirk-text kirk-text-titleStrong sc-ifAKCX cxprdv kirk-itineraryLocation-label-text"
                 style="color: rgb(221, 221, 221); font-weight: 400; font-size: 13px; line-height: 16px;"
               >
-                {{ track.stop.lugar_origen.city }}
+                {{ stop.lugar_origen.city }}
               </p>
               <p
                 class="kirk-text kirk-text-caption sc-ifAKCX cxprdv kirk-itineraryLocation-label-text"
@@ -325,6 +325,7 @@ export default {
   props: {
     track: { default: {}, type: Object },
     route: { default: {}, type: Object },
+    idTrack: { default: 0, type: String},
   },
   data() {
     return {

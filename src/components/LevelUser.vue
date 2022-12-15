@@ -22,7 +22,7 @@
         <template v-slot:activator="{ on }">
           <div v-on="on">
             <v-icon :color="ratingDonate.color" small class="pb-1"
-              >military_tech</v-icon
+              >workspace_premium</v-icon
             >
             <span
               :class="ratingDonate.color + '--text ml-1 font-weight-bold'"

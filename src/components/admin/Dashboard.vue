@@ -377,10 +377,6 @@
 require("../../../static/css/style.css");
 import * as _ from "underscore";
 
-// import PanelRoutes from './panelDashboard/PanelRoutes';
-// import PanelTimeTables from './panelDashboard/PanelTimeTables';
-// import PanelStatistics from './panelDashboard/PanelStatistics';
-// import PanelSteps from './panelDashboard/PanelSteps';
 import ListMessagesUnReadButtons from "../myComponents/ListMessagesUnReadButtons";
 import LevelUser from "../LevelUser.vue";
 

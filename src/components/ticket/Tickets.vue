@@ -2,97 +2,6 @@
   <div id="tickets">
     <div v-if="!showMap" class="px-2">
       <v-slide-y-transition>
-        <!--     <v-layout row wrap v-if="$vuetify.breakpoint.lgAndUp">
-      <v-flex xs12>
-        <v-card class="elevation-0">
-          <div class="container-xl mx-auto">
-            <v-container grid-list-md class="mb-0 pb-1 mt-0 pt-0">
-              <v-layout row wrap class="mb-2">
-                <v-flex xs12 lg7>
-                  <h2 class="textpres3--text">{{ $t('info-ticket') }}</h2>
-                </v-flex>
-                <v-flex xs12 lg2>
-                  <v-form ref="form" v-model="valid" lazy-validation>
-                    <v-text-field clearable v-model="idBooking" :rules="[rules.required]" outline :label="'#' + $t('booking')" id="id"></v-text-field>
-                  </v-form>
-                </v-flex>
-                <v-flex xs12 lg3>
-                  <v-layout align-start justify-center row fill-height px-2>
-                    <v-btn large @click="findBooking" :disabled="!valid" block dark style="height:52px;" class="btn-pri radius">{{ $t('search') }}</v-btn>
-                  </v-layout>
-                </v-flex>
-              </v-layout>
-            </v-container>
-          </div>
-        </v-card>
-      </v-flex>
-    </v-layout> -->
-        <!--     <v-layout row wrap class="steps-booking-phone menu-phones" align-center v-else pb-5>
-      <v-toolbar height="55px" class="elevation-0 " color="transparent">
-        <v-btn large flat icon>
-          <v-icon large color="grey lighten-1" @click="$router.replace('/')">arrow_back_ios</v-icon>
-        </v-btn>
-        <v-flex xs12 text-xs-center>
-          <h2 class="font-weight-black white--text pr-5">{{ $t('my-booking') }}</h2>
-        </v-flex>
-      </v-toolbar>
-      <v-container grid-list-xs>
-        <v-layout row wrap align-center pb-5 mt-3 pl-2>
-          <v-flex xs12 sm2>
-            <h3 class="white--text font-weight-black">{{ $t('number-booking') }}</h3>
-          </v-flex>
-          <v-flex xs12 lg7>
-          </v-flex>
-          <v-flex xs12 lg2>
-            <v-form ref="form" v-model="valid" lazy-validation>
-              <v-text-field clearable v-model="idBooking" :rules="[rules.required]" single-line outline label="" id="id"></v-text-field>
-            </v-form>
-          </v-flex>
-          <v-flex xs12 lg3>
-            <v-layout align-start justify-center row fill-height>
-              <v-btn large @click="findBooking" block dark style="height:62px;" class="btn-pri radius">{{ $t('search') }}</v-btn>
-            </v-layout>
-          </v-flex>
-        </v-layout>
-      </v-container>
-    </v-layout> -->
-        <!--     <div class="container-xl" v-if="tickets.length == 0 && !isLoading && pathWithValue">
-      <v-container fluid grid-list-md>
-        <v-layout row wrap>
-          <v-flex xs12>
-            <v-layout my-3 justify-center align-center row wrap class="box-no-result">
-              <v-flex xs12 text-xs-center>
-                <v-icon size='40'> sentiment_very_dissatisfied</v-icon>
-              </v-flex>
-              <v-flex xs6 text-xs-center>
-                <h3 class="gris--text">{{ $t('mssg-no-resullt-tickets') }}</h3>
-              </v-flex>
-            </v-layout>
-          </v-flex>
-        </v-layout>
-      </v-container>
-    </div> -->
-        <!--     <div v-if="tickets.length == 0 && !isLoading && !pathWithValue" class="container-xl">
-      <v-container fluid grid-list-md>
-        <v-layout justify-center align-center row wrap>
-          <v-flex xs12 v-if="$vuetify.breakpoint.lgAndUp" text-xs-center>
-            <h1 class="textpres2--text font-weight-black">{{ $t('my-booking') }}</h1>
-          </v-flex>
-          <v-flex xs12 text-xs-center mt-4>
-            <img height="200px" src="../../../static/img/ilustraciones/undraw_folder_39kl.svg"></img>
-          </v-flex>
-        </v-layout>
-      </v-container>
-    </div>
-    <div class="container-xl" v-if="isLoading">
-      <v-container fluid grid-list-md>
-        <v-layout v-if="isLoading" justify-center align-center row wrap>
-          <v-flex xs12 v-for="(item, index) in 1" px-2>
-            <LoadingCard class="mx-auto"></LoadingCard>
-          </v-flex>
-        </v-layout>
-      </v-container>
-    </div> -->
         <div class="container-xxl">
           <v-layout wrap justify-center row fill-height align-center>
             <v-card width="580" class="transparent" flat>
@@ -183,6 +92,7 @@
                           <TicketCard
                             class="mb-1"
                             v-for="ticket in tickets"
+                            :key="ticket._id"
                             :ticket="ticket"
                           ></TicketCard>
                         </v-flex>
@@ -266,7 +176,6 @@
                                             />
                                           </v-list-tile-avatar>
                                           <v-list-tile-action>
-                                            <!--   <v-icon color="textpres3">fas fa-angle-right</v-icon> -->
                                             <svg
                                               viewBox="0 0 24 24"
                                               xmlns="http://www.w3.org/2000/svg"
@@ -319,6 +228,7 @@
                                   {{ currency }} {{ booking.subtotal }}
                                 </h3>
                               </v-flex>
+                              <!--
                               <v-flex xs8 mt-1>
                                 <h3 class="font-weight-regular">
                                   {{ $t("taxes") }}:
@@ -329,6 +239,7 @@
                                   {{ currency }} {{ booking.taxes }}
                                 </h3>
                               </v-flex>
+                              -->
                               <!--                               <v-flex xs8 mt-1>
                                 <h3 class="font-weight-regular">Descuentos:</h3>
                               </v-flex>
@@ -371,20 +282,16 @@
   </div>
 </template>
 <script>
-require("../../../static/css/style.css");
-import { HTTP, TOKEN_BCF, APP_NAME } from "../../app.config";
+import { HTTP, APP_NAME } from "../../app.config";
 import TicketCard from "./TicketCard";
 import moment from "moment";
 moment.locale("es");
-import LoadingCard from "../cards/Loading";
 import VerticalTrackInTour from "../myComponents/VerticalTrackInTour";
-// import SummaryTrip from "../booking/SummaryTrip";
 import ListProfileButtons from "../myComponents/ListProfileButtons";
 import Map from "../admin/route/trip/MapWithRoute";
 export default {
   components: {
     TicketCard,
-    LoadingCard,
     VerticalTrackInTour,
     ListProfileButtons,
     Map,
@@ -417,12 +324,6 @@ export default {
     };
   },
   watch: {
-    // '$route'(to, from) {
-    //   console.log("cambiar ---> " + to.query.idMessage)
-    //   this.pathWithValue = true;
-    //   this.idBooking = to.query.idBooking
-    //   this.findBooking();
-    // },
     "$route.query"(val) {
       this.showMap = val.id ? true : false;
       this.idStop = val.id;
@@ -477,14 +378,6 @@ export default {
       this.tickets = [];
       if (this.idBooking) {
         this.isLoading = true;
-
-        // if (this.idMessage) {
-        //   this.$router.replace("?id=" + this.idBooking);
-        // } else {
-        //   this.$router.push("?id=" + this.idBooking);
-        // }
-
-        // this.$router.push("?id=" + this.idBooking);
         HTTP.get("external/booking/find/" + this.idBooking)
           .then((res) => {
             this.isLoading = false;
@@ -531,8 +424,6 @@ export default {
             } else {
               this.show = false;
             }
-
-            // console.log(this.tickets)
           })
           .catch((e) => {
             console.log(e);
@@ -567,10 +458,6 @@ export default {
 };
 </script>
 <style>
-/*.theme--light.v-icon {
-  color: rgba(0, 0, 0, .34) ! important;
-}
-*/
 .v-menu__content {
   z-index: 99999 !important;
 }
@@ -581,12 +468,6 @@ export default {
 
 .v-icon {
   -webkit-transition: none !important;
-}
-
-.v-sheet--offset-phone-tickets {
-  /*top: -90px;*/
-  /*position: relative;*/
-  /*border-radius: 12px ! important;*/
 }
 
 .avatar--image {
@@ -601,11 +482,6 @@ export default {
   background-position: center;
   -webkit-font-smoothing: antialiased;
 }
-
-/*.v-list__tile--link {
-  padding-left: 5px;
-  padding-right: 5px;
-}*/
 
 .kPJDpo.kirk-active .kirk-message-content,
 .kPJDpo.kirk-active .kirk-message-annotation {

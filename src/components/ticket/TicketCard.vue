@@ -17,11 +17,13 @@
                 <h3 class="textpres3--text font-weight-regular">{{ticket.passanger_name}}</h3>
                 <h3 class="textpres3--text font-weight-regular">{{ticket.passanger_identity_number}}</h3>
               </v-flex>
+              <!--
               <v-flex xs6 text-xs-right>
                 <v-btn small @click="getTicket" dark fab color="primary">
                   <v-icon>fas fa-arrow-alt-circle-down</v-icon>
                 </v-btn>
               </v-flex>
+              -->
             </v-layout>
           </v-card-title>
         </v-card>
@@ -30,9 +32,6 @@
   </div>
 </template>
 <script>
-import Vue from 'vue'
-import axios from 'axios';
-import { URLWEB } from '../../app.config';
 import jsPDF from 'jspdf';
 import moment from 'moment'
 

@@ -19,6 +19,7 @@
                           <VerticalTrackInTour
                             :track="tour.trackInTour"
                             :route="tour.route"
+                            :idTrack="idTrack"
                           ></VerticalTrackInTour>
                         </v-flex>
                         <v-flex xs12 v-if="isDriver">
