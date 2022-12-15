@@ -144,10 +144,10 @@
                                 }}</span>
                               </v-flex>
                               <v-flex xs12 mt-3 v-if="parseTour">
-                                <VerticalTrackInTour
+                                <VerticalTrackInTourPrev
                                   :tour="parseTour"
                                   idTrack="0"
-                                ></VerticalTrackInTour>
+                                />
                               </v-flex>
                               <v-flex xs12 my-3>
                                 <v-divider></v-divider>
@@ -286,13 +286,13 @@ import { HTTP, APP_NAME } from "../../app.config";
 import TicketCard from "./TicketCard";
 import moment from "moment";
 moment.locale("es");
-import VerticalTrackInTour from "../myComponents/VerticalTrackInTour";
+import VerticalTrackInTourPrev from "../myComponents/VerticalTrackInTourPrev";
 import ListProfileButtons from "../myComponents/ListProfileButtons";
 import Map from "../admin/route/trip/MapWithRoute";
 export default {
   components: {
     TicketCard,
-    VerticalTrackInTour,
+    VerticalTrackInTourPrev,
     ListProfileButtons,
     Map,
   },
