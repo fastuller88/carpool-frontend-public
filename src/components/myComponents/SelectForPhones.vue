@@ -150,10 +150,6 @@
 </template>
 <script>
 import * as _ from "underscore";
-import Vue from "vue";
-// import algoliasearch from 'algoliasearch/lite';
-// import algoliasearch from 'algoliasearch';
-// require('../../../static/css/style.css');
 export default {
   props: ["data", "value", "prepend", "placeholder", "loading", "append"],
   data() {

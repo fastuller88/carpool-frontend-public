@@ -17,7 +17,7 @@
 h1 {
   --space-bottom: 32px;
   --font-size-desktop: 40px;
-  white-space: pre-line;
+  /*white-space: pre-line;*/
   margin: 0px;
   color: rgb(5, 71, 82);
   font-size: 30px;

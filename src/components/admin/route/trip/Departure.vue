@@ -29,7 +29,6 @@
                         >
                           ¿De qué ciudad envías?
                         </h1>
-                        <!-- <h1 class="textpres2--text font-weight-bold" v-else>¿De dónde sales?</h1> -->
                         <h1 class="textpres2--text font-weight-bold" v-else>
                           ¿De qué ciudad sales?
                         </h1>
@@ -66,14 +65,7 @@
 <script>
 require("../../../../../static/css/style.css");
 import * as _ from "underscore";
-import {
-  HTTP,
-  MEETING_PLACE,
-  PLACES_ALGOLIA_TOKEN,
-  PLACES_ALGOLIA_API_ID,
-  OPTIONS_PLACES,
-} from "../../../../app.config";
-import store from "../../../../store";
+import { MEETING_PLACE, OPTIONS_PLACES } from "../../../../app.config";
 import SearchPlace from "../../../searchPlace/SearchPlace";
 
 export default {
@@ -157,7 +149,7 @@ export default {
           conversation: 0,
         },
         comment: "",
-        modalTour: "passangers",
+        modalTour: "driver",
         moneyForPackages: false,
         packages: {
           box: { total: 0, price: 0 },
@@ -213,21 +205,17 @@ export default {
     submit() {
       const isDriver = this.$store.state.isDriver;
 
-      if (isDriver) {
+      const routeLocalStorage = localStorage.getItem("route");
+      this.route = JSON.parse(routeLocalStorage);
+      const isReq = this.route.mode === "offer";
+
+      if (isDriver && !isReq) {
         this.setTemplateDriver();
         const routeLocalStorage = localStorage.getItem("route");
         this.route = JSON.parse(routeLocalStorage);
         localStorage.setItem("route", JSON.stringify(this.route));
         console.log("is driver");
-      } else {
-        /*this.setTemplatePassenger();*/
-        /*this.route = json.parse(localstorage.getitem("route"));*/
-        /*this.route.seats = 1;*/
-        /*this.packages = {*/
-        /*box: { total: 1, price: 0 },*/
-        /*folder: { total: 0, price: 0 },*/
-        /*};*/
-      }
+      } 
 
       this.route = JSON.parse(localStorage.getItem("route"));
 

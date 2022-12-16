@@ -6,15 +6,20 @@
       style="background-color:white; margin:auto"
       class="pa-1 radius"
     >
-      <v-tabs grow color="secondary"  slider-color="third" v-model="activated" class="mb-3">
+      <v-tabs
+        grow
+        color="secondary"
+        slider-color="third"
+        v-model="activated"
+        class="mb-3"
+      >
         <v-tab>
           <span class="white--text">Asientos</span>
         </v-tab>
         <v-tab>
-          <span class="white--text">
-            Encomiendas</span>
+          <span class="white--text"> Encomiendas</span>
         </v-tab>
-      </v-tabs> 
+      </v-tabs>
       <v-form v-model="valid" ref="form" lazy-validation>
         <v-container fluid grid-list-xs class="pa-0">
           <v-layout row wrap justify-space-between>
@@ -79,7 +84,7 @@
                 >Buscar viajes</v-btn
               >
             </v-flex>
-                <!--
+            <!--
             <v-flex xs12 mt-3 text-xs-center v-if="$vuetify.breakpoint.xsOnly">
               <v-btn
                 @click="buscarViajes"
@@ -142,7 +147,7 @@ export default {
   data() {
     return {
       modalPackage: false,
-      activated:0,
+      activated: 0,
       keyPassangers: 1,
       keyDateSalida: 1,
       keyCounterPackages: 1,
@@ -200,10 +205,10 @@ export default {
   },
 
   watch: {
-    activated(val){
-      if(val === 1) {
+    activated(val) {
+      if (val === 1) {
         this.modalPackage = true;
-      }else {
+      } else {
         this.modalPackage = false;
       }
     },
@@ -276,8 +281,13 @@ export default {
       return moment(date).format("ddd D MMM");
     },
     buscarViajes() {
+      localStorage.setItem(
+        "from",
+        JSON.stringify(this.seleccionado_lugar_desde)
+      );
+      localStorage.setItem("to", JSON.stringify(this.seleccionado_lugar_hasta));
 
-      if(!this.seleccionado_lugar_desde || !this.seleccionado_lugar_hasta) {
+      if (!this.seleccionado_lugar_desde || !this.seleccionado_lugar_hasta) {
         return;
       }
       // console.log(this.seleccionado_lugar_desde)
@@ -380,14 +390,14 @@ export default {
           this.resultado_lugares = response.data;
 
           /*if (localStorage.getItem("seleccionado_lugar_desde")) {*/
-            /*this.seleccionado_lugar_desde = JSON.parse(*/
-              /*localStorage.getItem("seleccionado_lugar_desde")*/
-            /*);*/
+          /*this.seleccionado_lugar_desde = JSON.parse(*/
+          /*localStorage.getItem("seleccionado_lugar_desde")*/
+          /*);*/
           /*}*/
           /*if (localStorage.getItem("seleccionado_lugar_hasta")) {*/
-            /*this.seleccionado_lugar_hasta = JSON.parse(*/
-              /*localStorage.getItem("seleccionado_lugar_hasta")*/
-            /*);*/
+          /*this.seleccionado_lugar_hasta = JSON.parse(*/
+          /*localStorage.getItem("seleccionado_lugar_hasta")*/
+          /*);*/
           /*}*/
         })
         .catch((e) => {
@@ -453,11 +463,10 @@ export default {
   border-bottom: 1px solid #e1e4e8 ! important;
 }*/
 .theme--light.v-text-field--outline > .v-input__control > .v-input__slot {
-    border: 0px solid rgba(0,0,0,0.54) !important;
+  border: 0px solid rgba(0, 0, 0, 0.54) !important;
 }
 
-.theme--light.v-text-field--outline > .v-input__control > .v-input__slot:not{
-    border: 0px solid rgba(0,0,0,0.54) !important;
+.theme--light.v-text-field--outline > .v-input__control > .v-input__slot:not {
+  border: 0px solid rgba(0, 0, 0, 0.54) !important;
 }
-
 </style>

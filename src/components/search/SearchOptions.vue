@@ -5,6 +5,16 @@
         <h1 class=" textpres2--text font-weight-bold">Buscar</h1>
       </div>
       <v-layout row wrap class="mt-2">
+        <v-flex>
+          <div>
+            <v-layout justify-center row wrap>
+              <v-flex>
+                <SearchGeneral :isFlat="true" key="searchPhone"></SearchGeneral>
+              </v-flex>
+            </v-layout>
+          </div>
+        </v-flex>
+        <!--
         <v-flex xs12>
           <v-list two-line>
             <template>
@@ -31,34 +41,23 @@
             </template>
           </v-list>
         </v-flex>
+        -->
       </v-layout>
     </div>
   </div>
 </template>
 <script>
-
+const SearchGeneral = () => import("../search/SearchGeneral");
 export default {
   components: {
-
+    SearchGeneral
   },
   data() {
-    return {
-
-
-    }
+    return {};
   },
-  watch: {
-
-  },
-  methods: {
-
-  },
-  created() {
-
-  }
+  watch: {},
+  methods: {},
+  created() {},
 };
-
 </script>
-<style>
-
-</style>
+<style></style>

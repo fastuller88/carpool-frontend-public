@@ -19,9 +19,17 @@
           </router-link>
         </v-toolbar-title>
         <v-spacer></v-spacer>
-        <div class="px-3">
+        <div class="px-3" v-if="$store.state.isDriver">
           <router-link to="/" @click.native="gotoHome">
-            <v-layout row wrap align-center>
+            <v-layout>
+              <span class="subheading primary--text ml-2">Mi actividad</span>
+            </v-layout>
+          </router-link>
+        </div>
+
+        <div class="px-3" v-if="$store.state.isDriver">
+          <router-link to="/none/admin/request/tours">
+            <v-layout>
               <svg
                 viewBox="0 0 24 24"
                 xmlns="http://www.w3.org/2000/svg"
@@ -42,11 +50,46 @@
                   <circle cx="10" cy="10" r="9"></circle>
                 </g>
               </svg>
-              <span class="subheading primary--text ml-2">Actividad</span>
+              <span class="subheading primary--text ml-2"
+                >Encuentra viajeros</span
+              >
             </v-layout>
           </router-link>
         </div>
-        <div class="px-3">
+
+        <div
+          class="px-3"
+          v-if="!$store.state.isDriver || !$store.state.isAuthenticated"
+        >
+          <router-link to="/search/options">
+            <v-layout>
+              <svg
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+                class="kirk-icon sc-bZQynM jLitmr mr-m"
+                width="24"
+                height="24"
+                aria-hidden="true"
+              >
+                <g
+                  fill="none"
+                  stroke="#00AFF5"
+                  stroke-width="1"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-miterlimit="10"
+                >
+                  <line x1="22" y1="22" x2="16.4" y2="16.4"></line>
+                  <circle cx="10" cy="10" r="9"></circle>
+                </g>
+              </svg>
+              <span class="subheading primary--text ml-2"
+                >Busca un viaje</span
+              >
+            </v-layout>
+          </router-link>
+        </div>
+        <div class="px-3" v-if="$store.state.isDriver">
           <router-link :to="linkPublishTrip">
             <v-layout row wrap align-center>
               <!-- <v-icon color="primary" @click="gotoPublishTrip">fas fa-plus-circle</v-icon> -->

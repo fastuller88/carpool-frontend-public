@@ -78,10 +78,11 @@
                         <v-flex xs12 v-if="isDriver">
                           <v-divider></v-divider>
                         </v-flex>
-                        <v-flex xs12 my-3 v-if="isDriver">
+                        <v-flex xs12  v-if="isDriver">
                           <v-layout row wrap>
-                            <v-flex xs12 mt-3>
+                            <v-flex xs12 my-3>
                               <v-icon
+                                small
                                 :color="tour.automatic.color"
                                 class="mr-3"
                                 >{{ tour.automatic.icon }}</v-icon
@@ -89,6 +90,10 @@
                               <span class="textpres3--text">{{
                                 tour.automatic.text
                               }}</span>
+                            </v-flex>
+
+                            <v-flex xs12>
+                              <v-divider></v-divider>
                             </v-flex>
                             <Preferences
                               v-if="!isPackage"

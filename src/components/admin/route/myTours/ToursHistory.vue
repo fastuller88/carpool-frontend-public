@@ -7,24 +7,43 @@
             <v-card max-width="520" flat class="mx-auto">
               <v-layout row wrap>
                 <v-flex xs12 text-xs-center>
-                  <h1 class="textpres2--text font-weight-bold">Historial de viajes</h1>
+                  <h1 class="textpres2--text font-weight-bold">
+                    Historial de viajes
+                  </h1>
                 </v-flex>
                 <v-flex xs12 v-if="tours.length > 0">
                   <v-layout row wrap>
-                    <v-flex xs12 v-for="tour in tours">
-                      <v-card @click="gotoTour(tour._id)" hover class="white radius-15 px-2 pb-2">
+                    <v-flex xs12 v-for="tour in tours" :key="tour._id">
+                      <v-card
+                        @click="gotoTour(tour._id)"
+                        hover
+                        class="white radius-15 px-2 pb-2"
+                      >
                         <v-card-title>
                           <v-layout align-center row wrap>
                             <v-flex xs12 v-if="tour.cancelled">
                               <v-layout row wrap aling-center>
-                                <v-icon color="textpres3" class="mr-2">fas fa-ban</v-icon><span class="subheading textpres3--text">Cancelado</span>
+                                <v-icon color="textpres3" class="mr-2"
+                                  >fas fa-ban</v-icon
+                                ><span class="subheading textpres3--text"
+                                  >Cancelado</span
+                                >
                               </v-layout>
                             </v-flex>
                             <v-flex xs12>
-                              <h2 class="textpres--text">{{convertDate(tour.date)}} a las {{tour.departure}}</h2>
+                              <h2 class="textpres--text">
+                                {{ convertDate(tour.date) }} a las
+                                {{ tour.departure }}
+                              </h2>
                             </v-flex>
                             <v-flex xs12>
-                              <VerticalTimeLine :departure="tour.route.stops[0].city" :arrival="tour.route.stops[tour.route.stops.length - 1].city"></VerticalTimeLine>
+                              <VerticalTimeLine
+                                :departure="tour.route.stops[0].city"
+                                :arrival="
+                                  tour.route.stops[tour.route.stops.length - 1]
+                                    .city
+                                "
+                              ></VerticalTimeLine>
                             </v-flex>
                           </v-layout>
                         </v-card-title>
@@ -44,80 +63,65 @@
   </div>
 </template>
 <script>
-require('../../../../../static/css/style.css')
-import store from '../../../../store'
-import axios from 'axios';
-import { HTTP, MBOX_ACC_TOKEN, SERVICE_TOURS, TOKEN_BCF } from '../../../../app.config';
-import moment from 'moment'
-moment.locale('es')
-import VerticalTimeLine from '../../../myComponents/VerticalTimeLine'
-import ListButtons from '../../../myComponents/ListButtons'
+require("../../../../../static/css/style.css");
+import {
+  HTTP,
+} from "../../../../app.config";
+import moment from "moment";
+moment.locale("es");
+import VerticalTimeLine from "../../../myComponents/VerticalTimeLine";
+import ListButtons from "../../../myComponents/ListButtons";
 export default {
-  name: 'list-active-tours',
+  name: "list-active-tours",
   components: {
     VerticalTimeLine,
-    ListButtons
+    ListButtons,
   },
   data() {
     return {
-      tours: []
-
-    }
+      tours: [],
+    };
   },
-  watch: {
-
-
-  },
-  computed: {
-
-  },
+  watch: {},
+  computed: {},
   methods: {
     convertDate(date) {
-      return moment(date).format('ddd DD MMM');
+      return moment(date).format("ddd DD MMM");
     },
     gotoTour(idTour) {
-      this.$router.push('../' + idTour);
+      this.$router.push("../" + idTour);
     },
     getTours() {
       this.isCompleted = false;
-      let companyId = localStorage.getItem('companyId');
+      let companyId = localStorage.getItem("companyId");
       let now = moment();
 
       let data = {
         companyId: companyId,
         active: false,
-        cancelled: true
-      }
-      HTTP.post('schedule/find/tours/filter', data)
-        .then(response => {
-          this.tours = response.data
+        cancelled: true,
+      };
+      HTTP.post("schedule/find/tours/filter", data)
+        .then((response) => {
+          this.tours = response.data;
           // console.log(this.tours)
           this.isCompleted = true;
-
         })
-        .catch(e => {
-          console.log(e)
+        .catch((e) => {
+          console.log(e);
           this.isCompleted = true;
-
-        })
-    }
-
-
-
+        });
+    },
   },
   created: function() {
     this.getTours();
   },
-  mounted() {
-
-  }
+  mounted() {},
 };
-
 </script>
 <style scoped>
 .radius-15 {
-  border-radius: 15px ! important;
-  margin-top: 3px ! important;
+  border-radius: 15px !important;
+  margin-top: 3px !important;
 }
-
 </style>

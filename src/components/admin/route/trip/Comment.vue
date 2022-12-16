@@ -126,6 +126,7 @@ export default {
     if (
       from.name !== "modal-booking" &&
       from.name !== "seats" &&
+      from.name !== "departure-time" &&
       from.name !== "packages"
     ) {
       localStorage.setItem("route", {});
@@ -230,6 +231,7 @@ export default {
       this.backgroundChip = "#fff";
     },
     getTimesFromMapbox(places, coords) {
+      console.log(places, coords);
       // console.log("getting times from mapbox")
       let linkMatrix =
         "https://api.mapbox.com/directions-matrix/v1/mapbox/driving/" +
@@ -362,7 +364,15 @@ export default {
       return coordsText;
     },
     fillToursWhenNotMoney() {
+      if (this.route.stops.length === 0) {
+        this.route.stops.push(
+          this.route.departure.meeting.place,
+          this.route.arrival.meeting.place
+        );
+      }
+
       this.stopsList = this.route.stops;
+
       let coords = this.getCoordFromPlaces(this.stopsList);
       this.generateRoutes();
       this.getTimesFromMapbox(this.stopsList, coords);

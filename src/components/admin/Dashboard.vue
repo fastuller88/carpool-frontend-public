@@ -48,11 +48,11 @@
                               >
                             </v-flex>
                             <v-flex>
-                              <LevelUser
+                              <LevelUserPrev
                                 v-model="ratingDonate"
                                 :key="keyLevelUser"
                                 :link="true"
-                              ></LevelUser>
+                              ></LevelUserPrev>
                             </v-flex>
                             <v-flex>
                               <router-link to="admin/settings/profile">
@@ -378,7 +378,7 @@ require("../../../static/css/style.css");
 import * as _ from "underscore";
 
 import ListMessagesUnReadButtons from "../myComponents/ListMessagesUnReadButtons";
-import LevelUser from "../LevelUser.vue";
+import LevelUserPrev from "../LevelUserPrev.vue";
 
 import store from "../../store";
 import { APIENDPOINT, URLWEB, HTTP } from "../../app.config";
@@ -389,7 +389,7 @@ export default {
   components: {
     Menu,
     ListMessagesUnReadButtons,
-    LevelUser,
+    LevelUserPrev,
   },
   data() {
     return {

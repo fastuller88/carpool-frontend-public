@@ -15,7 +15,7 @@
           </h2>
           <h2 v-else class="highlighted white--text">
             ¡Tu solicitud ha sido publicada! La comunidad de Kombicar ya puede
-            enviarte invitaciones para viajar.
+            enviarte invitaciones.
           </h2>
 
           <br />

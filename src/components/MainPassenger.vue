@@ -13,7 +13,6 @@
                         <v-flex xs12 v-if="!$store.state.isAuthenticated">
                           <HeaderHome />
                         </v-flex>
-
                         <v-flex>
                           <div>
                             <v-layout justify-center row wrap>
@@ -26,7 +25,9 @@
                             </v-layout>
                           </div>
                         </v-flex>
-
+                        <!--
+                        <MyNextConfirmTrip />
+                        -->
                         <v-flex xs12>
                           <v-layout row wrap>
                             <v-flex xs12 my-3>
@@ -59,11 +60,20 @@
           <v-btn
             flat
             color="secondary"
-            @click="$router.push('/none/admin/routes/new/departure')"
+            @click="$router.push('/none/admin/messages/list')"
           >
-            <v-icon left>add_circle</v-icon>
-            <span class="text-lowercase">
-              Solictar viaje
+            <v-badge
+              overlap
+              color="textredintense"
+              v-model="$store.state.showNofifications"
+            >
+              <template v-slot:badge>
+                <v-icon dark small> notifications </v-icon>
+              </template>
+              <v-icon>fas fa-comments</v-icon>
+            </v-badge>
+            <span class="text-lowercase ml-3">
+              Mensajes
             </span>
           </v-btn>
 
@@ -110,8 +120,11 @@ const HeaderHome = () => import("./HeaderHome");
 
 const NextDepartures = () => import("./NextDepartures");
 
+const MyNextConfirmTrip = () => import("./MyNextConfirmTrip");
+
 export default {
   components: {
+    MyNextConfirmTrip,
     HeaderHome,
     SearchGeneral,
     TripCard,

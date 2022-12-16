@@ -197,10 +197,10 @@
                             >Usuario nuevo</span
                           >
                           <br />
-                          <LevelUser
+                          <LevelUserPrev
                             :key="keyLevelUser"
                             v-model="ratingDone"
-                          ></LevelUser>
+                          ></LevelUserPrev>
                         </router-link>
                       </v-flex>
                     </v-layout>
@@ -264,6 +264,11 @@
                             class="textpres3--text ml-2 font-weight-black"
                             >{{ tour.company.ranking.total }}</span
                           >
+
+                          <LevelUserPrev
+                            :key="keyLevelUser"
+                            v-model="ratingDone"
+                          ></LevelUserPrev>
                         </router-link>
                       </v-flex>
                     </v-layout>
@@ -416,15 +421,13 @@
   </div>
 </template>
 <script>
-import Vue from "vue";
-import axios from "axios";
 import moment from "moment";
-import { HTTP, URLWEB, VALOR_SERVICIO } from "../app.config";
-import LevelUser from "./LevelUser.vue";
+import { URLWEB, VALOR_SERVICIO } from "../app.config";
+import LevelUserPrev from "./LevelUserPrev";
 
 export default {
   components: {
-    LevelUser,
+    LevelUserPrev,
   },
   props: ["adultos", "tour", "company"],
   data() {

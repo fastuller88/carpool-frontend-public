@@ -26,7 +26,7 @@
                               </h3>
                             </v-flex>
                             <v-flex xs4 text-xs-right>
-                              <h3
+                              <h4
                                 style="color: rgb(5, 71, 82);"
                                 :class="
                                   tour.modal_tour.includes('-user')
@@ -36,12 +36,12 @@
                               >
                                 {{
                                   !tour.modal_tour.includes("-user")
-                                    ? "!Te llevo!"
+                                    ? "Conductor"
                                     : tour.modal_tour == "passangers-user"
-                                    ? "¿Me llevas?"
-                                    : "¿Me das llevando?"
+                                    ? "Solicitud asientos"
+                                    : "Solicitud encomiendas"
                                 }}
-                              </h3>
+                              </h4>
                             </v-flex>
                             <v-flex xs12>
                               <VerticalTimeLine

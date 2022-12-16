@@ -2,7 +2,7 @@
   <div>
     <v-list two-line v-if="items.length > 0">
       <template v-for="(item, index) in items" class="py-3">
-        <v-list-tile @click="click(item.link)">
+        <v-list-tile @click="click(item.link)" :key="index">
           <v-list-tile-action>
             <v-badge overlap color="textredintense" v-model='item.notification'>
               <template v-slot:badge>

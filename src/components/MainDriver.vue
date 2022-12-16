@@ -62,7 +62,7 @@
             color="secondary"
             @click="$router.push('/none/admin/request/tours')"
           >
-            <v-icon left>reorder</v-icon>
+            <v-icon left>person_search</v-icon>
             <span class="text-lowercase">
               Encontrar
             </span>

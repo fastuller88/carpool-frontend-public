@@ -215,19 +215,19 @@
                 row
                 wrap
               >
-                <v-flex xs12 text-xs-center mt-5>
+                <v-flex xs12 text-xs-center mt-4>
                   <img
                     src="../../../../static/img/ilustrations/undraw_towing_re_wesa.svg"
-                    height="180px"
+                    height="120px"
                   />
                   <!-- <v-icon size='40' color="textpres3"> sentiment_very_dissatisfied</v-icon> -->
                 </v-flex>
                 <v-flex xs12 text-xs-center mt-4 style="max-width:300px">
                   <!-- <h3 class="textpres3--text">Lo sentimos, no hay quien te pueda llevar para estos datos de viaje.</h3> -->
-                  <h1 class="textpres--text">
+                  <h2 class="textpres--text">
                     Parece que nadie viaja el
                     {{ computedDateFormattedMomentjs }} en tu ruta
-                  </h1>
+                  </h2>
                   <br />
                   <div
                     class="kirk-uneditableTextField-label kirk-uneditableTextField-label--ellipsis"
@@ -413,7 +413,11 @@
                                     :key="`fil${index}`"
                                   >
                                     <el-checkbox
-                                      v-model="salidas.length == 1 ? true : item.checked"
+                                      v-model="
+                                        salidas.length == 1
+                                          ? true
+                                          : item.checked
+                                      "
                                       @change="filtrarTodo"
                                       :disabled="
                                         salidas.length == 1 ? true : false
@@ -669,12 +673,77 @@ export default {
   },
   methods: {
     gotoOptionsReq() {
-      let linkModalTourUser =
-        "/" +
-        localStorage.getItem("domain") +
-        "/admin/routes/new/modal-tour-user";
-      // alert(this.linkModalTourUser)
-      this.$router.push(linkModalTourUser);
+      /*let linkModalTourUser =*/
+      /*"/" +*/
+      /*localStorage.getItem("domain") +*/
+      /*"/admin/routes/new/modal-tour-user";*/
+      /*this.$router.push(linkModalTourUser);*/
+      this.fillTemplateReq();
+    },
+    fillTemplateReq() {
+      const isEcomiendas = this.$route.query.boxes
+        ? true
+        : false && this.$route.query.folders
+        ? true
+        : false;
+      let boxes = this.$route.query.boxes;
+      let folders = this.$route.query.folders;
+      let amountPassengers = this.$route.query.adult;
+      let timeDeparture = "08:00";
+      let modal = isEcomiendas ? "packages-user" : "passangers-user";
+
+      let placeDeparture = JSON.parse(localStorage.getItem("from"));
+
+      let placeArrival = JSON.parse(localStorage.getItem("to"));
+
+      let dateDeparture = moment(
+        this.$route.query.departure_date,
+        "DD-MM-YYYY"
+      ).format("YYYY-MM-DD");
+
+      let templateRoute = {
+        /*backto: this.$route.path,*/
+        departure: {
+          search: {
+            name: placeDeparture,
+          },
+          meeting: {
+            place: placeDeparture,
+          },
+        },
+        arrival: {
+          search: placeArrival,
+          meeting: {
+            place: placeArrival,
+          },
+        },
+        stopover: [],
+        tour: [],
+        stops: [],
+        departureDate: dateDeparture,
+        departureTime: timeDeparture,
+        seats: amountPassengers,
+        automaticBooking: false,
+        money: false,
+        modalPayment: {
+          money: 0,
+          oil: 0,
+          snacks: 0,
+          culture: 0,
+          conversation: 0,
+        },
+        comment: "",
+        modalTour: modal,
+        moneyForPackages: false,
+        packages: {
+          box: { total: boxes, price: 0 },
+          folder: { total: folders, price: 0 },
+        },
+      };
+      console.log(templateRoute);
+      templateRoute = JSON.stringify(templateRoute);
+      localStorage.setItem("route", templateRoute);
+      this.$router.push(this.COMPANY_DOMAIN + "/admin/routes/new/departure-time");
     },
     decriptionPackages() {
       let result = "";
@@ -891,8 +960,8 @@ export default {
         street: this.$route.query.street_departure,
       };
 
-      clearInterval(this.$options.interval);
-      this.$options.interval = setInterval(this.log, 60000);
+      /*clearInterval(this.$options.interval);*/
+      /*this.$options.interval = setInterval(this.log, 60000);*/
       this.isLoading = true;
       this.timeDeparture = [0, 24];
 
@@ -1015,7 +1084,7 @@ export default {
       { amount: 0, low: 0 },
       { amount: 0, low: 0 },
     ];
-    this.$options.interval = setInterval(this.log, 60000);
+    /*this.$options.interval = setInterval(this.log, 60000);*/
     window.scrollTo(0, 0);
     this.domain = this.$route.params.domain;
     let departure_date = this.$route.query.departure_date;

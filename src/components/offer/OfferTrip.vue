@@ -46,10 +46,10 @@
                             {{ convertDate(tour.date) }}
                           </h2>
                           <br />
-                          <VerticalTrackInTour
+                          <VerticalTrackInTourPrev
                             :tour="tour"
                             :idTrack="idTrack"
-                          ></VerticalTrackInTour>
+                          ></VerticalTrackInTourPrev>
                         </v-flex>
                         <v-flex xs12 mt-3 v-else>
                           <h2 class="textpres--text pb-2">
@@ -59,10 +59,10 @@
                             {{ convertDate(matchTours[0].shortdate) }}
                           </h2>
                           <br />
-                          <VerticalTrackInTour
+                          <VerticalTrackInTourPrev
                             :tour="matchTours[0].tour"
                             :idTrack="String(matchTours[0].id)"
-                          ></VerticalTrackInTour>
+                          ></VerticalTrackInTourPrev>
                         </v-flex>
                         <v-flex xs12 v-if="matchTours.length > 0">
                           <v-layout row wrap align-center>
@@ -212,7 +212,7 @@
 import axios from "axios";
 require("../../../static/css/style.css");
 import * as _ from "underscore";
-import VerticalTrackInTour from "../myComponents/VerticalTrackInTour";
+import VerticalTrackInTourPrev from "../myComponents/VerticalTrackInTourPrev";
 import Map from "../admin/route/trip/MapWithRoute";
 import moment from "moment";
 moment.locale("es");
@@ -220,11 +220,10 @@ import ListProfileButtons from "../myComponents/ListProfileButtons";
 import ListButtonsWriteTo from "../myComponents/ListButtonsWriteTo";
 
 import { HTTP } from "../../app.config";
-import store from "../../store";
 export default {
   name: "info-trip",
   components: {
-    VerticalTrackInTour,
+    VerticalTrackInTourPrev,
     Map,
     ListProfileButtons,
     ListButtonsWriteTo,
