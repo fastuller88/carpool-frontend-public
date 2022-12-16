@@ -355,9 +355,9 @@ export default {
           search: {
             name:
               placeDeparture.city +
-              ", " +
-              placeDeparture.administrative +
-              ", " +
+              /*", " +*/
+              /*placeDeparture.administrative +*/
+              " " +
               placeDeparture.country,
           },
           meeting: {
@@ -368,9 +368,9 @@ export default {
           search: {
             name:
               placeArrival.city +
-              ", " +
-              placeArrival.administrative +
-              ", " +
+              /*", " +*/
+              /*placeArrival.administrative +*/
+              " " +
               placeArrival.country,
           },
           meeting: {

@@ -90,7 +90,6 @@
   </div>
 </template>
 <script>
-require("../../static/css/style.css");
 import * as _ from "underscore";
 import moment from "moment";
 moment.locale("es");
@@ -104,13 +103,10 @@ const CounterPackages = () => import("./myComponents/CounterPackagesCompress");
 
 const Counter = () => import("./myComponents/CounterSeatsCompress");
 
-const HeaderHome = () => import("./HeaderHome");
-
 const MyNextPlanTour = () => import("./admin/route/myTours/MyNextPlanTour");
 
 export default {
   components: {
-    HeaderHome,
     ListMessagesUnReadButtons,
     SearchGeneral,
     TripCard,

@@ -183,63 +183,6 @@
               </v-card>
             </v-menu>
           </div>
-          <!--           <el-dropdown class="ma-0 pa-0">
-            <v-layout row wrap align-center>
-              <span class="textpres3--text font-weight-black pr-3">{{user}}</span>
-              <v-badge overlap color="redintense" v-model='isNotifications'>
-                <template v-slot:badge>
-                  <v-icon dark small>
-                    notifications
-                  </v-icon>
-                </template>
-                <img id="v-step-0" v-show="isLogo" height="45px" :src="logo" class="avatar-logo"></img>
-              </v-badge>
-              <v-icon color="primary">expand_more</v-icon>
-            </v-layout>
-            <el-dropdown-menu slot="dropdown" class="my-2" style="width:300px">
-              <ListMenuButtons :items="itemsListButtons" @clickButton="clickButton($event)"></ListMenuButtons> -->
-          <!-- 
-              <div @click="$router.push(COMPANY_DOMAIN+'/dashboard')">
-                <el-dropdown-item>
-                  <el-button size="medium" @click="$router.push(COMPANY_DOMAIN+'/dashboard')" type="text">Panel de usuario</el-button>
-                </el-dropdown-item>
-              </div>
-              <div @click="$router.push(COMPANY_DOMAIN+'/admin/tours/list-tours')">
-                <el-dropdown-item>
-                  <el-button size="medium" @click="$router.push(COMPANY_DOMAIN+'/admin/tours/list-tours')" type="text">Mis viajes</el-button>
-                </el-dropdown-item>
-              </div>
-              <div @click="$router.push(COMPANY_DOMAIN+'/admin/messages/list')">
-                <el-dropdown-item>
-              
-                  <el-button size="medium" @click="$router.push(COMPANY_DOMAIN+'/admin/messages/list')" type="text">
-                    Mensajes  <el-badge value="nuevo" is-dot v-show="isNotifications" class="item-badge"> </el-badge>
-                  </el-button>
-                </el-dropdown-item>
-              </div>
-              <div @click="$router.push(COMPANY_DOMAIN+'/admin/settings/profile')">
-                <el-dropdown-item>
-                  <el-button size="medium" @click="$router.push(COMPANY_DOMAIN+'/admin/settings/profile')" type="text">Mi perfil</el-button>
-                </el-dropdown-item>
-              </div>
-              <div @click="goToPreferences">
-                <el-dropdown-item>
-                  <el-button size="medium" @click="goToPreferences" type="text">Preferencias</el-button>
-                </el-dropdown-item>
-              </div>
-              <div @click="goToCertifications">
-                <el-dropdown-item>
-                  <el-button size="medium" @click="goToCertifications" type="text">Certificaciones</el-button>
-                </el-dropdown-item>
-              </div>              
-              <li class="item dropdown-divider"></li>
-              <div @click="logout">
-                <el-dropdown-item>
-                  <el-button size="medium" @click="logout" type="text">Cerrar sesión</el-button>
-                </el-dropdown-item>
-              </div> -->
-          <!--             </el-dropdown-menu>
-          </el-dropdown> -->
         </div>
       </v-toolbar>
     </div>
@@ -247,22 +190,17 @@
 </template>
 <script>
 require("../../static/css/style.css");
-import Logo from "../../static/img/icons/tururuta.vue";
 import { URLWEB, APP_NAME } from "../app.config";
 import ListMenuButtons from "./myComponents/ListMenuButtons";
 import ModalUserChange from "./ModalUserChange";
-import store from "../store";
 import _ from "underscore";
 
 export default {
   props: {
-    // isOcupado: {default: false, type: Boolean},
     move: { default: false, type: Boolean },
     color: { default: "#000", type: String },
-    logoPartner: { default: "none", type: String },
   },
   components: {
-    Logo,
     ModalUserChange,
     ListMenuButtons,
   },
@@ -303,27 +241,27 @@ export default {
           notification: false,
           icon: "fas fa-comments",
         },
-        {
-          text: "Mi perfil",
-          link: "/admin/settings/profile",
-          divider: false,
-          notification: false,
-          icon: "account_circle",
-        },
-        {
-          text: "Preferencias",
-          link: "/admin/settings/preferences",
-          divider: false,
-          notification: false,
-          icon: "fas fa-sliders-h",
-        },
-        {
-          text: "Certificaciones",
-          link: "/admin/settings/certifications",
-          divider: true,
-          notification: false,
-          icon: "fas fa-certificate",
-        },
+        /*{*/
+          /*text: "Mi perfil",*/
+          /*link: "/admin/settings/profile",*/
+          /*divider: false,*/
+          /*notification: false,*/
+          /*icon: "account_circle",*/
+        /*},*/
+        /*{*/
+          /*text: "Preferencias",*/
+          /*link: "/admin/settings/preferences",*/
+          /*divider: false,*/
+          /*notification: false,*/
+          /*icon: "fas fa-sliders-h",*/
+        /*},*/
+        /*{*/
+          /*text: "Certificaciones",*/
+          /*link: "/admin/settings/certifications",*/
+          /*divider: true,*/
+          /*notification: false,*/
+          /*icon: "fas fa-certificate",*/
+        /*},*/
         {
           text: "Opiniones recibidas",
           link: "/admin/settings/in-comments",

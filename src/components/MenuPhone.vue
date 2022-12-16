@@ -56,6 +56,36 @@
         </div>
 
         <div class="px-3" v-if="!$vuetify.breakpoint.xsOnly && $store.state.isDriver">
+          <router-link to="/none/admin/request/tours">
+            <v-layout>
+              <svg
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+                class="kirk-icon sc-bZQynM jLitmr mr-m"
+                width="24"
+                height="24"
+                aria-hidden="true"
+              >
+                <g
+                  fill="none"
+                  stroke="#00AFF5"
+                  stroke-width="1"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-miterlimit="10"
+                >
+                  <line x1="22" y1="22" x2="16.4" y2="16.4"></line>
+                  <circle cx="10" cy="10" r="9"></circle>
+                </g>
+              </svg>
+              <span class="subheading primary--text ml-2"
+                >Encuentra viajeros</span
+              >
+            </v-layout>
+          </router-link>
+        </div>
+
+        <div class="px-3" v-if="!$vuetify.breakpoint.xsOnly && $store.state.isDriver">
           <svg
             viewBox="0 0 24 24"
             @click="gotoAddTrip"
@@ -118,6 +148,37 @@
             </v-layout>
           </router-link>
         </div>
+
+        <div class="px-3" v-if="!$vuetify.breakpoint.xsOnly && $store.state.isDriver">
+          <router-link to="/none/admin/request/tours">
+            <v-layout>
+              <svg
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+                class="kirk-icon sc-bZQynM jLitmr mr-m"
+                width="24"
+                height="24"
+                aria-hidden="true"
+              >
+                <g
+                  fill="none"
+                  stroke="#00AFF5"
+                  stroke-width="1"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-miterlimit="10"
+                >
+                  <line x1="22" y1="22" x2="16.4" y2="16.4"></line>
+                  <circle cx="10" cy="10" r="9"></circle>
+                </g>
+              </svg>
+              <span class="subheading primary--text ml-2"
+                >Encuentra viajeros</span
+              >
+            </v-layout>
+          </router-link>
+        </div>
+
 
         <div
           class="px-3"
@@ -201,13 +262,10 @@
 </template>
 <script>
 require("../../static/css/style.css");
-import Logo from "../../static/img/icons/tururuta.vue";
-import { URLWEB, APP_NAME, HTTP } from "../app.config";
+import { URLWEB, APP_NAME } from "../app.config";
 import ListMenuButtons from "./myComponents/ListMenuButtons";
 import ModalUserChange from "./ModalUserChange";
-import store from "../store";
 import _ from "underscore";
-const actionScope = `loader`;
 
 export default {
   props: {
@@ -218,7 +276,6 @@ export default {
     open: { default: false, type: Boolean },
   },
   components: {
-    Logo,
     ListMenuButtons,
     ModalUserChange,
   },
@@ -258,27 +315,27 @@ export default {
           notification: false,
           icon: "fas fa-comments",
         },
-        {
-          text: "Mi perfil",
-          link: "/admin/settings/profile",
-          divider: false,
-          notification: false,
-          icon: "account_circle",
-        },
-        {
-          text: "Preferencias",
-          link: "/admin/settings/preferences",
-          divider: false,
-          notification: false,
-          icon: "fas fa-sliders-h",
-        },
-        {
-          text: "Certificaciones",
-          link: "/admin/settings/certifications",
-          divider: true,
-          notification: false,
-          icon: "fas fa-certificate",
-        },
+        /*{*/
+          /*text: "Mi perfil",*/
+          /*link: "/admin/settings/profile",*/
+          /*divider: false,*/
+          /*notification: false,*/
+          /*icon: "account_circle",*/
+        /*},*/
+        /*{*/
+          /*text: "Preferencias",*/
+          /*link: "/admin/settings/preferences",*/
+          /*divider: false,*/
+          /*notification: false,*/
+          /*icon: "fas fa-sliders-h",*/
+        /*},*/
+        /*{*/
+          /*text: "Certificaciones",*/
+          /*link: "/admin/settings/certifications",*/
+          /*divider: true,*/
+          /*notification: false,*/
+          /*icon: "fas fa-certificate",*/
+        /*},*/
         {
           text: "Opiniones recibidas",
           link: "/admin/settings/in-comments",
@@ -498,6 +555,8 @@ export default {
   created() {
     // console.log(this.$store.getters.isAuthenticated)
     /*this.configPage(this.$store.state.company);*/
+
+    this.itemsListButtons[2].notification = this.$store.state.showNofifications;
     this.session = localStorage.getItem("token") != null;
     this.$i18n.locale = localStorage.getItem("locale") || "es";
     this.cambiarIdiomaDecrip(this.$i18n.locale);
@@ -508,6 +567,7 @@ export default {
     this.$root.$on("menuPhoneStatus", (val) => {
       this.changeView();
     });
+
   },
   mounted() {
     this.wid = window.innerWidth + "px";

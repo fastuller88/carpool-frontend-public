@@ -28,8 +28,8 @@ export default {
       if (!dataFromState) return;
       this.data = { ...dataFromState };
       this.modeUserText = !this.data.is_driver
-        ? "Modo conductor"
-        : "Modo pasajero";
+        ? "Cambiar a modo conductor"
+        : "Cambiar a modo pasajero";
     },
     updateModalUser() {
       this.$store.dispatch(`${actionScope}/show`);

@@ -98,16 +98,18 @@ export default {
   filters: {},
   computed: {},
   beforeRouteEnter(to, from, next) {
-    /*next();*/
-    /*if (from.name !== 'type-tour' && from.name !== 'modal-tour-user' &&*/
-    /*from.name !== 'arrival' && from.name !== 'offer-trip-passenger' &&*/
-    /*from.name !== 'offer-trip-package'*/
-    /*) {*/
-    /*localStorage.setItem("route", {});*/
-    /*next('/' + localStorage.getItem('domain') + '/admin/routes/new/type-tour')*/
-    /*} else {*/
-    /*next()*/
-    /*}*/
+    if (
+      from.name !== "type-tour" &&
+      from.name !== "modal-tour-user" &&
+      from.name !== "arrival" &&
+      from.name !== "offer-trip-passenger" &&
+      from.name !== "offer-trip-package"
+    ) {
+      localStorage.setItem("route", {});
+      /*next(*/
+      /*"/" + localStorage.getItem("domain") + "/admin/routes/new/type-tour"*/
+      /*);*/
+    }
     next();
   },
   watch: {},
@@ -206,8 +208,16 @@ export default {
       const isDriver = this.$store.state.isDriver;
 
       const routeLocalStorage = localStorage.getItem("route");
-      this.route = JSON.parse(routeLocalStorage);
-      const isReq = this.route.mode === "offer";
+
+      let isReq = false;
+
+      try {
+        this.route = JSON.parse(routeLocalStorage);
+        isReq = this.route.mode ? this.route.mode === "offer" : false;
+      } catch (err) {
+        this.route = {};
+        isReq = false;
+      }
 
       if (isDriver && !isReq) {
         this.setTemplateDriver();
@@ -215,7 +225,7 @@ export default {
         this.route = JSON.parse(routeLocalStorage);
         localStorage.setItem("route", JSON.stringify(this.route));
         console.log("is driver");
-      } 
+      }
 
       this.route = JSON.parse(localStorage.getItem("route"));
 

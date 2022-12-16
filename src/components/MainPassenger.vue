@@ -108,7 +108,8 @@
   </div>
 </template>
 <script>
-const SearchGeneral = () => import("./search/SearchGeneral");
+/*const SearchGeneral = () => import("./search/SearchGeneral");*/
+import SearchGeneral from "./search/SearchGeneral.vue"
 
 const TripCard = () => import("./TripCard");
 

@@ -351,6 +351,7 @@ export default new Vuex.Store({
               HTTP.get("admin/company/" + res.companyId)
                 .then((response) => {
                   //console.log("get compartan", response)
+                  commit("setShowNotifications", response.data.company.messages);
                   commit("setCompany", response.data.company);
                   commit("authUser", {
                     token: res.idToken,
@@ -395,7 +396,7 @@ export default new Vuex.Store({
             }
           })
           .catch((e) => {
-            console.log(e.message);
+            //console.log(e.message);
             commit("clearAuthData");
             localStorage.removeItem("expirationDate");
             localStorage.removeItem("token");
@@ -421,7 +422,7 @@ export default new Vuex.Store({
       });
     },
     fillData({ commit }) {
-      console.log("fillData commit ===========");
+      //console.log("fillData commit ===========");
       const token = localStorage.getItem("token");
 
       if (!token) {
@@ -518,7 +519,7 @@ export default new Vuex.Store({
       // router.replace('/admin')
     },
     logout({ commit }) {
-      console.log("trying to logout");
+      //console.log("trying to logout");
       unsubscribeUser(localStorage.getItem("userId"));
       const token = localStorage.getItem("token");
       const registrationToken = localStorage.getItem("registrationToken");
