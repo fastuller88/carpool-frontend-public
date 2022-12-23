@@ -1,26 +1,33 @@
 <template>
   <v-card flat white>
-    <v-img src="static/img/background/bgkombicar9-min.png">
-      <span
-        style="font-size:19px !important; line-height:29px"
-        class="textpres--text text-xs-left general-font font-weight-regular"
+    <transition name="fade">
+      <v-img
+        src="static/img/background/bgkombicar9-min.png"
+        v-on:load="onLoaded"
+        v-show="loaded"
       >
-        conectando
-        <strong>VIAJES</strong>,<br />creando<br /><strong>EXPERIENCIAS</strong>
-      </span>
-    </v-img>
-
+        <span
+          style="font-size:19px !important; line-height:29px"
+          class="textpres--text text-xs-left general-font font-weight-regular"
+        >
+          conectando
+          <strong>VIAJES</strong>,<br />creando<br /><strong
+            >EXPERIENCIAS</strong
+          >
+        </span>
+      </v-img>
+    </transition>
     <v-card-actions class="px-0">
       <v-spacer></v-spacer>
       <v-btn class="primary--text" icon @click="show = !show">
-        <v-icon color="primary" large v-show="visibleIcon">
+        <v-icon color="primary" large v-show="visibleIcon && textLoaded">
           {{ show ? "expand_less" : "expand_more" }}
         </v-icon>
       </v-btn>
     </v-card-actions>
 
-    <v-slide-y-transition>
-      <v-card-text v-show="show">
+    <transition name="fade">
+      <v-card-text v-show="show && textLoaded">
         <v-flex xs12 style="margin-top:-10px; z-index:1">
           <v-container fill-height fluid class="px-0">
             <v-layout fill-height>
@@ -58,7 +65,7 @@
           </v-container>
         </v-flex>
       </v-card-text>
-    </v-slide-y-transition>
+    </transition>
   </v-card>
 </template>
 <script>
@@ -69,7 +76,19 @@ export default {
     return {
       show: true,
       visibleIcon: false,
+      loaded: false,
+      textLoaded: false,
     };
+  },
+  methods: {
+    onLoaded() {
+      this.loaded = true;
+      setTimeout(() => {
+        this.textLoaded = true;
+
+        this.$emit("handlerHeaderIsLoaded");
+      }, 300);
+    },
   },
   created() {
     setTimeout(() => {
@@ -78,3 +97,17 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+.fade-enter-active {
+  transition: opacity 1s ease-in-out;
+}
+
+.fade-enter-to {
+  opacity: 1;
+}
+
+.fade-enter {
+  opacity: 0;
+}
+</style>

@@ -15,24 +15,20 @@
       appear
       @after-leave="$root.$emit('scrollBeforeEnter')"
     >
-      <router-view>
-      </router-view>
+      <router-view> </router-view>
     </transition>
   </v-app>
 </template>
 <script>
-
 import MainMenu from "./components/Menu";
 import { mapState } from "vuex";
 import Loader from "./components/Loader";
 /*import { isMobile, isAndroid, isIOS, isChromium } from "mobile-device-detect";*/
 /*const isWebview = require('is-ua-webview');*/
 
-import { APIENDPOINT } from "./app.config";
-
 let vh = window.innerHeight * 0.01;
 document.documentElement.style.setProperty("--vh", `${vh}px`);
-// let socket = '';
+
 export default {
   components: { MainMenu, Loader },
   name: "app",
@@ -57,7 +53,7 @@ export default {
         this.open = true;
       }
       if (this.swipeDirection === "Right") {
-        this.$router.push("/nobody/admin/messages/list")
+        this.$router.push("/nobody/admin/messages/list");
       }
     },
     onScroll(e) {
@@ -93,13 +89,13 @@ export default {
     window.addEventListener("scroll", this.onScroll);
 
     /*this.$store*/
-      /*.dispatch("tryAutoLogin")*/
-      /*.then(() => {*/
-        /*this.$root.$emit("refreshMenu", "reload");*/
-      /*})*/
-      /*.catch((err) => {*/
-        /*console.log(err);*/
-      /*});*/
+    /*.dispatch("tryAutoLogin")*/
+    /*.then(() => {*/
+    /*this.$root.$emit("refreshMenu", "reload");*/
+    /*})*/
+    /*.catch((err) => {*/
+    /*console.log(err);*/
+    /*});*/
   },
   destroyed: function() {
     window.removeEventListener("scroll", this.onScroll);
@@ -175,18 +171,18 @@ export default {
 .fade-down-enter-active {
   min-height: calc(100% - 65px) !important;
   animation-name: fadeInDown;
-  animation-duration: 0.5s;
+  animation-duration: 0.6s;
 }
 
 .fade-down-leave-active {
   min-height: calc(100% - 65px) !important;
   animation-name: fadeOutUp;
-  animation-duration: 0.3s;
+  animation-duration: 0.4s;
 }
-        /*v-touch="{*/
-          /*left: () => swipe('Left'),*/
-          /*right: () => swipe('Right'),*/
-          /*up: () => swipe('Up'),*/
-          /*down: () => swipe('Down'),*/
-        /*}"*/
+/*v-touch="{*/
+/*left: () => swipe('Left'),*/
+/*right: () => swipe('Right'),*/
+/*up: () => swipe('Up'),*/
+/*down: () => swipe('Down'),*/
+/*}"*/
 </style>

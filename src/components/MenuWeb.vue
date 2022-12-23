@@ -83,9 +83,7 @@
                   <circle cx="10" cy="10" r="9"></circle>
                 </g>
               </svg>
-              <span class="subheading primary--text ml-2"
-                >Busca un viaje</span
-              >
+              <span class="subheading primary--text ml-2">Busca un viaje</span>
             </v-layout>
           </router-link>
         </div>
@@ -177,8 +175,26 @@
                   :items="itemsListButtons"
                   @clickButton="clickButton($event)"
                 ></ListMenuButtons>
-                <v-flex xs12 text-xs-center pb-4>
+                <v-flex xs12 text-xs-center>
                   <ModalUserChange />
+                </v-flex>
+
+                <v-flex xs12 text-xs-center flexbox pb-4>
+                  <v-btn
+                    @click="$router.push('/we/donate')"
+                    flat
+                    class="btn-third-round"
+                    color="third"
+                  >
+                    Pa las colas
+                  </v-btn>
+                  <v-btn
+                    @click="$router.push('/we/more')"
+                    flat
+                    class="btn-third-round"
+                    color="primary"
+                    >Explícame más</v-btn
+                  >
                 </v-flex>
               </v-card>
             </v-menu>
@@ -242,25 +258,25 @@ export default {
           icon: "fas fa-comments",
         },
         /*{*/
-          /*text: "Mi perfil",*/
-          /*link: "/admin/settings/profile",*/
-          /*divider: false,*/
-          /*notification: false,*/
-          /*icon: "account_circle",*/
+        /*text: "Mi perfil",*/
+        /*link: "/admin/settings/profile",*/
+        /*divider: false,*/
+        /*notification: false,*/
+        /*icon: "account_circle",*/
         /*},*/
         /*{*/
-          /*text: "Preferencias",*/
-          /*link: "/admin/settings/preferences",*/
-          /*divider: false,*/
-          /*notification: false,*/
-          /*icon: "fas fa-sliders-h",*/
+        /*text: "Preferencias",*/
+        /*link: "/admin/settings/preferences",*/
+        /*divider: false,*/
+        /*notification: false,*/
+        /*icon: "fas fa-sliders-h",*/
         /*},*/
         /*{*/
-          /*text: "Certificaciones",*/
-          /*link: "/admin/settings/certifications",*/
-          /*divider: true,*/
-          /*notification: false,*/
-          /*icon: "fas fa-certificate",*/
+        /*text: "Certificaciones",*/
+        /*link: "/admin/settings/certifications",*/
+        /*divider: true,*/
+        /*notification: false,*/
+        /*icon: "fas fa-certificate",*/
         /*},*/
         {
           text: "Opiniones recibidas",

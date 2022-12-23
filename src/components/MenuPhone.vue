@@ -25,28 +25,28 @@
           class="px-3"
           v-if="!$store.state.isDriver || !$store.state.isAuthenticated"
         >
-        <svg
-          @click="gotoSearchOptions"
-          viewBox="0 0 24 24"
-          xmlns="http://www.w3.org/2000/svg"
-          class="kirk-icon sc-bZQynM jLitmr mr-m"
-          width="24"
-          height="24"
-          aria-hidden="true"
-        >
-          <g
-            fill="none"
-            stroke="#00AFF5"
-            stroke-width="1"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-miterlimit="10"
+          <svg
+            @click="gotoSearchOptions"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+            class="kirk-icon sc-bZQynM jLitmr mr-m"
+            width="24"
+            height="24"
+            aria-hidden="true"
           >
-            <line x1="22" y1="22" x2="16.4" y2="16.4"></line>
-            <circle cx="10" cy="10" r="9"></circle>
-          </g>
-        </svg>
-      </div>
+            <g
+              fill="none"
+              stroke="#00AFF5"
+              stroke-width="1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-miterlimit="10"
+            >
+              <line x1="22" y1="22" x2="16.4" y2="16.4"></line>
+              <circle cx="10" cy="10" r="9"></circle>
+            </g>
+          </svg>
+        </div>
         <div class="px-3" v-if="$store.state.isDriver">
           <router-link to="/" @click.native="gotoHome">
             <v-layout>
@@ -55,7 +55,10 @@
           </router-link>
         </div>
 
-        <div class="px-3" v-if="!$vuetify.breakpoint.xsOnly && $store.state.isDriver">
+        <div
+          class="px-3"
+          v-if="!$vuetify.breakpoint.xsOnly && $store.state.isDriver"
+        >
           <router-link to="/none/admin/request/tours">
             <v-layout>
               <svg
@@ -85,7 +88,10 @@
           </router-link>
         </div>
 
-        <div class="px-3" v-if="!$vuetify.breakpoint.xsOnly && $store.state.isDriver">
+        <div
+          class="px-3"
+          v-if="!$vuetify.breakpoint.xsOnly && $store.state.isDriver"
+        >
           <svg
             viewBox="0 0 24 24"
             @click="gotoAddTrip"
@@ -122,6 +128,25 @@
           <v-flex xs12 text-xs-center>
             <ModalUserChange />
           </v-flex>
+
+          <v-flex xs12 text-xs-center flexbox mt-2>
+            <v-btn
+              @click="$router.push('/we/donate')"
+              flat
+              class="btn-third-round"
+              color="third"
+            >
+              Pa las colas
+            </v-btn>
+            <v-btn
+              @click="$router.push('/we/more')"
+              flat
+              class="btn-third-round"
+              color="primary"
+              >Explícame más</v-btn
+            >
+          </v-flex>
+
         </v-flex>
       </v-layout>
     </v-navigation-drawer>
@@ -141,49 +166,51 @@
         </v-layout>
       </v-toolbar-title>
       <v-spacer></v-spacer>
-        <div class="px-3" v-if="$store.state.isDriver">
-          <router-link to="/" @click.native="gotoHome">
-            <v-layout>
-              <span class="subheading primary--text ml-2">Mi actividad</span>
-            </v-layout>
-          </router-link>
-        </div>
+      <div class="px-3" v-if="$store.state.isDriver">
+        <router-link to="/" @click.native="gotoHome">
+          <v-layout>
+            <span class="subheading primary--text ml-2">Mi actividad</span>
+          </v-layout>
+        </router-link>
+      </div>
 
-        <div class="px-3" v-if="!$vuetify.breakpoint.xsOnly && $store.state.isDriver">
-          <router-link to="/none/admin/request/tours">
-            <v-layout>
-              <svg
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-                class="kirk-icon sc-bZQynM jLitmr mr-m"
-                width="24"
-                height="24"
-                aria-hidden="true"
+      <div
+        class="px-3"
+        v-if="!$vuetify.breakpoint.xsOnly && $store.state.isDriver"
+      >
+        <router-link to="/none/admin/request/tours">
+          <v-layout>
+            <svg
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              class="kirk-icon sc-bZQynM jLitmr mr-m"
+              width="24"
+              height="24"
+              aria-hidden="true"
+            >
+              <g
+                fill="none"
+                stroke="#00AFF5"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-miterlimit="10"
               >
-                <g
-                  fill="none"
-                  stroke="#00AFF5"
-                  stroke-width="1"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-miterlimit="10"
-                >
-                  <line x1="22" y1="22" x2="16.4" y2="16.4"></line>
-                  <circle cx="10" cy="10" r="9"></circle>
-                </g>
-              </svg>
-              <span class="subheading primary--text ml-2"
-                >Encuentra viajeros</span
-              >
-            </v-layout>
-          </router-link>
-        </div>
+                <line x1="22" y1="22" x2="16.4" y2="16.4"></line>
+                <circle cx="10" cy="10" r="9"></circle>
+              </g>
+            </svg>
+            <span class="subheading primary--text ml-2"
+              >Encuentra viajeros</span
+            >
+          </v-layout>
+        </router-link>
+      </div>
 
-
-        <div
-          class="px-3"
-          v-if="!$store.state.isDriver || !$store.state.isAuthenticated"
-        >
+      <div
+        class="px-3"
+        v-if="!$store.state.isDriver || !$store.state.isAuthenticated"
+      >
         <svg
           @click="gotoSearchOptions"
           viewBox="0 0 24 24"
@@ -207,7 +234,10 @@
         </svg>
       </div>
 
-      <div class="px-3" v-if="!$vuetify.breakpoint.xsOnly && $store.state.isDriver">
+      <div
+        class="px-3"
+        v-if="!$vuetify.breakpoint.xsOnly && $store.state.isDriver"
+      >
         <svg
           @click="gotoAddTrip"
           viewBox="0 0 24 24"
@@ -316,25 +346,25 @@ export default {
           icon: "fas fa-comments",
         },
         /*{*/
-          /*text: "Mi perfil",*/
-          /*link: "/admin/settings/profile",*/
-          /*divider: false,*/
-          /*notification: false,*/
-          /*icon: "account_circle",*/
+        /*text: "Mi perfil",*/
+        /*link: "/admin/settings/profile",*/
+        /*divider: false,*/
+        /*notification: false,*/
+        /*icon: "account_circle",*/
         /*},*/
         /*{*/
-          /*text: "Preferencias",*/
-          /*link: "/admin/settings/preferences",*/
-          /*divider: false,*/
-          /*notification: false,*/
-          /*icon: "fas fa-sliders-h",*/
+        /*text: "Preferencias",*/
+        /*link: "/admin/settings/preferences",*/
+        /*divider: false,*/
+        /*notification: false,*/
+        /*icon: "fas fa-sliders-h",*/
         /*},*/
         /*{*/
-          /*text: "Certificaciones",*/
-          /*link: "/admin/settings/certifications",*/
-          /*divider: true,*/
-          /*notification: false,*/
-          /*icon: "fas fa-certificate",*/
+        /*text: "Certificaciones",*/
+        /*link: "/admin/settings/certifications",*/
+        /*divider: true,*/
+        /*notification: false,*/
+        /*icon: "fas fa-certificate",*/
         /*},*/
         {
           text: "Opiniones recibidas",
@@ -567,7 +597,6 @@ export default {
     this.$root.$on("menuPhoneStatus", (val) => {
       this.changeView();
     });
-
   },
   mounted() {
     this.wid = window.innerWidth + "px";

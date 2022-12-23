@@ -11,38 +11,46 @@
                     <v-card max-width="520" flat class="mx-auto">
                       <v-layout column>
                         <v-flex xs12 v-if="!$store.state.isAuthenticated">
-                          <HeaderHome />
+                          <HeaderHome
+                            @handlerHeaderIsLoaded="handlerHeaderIsLoaded"
+                          />
                         </v-flex>
-                        <v-flex>
-                          <div>
-                            <v-layout justify-center row wrap>
-                              <v-flex>
-                                <SearchGeneral
-                                  :isFlat="true"
-                                  key="searchPhone"
-                                ></SearchGeneral>
-                              </v-flex>
-                            </v-layout>
-                          </div>
-                        </v-flex>
+
+                        <transition name="fade">
+                          <v-flex v-show="headerIsLoaded">
+                            <div>
+                              <v-layout justify-center row wrap>
+                                <v-flex>
+                                  <SearchGeneral
+                                    :isFlat="true"
+                                    key="searchPhone"
+                                  ></SearchGeneral>
+                                </v-flex>
+                              </v-layout>
+                            </div>
+                          </v-flex>
+                        </transition>
                         <!--
                         <MyNextConfirmTrip />
                         -->
-                        <v-flex xs12>
-                          <v-layout row wrap>
-                            <v-flex xs12 my-3>
-                              <span
-                                class="title secondary--text font-weight-regular"
-                                >Próximas salidas
-                              </span>
-                            </v-flex>
-                            <v-flex xs12>
-                              <NextDepartures
-                                @showCounters="showCounters"
-                              ></NextDepartures>
-                            </v-flex>
-                          </v-layout>
-                        </v-flex>
+
+                        <transition name="fade">
+                          <v-flex xs12 v-if="headerIsLoaded">
+                            <v-layout row wrap>
+                              <v-flex xs12 my-3>
+                                <span
+                                  class="title secondary--text font-weight-regular"
+                                  >Próximas salidas
+                                </span>
+                              </v-flex>
+                              <v-flex xs12>
+                                <NextDepartures
+                                  @showCounters="showCounters"
+                                ></NextDepartures>
+                              </v-flex>
+                            </v-layout>
+                          </v-flex>
+                        </transition>
                       </v-layout>
                     </v-card>
                   </v-flex>
@@ -109,17 +117,17 @@
 </template>
 <script>
 /*const SearchGeneral = () => import("./search/SearchGeneral");*/
-import SearchGeneral from "./search/SearchGeneral.vue"
+/*const HeaderHome = () => import("./HeaderHome");*/
 
-const TripCard = () => import("./TripCard");
+import SearchGeneral from "./search/SearchGeneral.vue";
+
+import HeaderHome from "./HeaderHome";
+
+const NextDepartures = () => import("./NextDepartures");
 
 const CounterPackages = () => import("./myComponents/CounterPackagesCompress");
 
 const Counter = () => import("./myComponents/CounterSeatsCompress");
-
-const HeaderHome = () => import("./HeaderHome");
-
-const NextDepartures = () => import("./NextDepartures");
 
 const MyNextConfirmTrip = () => import("./MyNextConfirmTrip");
 
@@ -128,7 +136,6 @@ export default {
     MyNextConfirmTrip,
     HeaderHome,
     SearchGeneral,
-    TripCard,
     Counter,
     CounterPackages,
     NextDepartures,
@@ -146,6 +153,7 @@ export default {
       tour: { modal_tour: "" },
       path: "/",
       data: {},
+      headerIsLoaded: false,
     };
   },
   watch: {
@@ -164,9 +172,15 @@ export default {
     },
   },
   methods: {
+    handlerHeaderIsLoaded() {
+      this.headerIsLoaded = true;
+    },
     configPage(dataFromState) {
       if (!dataFromState) return;
       this.data = { ...dataFromState };
+      if (!this.$store.state.isDriver) {
+        this.headerIsLoaded = true;
+      }
     },
     click() {
       if (!this.$vuetify.breakpoint.xsOnly) {
@@ -224,5 +238,17 @@ export default {
 
 .justify-center {
   justify-content: center !important;
+}
+
+.fade-enter-active {
+  transition: opacity 1s ease-in-out;
+}
+
+.fade-enter-to {
+  opacity: 1;
+}
+
+.fade-enter {
+  opacity: 0;
 }
 </style>
