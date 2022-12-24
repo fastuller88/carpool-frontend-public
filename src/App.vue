@@ -62,7 +62,10 @@ export default {
     },
     refresh() {},
     isNativeApp() {
-      return /KombicarAndroid\/[0-9\.]+$/.test(navigator.userAgent);
+      return (
+        /KombicarAndroid\/[0-9\.]+$/.test(navigator.userAgent) ||
+        /KombicarIOS\/[0-9\.]+$/.test(navigator.userAgent)
+      );
     },
   },
   created() {
@@ -78,7 +81,8 @@ export default {
     const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
     const currentUrl = window.location.href;
 
-    if (!this.isNativeApp() && !isSafari) {
+    /*if (!this.isNativeApp() && !isSafari) {*/
+    if (!this.isNativeApp()) {
       try {
         window.location.href = `intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.url=${currentUrl};end`;
       } catch (err) {
