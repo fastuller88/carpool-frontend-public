@@ -61,10 +61,13 @@ export default {
       this.move = scrollPos !== 0;
     },
     refresh() {},
-    isNativeApp() {
+    isNativeIOS() {
+      return /KombicarIOS\/[0-9\.]+$/.test(navigator.userAgent);
+    },
+
+    isNativeAndroid() {
       return (
-        /KombicarAndroid\/[0-9\.]+$/.test(navigator.userAgent) ||
-        /KombicarIOS\/[0-9\.]+$/.test(navigator.userAgent)
+        /KombicarAndroid\/[0-9\.]+$/.test(navigator.userAgent)
       );
     },
   },
@@ -82,9 +85,17 @@ export default {
     const currentUrl = window.location.href;
 
     /*if (!this.isNativeApp() && !isSafari) {*/
-    if (!this.isNativeApp()) {
+    if (!this.isNativeAndroid) {
       try {
         window.location.href = `intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.url=${currentUrl};end`;
+      } catch (err) {
+        console.log(err);
+      }
+    }
+
+    if (!this.isNativeIOS) {
+      try {
+        window.location.href = `kombicar://?url=${currentUrl}`;
       } catch (err) {
         console.log(err);
       }

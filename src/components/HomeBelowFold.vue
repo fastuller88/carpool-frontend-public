@@ -26,7 +26,7 @@
       <div class="container-sm">
         <v-container fill-height>
           <v-layout row wrap full-width justify-center>
-            <v-flex xs12 class="text-xs-left">
+           <v-flex xs12 class="text-xs-left">
               <blockquote
                 class="line-height-42 blockquote mx-0 textpres2--text
               px-0 mb-5 container-sm"
@@ -924,7 +924,9 @@ export default {
 }
 
 .steps {
-  background-image: url(../../static/img/background/974defd5-6f52-4a31-befd-018ca36d652d.png);
+  /*background-image: url(../../static/img/background/974defd5-6f52-4a31-befd-018ca36d652d.png);*/
+  background-image:
+  url(../../static/img/background/2c43c13f-05ce-4141-9a15-3bc98778fc15-3.png);
   background-repeat: no-repeat;
   background-size: auto;
   background-position: bottom;
