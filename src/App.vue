@@ -66,9 +66,7 @@ export default {
     },
 
     isNativeAndroid() {
-      return (
-        /KombicarAndroid\/[0-9\.]+$/.test(navigator.userAgent)
-      );
+      return /KombicarAndroid\/[0-9\.]+$/.test(navigator.userAgent);
     },
   },
   created() {
@@ -82,20 +80,25 @@ export default {
     /*const isClientWebview = this.$route.query.webview ? true : false;*/
     /*alert(!isClientWebview)*/
     const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+
     const currentUrl = window.location.href;
 
-    /*if (!this.isNativeApp() && !isSafari) {*/
-    if (!this.isNativeAndroid) {
-      try {
-        window.location.href = `intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.url=${currentUrl};end`;
-      } catch (err) {
-        console.log(err);
-      }
-    }
+    const isAndroid = /android/i.test(userAgent);
 
-    if (!this.isNativeIOS) {
+    const isIOS = /iPad|iPhone|iPod/.test(userAgent) && !window.MSStream
+
+    if (!this.isNativeAndroid && !this.isNativeIOS) {
       try {
-        window.location.href = `kombicar://?url=${currentUrl}`;
+
+        if (isAndroid) {
+          window.location.href = `intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.url=${currentUrl};end`;
+        }
+
+        if (isIOS) {
+          alert("papa");
+          window.location.href = `kombicar://?url=${currentUrl}`;
+        }
+
       } catch (err) {
         console.log(err);
       }
