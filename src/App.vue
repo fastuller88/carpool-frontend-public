@@ -23,7 +23,7 @@
 import MainMenu from "./components/Menu";
 import { mapState } from "vuex";
 import Loader from "./components/Loader";
-/*import { isMobile, isAndroid, isIOS, isChromium } from "mobile-device-detect";*/
+import { isMobile, isAndroid, isIOS, isChromium } from "mobile-device-detect";
 /*const isWebview = require('is-ua-webview');*/
 
 let vh = window.innerHeight * 0.01;
@@ -85,7 +85,7 @@ export default {
 
     const isAndroid = /android/i.test(userAgent);
 
-    const isIOS = /iPad|iPhone|iPod/.test(userAgent) && !window.MSStream
+    /*const isIOS = /iPad|iPhone|iPod/.test(userAgent) && !window.MSStream*/
 
     if (!this.isNativeAndroid && !this.isNativeIOS) {
       try {
@@ -95,7 +95,6 @@ export default {
         }
 
         if (isIOS) {
-          alert("papa");
           window.location.href = `kombicar://?url=${currentUrl}`;
         }
 
