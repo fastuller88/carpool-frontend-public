@@ -89,14 +89,16 @@ export default {
     /*const isAndroid = /android/i.test(navigator.userAgent);*/
 
     alert(navigator.userAgent);
-    alert(`is android ${isAndroid}`);
-    alert(`is ios ${isIOS}`);
+    /*alert(`is android ${isAndroid}`);*/
+    /*alert(`is ios ${isIOS}`);*/
+    alert(`is AndrodNat ${this.isNativeAndroid()}`);
+    alert(`is IOSNat ${this.isNativeIOS()}`);
 
     /*const isIOS = /iPad|iPhone|iPod/.test(userAgent) && !window.MSStream*/
 
-    if (!this.isNativeAndroid && !this.isNativeIOS) {
+    if (!this.isNativeAndroid() && !this.isNativeIOS()) {
+      alert("Entra")
       try {
-
         if (isAndroid) {
           window.location.href = `intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.url=${currentUrl};end`;
         }
@@ -104,7 +106,6 @@ export default {
         if (isIOS) {
           window.location.href = `kombicar://?url=${currentUrl}`;
         }
-
       } catch (err) {
         console.log(err);
       }
