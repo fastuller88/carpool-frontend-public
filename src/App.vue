@@ -71,19 +71,26 @@ export default {
   },
   created() {
     const urlParams = new URLSearchParams(window.location.search);
+
     const registrationToken = urlParams.get("registrationToken");
 
     if (registrationToken !== undefined) {
       localStorage.setItem("registrationToken", registrationToken);
     }
+
     /*console.log(this.$router.currentRoute.query)*/
     /*const isClientWebview = this.$route.query.webview ? true : false;*/
     /*alert(!isClientWebview)*/
-    const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+
+    /*const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);*/
 
     const currentUrl = window.location.href;
 
-    const isAndroid = /android/i.test(userAgent);
+    /*const isAndroid = /android/i.test(navigator.userAgent);*/
+
+    alert(navigator.userAgent);
+    alert(`is android ${isAndroid}`);
+    alert(`is ios ${isIOS}`);
 
     /*const isIOS = /iPad|iPhone|iPod/.test(userAgent) && !window.MSStream*/
 

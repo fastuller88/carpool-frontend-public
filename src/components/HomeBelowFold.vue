@@ -926,8 +926,9 @@ export default {
 .steps {
   /*background-image: url(../../static/img/background/974defd5-6f52-4a31-befd-018ca36d652d.png);*/
   background-image:
-  url(../../static/img/background/2c43c13f-05ce-4141-9a15-3bc98778fc15-3.png);
+  url(../../static/img/background/2c43c13f-05ce-4141-9a15-3bc98778fc15-5.png);
   background-repeat: no-repeat;
+  /*background-size: auto;*/
   background-size: auto;
   background-position: bottom;
   height: 820px;
