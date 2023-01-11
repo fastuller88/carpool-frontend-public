@@ -55,15 +55,15 @@
       transition="slide-x-reverse-transition"
     >
       <v-card>
-        <!--         <v-toolbar height="55px" class="elevation-0 textpres3--text" color="white">
+        <v-toolbar height="55px" class="elevation-0 textpres3--text" color="white">
           <v-btn flat icon large>
-            <v-icon large color="grey lighten-1" @click="closeDialog">arrow_back_ios</v-icon>
+            <v-icon large color="gris" @click="closeDialog">arrow_back_ios</v-icon>
           </v-btn>
           <v-flex xs12 text-xs-center mr-5>
             <span class="font-weight-black subheading">{{$t('departure-date')}}</span><br />
           </v-flex>
           <v-spacer></v-spacer>
-        </v-toolbar> -->
+        </v-toolbar>
         <v-layout row wrap>
           <v-date-picker
             dense

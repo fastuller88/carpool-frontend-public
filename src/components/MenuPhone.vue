@@ -146,7 +146,6 @@
               >Explícame más</v-btn
             >
           </v-flex>
-
         </v-flex>
       </v-layout>
     </v-navigation-drawer>
@@ -158,7 +157,13 @@
     >
       <v-toolbar-title>
         <v-layout @click="gotoHome" row wrap align-center>
+          <v-btn flat icon class="ma-0" v-if="showBackBtn">
+            <v-icon large color="gris" @click="$router.back()"
+              >arrow_back_ios</v-icon
+            >
+          </v-btn>
           <img
+            v-if="!showBackBtn"
             alt="kombicarLogoPhoneMenu"
             src="../../static/img/logos/kombicarphone.svg"
             height="34"
@@ -312,6 +317,7 @@ export default {
   data() {
     return {
       data: {},
+      showBackBtn: false,
       modeUserText: null,
       styleNormal: {
         margin: "auto",
@@ -426,6 +432,9 @@ export default {
     },
     "$store.state.company": function(val) {},
     $route(to, from) {
+      /*console.log(to, from)*/
+      /*console.log(this.$router)*/
+      this.showBackBtn = to.name !== "home";
       let isOpen = to.query.dialogMenu;
       if (isOpen !== "true") {
         this.close();
