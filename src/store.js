@@ -540,11 +540,13 @@ export default new Vuex.Store({
       // localStorage.removeItem('seleccionado_lugar_desde', '')
       // localStorage.removeItem('seleccionado_lugar_hasta', '')
       delete Vue.prototype.$http.defaults.headers.common["Authorization"];
+
       HTTP.get(`user/logout/${token}/${registrationToken}`)
         .then((response) => {
           console.log("logout bd");
         })
         .catch((error) => console.log(error));
+
       router.go("/");
     },
     storeUser({ commit, state }, userData) {
