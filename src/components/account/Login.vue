@@ -6,13 +6,29 @@
           <v-layout row wrap>
             <v-flex xs12 text-xs-center>
               <v-flex xs12>
-                <h1 class="textpres2--text font-weight-bold">¿Cómo quieres iniciar sesión?</h1>
+                <h1 class="textpres2--text font-weight-bold">
+                  ¿Cómo quieres iniciar sesión?
+                </h1>
               </v-flex>
               <v-flex xs12 mt-4 mb-0 pb-0>
-                <v-facebook-login :key="keyLoginButton" ref="refLoginButton" @sdk-init="handleSdkInit" @click="clickFb" :login-options="optionsFB" v-model="dataFb" @login="handlerLogin" @logout="handlerLogout" class="textpres2--text text-xs-left" :version="'v8.0'" :app-id="ID_FB_DEV">
+                <v-facebook-login
+                  :key="keyLoginButton"
+                  ref="refLoginButton"
+                  @sdk-init="handleSdkInit"
+                  @click="clickFb"
+                  :login-options="optionsFB"
+                  v-model="dataFb"
+                  @login="handlerLogin"
+                  @logout="handlerLogout"
+                  class="textpres2--text text-xs-left"
+                  :version="'v8.0'"
+                  :app-id="ID_FB_DEV"
+                >
                   <template slot="login">
                     <v-list-tile-content class="text-xs-left">
-                      <v-list-tile-title class="textpres2--text text-xs-left pr-5">
+                      <v-list-tile-title
+                        class="textpres2--text text-xs-left pr-5"
+                      >
                         <div class="pr-5">
                           <h4>Próximamente con Facebook</h4>
                         </div>
@@ -32,7 +48,7 @@
                   <template slot="logo">
                     <v-list-tile-action>
                       <v-avatar size="25px">
-                        <img src="/static/img/icons/fb.png">
+                        <img src="/static/img/icons/fb.png" />
                       </v-avatar>
                     </v-list-tile-action>
                     <!-- </v-list-tile-avatar> -->
@@ -63,7 +79,15 @@
               </v-list>
             </v-flex>
             <v-flex xs12>
-              <v-alert outline class="ma-3 text-xs-center" color="error" icon="warning" value="true" v-if="showErrorNoUserFb" transition="scale-transition">
+              <v-alert
+                outline
+                class="ma-3 text-xs-center"
+                color="error"
+                icon="warning"
+                value="true"
+                v-if="showErrorNoUserFb"
+                transition="scale-transition"
+              >
                 Aún no te has registrado con tu cuenta Facebook
               </v-alert>
             </v-flex>
@@ -71,8 +95,13 @@
               <v-card flat class="mt-0">
                 <v-layout justify-left row wrap>
                   <v-flex class="pa-3 text-xs-left" xs12 sm7 d-flex>
-                    <h4 class="textpres--text">¿Eres nuevo en {{APP_NAME}}?</h4>
-                    <router-link to="/account/signup?step=0" active-class="active">
+                    <h4 class="textpres--text">
+                      ¿Eres nuevo en {{ APP_NAME }}?
+                    </h4>
+                    <router-link
+                      to="/account/signup?step=0"
+                      active-class="active"
+                    >
                       <h3 class="bluelight--text">
                         Crea tu cuenta
                       </h3>
@@ -85,7 +114,10 @@
         </v-flex>
         <v-flex xs12 v-if="typeLogin == 'email' && !modalLogin">
           <div class="text-xs-center mb-2 px-2">
-            <h2 class="textpres2--text font-weight-bold" v-html="titleLogin"></h2>
+            <h2
+              class="textpres2--text font-weight-bold"
+              v-html="titleLogin"
+            ></h2>
             <h3 class="grey--text">Bienvenido de vuelta</h3>
           </div>
           <v-form>
@@ -94,12 +126,33 @@
               <!-- <v-container class="pb-0 pt-0" style="max-width: 800px;" fluid grid-list-md> -->
               <v-layout justify-center row wrap ma-3>
                 <v-flex xs12 sm12>
-                  <v-text-field autofocus type="email" outline single-line id="username" label="Email" v-model="loginDetails.email"></v-text-field>
+                  <v-text-field
+                    autofocus
+                    type="email"
+                    outline
+                    single-line
+                    id="username"
+                    label="Email"
+                    v-model="loginDetails.email"
+                  ></v-text-field>
                 </v-flex>
                 <v-flex xs12 sm12>
-                  <v-text-field outline single-line id="current-password" label="Contraseña" :append-icon="e1 ? 'visibility' : 'visibility_off'" :append-icon-cb="() => (e1 = !e1)" :type="e1 ? 'password' : 'text'" v-model="loginDetails.password" v-on:keyup="keymonitor"></v-text-field>
+                  <v-text-field
+                    outline
+                    single-line
+                    id="current-password"
+                    label="Contraseña"
+                    :append-icon="e1 ? 'visibility' : 'visibility_off'"
+                    :append-icon-cb="() => (e1 = !e1)"
+                    :type="e1 ? 'password' : 'text'"
+                    v-model="loginDetails.password"
+                    v-on:keyup="keymonitor"
+                  ></v-text-field>
                   <div class="text-xs-right">
-                    <router-link to="/account/reset-password" active-class="active">
+                    <router-link
+                      to="/account/reset-password"
+                      active-class="active"
+                    >
                       <h4 class="bluelight--text">
                         ¿Olvidaste la contraseña?
                       </h4>
@@ -107,21 +160,41 @@
                   </div>
                 </v-flex>
                 <v-flex xs12>
-                  <v-alert outline class="ma-3 text-xs-center" color="error" icon="warning" value="true" v-if="error" transition="scale-transition">
+                  <v-alert
+                    outline
+                    class="ma-3 text-xs-center"
+                    color="error"
+                    icon="warning"
+                    value="true"
+                    v-if="error"
+                    transition="scale-transition"
+                  >
                     Usuario o contraseña incorrecto
                   </v-alert>
                 </v-flex>
                 <v-flex class="text-xs-center" xs12 sm12 mt-3>
-                  <v-btn round class="btn-pri-round white--text" @click="onLoginButtonClick">Iniciar sesión</v-btn>
+                  <v-btn
+                    round
+                    class="btn-pri-round white--text"
+                    @click="onLoginButtonClick"
+                    >Iniciar sesión</v-btn
+                  >
                 </v-flex>
               </v-layout>
               <!-- </v-container> -->
             </v-card>
             <v-card flat class="mx-2 mt-0">
-              <v-container class="pb-0 pt-0" style="max-width: 800px;" fluid grid-list-md>
+              <v-container
+                class="pb-0 pt-0"
+                style="max-width: 800px;"
+                fluid
+                grid-list-md
+              >
                 <v-layout justify-center row wrap ml-3 mr-3>
                   <v-flex class="pa-3 text-xs-center" xs12 sm12>
-                    <span class="textpres--text">¿Eres nuevo en {{APP_NAME}}?</span>
+                    <span class="textpres--text"
+                      >¿Eres nuevo en {{ APP_NAME }}?</span
+                    >
                     <router-link to="/account/signup" active-class="active">
                       <h3 class="bluelight--text">
                         Crea tu cuenta
@@ -138,21 +211,21 @@
   </div>
 </template>
 <script>
-import moment from 'moment';
+import moment from "moment";
 moment.locale("es");
-require('../../../static/css/style.css');
-import Logo from "../../../static/img/icons/tururutaUnbox.vue"
-import axios from 'axios';
-import { HTTP, APP_NAME, ID_FB_DEV} from '../../app.config';
-import VFacebookLogin from 'vue-facebook-login-component'
+require("../../../static/css/style.css");
+import Logo from "../../../static/img/icons/tururutaUnbox.vue";
+import axios from "axios";
+import { HTTP, APP_NAME, ID_FB_DEV } from "../../app.config";
+import VFacebookLogin from "vue-facebook-login-component";
 var config = {
-  headers: { 'X-My-Custom-Header': 'Header-Value' }
+  headers: { "X-My-Custom-Header": "Header-Value" },
 };
 
 export default {
   components: {
     Logo,
-    VFacebookLogin
+    VFacebookLogin,
   },
   data() {
     return {
@@ -161,70 +234,75 @@ export default {
       showErrorNoUserFb: false,
       keyLoginButton: 1,
       // optionsFB: { scope: 'email, pages_show_list, user_birthday, user_friends, user_gender' },
-      optionsFB: { scope: 'email, pages_show_list'},
+      optionsFB: { scope: "email, pages_show_list" },
       FB: {},
       loading: false,
       scope: {},
       dataFb: {},
       modalLogin: true,
-      typeLogin: 'fb',
-      titleLogin: '',
+      typeLogin: "fb",
+      titleLogin: "",
       APP_NAME: APP_NAME,
       isVisibleProgress: false,
-      whereToGo: 'none',
+      whereToGo: "none",
       mode: true,
       e1: true,
       loginDetails: {
         email: "",
-        password: ""
+        password: "",
       },
       error: false,
       ecuador: {
-        country: 'Ecuador',
+        country: "Ecuador",
         timezones: ["UTC-06:00", "UTC-05:00"],
-        currencies: [{ code: "USD", name: "United States dollar", symbol: "$" }],
-        languages: [{ iso639_1: "es", iso639_2: "spa", name: "Spanish", nativeName: "Español" }],
-        altSpellings: ["EC", "Republic of Ecuador", "República del Ecuador"]
+        currencies: [
+          { code: "USD", name: "United States dollar", symbol: "$" },
+        ],
+        languages: [
+          {
+            iso639_1: "es",
+            iso639_2: "spa",
+            name: "Spanish",
+            nativeName: "Español",
+          },
+        ],
+        altSpellings: ["EC", "Republic of Ecuador", "República del Ecuador"],
       },
-    }
+    };
   },
-  beforeRouteEnter(to, from, next){
+  beforeRouteEnter(to, from, next) {
     let nextPage = to.query.page;
-    if(to.query.modal !== 'email')
-      next(to.path+'?modal=email&page='+nextPage)
-    else
-      next();
-  },  
+    if (to.query.modal !== "email")
+      next(to.path + "?modal=email&page=" + nextPage);
+    else next();
+  },
   watch: {
     "$route.query"(val) {
       this.error = false;
       this.showErrorNoUserFb = false;
       this.modalLogin = val.modal ? false : true;
       this.typeLogin = val.modal;
-    }
+    },
   },
   mounted() {
     try {
       this.scope.logout();
     } catch (err) {
-      console.log(err)
+      console.log(err);
     }
-
-
-
   },
   created() {
-      this.modalLogin = false;
-      this.typeLogin = 'email';    
+    this.modalLogin = false;
+    this.typeLogin = "email";
     // console.log(this.$route)
-    this.keyLoginButton++
+    this.keyLoginButton++;
     if (this.$route.query.page) {
       this.whereToGo = this.$route.query.page;
     }
-    if (this.whereToGo == 'none') {
-      this.titleLogin = 'Iniciar sesión<br/> ¿Cuál es tu email y Contraseña?';
+    if (this.whereToGo == "none") {
+      this.titleLogin = "Iniciar sesión<br/> ¿Cuál es tu email y Contraseña?";
     } else {
-      this.titleLogin = 'Inicia sesión antes de continuar';
+      this.titleLogin = "Inicia sesión antes de continuar";
     }
   },
   methods: {
@@ -232,8 +310,8 @@ export default {
       this.loading = true;
     },
     handleSdkInit({ FB, scope }) {
-      this.FB = FB
-      this.scope = scope
+      this.FB = FB;
+      this.scope = scope;
     },
     handlerLogin(val) {
       this.loading = false;
@@ -241,7 +319,6 @@ export default {
         // console.log(val);
         this.getData(val);
       }
-
     },
     async getData(access) {
       // console.log("obteniendo datos FB")
@@ -259,7 +336,7 @@ export default {
         this.loading = false;
         this.scope.logout();
         this.showErrorNoUserFb = true;
-        console.log(err)
+        console.log(err);
       }
     },
     tryLoginFB(profile) {
@@ -267,15 +344,15 @@ export default {
       // let name = profile.split
       return new Promise(function(resolve, reject) {
         const formData = {
-          idetification_document: '',
+          idetification_document: "",
           birthday: moment(profile.birthday, "DD/MM/YYYY").format("DD-MM-YYYY"),
           gender: profile.gender,
-          domain: profile.name.split(' ')[0] + profile.id,
+          domain: profile.name.split(" ")[0] + profile.id,
           email: profile.email,
-          password: '',
-          name: profile.name.split(' ')[0],
-          last_name: profile.name.split(' ')[1],
-          telefono: '',
+          password: "",
+          name: profile.name.split(" ")[0],
+          last_name: profile.name.split(" ")[1],
+          telefono: "",
           user: profile.email,
           country: country.country,
           timezone: country.timezones,
@@ -284,28 +361,28 @@ export default {
           altSpellings: country.altSpellings,
           token: profile.token,
           expiresIn: profile.expiresIn,
-          logo: profile.picture
-        }
+          logo: profile.picture,
+        };
         // console.log(formData);
-        HTTP.post('loginfb', formData)
-          .then(res => {
-            console.log(res)
-            resolve(res)
+        HTTP.post("loginfb", formData)
+          .then((res) => {
+            console.log(res);
+            resolve(res);
           })
-          .catch(e => {
-            console.log(e)
-            reject("error")
-          })
+          .catch((e) => {
+            console.log(e);
+            reject("error");
+          });
       });
     },
     getDataFB() {
       return new Promise(function(resolve, reject) {
         // let data = { fields: ['id', 'name', 'email', 'gender', 'birthday', 'friends', 'picture.type(large)'] };
-        let data = { fields: ['id', 'name', 'email'] };
-        FB.api('/me', data, function(response) {
+        let data = { fields: ["id", "name", "email"] };
+        FB.api("/me", data, function(response) {
           // console.log(response)
           // console.log('Good to see you, ' + response.name + '.');
-          resolve(response)
+          resolve(response);
         });
       });
     },
@@ -314,14 +391,14 @@ export default {
       this.loading = false;
       if (res.data.idToken) {
         // console.log("datos response")
-        const expirationDate = new Date(res.data.expiresIn * 1000)
-        localStorage.setItem('token', res.data.idToken)
-        localStorage.setItem('expirationDate', res.data.expirationDate)
-        localStorage.setItem('domain', res.data.domain)
-        localStorage.setItem('name', res.data.name)
-        localStorage.setItem('logo', res.data.logo)
-        localStorage.setItem('companyId', res.data.company)
-        this.$root.$emit('refreshMenu', 'reload');
+        const expirationDate = new Date(res.data.expiresIn * 1000);
+        localStorage.setItem("token", res.data.idToken);
+        localStorage.setItem("expirationDate", res.data.expirationDate);
+        localStorage.setItem("domain", res.data.domain);
+        localStorage.setItem("name", res.data.name);
+        localStorage.setItem("logo", res.data.logo);
+        localStorage.setItem("companyId", res.data.company);
+        this.$root.$emit("refreshMenu", "reload");
         this.$router.replace(`/${res.data.domain}/dashboard`);
       }
     },
@@ -330,39 +407,44 @@ export default {
       // console.log(this.dataFb)
     },
     withFb() {
-      this.$router.push('?modal=fb')
+      this.$router.push("?modal=fb");
     },
     onLoginButtonClick() {
       this.isVisibleProgress = true;
       const formData = {
         email: this.loginDetails.email.trim(),
         password: this.loginDetails.password.trim(),
-      }
+      };
       if (this.loginDetails.email === "" || this.loginDetails.password === "") {
-        this.error = true
+        this.error = true;
         this.isVisibleProgress = false;
       } else {
-        this.$store.dispatch('login', { email: formData.email, password: formData.password, page: this.whereToGo }).then((result) => {
-          //console.log(this.$store.getters.isAuthenticated);
-          this.error = !this.$store.getters.isAuthenticated;
-          this.isVisibleProgress = false;
-          this.$root.$emit('refreshMenu', 'reload');
-          //this.$router.go('/' + localStorage.getItem("domain") + '/dashboard')
-        }).catch(err => {
-          this.error = true;
-          this.isVisibleProgress = false;
-          this.error = true
-        })
+        this.$store
+          .dispatch("login", {
+            email: formData.email,
+            password: formData.password,
+            page: this.whereToGo,
+          })
+          .then((result) => {
+            //console.log(this.$store.getters.isAuthenticated);
+            this.error = !this.$store.getters.isAuthenticated;
+            this.isVisibleProgress = false;
+            this.$root.$emit("refreshMenu", "reload");
+            //this.$router.go('/' + localStorage.getItem("domain") + '/dashboard')
+          })
+          .catch((err) => {
+            this.error = true;
+            this.isVisibleProgress = false;
+            this.error = true;
+          });
         //this.error = !this.$store.getters.isAuthenticated;
       }
     },
     keymonitor: function(event) {
-      if (event.key == "Enter")
-        this.onLoginButtonClick();
-    }
-  }
+      if (event.key == "Enter") this.onLoginButtonClick();
+    },
+  },
 };
-
 </script>
 <style scoped>
 a {
@@ -370,14 +452,18 @@ a {
 }
 
 .btn-buscar {
-  color: #fff ! important;
-  background-color: #28a745 ! important;
-  background-image: linear-gradient(-180deg, #ff595e 0%, #e64a4e 90%) ! important;
+  color: #fff !important;
+  background-color: #28a745 !important;
+  background-image: linear-gradient(
+    -180deg,
+    #ff595e 0%,
+    #e64a4e 90%
+  ) !important;
 }
 
 .v-facebook-login[data-v-c9fa963e] {
-  background-color: transparent ! important;
-  width: 100% ! important;
+  background-color: transparent !important;
+  width: 100% !important;
   border-color: transparent !important;
   display: flex;
   font-size: 16px;
@@ -395,7 +481,6 @@ a {
 }
 
 .theme--light.v-list {
-  padding-top: 0px ! important;
+  padding-top: 0px !important;
 }
-
 </style>

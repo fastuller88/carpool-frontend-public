@@ -71,21 +71,25 @@ function updateSubscriptionOnServer(subscription, method, userId) {
 
 function unsubscribeUser(userId) {
   console.log("Loading unsubscriber user");
-  runtime.register().then((swRegistration) => {
-    swRegistration.pushManager
-      .getSubscription()
-      .then(function(subscription) {
-        if (subscription) {
-          updateSubscriptionOnServer(subscription, "unsubscription", userId);
-          console.log("User is unsubscribed.");
-          isSubscribed = false;
-          return subscription.unsubscribe();
-        }
-      })
-      .catch(function(error) {
-        console.log("Error unsubscribing", error);
-      });
-  });
+  try {
+    runtime.register().then((swRegistration) => {
+      swRegistration.pushManager
+        .getSubscription()
+        .then(function(subscription) {
+          if (subscription) {
+            updateSubscriptionOnServer(subscription, "unsubscription", userId);
+            console.log("User is unsubscribed.");
+            isSubscribed = false;
+            return subscription.unsubscribe();
+          }
+        })
+        .catch(function(error) {
+          console.log("Error unsubscribing", error);
+        });
+    });
+  } catch (e) {
+    console.log(e);
+  }
 }
 
 export { unsubscribeUser, initialise };

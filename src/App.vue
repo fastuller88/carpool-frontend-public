@@ -74,6 +74,8 @@ export default {
 
     const registrationToken = urlParams.get("registrationToken");
 
+    console.log("this is the registrationToken", registrationToken);
+
     if (registrationToken !== undefined) {
       localStorage.setItem("registrationToken", registrationToken);
     }

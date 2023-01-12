@@ -146,13 +146,18 @@ export default new Vuex.Store({
       // alert('')
       return new Promise((resolve, reject) => {
         //HTTP.get('user/auth/' + authData.email + '/' + authData.password)
+
+        const registrationToken = localStorage.getItem("registrationToken")
+          ? localStorage.getItem("registrationToken")
+          : null;
+
         HTTP.get(
           "user/auth/" +
             authData.email +
             "/" +
             authData.password +
             "/" +
-            localStorage.getItem("registrationToken")
+            registrationToken
         )
           .then((res) => {
             // console.log("si encuentra al usuario")
@@ -523,7 +528,9 @@ export default new Vuex.Store({
       unsubscribeUser(localStorage.getItem("userId"));
       const token = localStorage.getItem("token");
       const registrationToken = localStorage.getItem("registrationToken");
+
       commit("clearAuthData");
+
       localStorage.removeItem("expirationDate");
       localStorage.removeItem("token");
       localStorage.removeItem("role");
