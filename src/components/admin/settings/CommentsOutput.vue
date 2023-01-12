@@ -166,10 +166,10 @@ export default {
     },
     getCommets() {
       let data = { company: this.companyId };
+      this.isCompleted = false;
       HTTP.post("doneratings", data)
         .then((response) => {
           let parseComments = [];
-
           _.each(response.data.data, (user) => {
             const commentForCompany = user.company;
             _.each(user.comment, (comment) => {
@@ -187,6 +187,7 @@ export default {
         .catch((e) => {
           console.log(e);
           this.$Progress.fail();
+          this.isCompleted = true;
         });
     },
     getUser() {
