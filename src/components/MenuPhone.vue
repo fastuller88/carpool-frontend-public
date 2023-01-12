@@ -451,8 +451,15 @@ export default {
       this.close();
     },
     gotoSearchOptions() {
-      this.$router.push("/search/options");
-      /*this.$router.push("/");*/
+      /*this.$router.push("/search/options");*/
+      this.$router.push("/");
+
+      this.$vuetify.goTo(0, {
+        duration: 500,
+        offset: 0,
+        easing: "easeInOutCubic",
+      });
+
       this.close();
     },
     gotoSearchShipment() {

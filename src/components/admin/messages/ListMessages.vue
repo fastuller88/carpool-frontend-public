@@ -9,14 +9,19 @@
               <v-flex xs12 text-xs-center>
                 <h1 class="textpres--text font-weight-bold">Mensajes</h1>
               </v-flex>
-              <!--                 <v-flex xs12 v-if="fillingData" text-xs-center>
-                  <v-progress-circular :size="42" color="greenintense" indeterminate></v-progress-circular>
-                </v-flex> -->
+              <v-flex xs12 v-if="fillingData" text-xs-center>
+                <v-progress-circular
+                  :size="42"
+                  color="greenintense"
+                  indeterminate
+                ></v-progress-circular>
+              </v-flex>
+
               <v-flex xs12 mt-3 v-if="messages.length > 0">
                 <ListMessagesButtons :items="messages"></ListMessagesButtons>
               </v-flex>
               <v-flex xs12 mt-3 v-else px-5>
-                <h2 class="textpres3--text">Aún no tienes mensajes</h2>
+                <h2 v-if="!fillingData" class="textpres3--text">Aún no tienes mensajes</h2>
               </v-flex>
             </v-layout>
           </v-card>

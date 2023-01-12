@@ -11,30 +11,65 @@
               <v-flex md12 text-xs-center>
                 <h1 class="textpres--text">Opiniones dejadas</h1>
               </v-flex>
+
+              <v-flex xs12 v-if="!isCompleted" text-xs-center>
+                <v-progress-circular
+                  :size="50"
+                  color="textgreen"
+                  indeterminate
+                ></v-progress-circular>
+              </v-flex>
+
               <v-flex xs12 v-if="comments.length === 0" mt-3>
-                <h3 class="textpres3--text"> Aún no has dejado opiniones</h3>
+                <h3 class="textpres3--text" v-if="isCompleted">
+                  Aún no has dejado opiniones
+                </h3>
               </v-flex>
               <v-flex xs12 v-else>
                 <v-layout row wrap>
-                  <v-flex xs12 v-for="(item, index) in comments" mt-2>
+                  <v-flex
+                    xs12
+                    v-for="(item, index) in comments"
+                    mt-2
+                    :key="index"
+                  >
                     <v-layout row wrap>
                       <v-flex xs12>
                         <v-layout row wrap>
                           <v-flex xs9 sm10 grow>
-                            <v-icon small :color="colors[item.ranking]" class="mr-2">fas fa-circle</v-icon><span class="textpres--text font-weight-bold">{{ratingWords[item.ranking]}}<br /><span class="font-weight-regular"><strong>Tú:</strong> {{item.text}}</span></span><br />
+                            <v-icon
+                              small
+                              :color="colors[item.ranking]"
+                              class="mr-2"
+                              >fas fa-circle</v-icon
+                            ><span class="textpres--text font-weight-bold"
+                              >{{ ratingWords[item.ranking] }}<br /><span
+                                class="font-weight-regular"
+                                ><strong>Tú:</strong> {{ item.text }}</span
+                              ></span
+                            ><br />
                             <!-- <h4 class="textpres2--text my-2 font-weight-regular"><strong>Tú</strong> : {{item.text}}</h4> -->
-                            <span class="textpres3--text">{{convertDate(item.date_created)}}</span>
+                            <span class="textpres3--text">{{
+                              convertDate(item.date_created)
+                            }}</span>
                           </v-flex>
                           <v-flex xs3 sm2 text-xs-right>
-                            
-                            <router-link :to="'/user/profile/'+item.company_who_comment._id">
+                            <router-link
+                              :to="
+                                '/user/profile/' + item.company_who_comment._id
+                              "
+                            >
                               <v-avatar :size="38">
-                                <v-img class="avatar--image" :src="avatar(item.company_who_comment.logo)">
+                                <v-img
+                                  class="avatar--image"
+                                  :src="avatar(item.company_who_comment.logo)"
+                                >
                                 </v-img>
                               </v-avatar>
-                              <h4 class="textpres2--text font-weight-regular">{{item.company_who_comment.name}}</h4>
+                              <h4 class="textpres2--text font-weight-regular">
+                                {{ item.company_who_comment.name }}
+                              </h4>
                             </router-link>
-
                           </v-flex>
                         </v-layout>
                       </v-flex>
@@ -56,31 +91,38 @@
 </template>
 <script>
 // import ViewCardRoute from './ViewCardRoute'
-import MenuVertical from './Menu'
-import axios from 'axios'
+import MenuVertical from "./Menu";
+import axios from "axios";
 
-import moment from 'moment';
-import * as _ from 'underscore';
-moment.locale("es")
-import { APIENDPOINT, APP_NAME, HTTP, URLWEB } from '../../../app.config'
-import store from '../../../store'
-require('../../../../static/css/style.css')
+import moment from "moment";
+import * as _ from "underscore";
+moment.locale("es");
+import { APIENDPOINT, APP_NAME, HTTP, URLWEB } from "../../../app.config";
+import store from "../../../store";
+require("../../../../static/css/style.css");
 export default {
-  name: 'comments-input',
+  name: "comments-input",
   components: {
-    MenuVertical
+    MenuVertical,
   },
   data() {
-
     return {
+      isCompleted: false,
       user: {},
-      logo: '',
+      logo: "",
       APP_NAME: APP_NAME,
-      colors: ['red', 'red', 'textorange', 'textyellow', 'textgreen', 'greenintense'],
+      colors: [
+        "red",
+        "red",
+        "textorange",
+        "textyellow",
+        "textgreen",
+        "greenintense",
+      ],
       data: null,
       dialog: false,
       companyId: null,
-      ratingWords: ['none', 'Mal', 'Regular', 'Bien', 'Muy bien', 'Genial'],
+      ratingWords: ["none", "Mal", "Regular", "Bien", "Muy bien", "Genial"],
       comments: [],
 
       // comments: [{
@@ -90,88 +132,87 @@ export default {
       //     date: 'ahora'
       //   },
       // ],
-
-    }
+    };
   },
-  filters: {
-
-  },
-  computed: {
-
-  },
-  watch: {
-
-  },
+  filters: {},
+  computed: {},
+  watch: {},
   methods: {
     convertDate(val) {
-      return moment(val).format('ddd DD MMM YYYY') + ' a las ' + moment(val).format('HH:mm');
+      return (
+        moment(val).format("ddd DD MMM YYYY") +
+        " a las " +
+        moment(val).format("HH:mm")
+      );
     },
     avatar(item) {
-      return item ? URLWEB + 'upload/' + item : URLWEB + 'upload/company_default.svg';
-      this.keyAvatar++
+      return item
+        ? URLWEB + "upload/" + item
+        : URLWEB + "upload/company_default.svg";
+      this.keyAvatar++;
     },
     percentage(val) {
-      let total = this.user.ranking.bad +
+      let total =
+        this.user.ranking.bad +
         this.user.ranking.regular +
         this.user.ranking.good +
         this.user.ranking.very_good +
-        this.user.ranking.great
+        this.user.ranking.great;
 
-      return (val / total) * 100
-
+      return (val / total) * 100;
     },
     format(percentage) {
-      return percentage === 100 ? 'Full' : `${percentage}%`;
+      return percentage === 100 ? "Full" : `${percentage}%`;
     },
     getCommets() {
-      let data = { company: this.companyId }
-      HTTP.post('doneratings', data)
-        .then(response => {
+      let data = { company: this.companyId };
+      HTTP.post("doneratings", data)
+        .then((response) => {
           let parseComments = [];
 
-          _.each(response.data.data, user => {
+          _.each(response.data.data, (user) => {
             const commentForCompany = user.company;
-            _.each(user.comment, comment => {
+            _.each(user.comment, (comment) => {
               parseComments.push({
-                ...comment, 
-                company_who_comment: commentForCompany
-              })
-
-            })
-          })
+                ...comment,
+                company_who_comment: commentForCompany,
+              });
+            });
+          });
 
           this.comments = parseComments;
           this.comments.reverse();
-        }).catch(e => {
-          console.log(e)
+          this.isCompleted = true;
+        })
+        .catch((e) => {
+          console.log(e);
           this.$Progress.fail();
         });
     },
     getUser() {
       let idCompany = this.companyId;
-      HTTP.get('profile/' + idCompany)
-        .then(response => {
+      HTTP.get("profile/" + idCompany)
+        .then((response) => {
           let user = response.data;
           this.user = user;
-          this.logo = this.user.avatar != '' ? this.user.avatar : 'company_default.svg';
+          this.logo =
+            this.user.avatar != "" ? this.user.avatar : "company_default.svg";
           this.logo = URLWEB + "upload/" + this.logo;
           // console.log(this.user)
-        }).catch(e => {
-          console.log(e)
+        })
+        .catch((e) => {
+          console.log(e);
           this.$Progress.fail();
         });
-    }
+    },
   },
   created() {
-    this.companyId = localStorage.getItem('companyId')
+    this.companyId = localStorage.getItem("companyId");
     this.getUser();
     this.getCommets();
   },
-  mouted() {
-
-  }
+  mouted() {},
 };
-
 </script>
 <style>
 .el-dropdown-link2 {
@@ -185,7 +226,8 @@ export default {
 }
 
 .el-dropdown-menu__item {
-  font-family: Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, SimSun, sans-serif;
+  font-family: Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB,
+    Microsoft YaHei, SimSun, sans-serif;
 }
 
 .dropdown-divider {
@@ -195,17 +237,18 @@ export default {
 }
 
 .item {
-  font-family: Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, SimSun, sans-serif;
+  font-family: Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB,
+    Microsoft YaHei, SimSun, sans-serif;
   list-style-type: none;
 }
 
 .box-dashboard {
-  border-radius: 3px ! important;
-  background: #EDEDED ! important;
+  border-radius: 3px !important;
+  background: #ededed !important;
 }
 
 .el-progress-bar__outer {
-  background-color: #fff ! important
+  background-color: #fff !important;
 }
 
 .ePfNDl {
@@ -220,7 +263,7 @@ export default {
   padding-right: 24px !important;
 }
 
-.ePfNDl>hr {
+.ePfNDl > hr {
   background-color: rgb(237, 237, 237);
   height: 1px;
   border-width: initial;
@@ -231,8 +274,8 @@ export default {
 }
 
 .avatar--image {
-  object-fit: cover ! important;
-  border-radius: 50% ! important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
 }
 a {
   text-decoration: none !important;

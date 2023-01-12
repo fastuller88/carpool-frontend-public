@@ -61,7 +61,7 @@
           class="px-3"
           v-if="!$store.state.isDriver || !$store.state.isAuthenticated"
         >
-          <router-link to="/search/options">
+          <router-link to="/">
             <v-layout>
               <svg
                 viewBox="0 0 24 24"

@@ -9,6 +9,15 @@
                 <v-flex xs12 text-xs-center>
                   <h1 class="textpres2--text font-weight-bold">Mis viajes</h1>
                 </v-flex>
+
+                <v-flex xs12 v-if="!isCompleted" text-xs-center>
+                  <v-progress-circular
+                    :size="50"
+                    color="textgreen"
+                    indeterminate
+                  ></v-progress-circular>
+                </v-flex>
+
                 <v-flex xs12 v-if="tours.length > 0">
                   <v-layout row wrap>
                     <v-flex xs12 v-for="tour in tours" :key="tour._id">
@@ -59,7 +68,9 @@
                   </v-layout>
                 </v-flex>
                 <v-flex xs12 mt-3 v-else text-xs-center>
-                  <h2 class="textpres3--text">No tienes viajes activos</h2>
+                  <h2 class="textpres3--text" v-if="isCompleted">
+                    No tienes viajes activos
+                  </h2>
                 </v-flex>
                 <v-flex xs12 mt-3>
                   <ListButtons
@@ -102,6 +113,7 @@ export default {
   data() {
     return {
       tours: [],
+      isCompleted: false,
     };
   },
   watch: {},
@@ -125,6 +137,7 @@ export default {
       };
       HTTP.post("schedule/find/tours/filter", data)
         .then((response) => {
+          this.loading = false;
           this.tours = response.data;
           // console.log(this.tours)
           this.isCompleted = true;
