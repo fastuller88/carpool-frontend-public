@@ -416,7 +416,7 @@ router.beforeEach(async function(to, from, next) {
       //store.dispatch('fillData')
       next();
     } else {
-      next("/account/login?page=" + path);
+      next("/account/login?modal=email&page=" + path);
     }
   }
 

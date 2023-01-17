@@ -215,7 +215,6 @@ import moment from "moment";
 moment.locale("es");
 require("../../../static/css/style.css");
 import Logo from "../../../static/img/icons/tururutaUnbox.vue";
-import axios from "axios";
 import { HTTP, APP_NAME, ID_FB_DEV } from "../../app.config";
 import VFacebookLogin from "vue-facebook-login-component";
 var config = {
