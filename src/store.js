@@ -563,11 +563,11 @@ export default new Vuex.Store({
 
       HTTP.get(`user/logout/${token}/${registrationToken}`)
         .then((response) => {
-          console.log("logout bd");
+          console.log("logout bd", response);
+          router.go(`/?registrationToken=${registrationToken}`);
         })
         .catch((error) => console.log(error));
 
-      router.go(`/?registrationToken=${registrationToken}`);
     },
     storeUser({ commit, state }, userData) {
       if (!state.idToken) {
