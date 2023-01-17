@@ -44,6 +44,7 @@ export default {
           this.$store.commit("setCompany", data);
           this.$store.commit("setIsDriver", data.is_driver);
           this.$store.dispatch(`${actionScope}/hide`);
+          this.$router.go();
 
           if (this.$route.query.dialogMenu) {
             this.$router.replace("/");

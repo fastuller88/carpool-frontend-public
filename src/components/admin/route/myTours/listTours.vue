@@ -6,8 +6,12 @@
           <v-flex xs12 mt-3>
             <v-card max-width="520" flat class="mx-auto">
               <v-layout row wrap>
-                <v-flex xs12 text-xs-center>
-                  <h1 class="textpres2--text font-weight-bold">Mis viajes</h1>
+                <v-flex xs12 text-xs-center mb-3>
+                  <h1 class="textpres2--text font-weight-bold">
+                    {{
+                      $store.state.isDriver ? "Mis viajes" : "Mis solicitudes"
+                    }}
+                  </h1>
                 </v-flex>
 
                 <v-flex xs12 v-if="!isCompleted" text-xs-center>
@@ -76,7 +80,7 @@
                   <ListButtons
                     :items="[
                       {
-                        text: 'Historial de viajes',
+                        text: 'Historial',
                         link: '/admin/tours/history/list',
                       },
                     ]"
@@ -135,10 +139,27 @@ export default {
         active: true,
         cancelled: false,
       };
+
       HTTP.post("schedule/find/tours/filter", data)
         .then((response) => {
           this.loading = false;
           this.tours = response.data;
+
+          if (this.tours.length === 0) {
+            this.tours = [];
+          } else {
+            this.tours = this.tours.filter((tour) => {
+              //TODO: move this filter to backend
+              if (!this.$store.state.isDriver) {
+                return tour.modal_tour.includes("-user");
+              }
+
+              if (this.$store.state.isDriver) {
+                return !tour.modal_tour.includes("-user");
+              }
+
+            });
+          }
           // console.log(this.tours)
           this.isCompleted = true;
         })

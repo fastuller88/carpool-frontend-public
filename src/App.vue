@@ -74,9 +74,19 @@ export default {
 
     const registrationToken = urlParams.get("registrationToken");
 
-    console.log("this is the registrationToken", registrationToken);
+    console.log(
+      "this is the registrationToken received in url",
+      registrationToken
+    );
 
-    if (registrationToken !== undefined) {
+    const isRegistrationToken =
+      registrationToken !== null &&
+      registrationToken !== undefined &&
+      registrationToken !== "null" &&
+      registrationToken !== "";
+
+    if (isRegistrationToken) {
+      console.log("setting registrationToken", registrationToken);
       localStorage.setItem("registrationToken", registrationToken);
     }
 
@@ -84,7 +94,6 @@ export default {
 
     if (!this.isNativeAndroid() && !this.isNativeIOS()) {
       try {
-
         if (isAndroid && isMobile) {
           window.location.href = `intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.url=${currentUrl};end`;
         }
@@ -92,7 +101,6 @@ export default {
         if (isIOS && isMobile) {
           window.location.href = `kombicar://?url=${currentUrl}`;
         }
-
       } catch (err) {
         console.log(err);
       }

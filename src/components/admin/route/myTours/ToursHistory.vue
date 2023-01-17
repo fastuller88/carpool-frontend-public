@@ -6,10 +6,21 @@
           <v-flex xs12 mt-3>
             <v-card max-width="520" flat class="mx-auto">
               <v-layout row wrap>
-                <v-flex xs12 text-xs-center>
+                <v-flex xs12 text-xs-center mb-3>
                   <h1 class="textpres2--text font-weight-bold">
-                    Historial de viajes
+                    {{
+                      $store.state.isDriver
+                        ? "Historial de viajes"
+                        : "Historial de solicitudes"
+                    }}
                   </h1>
+                </v-flex>
+                <v-flex xs12 v-if="!isCompleted" text-xs-center>
+                  <v-progress-circular
+                    :size="50"
+                    color="textgreen"
+                    indeterminate
+                  ></v-progress-circular>
                 </v-flex>
                 <v-flex xs12 v-if="tours.length > 0">
                   <v-layout row wrap>
@@ -52,7 +63,9 @@
                   </v-layout>
                 </v-flex>
                 <v-flex xs12 mt-3 v-else text-xs-center>
-                  <h2 class="textpres3--text">Aún no tienes viajes</h2>
+                  <h2 class="textpres3--text" v-if="isCompleted">
+                    Aún no tienes viajes
+                  </h2>
                 </v-flex>
               </v-layout>
             </v-card>
@@ -64,9 +77,7 @@
 </template>
 <script>
 require("../../../../../static/css/style.css");
-import {
-  HTTP,
-} from "../../../../app.config";
+import { HTTP } from "../../../../app.config";
 import moment from "moment";
 moment.locale("es");
 import VerticalTimeLine from "../../../myComponents/VerticalTimeLine";
@@ -80,6 +91,7 @@ export default {
   data() {
     return {
       tours: [],
+      isCompleted: false,
     };
   },
   watch: {},
@@ -104,6 +116,22 @@ export default {
       HTTP.post("schedule/find/tours/filter", data)
         .then((response) => {
           this.tours = response.data;
+
+          if (this.tours.length === 0) {
+            this.tours = [];
+          } else {
+            this.tours = this.tours.filter((tour) => {
+              //TODO: move this filter to backend
+              if (!this.$store.state.isDriver) {
+                return tour.modal_tour.includes("-user");
+              }
+
+              if (this.$store.state.isDriver) {
+                return !tour.modal_tour.includes("-user");
+              }
+
+            });
+          }
           // console.log(this.tours)
           this.isCompleted = true;
         })

@@ -50,9 +50,7 @@
                   <circle cx="10" cy="10" r="9"></circle>
                 </g>
               </svg>
-              <span class="subheading primary--text ml-2"
-                >Encuentra viajeros</span
-              >
+              <span class="subheading primary--text ml-2">Oportunidades</span>
             </v-layout>
           </router-link>
         </div>
@@ -221,6 +219,10 @@ export default {
     ListMenuButtons,
   },
   data() {
+    const textTypeTrip = this.$store.state.isDriver
+      ? "Mis viajes"
+      : "Mis solicitudes";
+
     return {
       styleNormal: {
         margin: "auto",
@@ -244,7 +246,7 @@ export default {
           icon: "home",
         },
         {
-          text: "Mis viajes",
+          text: textTypeTrip,
           link: "/admin/tours/list-tours",
           divider: false,
           notification: false,

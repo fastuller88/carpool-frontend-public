@@ -82,7 +82,7 @@
                 </g>
               </svg>
               <span class="subheading primary--text ml-2"
-                >Encuentra viajeros</span
+                >Oportunidades</span
               >
             </v-layout>
           </router-link>
@@ -206,7 +206,7 @@
               </g>
             </svg>
             <span class="subheading primary--text ml-2"
-              >Encuentra viajeros</span
+              >Oportunidades</span
             >
           </v-layout>
         </router-link>
@@ -315,6 +315,10 @@ export default {
     ModalUserChange,
   },
   data() {
+    const textTypeTrip = this.$store.state.isDriver
+      ? "Mis viajes"
+      : "Mis solicitudes";
+
     return {
       data: {},
       showBackBtn: false,
@@ -338,7 +342,7 @@ export default {
           icon: "home",
         },
         {
-          text: "Mis viajes",
+          text: textTypeTrip,
           link: "/admin/tours/list-tours",
           divider: false,
           notification: false,

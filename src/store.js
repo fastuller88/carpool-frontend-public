@@ -27,7 +27,7 @@ export default new Vuex.Store({
     company: null,
   },
   mutations: {
-    setIsDriver (state, isDriver) {
+    setIsDriver(state, isDriver) {
       state.isDriver = isDriver;
     },
     setShowNotifications(state, isNoti) {
@@ -262,9 +262,14 @@ export default new Vuex.Store({
         const token = localStorage.getItem("token")
           ? localStorage.getItem("token")
           : null;
+
         const registrationToken = localStorage.getItem("registrationToken")
           ? localStorage.getItem("registrationToken")
           : null;
+
+        console.log(
+          `trying auto login with token: ${token} and registrationToken: ${registrationToken}`
+        );
 
         if (token) {
           Vue.prototype.$http.defaults.headers.common["Authorization"] =
@@ -356,7 +361,10 @@ export default new Vuex.Store({
               HTTP.get("admin/company/" + res.companyId)
                 .then((response) => {
                   //console.log("get compartan", response)
-                  commit("setShowNotifications", response.data.company.messages);
+                  commit(
+                    "setShowNotifications",
+                    response.data.company.messages
+                  );
                   commit("setCompany", response.data.company);
                   commit("authUser", {
                     token: res.idToken,
@@ -388,6 +396,7 @@ export default new Vuex.Store({
               localStorage.removeItem("name");
               localStorage.removeItem("private");
               localStorage.removeItem("office");
+              localStorage.removeItem("accounting");
               localStorage.removeItem("accounting");
               // localStorage.removeItem('seleccionado_lugar_desde', '')
               // localStorage.removeItem('seleccionado_lugar_hasta', '')
@@ -529,6 +538,10 @@ export default new Vuex.Store({
       const token = localStorage.getItem("token");
       const registrationToken = localStorage.getItem("registrationToken");
 
+      console.log(
+        `taking tokens from localStorage token: ${token} and registrationToken: ${registrationToken}`
+      );
+
       commit("clearAuthData");
 
       localStorage.removeItem("expirationDate");
@@ -554,7 +567,7 @@ export default new Vuex.Store({
         })
         .catch((error) => console.log(error));
 
-      router.go("/");
+      router.go(`/?registrationToken=${registrationToken}`);
     },
     storeUser({ commit, state }, userData) {
       if (!state.idToken) {
