@@ -166,7 +166,7 @@ strong{
 }
 .steps {
   background-image:
-  url(/static/img/background/974defd5-6f52-4a31-befd-018ca36d652d-3.png);
+  url(/static/img/background/974defd5-6f52-4a31-befd-018ca36d652d.png);
   /*color: #484848 !important;*/
   background-repeat: no-repeat;
   min-height: 820px;

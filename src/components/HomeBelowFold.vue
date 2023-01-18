@@ -26,7 +26,7 @@
       <div class="container-sm">
         <v-container fill-height>
           <v-layout row wrap full-width justify-center>
-           <v-flex xs12 class="text-xs-left">
+            <v-flex xs12 class="text-xs-left">
               <blockquote
                 class="line-height-42 blockquote mx-0 textpres2--text
               px-0 mb-5 container-sm"
@@ -345,7 +345,8 @@
             <span class="text-why textpres3--text">
               Si eres conductor y quieres compañeros de viaje o llevar una
               encomienda o las dos.<br />
-              Antes debes publicar tu viaje. <br /><br />
+              Antes debes registrarte y publicar tu viaje en modo conductor.
+              <br /><br />
             </span>
             <v-flex xs12 text-xs-left>
               <v-btn
@@ -354,12 +355,12 @@
                 round
                 outline
                 color="primary"
-                >Publicar viaje</v-btn
+                >Regístrate</v-btn
               >
             </v-flex>
           </v-flex>
           <v-flex xs12 mt-5>
-            <router-link to="/search/car/passanger">
+            <router-link to="/account/signup">
               <h2 class="bluelight--text">
                 <v-icon color="primary">fas fa-search</v-icon> ¿Me llevas?
               </h2>
@@ -367,13 +368,14 @@
             <br /><br />
             <span class="text-why textpres3--text"
               >Si necesitas un aventón rapidón.<br />
-              Para reservar un asiento necesitas antes buscar un viaje.<br />
+              Para reservar un asiento necesitas antes registrarte y buscar un
+              viaje en modo pasajero.<br />
               Y si no hay uno creado, lo puedes solicitar.<br />
               <br />
             </span>
             <v-flex xs12 text-xs-left>
               <v-btn
-                @click="$router.push('/search/car/passenger')"
+                @click="$router.push('/account/signup')"
                 dark
                 round
                 outline
@@ -383,7 +385,7 @@
             </v-flex>
           </v-flex>
           <v-flex xs12 mt-5>
-            <router-link to="/search/car/package">
+            <router-link to="/account/signup">
               <h2 class="bluelight--text">
                 <v-icon color="primary">far fa-envelope</v-icon> ¿Me das
                 llevando?
@@ -392,11 +394,12 @@
             <br /><br />
             <span class="text-why textpres3--text"
               >Por si quieres enviar una llama. <br />
-              Primero busca quién puede llevarla.<br /><br />
+              Primero debes registrarte y buscar quién puede llevarla en modo
+              pasajero.<br /><br />
             </span>
             <v-flex xs12 text-xs-left>
               <v-btn
-                @click="$router.push('/search/car/package')"
+                @click="$router.push('/account/signup')"
                 dark
                 round
                 outline
@@ -786,8 +789,8 @@
               <br />
               Seas el que conduce o el que pidió un aventón.<br />
               Tienes que calificar el viaje y contar tu experiencia. <br />
-              Como eres parte de la comunidad, esa acción, ayuda a mantenerla segura y cómoda para ti
-              y al resto de la comunidad.
+              Como eres parte de la comunidad, esa acción, ayuda a mantenerla
+              segura y cómoda para ti y al resto de la comunidad.
               <br />
               <br />
             </span>
@@ -825,7 +828,7 @@
 </template>
 <script>
 // import LeafletGeocoder from 'leaflet-control-geocoder';
-import {  APP_NAME } from "../app.config";
+import { APP_NAME } from "../app.config";
 // import app_footer from './Footer'
 
 // const LoadingCard = () => import(
@@ -887,11 +890,11 @@ export default {
     },
   },
   created() {
-    this.linkPublishTrip = this.COMPANY_DOMAIN + "/admin/routes/new/departure";
+    /*this.linkPublishTrip = this.COMPANY_DOMAIN + "/admin/routes/new/departure";*/
+    this.linkPublishTrip = "/account/signup";
     this.isLogin = localStorage.getItem("token") ? true : false;
   },
-  mounted: function() {
-  },
+  mounted: function() {},
 };
 </script>
 <style scoped>
@@ -925,8 +928,7 @@ export default {
 
 .steps {
   /*background-image: url(../../static/img/background/974defd5-6f52-4a31-befd-018ca36d652d.png);*/
-  background-image:
-  url(../../static/img/background/2c43c13f-05ce-4141-9a15-3bc98778fc15-5.png);
+  background-image: url(../../static/img/background/2c43c13f-05ce-4141-9a15-3bc98778fc15-5-min.png);
   background-repeat: no-repeat;
   /*background-size: auto;*/
   background-size: auto;

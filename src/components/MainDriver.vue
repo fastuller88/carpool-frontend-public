@@ -10,9 +10,11 @@
                   <v-flex xs12>
                     <v-card max-width="520" flat class="mx-auto">
                       <v-layout column>
-                <v-flex xs12 text-xs-center mb-3>
-                  <h1 class="textpres2--text font-weight-bold">Mi actividad</h1>
-                </v-flex>
+                        <v-flex xs12 text-xs-center mb-3>
+                          <h1 class="textpres2--text font-weight-bold">
+                            Mi actividad
+                          </h1>
+                        </v-flex>
                         <v-flex xs12 class="text-xs-left" mb-3>
                           <v-layout row wrap>
                             <v-flex xs12 text-xs-left>

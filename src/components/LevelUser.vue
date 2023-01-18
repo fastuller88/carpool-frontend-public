@@ -54,6 +54,7 @@ export default {
   },
   created() {
     this.ratingDonate = this.value;
+    console.log(this.value)
   },
 };
 </script>

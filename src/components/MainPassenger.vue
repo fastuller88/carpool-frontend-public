@@ -33,7 +33,6 @@
                         <!--
                         <MyNextConfirmTrip />
                         -->
-
                         <transition name="fade">
                           <v-flex xs12 v-if="headerIsLoaded">
                             <v-layout row wrap>
