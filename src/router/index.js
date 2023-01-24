@@ -370,6 +370,11 @@ const routerOptions = [
     name: "certifications-settings",
   },
   {
+    path: "/:company/admin/settings/account",
+    component: "admin/settings/AccountSettings",
+    name: "account-settings",
+  },
+  {
     path: "/timeout",
     component: "Timeout",
     mane: "timeout",

@@ -1,5 +1,5 @@
 <template>
-  <v-layout row wrap justify-center>
+  <v-layout row wrap justify-center v-if="!isNativeIOS">
     <v-flex xs12 mt-3>
       <el-radio-group v-model="localValue" style="margin-bottom: 30px;">
         <el-radio-button label="1">$1</el-radio-button>
@@ -42,6 +42,7 @@ export default {
     return {
       isLoading: false,
       localValue: "1",
+      isNativeIOS: false,
     };
   },
   watch: {
@@ -61,6 +62,9 @@ export default {
     /*},*/
   /*},*/
   methods: {
+    getIsNativeIOS() {
+      return /KombicarIOS\/[0-9\.]+$/.test(navigator.userAgent);
+    },
     donateWithPayPhone() {
       this.$store.dispatch(`${actionScope}/show`);
       this.amount = this.localValue;
@@ -104,6 +108,7 @@ export default {
   },
   created() {
     this.localValue = this.value;
+    this.isNativeIOS = this.getIsNativeIOS();
   },
 };
 </script>

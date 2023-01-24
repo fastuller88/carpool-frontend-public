@@ -386,17 +386,24 @@ export default {
         {
           text: "Opiniones dejadas",
           link: "/admin/settings/out-comments",
-          divider: true,
+          divider: false,
           notification: false,
           icon: "far fa-comment-alt",
         },
         {
-          text: "Cerrar sesión",
-          link: "logout",
+          text: "Configuración",
+          link: "/admin/settings/account",
           divider: false,
           notification: false,
-          icon: "fas fa-sign-out-alt",
+          icon: "settings",
         },
+        /*{*/
+          /*text: "Cerrar sesión",*/
+          /*link: "logout",*/
+          /*divider: false,*/
+          /*notification: false,*/
+          /*icon: "fas fa-sign-out-alt",*/
+        /*},*/
       ],
       mainColor: this.$vuetify.theme.logovy,
       // mainColor: '#fff',
