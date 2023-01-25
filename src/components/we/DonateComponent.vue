@@ -97,7 +97,8 @@ export default {
   },
   created() {
     this.localValue = this.value;
-    this.isNativeIOS = this.getIsNativeIOS();
+    /*this.isNativeIOS = this.getIsNativeIOS();*/
+    this.isNativeIOS = localStorage.getItem("device") === "ios";
     console.log("is ios in donate", this.isNativeIOS)
   },
 };

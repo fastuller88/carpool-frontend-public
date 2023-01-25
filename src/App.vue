@@ -74,6 +74,8 @@ export default {
 
     const registrationToken = urlParams.get("registrationToken");
 
+    const device = urlParams.get("device");
+
     console.log(
       "this is the registrationToken received in url",
       registrationToken
@@ -93,6 +95,10 @@ export default {
     const currentUrl = window.location.href;
 
     localStorage.setItem("isNativeIOS", this.isNativeIOS());
+
+    localStorage.setItem("device", device);
+
+    console.log(device);
 
     if (!this.isNativeAndroid() && !this.isNativeIOS()) {
       try {
