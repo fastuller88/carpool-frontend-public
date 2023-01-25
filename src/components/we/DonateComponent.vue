@@ -51,7 +51,8 @@ export default {
   },
   methods: {
     getIsNativeIOS() {
-      return /KombicarIOS\/[0-9\.]+$/.test(navigator.userAgent);
+      /*return /KombicarIOS\/[0-9\.]+$/.test(navigator.userAgent);*/
+      return localStorage.getItem("isNativeIOS") === "true"
     },
     donateWithPayPhone() {
       this.$store.dispatch(`${actionScope}/show`);

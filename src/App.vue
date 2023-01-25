@@ -92,7 +92,7 @@ export default {
 
     const currentUrl = window.location.href;
 
-    console.log("is ios", this.isNativeIOS());
+    localStorage.setItem("isNativeIOS", this.isNativeAndroid());
 
     if (!this.isNativeAndroid() && !this.isNativeIOS()) {
       try {
