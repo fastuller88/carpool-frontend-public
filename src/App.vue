@@ -92,6 +92,8 @@ export default {
 
     const currentUrl = window.location.href;
 
+    console.log("is ios", this.isNativeIOS());
+
     if (!this.isNativeAndroid() && !this.isNativeIOS()) {
       try {
         if (isAndroid && isMobile) {

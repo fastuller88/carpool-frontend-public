@@ -25,7 +25,6 @@
 </template>
 <script>
 require("../../../static/css/style.css");
-import store from "../../store";
 import axios from "axios";
 import {
   TOKEN_PAYPHONE,
@@ -50,17 +49,6 @@ export default {
       this.$emit("input", value);
     },
   },
-  /*computed: {*/
-    /*localValue: {*/
-      /*get() {*/
-        /*return this.value;*/
-      /*},*/
-      /*set(value) {*/
-        /*alert("pepito");*/
-        /*this.$emit("input", value);*/
-      /*},*/
-    /*},*/
-  /*},*/
   methods: {
     getIsNativeIOS() {
       return /KombicarIOS\/[0-9\.]+$/.test(navigator.userAgent);
@@ -109,6 +97,7 @@ export default {
   created() {
     this.localValue = this.value;
     this.isNativeIOS = this.getIsNativeIOS();
+    console.log("is ios in donate", this.isNativeIOS)
   },
 };
 </script>
