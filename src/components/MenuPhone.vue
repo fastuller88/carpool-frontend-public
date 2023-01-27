@@ -48,7 +48,7 @@
           </svg>
         </div>
         <div class="px-3" v-if="$store.state.isDriver">
-          <router-link to="/" @click.native="gotoHome">
+          <router-link to="/" @click.native="refreshMyActivity">
             <v-layout>
               <span class="subheading primary--text ml-2">Mi actividad</span>
             </v-layout>
@@ -158,7 +158,7 @@
       <v-toolbar-title>
         <v-layout @click="gotoHome" row wrap align-center>
           <v-btn flat icon class="ma-0" v-if="showBackBtn">
-            <v-icon large color="gris" @click="$router.back()"
+            <v-icon large color="gris" @click="goBack"
               >arrow_back_ios</v-icon
             >
           </v-btn>
@@ -172,7 +172,7 @@
       </v-toolbar-title>
       <v-spacer></v-spacer>
       <div class="px-3" v-if="$store.state.isDriver">
-        <router-link to="/" @click.native="gotoHome">
+        <router-link to="/" @click.native="refreshMyActivity">
           <v-layout>
             <span class="subheading primary--text ml-2">Mi actividad</span>
           </v-layout>
@@ -443,9 +443,8 @@ export default {
     },
     "$store.state.company": function(val) {},
     $route(to, from) {
-      /*console.log(to, from)*/
       /*console.log(this.$router)*/
-      this.showBackBtn = to.name !== "home";
+      this.showBackBtn = to.name !== "home" && to.name !== "thankyou";
       let isOpen = to.query.dialogMenu;
       if (isOpen !== "true") {
         this.close();
@@ -453,6 +452,17 @@ export default {
     },
   },
   methods: {
+    refreshMyActivity(){
+      if (this.$route.path == "/") {
+        this.$root.$emit("refreshMyActivity");
+      } else {
+        this.$router.push("/");
+      }
+      this.close();
+    },
+    goBack(){
+      history.back();
+    },
     gotoHome() {
       if (this.$route.path == "/") {
         this.$root.$emit("refreshNextTours");
@@ -463,7 +473,11 @@ export default {
     },
     gotoSearchOptions() {
       /*this.$router.push("/search/options");*/
-      this.$router.push("/");
+      if (this.$route.path == "/") {
+        this.$root.$emit("refreshNextTours");
+      } else {
+        this.$router.push("/");
+      }
 
       this.$vuetify.goTo(0, {
         duration: 500,

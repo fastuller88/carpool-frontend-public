@@ -141,19 +141,19 @@
                           }}</span
                           ><br />
                           <v-icon
-                            v-if="!tour.isNewUser"
+                            v-if="!tour.company.isNewUser"
                             color="textpres3"
                             small
                             class="pb-1"
                             >fas fa-star</v-icon
                           >
                           <span
-                            v-if="!tour.isNewUser"
+                            v-if="!tour.company.isNewUser"
                             class="textpres3--text ml-1 font-weight-bold"
                             >{{ tour.company.ranking.total }}</span
                           >
                           <span
-                            v-if="tour.isNewUser"
+                            v-if="tour.company.isNewUser"
                             class="textpres3--text font-weight-regular"
                             >Usuario nuevo</span
                           >
@@ -347,7 +347,7 @@ export default {
   },
   created() {},
   mounted() {
-    console.log(this.tour);
+    console.log("---->", this.tour);
     this.keyLevelUser++;
     this.keyAvatar++;
   },

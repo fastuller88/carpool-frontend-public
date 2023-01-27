@@ -62,7 +62,8 @@
         <div
           xs12
           class="sticky-bottom-home u-separator-top-home text-xs-center"
-          v-if="$vuetify.breakpoint.xsOnly && !isLoadingNextTours"
+          v-if="$vuetify.breakpoint.xsOnly && !isLoadingNextTours &&
+          $store.state.isAuthenticated"
         >
           <v-btn
             flat

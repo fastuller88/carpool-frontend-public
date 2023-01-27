@@ -91,7 +91,7 @@
               </v-slide-y-transition>
             </v-flex>
             <v-flex xs12 v-else>
-              <h2 class="textpres3--text">
+              <h2 class="textpres3--text" v-if="isCompleted">
                 No tienes viajes programados
               </h2>
             </v-flex>

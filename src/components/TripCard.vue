@@ -255,21 +255,34 @@
                     <v-layout row wrap>
                       <v-flex xs12 text-xs-right>
                         <router-link :to="'/user/profile/' + tour.company._id">
-                          <span class="textpres--text font-weight-black">{{
+                          <span class="textpres--text font-weight-bold mb-1">{{
                             tour.company.name
                           }}</span
                           ><br />
-                          <v-icon color="textpres3" small>fas fa-star</v-icon
-                          ><span
-                            class="textpres3--text ml-2 font-weight-black"
+                          <v-icon
+                            v-if="tour.company.ranking.total > 0"
+                            color="textpres3"
+                            small
+                            class="pb-1"
+                            >fas fa-star</v-icon
+                          >
+                          <span
+                            v-if="tour.company.ranking.total > 0"
+                            class="textpres3--text ml-1 font-weight-bold"
                             >{{ tour.company.ranking.total }}</span
                           >
-
+                          <span
+                            v-if="tour.company.ranking.total === 0"
+                            class="textpres3--text font-weight-regular"
+                            >Usuario nuevo</span
+                          >
+                          <br />
                           <LevelUserPrev
                             :key="keyLevelUser"
                             v-model="ratingDone"
                           ></LevelUserPrev>
                         </router-link>
+
                       </v-flex>
                     </v-layout>
                   </v-flex>
@@ -621,6 +634,7 @@ export default {
     }
     // console.log(this.tour.company.logo, urlweb)
     this.keyAvatar++;
+    console.log(this.tour.company.ranking.total)
   },
 };
 </script>

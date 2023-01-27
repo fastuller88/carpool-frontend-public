@@ -14,7 +14,7 @@
               <v-flex xs12 md10 text-xs-center pb-4>
                 <span class="textpres3--text subheding"
                   >En Kombicar nos preocupamos por la seguridad de todos.
-                  Completa todas las certifiaciones para generar más
+                  Completa todas las certificaciones para generar más
                   confianza.</span
                 >
               </v-flex>
@@ -608,8 +608,8 @@ export default {
   },
   created() {
     this.companyId = localStorage.getItem("companyId");
-    this.configPage(this.$store.state.company);
-    /*this.loadData();*/
+    /*this.configPage(this.$store.state.company);*/
+    this.loadData();
   },
   mouted() {},
 };

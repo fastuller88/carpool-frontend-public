@@ -22,12 +22,27 @@
                                 Nuevos mensajes ({{ messages.length }})
                               </h2>
                             </v-flex>
-                            <v-flex xs12 v-if="messages.length > 0">
+
+                            <v-flex xs12 text-xs-center v-if="fillingData">
+                              <v-progress-circular
+                                :size="50"
+                                color="greenintense"
+                                indeterminate
+                              ></v-progress-circular>
+                            </v-flex>
+
+                            <v-flex
+                              xs12
+                              v-if="messages.length > 0 && !fillingData"
+                            >
                               <ListMessagesUnReadButtons
                                 :items="messages"
                               ></ListMessagesUnReadButtons>
                             </v-flex>
-                            <v-flex xs12 v-else>
+                            <v-flex
+                              xs12
+                              v-if="!fillingData && messages.length === 0"
+                            >
                               <h2 class="textpres3--text">
                                 No tienes nuevos mensajes
                               </h2>
@@ -36,7 +51,9 @@
                         </v-flex>
 
                         <v-flex xs12 mt-3>
-                          <MyNextPlanTour></MyNextPlanTour>
+                          <MyNextPlanTour
+                            :key="refMyNextPlaTour"
+                          ></MyNextPlanTour>
                         </v-flex>
                       </v-layout>
                     </v-card>
@@ -121,6 +138,7 @@ export default {
   },
   data() {
     return {
+      refMyNextPlaTour: 1001,
       fillingData: false,
       messages: [],
       bottomNav: 1,
@@ -363,6 +381,21 @@ export default {
           this.tours = [];
         });
     },
+    listenRefreshMyActivity() {
+      const vm = this;
+      this.$root.$on("refreshMyActivity", (text) => {
+        this.$vuetify.goTo(0, {
+          duration: 300,
+          offset: 0,
+          easing: "easeInOutCubic",
+        });
+        /*this.tours = [];*/
+        /*this.getNextTours(false);*/
+        vm.refMyNextPlaTour++;
+        this.messages = [];
+        this.getMessages();
+      });
+    },
     /*listenRefreshTours() {*/
     /*this.$root.$on("refreshNextTours", (text) => {*/
     /*this.$vuetify.goTo(0, {*/
@@ -389,6 +422,7 @@ export default {
     /*clearInterval(this.$options.interval);*/
     /*this.$options.interval = setInterval(this.log, 60000);*/
     this.configPage(this.$store.state.company);
+    this.listenRefreshMyActivity();
 
     /*this.getNextTours();*/
     /*this.listenRefreshTours();*/
