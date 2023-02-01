@@ -19,18 +19,18 @@ if (process.env.NODE_ENV === 'production') {
   //url = 'http://localhost:8080/'
   //server = 'http://localhost:3000'
 } else {
-  //endpoint = 'http://localhost:3000/lomodeboa/'
-  //url = 'http://localhost:8080/'
-  //server = 'http://localhost:3000'
+  endpoint = 'http://localhost:3000/lomodeboa/'
+  url = 'http://localhost:8080/'
+  server = 'http://localhost:3000'
 
-  endpoint = `${urlapp}api/`
-  url = urlapp; 
-  server = urlapp; 
+  //endpoint = `${urlapp}api/`
+  //url = urlapp; 
+  //server = urlapp; 
 }
 
 export const URLWEB = url
 
-export const MEETING_PLACE = false
+export const MEETING_PLACE = true
 
 //tiempo de anticipacion que puede reservar
 export const DEFAULT_LEAD = 15

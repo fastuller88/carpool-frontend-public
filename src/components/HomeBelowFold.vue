@@ -34,16 +34,16 @@
                 <strong>Todos nos movemos de un sitio a otro.</strong>
                 <br />
                 <br />
-                Algunos más seguido, otros con menos frecuencia,
-                <br />
-                Pero, en la necesidad principal, no hay diferencia.
-
+                Algunos más seguido, otros con menos frecuencia, pero en la
+                necesidad principal, no hay diferencia.
                 <br />
                 <br />
                 Y cuando de largas distancias se trata, siempre necesitamos de
                 un vehículo.
                 <br />
+                <br />
                 Unos buscan un carro con asientos libres.
+                <br />
                 <br />
                 Otros viajan pensando que podrían llevar a personas en su coche.
                 <br />
@@ -367,7 +367,7 @@
             </router-link>
             <br /><br />
             <span class="text-why textpres3--text"
-              >Si necesitas un aventón rapidón.<br />
+              >Si necesitas un aventón.<br />
               Para reservar un asiento necesitas antes registrarte y buscar un
               viaje en modo pasajero.<br />
               Y si no hay uno creado, lo puedes solicitar.<br />
@@ -393,7 +393,7 @@
             </router-link>
             <br /><br />
             <span class="text-why textpres3--text"
-              >Por si quieres enviar una llama. <br />
+              >Por si quieres enviar los panes para el café de la tarde.<br />
               Primero debes registrarte y buscar quién puede llevarla en modo
               pasajero.<br /><br />
             </span>

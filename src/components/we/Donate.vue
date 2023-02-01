@@ -39,7 +39,7 @@
           </v-flex> -->
           <v-flex xs12 mt-5>
             <h2 class="mx-0 px-0 textpres--text">
-              Selecciona la cantidad que acolas
+              Selecciona la cantidad con la que acolas
             </h2>
           </v-flex>
           <v-flex xs12 mt-3>
@@ -134,7 +134,7 @@
 
           <v-flex xs12 mt-2>
             <h2 class="mx-0 px-0 textpres--text">
-              Selecciona la cantidad que acolas
+              Selecciona la cantidad con la que acolas
             </h2>
           </v-flex>
           <v-flex xs12 mt-3>
@@ -167,9 +167,9 @@
               <br /><br />
               Ejemplo: cuando has completado cuatro viajes y no has aportado
               nada o el aporte ha sido de $1.<br /><br />
-              Eres parte te este grupo, te conocemos.<br />
-              Sin embargo queremos una amistad con vos. <br /><br />
-              Porque esto nos permitirá seguir con el puente firme.<br /><br />
+              Eres parte de este grupo, te conocemos.<br />
+              Sin embargo, queremos una amistad con vos. <br /><br />
+              Porque esto nos permitirá seguir con el puente firme.<br />
               Para que lo cruces cada vez que te haga falta.
               <br />
               <br />

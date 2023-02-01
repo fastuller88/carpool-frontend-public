@@ -7,17 +7,24 @@
           <v-flex xs12 sm12 md2 mb-5 pr-3>
             <router-link to="/" class="link-blue">
               <!-- <Logo size="18px" :fillColor="mainColor"></Logo> -->
-              <img src="../../static/img/logos/kombicarvertical.svg" height="104" />
+              <img
+                src="../../static/img/logos/kombicarvertical.svg"
+                height="104"
+              />
               <br />
             </router-link>
             © 2017 <br />
             <!-- <div class="subheading highlighted color-texto">Hecho con <v-icon color='buscar'>favorite</v-icon> en Cuenca</div> -->
           </v-flex>
           <v-flex md2 sm4 pr-3 pb-5>
-            <span class="subheading highlighted textpres--text">{{APP_NAME}}</span>
+            <span class="subheading highlighted textpres--text">{{
+              APP_NAME
+            }}</span>
             <ul class="mt-4">
               <li>
-                <router-link to="/we/about-us">Acerca de {{APP_NAME}}</router-link>
+                <router-link to="/we/about-us"
+                  >Acerca de {{ APP_NAME }}</router-link
+                >
               </li>
               <li>
                 <router-link to="/we/terms">Términos del servicio</router-link>
@@ -37,7 +44,9 @@
             <span class="subheading highlighted textpres--text ">Usuarios</span>
             <ul class="mt-4">
               <li>
-                <router-link to="/we/more">¿Cómo funciona Kombicar?</router-link>
+                <router-link to="/we/more"
+                  >¿Cómo funciona Kombicar?</router-link
+                >
               </li>
               <!-- <li><router-link to="/infocom">Preguntas frecuentes</router-link></li>     -->
             </ul>
@@ -47,12 +56,21 @@
             <ul class="mt-4">
               <li>
                 <a href="https://wa.me/593967646557">
-                  <span class="primary--text highlighted">Contactar<br />0967646557</span>
-                </a><br />
+                  <span class="primary--text highlighted"
+                    >+593967646557</span
+                  > </a
+                ><br />
                 <!-- <span>+593983802060</span><br /> -->
                 <!-- <span>Gualaquiza, Ecuador</span> -->
               </li>
-                <!--
+              <li>
+                <a href="mailto:example@example.invalid" class="link-blue">
+                  <span class="primary--text highlighted"
+                    >example@example.invalid</span
+                  >
+                </a>
+              </li>
+              <!--
               <li>
                 <a href="https://www.facebook.com/kombicar">
                   <v-icon color="primary">fab fa-facebook</v-icon>
@@ -88,14 +106,13 @@
   max-height: 100%;
 }
 
-
 .logonegativo {
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   font-size: 25px;
-  letter-spacing: -.07em;
+  letter-spacing: -0.07em;
   font-weight: bold;
   font-style: italic;
-  color: #5468FF
+  color: #5468ff;
 }
 
 a:hover {
@@ -130,30 +147,28 @@ li {
 }
 
 .container-footer {
-  max-width: 1215px
+  max-width: 1215px;
 }
-
 </style>
 <script>
-import { APP_NAME } from "../app.config"
-import facebookIco from 'vue-material-design-icons/facebook-box.vue'
-import instagramIco from 'vue-material-design-icons/instagram.vue'
-import twitterIco from 'vue-material-design-icons/twitter.vue'
-import Logo from "../../static/img/icons/tururuta.vue"
-require('../../static/css/style.css')
+import { APP_NAME } from "../app.config";
+import facebookIco from "vue-material-design-icons/facebook-box.vue";
+import instagramIco from "vue-material-design-icons/instagram.vue";
+import twitterIco from "vue-material-design-icons/twitter.vue";
+import Logo from "../../static/img/icons/tururuta.vue";
+require("../../static/css/style.css");
 export default {
   components: {
     facebookIco,
     instagramIco,
     twitterIco,
-    Logo
+    Logo,
   },
   data() {
     return {
       APP_NAME: APP_NAME,
       mainColor: this.$vuetify.theme.logovy,
-    }
-  }
-}
-
+    };
+  },
+};
 </script>

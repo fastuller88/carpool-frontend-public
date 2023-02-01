@@ -81,9 +81,7 @@
                   <circle cx="10" cy="10" r="9"></circle>
                 </g>
               </svg>
-              <span class="subheading primary--text ml-2"
-                >Oportunidades</span
-              >
+              <span class="subheading primary--text ml-2">Oportunidades</span>
             </v-layout>
           </router-link>
         </div>
@@ -156,13 +154,12 @@
       class="elevation-0"
     >
       <v-toolbar-title>
-        <v-layout @click="gotoHome" row wrap align-center>
+        <v-layout row wrap align-center>
           <v-btn flat icon class="ma-0" v-if="showBackBtn">
-            <v-icon large color="gris" @click="goBack"
-              >arrow_back_ios</v-icon
-            >
+            <v-icon large color="gris" @click="goBack">arrow_back_ios</v-icon>
           </v-btn>
           <img
+            @click="gotoHome"
             v-if="!showBackBtn"
             alt="kombicarLogoPhoneMenu"
             src="../../static/img/logos/kombicarphone.svg"
@@ -205,9 +202,7 @@
                 <circle cx="10" cy="10" r="9"></circle>
               </g>
             </svg>
-            <span class="subheading primary--text ml-2"
-              >Oportunidades</span
-            >
+            <span class="subheading primary--text ml-2">Oportunidades</span>
           </v-layout>
         </router-link>
       </div>
@@ -398,11 +393,11 @@ export default {
           icon: "settings",
         },
         /*{*/
-          /*text: "Cerrar sesión",*/
-          /*link: "logout",*/
-          /*divider: false,*/
-          /*notification: false,*/
-          /*icon: "fas fa-sign-out-alt",*/
+        /*text: "Cerrar sesión",*/
+        /*link: "logout",*/
+        /*divider: false,*/
+        /*notification: false,*/
+        /*icon: "fas fa-sign-out-alt",*/
         /*},*/
       ],
       mainColor: this.$vuetify.theme.logovy,
@@ -452,7 +447,7 @@ export default {
     },
   },
   methods: {
-    refreshMyActivity(){
+    refreshMyActivity() {
       if (this.$route.path == "/") {
         this.$root.$emit("refreshMyActivity");
       } else {
@@ -460,12 +455,16 @@ export default {
       }
       this.close();
     },
-    goBack(){
+    goBack() {
       history.back();
     },
     gotoHome() {
       if (this.$route.path == "/") {
-        this.$root.$emit("refreshNextTours");
+        if (this.$store.state.isDriver) {
+          this.refreshMyActivity();
+        } else {
+          this.$root.$emit("refreshNextTours");
+        }
       } else {
         this.$router.push("/");
       }
