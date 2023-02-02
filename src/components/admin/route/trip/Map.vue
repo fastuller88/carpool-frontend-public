@@ -480,7 +480,39 @@ export default {
         .then(function(res) {
           console.log(res);
 
-          vm.fillInAddress(res.data.results[0]);
+
+          const formatAddresAccu = res.data.results[0]["formatted_address"];
+
+          const placeFiltered = res.data.results.filter((result) => {
+            return result["formatted_address"] === formatAddresAccu;
+          });
+
+          const firstOption = placeFiltered[placeFiltered.length - 1];
+
+          const optionWithRoute =
+            firstOption["address_components"].filter(((component) => {
+              return component.types[0] === "route"
+            })) 
+
+          const isThereRouteOnFirstOption = optionWithRoute.length > 0;
+
+          const secondOption = res.data.results.filter((result) => {
+
+            const r = result["address_components"].filter(component=>{
+              return component["types"][0] === "route";
+            })
+
+            return r.length > 0;
+
+          })
+
+          console.log("second", secondOption[0]);
+
+
+          const bestOptionPlace = isThereRouteOnFirstOption ? firstOption :
+            secondOption[0];
+
+          vm.fillInAddress(bestOptionPlace);
 
           console.log("addres filled", vm.response);
 

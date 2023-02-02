@@ -23,7 +23,7 @@
                     </h2>
                   </v-flex>
 
-                  <v-flex xs6 text-xs-left d-flex align-center py-0>
+                  <v-flex xs8 text-xs-left d-flex align-center py-0>
                     <ul class="kirk-itinerary--highlightRoad">
                       <li
                         class="kirk-itineraryLocation kirk-itineraryLocation--withTime sc-gzVnrw lgOTzR"
@@ -111,7 +111,7 @@
                       </li>
                     </ul>
                   </v-flex>
-                  <v-flex xs6 class="text-xs-right" py-0 align-center> </v-flex>
+                  <v-flex xs4 class="text-xs-right" py-0 align-center> </v-flex>
                 </v-layout>
               </v-flex>
               <v-flex xs12 class="text-xs-left">
@@ -127,7 +127,7 @@
                       />
                     </router-link>
                   </v-flex>
-                  <v-flex xs4 sm7 text-xs-left>
+                  <v-flex xs5 sm7 text-xs-left>
                     <v-layout row wrap>
                       <v-flex xs12 text-xs-left>
                         <router-link :to="'/user/profile/' + tour.company._id">
@@ -161,7 +161,7 @@
                       </v-flex>
                     </v-layout>
                   </v-flex>
-                  <v-flex xs5 sm3 text-xs-right>
+                  <v-flex xs4 sm3 text-xs-right>
                     <v-layout row wrap class="justify-end">
                       <v-flex xs12 v-if="tour.isOnlyPackages">
                         <h3 class="textgreen--text font-weight-regular">

@@ -98,3 +98,5 @@ export const URL_REDIRECT_PAYMENT_CONFIRM = "https://pay.payphonetodoesposible.c
 export const RESPONSE_URL_PAYMENT = "https://kombicar.com"
 export const RESPONSE_URL_PAYMENT_DONATE = "https://kombicar.com/we/donate/thank-you"
 
+
+export const ACTIVATE_DONATE = true;

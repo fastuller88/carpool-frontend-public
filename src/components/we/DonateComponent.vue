@@ -1,5 +1,5 @@
 <template>
-  <v-layout row wrap justify-center v-if="!isNativeIOS">
+  <v-layout row wrap justify-center v-if="isActiveDonate">
     <v-flex xs12 mt-3>
       <el-radio-group v-model="localValue" style="margin-bottom: 30px;">
         <el-radio-button label="1">$1</el-radio-button>
@@ -30,6 +30,7 @@ import {
   TOKEN_PAYPHONE,
   URL_REDIRECT_PAYMENT_PREPARE,
   RESPONSE_URL_PAYMENT_DONATE,
+  ACTIVATE_DONATE
 } from "../../app.config";
 
 const uuidv4 = require("uuid/v4");
@@ -42,6 +43,7 @@ export default {
       isLoading: false,
       localValue: "1",
       isNativeIOS: false,
+      isActiveDonate: ACTIVATE_DONATE
     };
   },
   watch: {
