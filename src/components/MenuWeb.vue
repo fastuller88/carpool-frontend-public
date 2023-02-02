@@ -20,9 +20,11 @@
         </v-toolbar-title>
         <v-spacer></v-spacer>
         <div class="px-3" v-if="$store.state.isDriver">
-          <router-link to="/" @click.native="gotoHome">
+          <router-link to="/" @click.native="refreshMyActivity">
             <v-layout>
-              <span class="subheading primary--text ml-2">Mi actividad</span>
+              <span class="subheading primary--text ml-2">
+                {{ $route.path == "/" ? "Refrescar" : "Mi actividad" }}
+              </span>
             </v-layout>
           </router-link>
         </div>
@@ -59,7 +61,7 @@
           class="px-3"
           v-if="!$store.state.isDriver || !$store.state.isAuthenticated"
         >
-          <router-link to="/">
+          <router-link to="/" @click.native="gotoHome">
             <v-layout>
               <svg
                 viewBox="0 0 24 24"
@@ -81,7 +83,9 @@
                   <circle cx="10" cy="10" r="9"></circle>
                 </g>
               </svg>
-              <span class="subheading primary--text ml-2">Busca un viaje</span>
+              <span class="subheading primary--text ml-2">
+                Busca un viaje
+              </span>
             </v-layout>
           </router-link>
         </div>
@@ -354,6 +358,14 @@ export default {
     },
   },
   methods: {
+    refreshMyActivity() {
+      if (this.$route.path == "/") {
+        this.$root.$emit("refreshMyActivity");
+      } else {
+        this.$router.push("/");
+      }
+      this.close();
+    },
     clickButton(link) {
       if (link == "logout") {
         // this.$ref.FB.logout();

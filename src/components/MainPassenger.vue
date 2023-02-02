@@ -40,6 +40,15 @@
                                 <span
                                   class="title secondary--text font-weight-regular"
                                   >Próximas salidas
+
+                                  <v-btn flat icon large>
+                                    <v-icon
+                                        medium
+                                      color="primary"
+                                      @click="refreshNextTours"
+                                      >sync</v-icon
+                                    >
+                                  </v-btn>
                                 </span>
                               </v-flex>
                               <v-flex xs12>
@@ -62,8 +71,11 @@
         <div
           xs12
           class="sticky-bottom-home u-separator-top-home text-xs-center"
-          v-if="$vuetify.breakpoint.xsOnly && !isLoadingNextTours &&
-          $store.state.isAuthenticated"
+          v-if="
+            $vuetify.breakpoint.xsOnly &&
+              !isLoadingNextTours &&
+              $store.state.isAuthenticated
+          "
         >
           <v-btn
             flat
@@ -172,6 +184,9 @@ export default {
     },
   },
   methods: {
+    refreshNextTours() {
+      this.$root.$emit("refreshNextTours");
+    },
     handlerHeaderIsLoaded() {
       this.headerIsLoaded = true;
     },

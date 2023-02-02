@@ -9,7 +9,7 @@
       ></v-progress-linear>
       <v-list class="textpres3">
         <template>
-          <v-list-tile @click="dialog('passangers')">
+          <v-list-tile @click="gotoReservation">
             <v-list-tile-content class="text-xs-left">
               <span class="white--text">
                 Tu viaje
@@ -69,7 +69,8 @@ export default {
     convertDate(date) {
       return moment(date).format("ddd DD MMM");
     },
-    gotoReservation() {},
+    gotoReservation() {
+    },
     getNextReservation() {
       let companyId = localStorage.getItem("companyId");
       let data = {

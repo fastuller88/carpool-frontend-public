@@ -171,7 +171,9 @@
       <div class="px-3" v-if="$store.state.isDriver">
         <router-link to="/" @click.native="refreshMyActivity">
           <v-layout>
-            <span class="subheading primary--text ml-2">Mi actividad</span>
+            <span class="subheading primary--text ml-2">
+              {{ $route.path == "/" ? "Refrescar" : "Mi actividad" }}
+            </span>
           </v-layout>
         </router-link>
       </div>
@@ -456,9 +458,9 @@ export default {
       this.close();
     },
     goBack() {
-      if(this.$route.name === "donate"){
-        this.$router.replace("/")
-      }else{
+      if (this.$route.name === "donate") {
+        this.$router.replace("/");
+      } else {
         history.back();
       }
     },
@@ -501,7 +503,9 @@ export default {
         : false;
       if (isDriver) {
         /*this.$router.push(this.COMPANY_DOMAIN + "/admin/routes/new/departure");*/
-        this.$router.push(this.COMPANY_DOMAIN + "/admin/routes/new/modal-meeting");
+        this.$router.push(
+          this.COMPANY_DOMAIN + "/admin/routes/new/modal-meeting"
+        );
       } else {
         this.$router.push(
           this.COMPANY_DOMAIN + "/admin/routes/new/modal-tour-user"
