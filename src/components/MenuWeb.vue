@@ -471,7 +471,7 @@ export default {
       : false;
     if (isDriver) {
       this.linkPublishTrip =
-        this.COMPANY_DOMAIN + "/admin/routes/new/departure";
+        this.COMPANY_DOMAIN + "/admin/routes/new/modal-meeting";
     } else {
       this.linkPublishTrip =
         this.COMPANY_DOMAIN + "/admin/routes/new/modal-tour-user";

@@ -513,6 +513,7 @@ export default {
         automaticBooking: this.route.automaticBooking,
         comment: this.route.comment,
         modalTour: this.route.modalTour,
+        modalMeeting: this.route.modalMeeting,
         money: this.route.money,
         moneyForPackages: this.route.moneyForPackages,
         packages: this.route.packages,

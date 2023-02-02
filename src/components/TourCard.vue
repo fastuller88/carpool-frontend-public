@@ -57,15 +57,12 @@
                             >
                               {{ tour.lugar_origen.city }}
                             </p>
-                            <br />
-                            <!--
                             <p
                               class="kirk-text kirk-text-caption sc-ifAKCX cxprdv kirk-itineraryLocation-label-text"
                               style="color: rgb(5, 71, 82);"
                             >
                               {{ tour.lugar_origen.street }}
                             </p>
-                            -->
                           </div>
                         </div>
                       </li>
@@ -103,14 +100,12 @@
                               class="kirk-text kirk-text-caption sc-ifAKCX cxprdv kirk-itineraryLocation-label-text"
                               style="color: rgb(5, 71, 82);"
                             ></p>
-                            <!--
                             <p
                               class="kirk-text kirk-text-caption sc-ifAKCX cxprdv kirk-itineraryLocation-label-text"
                               style="color: rgb(5, 71, 82);"
                             >
                               {{ tour.lugar_destino.street }}
                             </p>
-                            -->
                           </div>
                         </div>
                       </li>

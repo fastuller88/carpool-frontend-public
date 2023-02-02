@@ -167,7 +167,7 @@ export default {
         this.route.stopover.push(this.stopover);
         let indexStopOver = this.route.stopover.length - 1;
         localStorage.setItem("route", JSON.stringify(this.route));
-        if (MEETING_PLACE) {
+        if (MEETING_PLACE && this.route.modalMeeting === "meeting") {
           this.$router.push(
             this.COMPANY_DOMAIN +
               "/admin/routes/new/stopover/meeting/" +

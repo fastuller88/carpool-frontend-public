@@ -123,7 +123,7 @@ export default {
 
       this.response.street =
         this.response.city === this.response.name
-          ? "Centro de la ciudad"
+          ? "Puerta"
           : this.response.name;
 
       this.response.value = `${this.response.street}, ${address1}`;

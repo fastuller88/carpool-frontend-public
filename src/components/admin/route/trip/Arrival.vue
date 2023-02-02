@@ -308,7 +308,7 @@ export default {
           this.route.arrival.search = val;
           this.route.arrival.meeting.place = {};
           localStorage.setItem("route", JSON.stringify(this.route));
-          if (MEETING_PLACE) {
+          if (MEETING_PLACE && this.route.modalMeeting === "meeting") {
             this.$router.push(
               this.COMPANY_DOMAIN + "/admin/routes/new/arrival/meeting"
             );

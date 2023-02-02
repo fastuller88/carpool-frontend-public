@@ -67,6 +67,7 @@ require("../../../../../static/css/style.css");
 import * as _ from "underscore";
 import { MEETING_PLACE, OPTIONS_PLACES } from "../../../../app.config";
 import SearchPlace from "../../../searchPlace/SearchPlace";
+let neededCleanRoute = false;
 
 export default {
   name: "create-route-departure",
@@ -99,21 +100,27 @@ export default {
   computed: {},
   beforeRouteEnter(to, from, next) {
     if (
-      from.name !== "type-tour" &&
+      /*from.name !== "type-tour" &&*/
       from.name !== "modal-tour-user" &&
       from.name !== "arrival" &&
+      from.name !== "departure-meeting" &&
+      from.name !== "modal-meeting" &&
       from.name !== "offer-trip-passenger" &&
       from.name !== "offer-trip-package"
     ) {
-      localStorage.setItem("route", {});
-      /*next(*/
-      /*"/" + localStorage.getItem("domain") + "/admin/routes/new/type-tour"*/
-      /*);*/
+      /*localStorage.setItem("route", {});*/
+
+      next(
+        "/" + localStorage.getItem("domain") + "/admin/routes/new/modal-meeting"
+      );
+    } else {
+      neededCleanRoute = from.name === "modal-meeting";
+      next();
     }
-    next();
   },
   watch: {},
   created() {
+    console.log("route cleaned");
     this.submit();
   },
   mounted() {
@@ -222,7 +229,9 @@ export default {
       }
 
       if (isDriver && !isReq) {
-        this.setTemplateDriver();
+        if (neededCleanRoute) {
+          this.setTemplateDriver();
+        }
         const routeLocalStorage = localStorage.getItem("route");
         this.route = JSON.parse(routeLocalStorage);
         localStorage.setItem("route", JSON.stringify(this.route));
@@ -234,7 +243,8 @@ export default {
       this.showNext = this.route.departure.search.name ? true : false;
     },
     next() {
-      if (MEETING_PLACE) {
+      console.log(this.route);
+      if (MEETING_PLACE && this.route.modalMeeting === "meeting") {
         this.$router.push(
           this.COMPANY_DOMAIN + "/admin/routes/new/departure/meeting"
         );
@@ -317,7 +327,7 @@ export default {
           localStorage.setItem("route", JSON.stringify(this.route));
           if (this.route.departure.search.name) {
             // console.log("cambiando de ruta")
-            if (MEETING_PLACE) {
+            if (MEETING_PLACE && this.route.modalMeeting === "meeting") {
               this.$router.push(
                 this.COMPANY_DOMAIN + "/admin/routes/new/departure/meeting"
               );

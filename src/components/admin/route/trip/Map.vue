@@ -189,7 +189,7 @@ export default {
       this.response.latlng.lng = place.geometry.location.lng;
       this.response.type = "street";
       this.response.timezone.abbreviation = "ECT";
-      this.response.name = place.formatted_address;
+      /*this.response.name = place.formatted_address;*/
       this.response.timezone.zoneName = "America/Guayaquil";
       let address1 = "";
 
@@ -228,9 +228,16 @@ export default {
       }
 
       this.response.street =
+        this.response.street === undefined
+          ? "Sin nombre"
+          : this.response.street;
+
+      this.response.name = `${this.response.street}, ${this.response.city}, ${this.response.administrative}, ${this.response.country}`;
+
+      this.response.street =
         this.response.city === this.response.name
-          ? "Centro de la ciudad"
-          : this.response.name;
+          ? "Puerta"
+          : this.response.street;
 
       this.response.value = `${this.response.street}, ${address1}`;
     },
@@ -469,8 +476,7 @@ export default {
       console.log("url", url);
 
       axios
-        .get(url, {
-        })
+        .get(url, {})
         .then(function(res) {
           console.log(res);
 
@@ -690,5 +696,4 @@ export default {
   top: 16px;
   box-shadow: 0 0 16px rgba(0, 0, 0, 0.24);
 }
-
 </style>
