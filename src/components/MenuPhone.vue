@@ -496,7 +496,8 @@ export default {
         ? this.$store.state.company.is_driver
         : false;
       if (isDriver) {
-        this.$router.push(this.COMPANY_DOMAIN + "/admin/routes/new/departure");
+        /*this.$router.push(this.COMPANY_DOMAIN + "/admin/routes/new/departure");*/
+        this.$router.push(this.COMPANY_DOMAIN + "/admin/routes/new/modal-meeting");
       } else {
         this.$router.push(
           this.COMPANY_DOMAIN + "/admin/routes/new/modal-tour-user"

@@ -458,28 +458,37 @@ export default {
 
       /*const url = `https://api.mapbox.com/geocoding/v5/mapbox.places/${coords}.json?types=address&access_token=${MBOX_ACC_TOKEN}`;*/
 
-      const url = `https://maps.googleapis.com/maps/api/geocode/json?result_type=street_address&latlng=${coords}&key=EXAMPLE_CREDENTIAL_89E4E0DC_NOT_VALID&`;
+      /*const url = `https://maps.googleapis.com/maps/api/geocode/json?result_type=street_address&latlng=${coords}&key=EXAMPLE_CREDENTIAL_89E4E0DC_NOT_VALID&`;*/
+
+      const url = `https://maps.googleapis.com/maps/api/geocode/json?latlng=${coords}&key=EXAMPLE_CREDENTIAL_89E4E0DC_NOT_VALID&`;
+
+      delete axios.defaults.headers.common["Authorization"];
+
+      const vm = this;
+
+      console.log("url", url);
 
       axios
-        .get(url)
+        .get(url, {
+        })
         .then(function(res) {
           console.log(res);
 
-          this.fillInAddress(res.results[0]);
+          vm.fillInAddress(res.data.results[0]);
 
-          console.log("addres filled", this.response);
+          console.log("addres filled", vm.response);
 
-          this.place = this.response;
+          vm.place = vm.response;
 
-          if (!this.place.city) {
-            this.resize(this.heightPhoneInitial);
+          if (!vm.place.city) {
+            vm.resize(vm.heightPhoneInitial);
           }
 
-          this.$store.dispatch(`${actionScope}/hide`);
+          vm.$store.dispatch(`${actionScope}/hide`);
 
-          this.$emit("setPlace", this.place);
+          vm.$emit("setPlace", vm.place);
 
-          this.loading = false;
+          vm.loading = false;
         })
         .catch(function(error) {
           console.log(error);
@@ -681,4 +690,5 @@ export default {
   top: 16px;
   box-shadow: 0 0 16px rgba(0, 0, 0, 0.24);
 }
+
 </style>

@@ -62,7 +62,6 @@ export const HTTPFREE = axios.create({
   baseURL: APIENDPOINT
 })
 
-
 // esto se pone en el create de cada componente
 // axios.defaults.headers.common['Authorization'] = "Bearer " +localStorage.getItem('token');
 

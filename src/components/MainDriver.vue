@@ -73,7 +73,7 @@
           <v-btn
             flat
             color="secondary"
-            @click="$router.push('/none/admin/routes/new/departure')"
+            @click="$router.push('/none/admin/routes/new/modal-meeting')"
           >
             <v-icon left>add_circle</v-icon>
             <span class="text-lowercase">Nuevo viaje</span>

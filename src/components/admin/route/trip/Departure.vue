@@ -123,6 +123,7 @@ export default {
   methods: {
     setTemplateDriver() {
       let templateRoute = {
+        modalMeeting: this.$route.query.modalMeeting,
         departure: {
           search: { value: "" },
           meeting: {
@@ -164,6 +165,7 @@ export default {
     },
     setTemplatePassenger() {
       let templateRoute = {
+        modalMeeting: this.$route.query.modalMeeting,
         departure: {
           search: { value: "" },
           meeting: {

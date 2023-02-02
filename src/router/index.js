@@ -203,6 +203,11 @@ const routerOptions = [
     component: "admin/route/trip/ModalTrip",
   },
   {
+    path: "/:company/admin/routes/new/modal-meeting",
+    name: "modal-meeting",
+    component: "admin/route/trip/ModalMeeting",
+  },
+  {
     path: "/:company/admin/routes/new/type-tour",
     name: "type-tour",
     component: "admin/route/trip/TypeTrip",

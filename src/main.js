@@ -207,7 +207,6 @@ Vue.use(VueProgressBar, {
   height: "2px",
 });
 
-
 const numberFormats = {
   "en-US": {
     currency: {
@@ -316,6 +315,9 @@ Vue.use(Vuetify, {
 Vue.config.productionTip = false;
 
 router.beforeEach(async function(to, from, next) {
+  Vue.prototype.$http.defaults.headers.common["Authorization"] =
+    "Bearer " + localStorage.getItem("token");
+
   let path = to.path;
   // alert(path.split('/search/trip/info/')[0])
   let resolved = router.resolve(path);

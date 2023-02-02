@@ -55,7 +55,7 @@ export default {
       document.getElementById("autocomplete"),
       {
         language: "es",
-        types: ["locality", "sublocality"],
+        /*types: ["locality", "sublocality", "street_address"],*/
         fields: ["address_components", "geometry", "name"],
         componentRestrictions: { country: ["ec"] },
       }
