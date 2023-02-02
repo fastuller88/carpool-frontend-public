@@ -456,7 +456,11 @@ export default {
       this.close();
     },
     goBack() {
-      history.back();
+      if(this.$route.name === "donate"){
+        this.$router.replace("/")
+      }else{
+        history.back();
+      }
     },
     gotoHome() {
       if (this.$route.path == "/") {

@@ -37,7 +37,7 @@
               Somos un grupo de amigos principalmente de Ecuador y Francia, para nosotros, viajar es un estilo de vida y un momento obligado para abrir la mente y conocer otras formas de ver la vida. Deseamos que los viajes sean más accesibles por todo el mundo, sin importar donde te encuentres y que lengua hables, para que puedas planificar tu viaje a tus gusto. Nos encanta tomar el canelazo porque en Cuenca, de noche, hace frío y tocar pasillo para animar cada momento cuando tenemos una guitarra cerca de las manos.
             </blockquote>
           </v-flex> -->
-          <v-flex xs12 mt-5>
+          <v-flex xs12 mt-3>
             <h2 class="mx-0 px-0 textpres--text">
               Selecciona la cantidad con la que acolas
             </h2>

@@ -146,11 +146,11 @@ export default {
           const transactionStatusCode = res.data.statusCode;
           if (transactionStatusCode === 2) {
             vm.error = true;
-            vm.$notify({
-              title: "Error",
-              message: "Transacción cancelada",
-              type: "error",
-            });
+            /*vm.$notify({*/
+              /*title: "Error",*/
+              /*message: "Transacción cancelada",*/
+              /*type: "error",*/
+            /*});*/
           }
           if (transactionStatusCode === 3) {
             vm.addDonateToCompany();
@@ -162,11 +162,11 @@ export default {
           vm.finishDonate = true;
           vm.error = true;
           console.log(error);
-          vm.$notify({
-            title: "Error",
-            message: "Algo salió mal :(",
-            type: "error",
-          });
+          /*vm.$notify({*/
+            /*title: "Error",*/
+            /*message: "Algo salió mal :(",*/
+            /*type: "error",*/
+          /*});*/
         });
     },
     addDonateToCompany() {
