@@ -7,6 +7,11 @@
             <v-layout row wrap>
               <v-flex xs12>
                 <v-card max-width="520" flat class="mx-auto">
+                  <v-flex xs12 text-xs-center mb-4>
+                    <h1 class="textpres2--text font-weight-bold">
+                      Oportunidades
+                    </h1>
+                  </v-flex>
                   <v-flex xs12 v-if="isLoadingNextTours" text-xs-center>
                     <v-progress-circular
                       :size="50"

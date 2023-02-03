@@ -487,7 +487,7 @@ export default {
         this.COMPANY_DOMAIN + "/admin/routes/new/modal-meeting";
     } else {
       this.linkPublishTrip =
-        this.COMPANY_DOMAIN + "/admin/routes/new/modal-tour-user";
+        this.COMPANY_DOMAIN + "/admin/routes/new/modal-meeting";
       /*this.$router.push("/search/options");*/
     }
     this.keyMenu++;
