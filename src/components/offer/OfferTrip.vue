@@ -350,15 +350,11 @@ export default {
       let placeArrival = trackReq.lugar_destino;
       let templateRoute = {
         mode: "offer",
+        modalMeeting: "door",
         backto: this.$route.path,
         departure: {
           search: {
-            name:
-              placeDeparture.city +
-              /*", " +*/
-              /*placeDeparture.administrative +*/
-              " " +
-              placeDeparture.country,
+            ...placeDeparture,
           },
           meeting: {
             place: placeDeparture,
@@ -366,12 +362,7 @@ export default {
         },
         arrival: {
           search: {
-            name:
-              placeArrival.city +
-              /*", " +*/
-              /*placeArrival.administrative +*/
-              " " +
-              placeArrival.country,
+            ...placeArrival,
           },
           meeting: {
             place: placeArrival,
@@ -402,7 +393,9 @@ export default {
       };
       templateRoute = JSON.stringify(templateRoute);
       localStorage.setItem("route", templateRoute);
-      this.$router.push(this.COMPANY_DOMAIN + "/admin/routes/new/departure");
+      this.$router.push(
+        this.COMPANY_DOMAIN + "/admin/routes/new/modal-meeting"
+      );
     },
     getMatchTrips() {
       let trackReq = this.tour.route.tracks[this.idTrack];

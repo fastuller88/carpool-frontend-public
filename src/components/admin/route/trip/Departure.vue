@@ -120,7 +120,6 @@ export default {
   },
   watch: {},
   created() {
-    console.log("route cleaned");
     this.submit();
   },
   mounted() {
@@ -128,117 +127,10 @@ export default {
     this.keyBtnFab++;
   },
   methods: {
-    setTemplateDriver() {
-      let templateRoute = {
-        modalMeeting: this.$route.query.modalMeeting,
-        departure: {
-          search: { value: "" },
-          meeting: {
-            place: { name: "" },
-          },
-        },
-        arrival: {
-          search: { value: "" },
-          meeting: {
-            place: { name: "" },
-          },
-        },
-        stopover: [],
-        tour: [],
-        stops: [],
-        departureDate: "",
-        departureTime: "08:00",
-        seats: 3,
-        automaticBooking: false,
-        money: false,
-        modalPayment: {
-          money: 0,
-          oil: 0,
-          snacks: 0,
-          culture: 0,
-          conversation: 0,
-        },
-        comment: "",
-        modalTour: "driver",
-        moneyForPackages: false,
-        packages: {
-          box: { total: 0, price: 0 },
-          folder: { total: 0, price: 0 },
-        },
-      };
-
-      templateRoute = JSON.stringify(templateRoute);
-      localStorage.setItem("route", templateRoute);
-    },
-    setTemplatePassenger() {
-      let templateRoute = {
-        modalMeeting: this.$route.query.modalMeeting,
-        departure: {
-          search: { value: "" },
-          meeting: {
-            place: { name: "" },
-          },
-        },
-        arrival: {
-          search: { value: "" },
-          meeting: {
-            place: { name: "" },
-          },
-        },
-        stopover: [],
-        tour: [],
-        stops: [],
-        departureDate: "",
-        departureTime: "08:00",
-        seats: 1,
-        automaticBooking: false,
-        money: false,
-        modalPayment: {
-          money: 0,
-          oil: 0,
-          snacks: 0,
-          culture: 0,
-          conversation: 0,
-        },
-        comment: "",
-        modalTour: "user",
-        moneyForPackages: false,
-        packages: {
-          box: { total: 0, price: 0 },
-          folder: { total: 0, price: 0 },
-        },
-      };
-
-      templateRoute = JSON.stringify(templateRoute);
-
-      localStorage.setItem("route", templateRoute);
-    },
     submit() {
-      const isDriver = this.$store.state.isDriver;
-
       const routeLocalStorage = localStorage.getItem("route");
 
-      let isReq = false;
-
-      try {
-        this.route = JSON.parse(routeLocalStorage);
-        isReq = this.route.mode ? this.route.mode === "offer" : false;
-      } catch (err) {
-        this.route = {};
-        isReq = false;
-      }
-
-      if (isDriver && !isReq) {
-        if (neededCleanRoute) {
-          this.setTemplateDriver();
-        }
-        const routeLocalStorage = localStorage.getItem("route");
-        this.route = JSON.parse(routeLocalStorage);
-        localStorage.setItem("route", JSON.stringify(this.route));
-        console.log("is driver");
-      }
-
-      this.route = JSON.parse(localStorage.getItem("route"));
+      this.route = JSON.parse(routeLocalStorage);
 
       this.showNext = this.route.departure.search.name ? true : false;
     },

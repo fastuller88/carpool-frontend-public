@@ -482,6 +482,7 @@ export default {
       ? this.$store.state.company.is_driver
       : false;
     if (isDriver) {
+      localStorage.setItem("route", {});
       this.linkPublishTrip =
         this.COMPANY_DOMAIN + "/admin/routes/new/modal-meeting";
     } else {

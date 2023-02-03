@@ -162,10 +162,8 @@
   </div>
 </template>
 <script>
-import Vue from "vue";
-import axios from "axios";
-import { HTTP, URLWEB, VALOR_SERVICIO } from "../../../app.config";
-import LevelUser from "../../LevelUser.vue";
+import { URLWEB } from "../../../app.config";
+import LevelUser from "../../LevelUserPrev.vue";
 
 export default {
   components: {
@@ -240,6 +238,7 @@ export default {
     this.ratingDone = this.horario.company.ranking_donate.ranking;
     this.keyLevelUser++;
     this.keyAvatar++;
+    console.log(this.horario)
   },
 };
 </script>

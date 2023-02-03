@@ -503,6 +503,7 @@ export default {
         : false;
       if (isDriver) {
         /*this.$router.push(this.COMPANY_DOMAIN + "/admin/routes/new/departure");*/
+        localStorage.setItem("route", {});
         this.$router.push(
           this.COMPANY_DOMAIN + "/admin/routes/new/modal-meeting"
         );

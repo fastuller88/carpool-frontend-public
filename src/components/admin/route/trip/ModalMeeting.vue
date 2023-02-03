@@ -8,13 +8,7 @@
               <v-slide-y-transition>
                 <v-layout wrap justify-center row fill-height align-center>
                   <v-flex xs12 text-center>
-                    <v-layout
-                      row
-                      wrap
-                      justify-center
-                      fill-height
-                      align-center
-                    >
+                    <v-layout row wrap justify-center fill-height align-center>
                       <v-card max-width="580" class="transparent" flat>
                         <v-layout row wrap>
                           <v-flex xs12 class="text-xs-center subhead" mt-3>
@@ -29,7 +23,9 @@
                                 <!--                                 <v-flex xs12>
                                   <v-divider></v-divider>
                                 </v-flex> -->
-                                <v-list-tile @click="submit('door')">
+                                <v-list-tile
+                                  @click="submitModalMeeting('door')"
+                                >
                                   <v-list-tile-content class="text-xs-left">
                                     <v-list-tile-title
                                       class="textpres2--text text-xs-left"
@@ -43,7 +39,9 @@
                                     >
                                   </v-list-tile-action>
                                 </v-list-tile>
-                                <v-list-tile @click="submit('meeting')">
+                                <v-list-tile
+                                  @click="submitModalMeeting('meeting')"
+                                >
                                   <v-list-tile-content class="text-xs-left">
                                     <v-list-tile-title
                                       class="textpres2--text text-xs-left"
@@ -84,6 +82,7 @@ export default {
     return {
       keySeats: 500,
       modalTour: "",
+      modalMeeting: "door",
       routeOrder: {},
       COMPANY_DOMAIN: "/" + localStorage.getItem("domain"),
       route: {
@@ -102,29 +101,150 @@ export default {
   filters: {},
   computed: {},
   beforeRouteEnter(to, from, next) {
+    /*localStorage.setItem("route", {});*/
     /*if (*/
-      /*from.name !== "type-tour" &&*/
-      /*from.name !== "modal-tour-user" &&*/
-      /*from.name !== "arrival" &&*/
-      /*from.name !== "offer-trip-passenger" &&*/
-      /*from.name !== "offer-trip-package"*/
+    /*from.name !== "type-tour" &&*/
+    /*from.name !== "modal-tour-user" &&*/
+    /*from.name !== "arrival" &&*/
+    /*from.name !== "offer-trip-passenger" &&*/
+    /*from.name !== "offer-trip-package"*/
     /*) {*/
-      /*localStorage.setItem("route", {});*/
+    /*localStorage.setItem("route", {});*/
     /*} */
 
     next();
   },
-  watch: {
-  },
+  watch: {},
   created() {},
   mounted() {
-    this.modalTour = this.route.modalTour;
   },
   methods: {
-    submit(val) {
-      this.$router.push(this.COMPANY_DOMAIN +
-        "/admin/routes/new/departure?modalMeeting="+val);
-      console.log(this.modalTour);
+    submit() {
+      const isDriver = this.$store.state.isDriver;
+
+      const routeLocalStorage = localStorage.getItem("route");
+
+      let isReq = false;
+
+      try {
+        this.route = JSON.parse(routeLocalStorage);
+        isReq = this.route.mode ? this.route.mode === "offer" : false;
+      } catch (err) {
+        this.route = {};
+        isReq = false;
+      }
+
+      if (isDriver && !isReq) {
+        console.log("route cleaned");
+        this.setTemplateDriver();
+        const routeLocalStorage = localStorage.getItem("route");
+        this.route = JSON.parse(routeLocalStorage);
+        localStorage.setItem("route", JSON.stringify(this.route));
+        console.log("is driver");
+      }
+
+      this.route = JSON.parse(localStorage.getItem("route"));
+
+      if(isReq){
+        this.route.modalMeeting = this.modalMeeting;
+        localStorage.setItem("route", JSON.stringify(this.route));
+      }
+
+      console.log(this.route)
+
+    },
+    setTemplateDriver() {
+      let templateRoute = {
+        modalMeeting: this.modalMeeting,
+        departure: {
+          search: { value: "" },
+          meeting: {
+            place: { name: "" },
+          },
+        },
+        arrival: {
+          search: { value: "" },
+          meeting: {
+            place: { name: "" },
+          },
+        },
+        stopover: [],
+        tour: [],
+        stops: [],
+        departureDate: "",
+        departureTime: "08:00",
+        seats: 3,
+        automaticBooking: false,
+        money: false,
+        modalPayment: {
+          money: 0,
+          oil: 0,
+          snacks: 0,
+          culture: 0,
+          conversation: 0,
+        },
+        comment: "",
+        modalTour: "driver",
+        moneyForPackages: false,
+        packages: {
+          box: { total: 0, price: 0 },
+          folder: { total: 0, price: 0 },
+        },
+      };
+
+      templateRoute = JSON.stringify(templateRoute);
+      localStorage.setItem("route", templateRoute);
+    },
+    setTemplatePassenger() {
+      let templateRoute = {
+        modalMeeting: this.$route.query.modalMeeting,
+        departure: {
+          search: { value: "" },
+          meeting: {
+            place: { name: "" },
+          },
+        },
+        arrival: {
+          search: { value: "" },
+          meeting: {
+            place: { name: "" },
+          },
+        },
+        stopover: [],
+        tour: [],
+        stops: [],
+        departureDate: "",
+        departureTime: "08:00",
+        seats: 1,
+        automaticBooking: false,
+        money: false,
+        modalPayment: {
+          money: 0,
+          oil: 0,
+          snacks: 0,
+          culture: 0,
+          conversation: 0,
+        },
+        comment: "",
+        modalTour: "user",
+        moneyForPackages: false,
+        packages: {
+          box: { total: 0, price: 0 },
+          folder: { total: 0, price: 0 },
+        },
+      };
+
+      templateRoute = JSON.stringify(templateRoute);
+
+      localStorage.setItem("route", templateRoute);
+    },
+    submitModalMeeting(val) {
+      this.modalMeeting = val;
+      console.log("modal meeting", this.modalMeeting);
+      this.submit();
+      this.$router.push(
+        this.COMPANY_DOMAIN + "/admin/routes/new/departure?modalMeeting=" + val
+      );
     },
   },
 };

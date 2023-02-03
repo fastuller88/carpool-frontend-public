@@ -480,7 +480,6 @@ export default {
         .then(function(res) {
           console.log(res);
 
-
           const formatAddresAccu = res.data.results[0]["formatted_address"];
 
           const placeFiltered = res.data.results.filter((result) => {
@@ -489,28 +488,52 @@ export default {
 
           const firstOption = placeFiltered[placeFiltered.length - 1];
 
-          const optionWithRoute =
-            firstOption["address_components"].filter(((component) => {
-              return component.types[0] === "route"
-            })) 
+          const optionWithRoute = firstOption["address_components"].filter(
+            (component) => {
+              return component.types[0] === "route";
+            }
+          );
 
           const isThereRouteOnFirstOption = optionWithRoute.length > 0;
 
           const secondOption = res.data.results.filter((result) => {
-
-            const r = result["address_components"].filter(component=>{
+            const r = result["address_components"].filter((component) => {
               return component["types"][0] === "route";
-            })
+            });
 
             return r.length > 0;
+          });
 
-          })
+          const secondBestOption = { ...firstOption };
 
+          if (secondOption.length > 0  && !isThereRouteOnFirstOption) {
+            const routeFromSecodOption = secondOption[0].address_components.filter(
+              (el) => {
+                return el.types[0] === "route";
+              }
+            );
+            console.log("routeFromSecodOption", routeFromSecodOption)
+
+            secondBestOption.address_components.push(routeFromSecodOption[0]);
+          }
+
+          console.log("first", firstOption);
           console.log("second", secondOption[0]);
 
+          /*const fistOptionWithRoute = {*/
+          /*...firstOption,*/
+          /*address_components: { */
+          /*...secondOption[0].address_components,*/
+          /*...firstOption .address_components*/
+          /*},*/
+          /*};*/
 
-          const bestOptionPlace = isThereRouteOnFirstOption ? firstOption :
-            secondOption[0];
+          console.log("fistOptionWithRoute", secondBestOption);
+
+          const bestOptionPlace = isThereRouteOnFirstOption
+            ? firstOption
+            : secondBestOption;
+          /*: secondOption[0];*/
 
           vm.fillInAddress(bestOptionPlace);
 

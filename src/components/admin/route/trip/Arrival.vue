@@ -115,7 +115,7 @@ export default {
   },
   methods: {
     next() {
-      if (MEETING_PLACE) {
+      if (MEETING_PLACE && this.route.modalMeeting === "meeting") {
         this.$router.push(
           this.COMPANY_DOMAIN + "/admin/routes/new/arrival/meeting"
         );
@@ -291,6 +291,7 @@ export default {
         });
     },
     newSetMeetingPlace(place) {
+      console.log("newSetMeetingPlace");
       this.route.arrival.meeting.place = place;
       localStorage.setItem("route", JSON.stringify(this.route));
       if (this.route.modalTour == "driver") {
@@ -309,6 +310,7 @@ export default {
           this.route.arrival.meeting.place = {};
           localStorage.setItem("route", JSON.stringify(this.route));
           if (MEETING_PLACE && this.route.modalMeeting === "meeting") {
+            console.log("go to meeting")
             this.$router.push(
               this.COMPANY_DOMAIN + "/admin/routes/new/arrival/meeting"
             );

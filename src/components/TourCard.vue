@@ -23,7 +23,7 @@
                     </h2>
                   </v-flex>
 
-                  <v-flex xs8 text-xs-left d-flex align-center py-0>
+                  <v-flex xs12 text-xs-left d-flex align-center py-0>
                     <ul class="kirk-itinerary--highlightRoad">
                       <li
                         class="kirk-itineraryLocation kirk-itineraryLocation--withTime sc-gzVnrw lgOTzR"
@@ -111,7 +111,9 @@
                       </li>
                     </ul>
                   </v-flex>
+                  <!--
                   <v-flex xs4 class="text-xs-right" py-0 align-center> </v-flex>
+                  -->
                 </v-layout>
               </v-flex>
               <v-flex xs12 class="text-xs-left">
