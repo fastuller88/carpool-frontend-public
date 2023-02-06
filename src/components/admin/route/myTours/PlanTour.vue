@@ -21,6 +21,7 @@
                             </h1>
                           </div>
                         </v-flex>
+                        <!--
                         <v-flex xs12 mt-2>
                           <h2
                             style="color: rgb(5, 71, 82);"
@@ -39,6 +40,7 @@
                             }}
                           </h2>
                         </v-flex>
+                        -->
                         <v-flex xs12 v-if="tour.cancelled">
                           <v-layout row wrap aling-center>
                             <v-icon color="textpres3" class="mr-2"
