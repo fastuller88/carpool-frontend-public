@@ -119,11 +119,11 @@ export default {
         this.error = true;
         this.finishDonate = true;
         this.$store.dispatch(`${actionScope}/hide`);
-        vm.$notify({
-          title: "Error",
-          message: "Transacción cancelada",
-          type: "error",
-        });
+        /*vm.$notify({*/
+          /*title: "Error",*/
+          /*message: "Transacción cancelada",*/
+          /*type: "error",*/
+        /*});*/
       }
 
       const paramsConfirmPayphone = {
