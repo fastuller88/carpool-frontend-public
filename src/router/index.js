@@ -428,7 +428,8 @@ const routerOptions = [
     path: "*",
     meta: "both",
     name: "404",
-    component: "NotFound",
+    //component: "NotFound",
+    component: "Home",
   },
   //////////////////////DOCS/////////////////////
 
