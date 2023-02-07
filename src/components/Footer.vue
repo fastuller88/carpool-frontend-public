@@ -3,8 +3,7 @@
     <div class="container-xxl">
       <v-container grid-list-lg fluid fill-height class="footer">
         <v-layout row wrap mx-auto class="container-footer justify-center">
-          <v-flex md1></v-flex>
-          <v-flex xs12 sm12 md2 mb-5 pr-3>
+          <v-flex xs12 sm12 md3 mb-5 pr-3>
             <router-link to="/" class="link-blue">
               <!-- <Logo size="18px" :fillColor="mainColor"></Logo> -->
               <img
@@ -16,7 +15,7 @@
             © 2017 <br />
             <!-- <div class="subheading highlighted color-texto">Hecho con <v-icon color='buscar'>favorite</v-icon> en Cuenca</div> -->
           </v-flex>
-          <v-flex md2 sm4 pr-3 pb-5>
+          <v-flex md4 sm4 pr-3 pb-5>
             <span class="subheading highlighted textpres--text">{{
               APP_NAME
             }}</span>
@@ -40,7 +39,7 @@
               <li><router-link to="/doc/">Documentación</router-link></li>
           </ul>
         </v-flex> -->
-          <v-flex md2 sm4 pr-3 pb-5>
+          <v-flex md4 sm4 pr-3 pb-5>
             <span class="subheading highlighted textpres--text ">Usuarios</span>
             <ul class="mt-4">
               <li>
@@ -51,7 +50,7 @@
               <!-- <li><router-link to="/infocom">Preguntas frecuentes</router-link></li>     -->
             </ul>
           </v-flex>
-          <v-flex md2 sm4 pr-3 pb-5>
+          <v-flex md4 sm4 pr-3 pb-5>
             <span class="subheading highlighted textpres--text ">Contacto</span>
             <ul class="mt-4">
               <li>

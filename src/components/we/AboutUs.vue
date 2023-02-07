@@ -1,30 +1,26 @@
 <template>
-  <div>
-    <section class="steps">
-      <v-layout row wrap class="space-top-info">
-        <div class="container-xl">
-          <v-container fill-height>
-            <v-layout row wrap full-width justify-center>
-              <v-flex xs12 pt-5 class="text-xs-center">
-                <span
-                  style="font-size:29px !important;
-                                            line-height:29px"
-                  class="secondary--text
-                                        text-xs-left general-font
-                                        font-weight-regular"
-                >
-                  conectando
-                  <strong>VIAJES</strong>,<br />creando<br /><strong
-                    >EXPERIENCIAS</strong
+  <div class="container-sm">
+    <div class="mx-auto mt-3">
+      <v-container grid-list-md class="mt-0 pt-0">
+        <v-layout row wrap>
+          <v-flex xs12 py-1>
+            <v-card max-width="520" flat class="mx-auto">
+              <v-layout row wrap>
+                <v-img
+                  src="../../static/img/background/974defd5-6f52-4a31-befd-018ca36d652d.png">
+                  <span
+                    style="font-size:20px !important; line-height:0px"
+                    class="textpres--text text-xs-left general-font font-weight-regular"
                   >
-                </span>
-                <!-- <span class="headline spa textpres3--text font-weight-thin">Proveer una platorma para facilitar los viajes</span><br />                 -->
-              </v-flex>
-            </v-layout>
-          </v-container>
-        </div>
-      </v-layout>
-    </section>
+                  Un <strong>viaje</strong><br />diferente<br />
+                  </span>
+                </v-img>
+              </v-layout>
+            </v-card>
+          </v-flex>
+        </v-layout>
+      </v-container>
+    </div>
     <div>
       <v-container fill-height>
         <v-layout row wrap justify-center class="container-sm">
@@ -100,8 +96,11 @@
               Nos ayudarás a que crezca.
               <br />
               Y, sobre todo, a que se mantenga siéndote útil.
-              <router-link to="/we/donate" class="third--text
-                font-weight-regular">
+              <router-link
+                to="/we/donate"
+                class="third--text
+                font-weight-regular"
+              >
                 PA LAS COLAS
               </router-link>
               <br />
@@ -161,12 +160,11 @@ a {
   text-decoration-line: none;
 }
 
-strong{
+strong {
   font-weight: 600;
 }
 .steps {
-  background-image:
-  url(/static/img/background/974defd5-6f52-4a31-befd-018ca36d652d.png);
+  background-image: url(/static/img/background/974defd5-6f52-4a31-befd-018ca36d652d.png);
   /*color: #484848 !important;*/
   background-repeat: no-repeat;
   min-height: 820px;

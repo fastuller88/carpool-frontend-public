@@ -33,6 +33,12 @@
                         <!--
                         <MyNextConfirmTrip />
                         -->
+
+                        <v-flex xs12 v-if="!$store.state.isAuthenticated">
+                          <SubHeaderHome
+                            @handlerHeaderIsLoaded="handlerHeaderIsLoaded"
+                          />
+                        </v-flex>
                         <transition name="fade">
                           <v-flex xs12 v-if="headerIsLoaded">
                             <v-layout row wrap>
@@ -152,6 +158,8 @@ import SearchGeneral from "./search/SearchGeneral.vue";
 
 import HeaderHome from "./HeaderHome";
 
+import SubHeaderHome from "./SubHeaderHome";
+
 const NextDepartures = () => import("./NextDepartures");
 
 const CounterPackages = () => import("./myComponents/CounterPackagesCompress");
@@ -164,6 +172,7 @@ export default {
   components: {
     MyNextConfirmTrip,
     HeaderHome,
+    SubHeaderHome,
     SearchGeneral,
     Counter,
     CounterPackages,

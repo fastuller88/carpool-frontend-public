@@ -10,9 +10,9 @@
           style="font-size:20px !important; line-height:0px"
           class="textpres--text text-xs-left general-font font-weight-regular"
         >
-          conectando
-          <strong>VIAJES</strong>,<br />creando<br /><strong
-            >EXPERIENCIAS</strong
+          Conectando
+          <strong>viajes</strong>,<br />creando<br /><strong
+            >experiencias</strong
           >
         </span>
       </v-img>
@@ -25,8 +25,7 @@
               <v-flex xs12 align-end flexbox class="px-0">
                 <v-layout justify-center row wrap>
                   <v-flex xs12 px-0>
-                    <span
-                      class="textpres3--text subheading font-weight-regular text-xs-left"
+                    <span class="textpres3--text text-why text-xs-left"
                       >Conectamos personas que viajan en su auto y tienen
                       asientos libres, con aquellas que viajan al mismo lugar y
                       necesitan esos asientos.
