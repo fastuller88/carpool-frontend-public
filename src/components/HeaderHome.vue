@@ -7,7 +7,7 @@
         v-show="loaded"
       >
         <span
-          style="font-size:19px !important; line-height:29px"
+          style="font-size:20px !important; line-height:0px"
           class="textpres--text text-xs-left general-font font-weight-regular"
         >
           conectando
@@ -17,15 +17,6 @@
         </span>
       </v-img>
     </transition>
-    <v-card-actions class="px-0">
-      <v-spacer></v-spacer>
-      <v-btn class="primary--text" icon @click="show = !show">
-        <v-icon color="primary" large v-show="visibleIcon && textLoaded">
-          {{ show ? "expand_less" : "expand_more" }}
-        </v-icon>
-      </v-btn>
-    </v-card-actions>
-
     <transition name="fade">
       <v-card-text v-show="show && textLoaded">
         <v-flex xs12 style="margin-top:-10px; z-index:1">
@@ -33,31 +24,13 @@
             <v-layout fill-height>
               <v-flex xs12 align-end flexbox class="px-0">
                 <v-layout justify-center row wrap>
-                  <v-flex xs12 px-2>
+                  <v-flex xs12 px-0>
                     <span
                       class="textpres3--text subheading font-weight-regular text-xs-left"
                       >Conectamos personas que viajan en su auto y tienen
                       asientos libres, con aquellas que viajan al mismo lugar y
                       necesitan esos asientos.
                     </span>
-                  </v-flex>
-
-                  <v-flex xs12 text-xs-right flexbox>
-                    <v-btn
-                      @click="$router.push('/we/donate')"
-                      small
-                      flat
-                      class="btn-third-round"
-                      color="third"
-                    >
-                      Pa las colas
-                    </v-btn>
-                    <v-btn
-                      @click="$router.push('/we/more')"
-                      dark
-                      color="btn-pri-round"
-                      >Explícame más</v-btn
-                    >
                   </v-flex>
                 </v-layout>
               </v-flex>
