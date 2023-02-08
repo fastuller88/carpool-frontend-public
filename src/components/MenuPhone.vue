@@ -313,6 +313,8 @@ import ListMenuButtons from "./myComponents/ListMenuButtons";
 import ModalUserChange from "./ModalUserChange";
 import _ from "underscore";
 
+let routeBeforeEnter = "";
+
 export default {
   props: {
     // isOcupado: {default: false, type: Boolean},
@@ -456,6 +458,7 @@ export default {
     $route(to, from) {
       /*console.log(this.$router)*/
       this.showBackBtn = to.name !== "home" && to.name !== "thankyou";
+      routeBeforeEnter = from.name;
       let isOpen = to.query.dialogMenu;
       if (isOpen !== "true") {
         this.close();
@@ -472,7 +475,7 @@ export default {
       this.close();
     },
     goBack() {
-      if (this.$route.name === "donate") {
+      if (this.$route.name === "donate" && routeBeforeEnter !== "more-app") {
         this.$router.replace("/");
       } else {
         history.back();
