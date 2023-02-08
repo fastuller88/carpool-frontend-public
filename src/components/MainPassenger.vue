@@ -42,7 +42,7 @@
                         <transition name="fade">
                           <v-flex xs12 v-if="headerIsLoaded">
                             <v-layout row wrap>
-                              <v-flex xs12 my-3>
+                              <v-flex xs12 mb-3>
                                 <span
                                   class="title secondary--text font-weight-regular"
                                   >Próximas salidas
@@ -98,7 +98,7 @@
               </template>
               <v-icon>fas fa-comments</v-icon>
             </v-badge>
-            <span class="text-lowercase ml-3 secondary--text">
+            <span class="text-lowercase ml-3 primary--text">
               Mensajes
             </span>
           </v-btn>
@@ -109,7 +109,7 @@
             @click="$router.push('/none/admin/tours/list-tours')"
           >
             <v-icon left>reorder</v-icon>
-            <span class="text-lowercase secondary--text">Mis solicitudes</span>
+            <span class="text-lowercase primary--text">Mis solicitudes</span>
           </v-btn>
         </div>
       </div>
@@ -194,7 +194,7 @@ export default {
   },
   methods: {
     refreshNextTours() {
-      this.$root.$emit("refreshNextTours");
+      this.$root.$emit("refreshNextTours", false);
     },
     handlerHeaderIsLoaded() {
       this.headerIsLoaded = true;

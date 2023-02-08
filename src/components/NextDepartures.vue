@@ -46,7 +46,7 @@ export default {
         defaultValuesCounters
       );
     },
-    async getNextTours(goToPosition = true) {
+    async getNextTours(goToPosition = true, goToTop = true) {
       this.isLoadingNextTours = true;
 
       let data = {
@@ -70,11 +70,13 @@ export default {
           if (goToPosition) {
             this.$root.$emit("scrollAfterLoadData");
           } else {
-            this.$vuetify.goTo(0, {
-              duration: 300,
-              offset: 0,
-              easing: "easeInOutCubic",
-            });
+            if (goToTop) {
+              this.$vuetify.goTo(0, {
+                duration: 300,
+                offset: 0,
+                easing: "easeInOutCubic",
+              });
+            }
           }
         })
         .catch((err) => {
@@ -84,14 +86,16 @@ export default {
         });
     },
     listenRefreshTours() {
-      this.$root.$on("refreshNextTours", (text) => {
-        this.$vuetify.goTo(0, {
-          duration: 300,
-          offset: 0,
-          easing: "easeInOutCubic",
-        });
+      this.$root.$on("refreshNextTours", (gotoTop = true) => {
+        if (gotoTop) {
+          this.$vuetify.goTo(0, {
+            duration: 300,
+            offset: 0,
+            easing: "easeInOutCubic",
+          });
+        }
         this.tours = [];
-        this.getNextTours(false);
+        this.getNextTours(false, gotoTop);
       });
     },
   },

@@ -1,10 +1,10 @@
 <template>
   <div>
     <div id="searchCar" class="px-2" style="max-width: 600px; margin: auto;">
-      <div class="text-xs-center mt-4">
+      <div class="text-xs-center mt-2">
         <h1 class=" textpres2--text font-weight-bold">Buscar</h1>
       </div>
-      <v-layout row wrap class="mt-2">
+      <v-layout row wrap class="mt-3">
         <v-flex>
           <div>
             <v-layout justify-center row wrap>

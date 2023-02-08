@@ -158,15 +158,29 @@
           <v-btn flat icon class="ma-0" v-if="showBackBtn">
             <v-icon large color="gris" @click="goBack">arrow_back_ios</v-icon>
           </v-btn>
-          <img
-            @click="gotoHome"
-            v-if="!showBackBtn"
-            alt="kombicarLogoPhoneMenu"
-            src="../../static/img/logos/kombicarphone.svg"
-            height="34"
-          /><br />
+
+          <transition name="fade">
+            <img
+              @click="gotoHome"
+              v-if="!showBackBtn"
+              alt="kombicarLogoPhoneMenu"
+              src="../../static/img/logos/kombicarphone.svg"
+              height="34"
+            />
+          </transition>
         </v-layout>
       </v-toolbar-title>
+      <div class="topBar-center" v-if="!$store.state.isDriver">
+        <router-link to="/" v-if="showBackBtn">
+          <transition name="fade">
+            <img
+              alt="kombicarLogoPhoneMenu"
+              src="../../static/img/logos/kombicarphone.svg"
+              height="34"
+            />
+          </transition>
+        </router-link>
+      </div>
       <v-spacer></v-spacer>
       <div class="px-3" v-if="$store.state.isDriver">
         <router-link to="/" @click.native="refreshMyActivity">
@@ -477,18 +491,18 @@ export default {
       this.close();
     },
     gotoSearchOptions() {
-      /*this.$router.push("/search/options");*/
-      if (this.$route.path == "/") {
-        this.$root.$emit("refreshNextTours");
-      } else {
-        this.$router.push("/");
-      }
+      this.$router.push("/search/options");
+      /*if (this.$route.path == "/") {*/
+      /*this.$root.$emit("refreshNextTours");*/
+      /*} else {*/
+      /*this.$router.push("/");*/
+      /*}*/
 
-      this.$vuetify.goTo(0, {
-        duration: 500,
-        offset: 0,
-        easing: "easeInOutCubic",
-      });
+      /*this.$vuetify.goTo(0, {*/
+      /*duration: 500,*/
+      /*offset: 0,*/
+      /*easing: "easeInOutCubic",*/
+      /*});*/
 
       this.close();
     },
@@ -763,10 +777,15 @@ a {
   background-color: #e1e4e8;
 }
 
-li {
-}
-
 .u-separator-bottom {
   border-bottom: 1px solid #ddd;
+}
+
+.topBar-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
 }
 </style>

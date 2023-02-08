@@ -117,6 +117,19 @@
                   </v-layout>
                 </v-card>
               </v-flex>
+              <v-flex xs12 v-if="!isCompleted" text-xs-center>
+                <v-progress-circular
+                  :size="50"
+                  color="textgreen"
+                  indeterminate
+                ></v-progress-circular>
+              </v-flex>
+
+              <v-flex xs12 v-if="comments.length === 0" mt-3>
+                <h3 class="textpres3--text" v-if="isCompleted">
+                  Aún no has recibido opiniones
+                </h3>
+              </v-flex>
               <v-flex xs12 v-for="(item, index) in comments" mt-2 :key="index">
                 <v-layout row wrap>
                   <v-flex xs12>
@@ -174,6 +187,7 @@ export default {
   },
   data() {
     return {
+      isCompleted: false,
       user: {},
       logo: "",
       colors: [
@@ -203,19 +217,24 @@ export default {
         this.user.ranking.very_good +
         this.user.ranking.great;
 
+      if(!val) return 0;
+
       return (val / total) * 100;
     },
     format(percentage) {
       return percentage === 100 ? "Full" : `${percentage}%`;
     },
     getCommets() {
+      this.isCompleted = false;
       let data = { company: this.companyId };
       HTTP.post("receivedratings", data)
         .then((response) => {
+          this.isCompleted = true;
           this.comments = response.data.data;
           console.log(this.comments)
         })
         .catch((e) => {
+          this.isCompleted = true;
           console.log(e);
           this.$Progress.fail();
         });
