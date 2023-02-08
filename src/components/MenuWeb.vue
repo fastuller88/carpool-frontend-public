@@ -61,8 +61,12 @@
           class="px-3"
           v-if="!$store.state.isDriver || !$store.state.isAuthenticated"
         >
+          <router-link to="search/options">
+            <!--
           <router-link to="/" @click.native="gotoHome">
+          -->
             <v-layout>
+
               <svg
                 viewBox="0 0 24 24"
                 xmlns="http://www.w3.org/2000/svg"

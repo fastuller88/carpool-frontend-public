@@ -310,7 +310,7 @@
             </span>
             <v-flex xs12 text-xs-center>
               <v-btn
-                @click="$router.push('/account/signup')"
+                @click="$router.push('/search/options')"
                 dark
                 round
                 outline
