@@ -199,7 +199,7 @@
             <v-flex xs12 text-xs-center>
               <img
                 width="300px"
-                src="../../static/img/ilustrations/horse.png"
+                src="../../static/img/ilustrations/passengers2-min.png"
               />
             </v-flex>
             <v-flex xs12 text-xs-center>

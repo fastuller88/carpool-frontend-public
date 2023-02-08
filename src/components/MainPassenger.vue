@@ -83,51 +83,34 @@
               $store.state.isAuthenticated
           "
         >
-          <v-layout class="py-2">
-            <v-flex xs6>
-              <!--
-              <v-btn
-                  small
-                flat
-                color="primary"
-                @click="$router.push('/none/admin/messages/list')"
-              >
-              -->
-                <v-badge
-                  overlap
-                  color="textredintense"
-                  v-model="$store.state.showNofifications"
-                >
-                  <template v-slot:badge>
-                    <v-icon dark small> notifications </v-icon>
-                  </template>
-                  <v-icon color="primary">fas fa-comments</v-icon>
-                </v-badge>
-                <!--
-              </v-btn>
-              -->
-              <br />
-                <span class="secondary--text">
-                  Mensajes
-                </span>
-            </v-flex>
-            <v-flex xs6>
-              <!--
-              <v-btn
-                flat
-                color="primary"
-                @click="$router.push('/none/admin/tours/list-tours')"
-              >
-              -->
-                <v-icon color="primary">reorder</v-icon>
-                <br />
-                <span class="secondary--text">Mis solicitudes</span>
+          <v-btn
+            flat
+            color="primary"
+            @click="$router.push('/none/admin/messages/list')"
+          >
+            <v-badge
+              overlap
+              color="textredintense"
+              v-model="$store.state.showNofifications"
+            >
+              <template v-slot:badge>
+                <v-icon dark small> notifications </v-icon>
+              </template>
+              <v-icon>fas fa-comments</v-icon>
+            </v-badge>
+            <span class="text-lowercase ml-3 secondary--text">
+              Mensajes
+            </span>
+          </v-btn>
 
-                <!--
-              </v-btn>
-              -->
-            </v-flex>
-          </v-layout>
+          <v-btn
+            flat
+            color="primary"
+            @click="$router.push('/none/admin/tours/list-tours')"
+          >
+            <v-icon left>reorder</v-icon>
+            <span class="text-lowercase secondary--text">Mis solicitudes</span>
+          </v-btn>
         </div>
       </div>
     </div>

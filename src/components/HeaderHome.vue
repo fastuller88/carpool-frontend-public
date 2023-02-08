@@ -82,4 +82,10 @@ export default {
 .fade-enter {
   opacity: 0;
 }
+
+.text-why{
+  font-weight: 500 !important;
+  font-size: 14px;
+}
 </style>
+

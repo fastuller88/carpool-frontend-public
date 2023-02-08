@@ -72,20 +72,20 @@
         >
           <v-btn
             flat
-            color="secondary"
+            color="primary"
             @click="$router.push('/none/admin/routes/new/modal-meeting')"
           >
             <v-icon left>add_circle</v-icon>
-            <span class="text-lowercase">Nuevo viaje</span>
+            <span class="text-lowercase secondary--text">Nuevo viaje</span>
           </v-btn>
 
           <v-btn
             flat
-            color="secondary"
+            color="primary"
             @click="$router.push('/none/admin/request/tours')"
           >
             <v-icon left>person_search</v-icon>
-            <span class="text-lowercase">
+            <span class="text-lowercase secondary--text">
               Oportunidades
             </span>
           </v-btn>

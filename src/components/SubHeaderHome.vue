@@ -21,7 +21,7 @@
                         <v-flex xs12 text-xs-center>
                           <img
                             width="300px"
-                            src="../../static/img/ilustrations/horse.png"
+                            src="../../static/img/ilustrations/passengers2-min.png"
                           />
                         </v-flex>
                         <v-flex xs12 text-xs-center>
@@ -149,7 +149,7 @@
                         <v-flex xs12 text-xs-center>
                           <img
                             width="240px"
-                            src="../../static/img/ilustrations/help.png"
+                            src="../../static/img/ilustrations/fish-min.png"
                           />
                         </v-flex>
                         <v-flex xs12 text-xs-center mt-3>
@@ -215,5 +215,12 @@ export default {
 
 .fade-enter {
   opacity: 0;
+}
+.subheading {
+  font-weight: 500 !important;
+}
+.text-why{
+  font-weight: 500 !important;
+  font-size: 14px;
 }
 </style>
