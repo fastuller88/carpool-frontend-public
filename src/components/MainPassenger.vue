@@ -65,6 +65,20 @@
                             </v-layout>
                           </v-flex>
                         </transition>
+                        <v-flex
+                          xs12
+                          mt-5
+                          v-if="!$store.state.isAuthenticated && headerIsLoaded"
+                        >
+                          <v-layout row wrap>
+                            <v-flex xs12 mt-5>
+                              <v-divider></v-divider>
+                            </v-flex>
+                            <v-flex xs12>
+                              <Footer></Footer>
+                            </v-flex>
+                          </v-layout>
+                        </v-flex>
                       </v-layout>
                     </v-card>
                   </v-flex>
@@ -151,6 +165,8 @@ const Counter = () => import("./myComponents/CounterSeatsCompress");
 
 const MyNextConfirmTrip = () => import("./MyNextConfirmTrip");
 
+const Footer = () => import("./Footer.vue");
+
 export default {
   components: {
     MyNextConfirmTrip,
@@ -160,6 +176,7 @@ export default {
     Counter,
     CounterPackages,
     NextDepartures,
+    Footer,
   },
   data() {
     return {

@@ -41,7 +41,7 @@
     </div>
     <section>
       <v-layout row wrap full-width justify-center>
-        <v-flex xs12 class="text-xs-left" >
+        <v-flex xs12 class="text-xs-left">
           <div
             class="text-why-2 mx-0 textpres2--text
               px-0 container-sm"
@@ -133,8 +133,8 @@
             </v-flex>
             <v-flex xs12 text-xs-center>
               <img
-                width="300px"
-                src="../../static/img/ilustrations/driver.png"
+                width="320px"
+                src="../../static/img/ilustrations/driverfinal-min.png"
               />
             </v-flex>
             <v-flex xs12 text-xs-center>
@@ -199,7 +199,7 @@
             <v-flex xs12 text-xs-center>
               <img
                 width="300px"
-                src="../../static/img/ilustrations/passengers2-min.png"
+                src="../../static/img/ilustrations/passengersfinal-min.png"
               />
             </v-flex>
             <v-flex xs12 text-xs-center>
@@ -265,8 +265,8 @@
           </v-flex>
           <v-flex xs12 text-xs-center>
             <img
-              width="300px"
-              src="../../static/img/ilustrations/services.png"
+              width="270px"
+              src="../../static/img/ilustrations/servicesfinal-min.png"
             />
           </v-flex>
           <v-flex xs12 mt-5 text-xs-center>
@@ -310,7 +310,7 @@
             </span>
             <v-flex xs12 text-xs-center>
               <v-btn
-                @click="$router.push('/search/options')"
+                @click="$router.push('/account/signup')"
                 dark
                 round
                 outline
@@ -369,13 +369,16 @@
         <v-layout row wrap class="py-4" justify-center>
           <v-flex xs12 my-2>
             <v-card class="elevation-0 transparent px-0 mx-0">
-              <v-card-title primary-title class="pt-0 layout justify-center px-0
-                mx-0">
+              <v-card-title
+                primary-title
+                class="pt-0 layout justify-center px-0
+                mx-0"
+              >
                 <div class="text-ico-head text-xs-center">
                   <!-- <v-icon large class="textpres3--text" color="primary">fas fa-couch</v-icon> -->
                   <img
-                    height="120"
-                    src="../../static/img/ilustrations/undraw_connected_re_lmq2.svg"
+                    height="300"
+                    src="../../static/img/ilustrations/transparency.png"
                   />
                   <h2 class="textpres2--text font-weight-black">
                     Transparencia
@@ -401,15 +404,13 @@
                 <div class="text-ico-head text-xs-center">
                   <!-- <v-icon large class="textpres3--text" color="primary">fas fa-couch</v-icon> -->
                   <img
-                    width="300"
+                    width="270"
                     src="../../static/img/ilustrations/stars2-min.png"
                   />
                   <h2 class="textpres2--text font-weight-black">Opiniones</h2>
                 </div>
               </v-card-title>
-              <div
-                class="pt-0 textpres2--text text-xs-center text-why-2"
-              >
+              <div class="pt-0 textpres2--text text-xs-center text-why-2">
                 Podrás calificar el viaje para dar información valiosa a la
                 comunidad.
               </div>
@@ -424,17 +425,18 @@
                 <div class="text-ico-head text-xs-center">
                   <!-- <v-icon large class="textpres3--text" color="primary">fas fa-couch</v-icon> -->
                   <img
-                    height="200"
+                    height="250"
                     src="../../static/img/ilustrations/help.png"
                   />
                   <h2 class="textpres2--text font-weight-black">Soporte</h2>
                 </div>
               </v-card-title>
-              <div
-                class="pt-0 textpres2--text text-xs-center text-why-2"
-              >
+              <div class="pt-0 textpres2--text text-xs-center text-why-2">
                 Además, podrás consultarnos directamente tus dudas y recibir
-                soporte por WhatsApp.
+                soporte por
+                <a href="https://wa.me/593967646557">
+                  <span class="primary--text">WhatsApp</span>
+                </a>.
               </div>
             </v-card>
           </v-flex>
@@ -450,8 +452,9 @@
 
           <v-flex xs12 mb-5 text-xs-center>
             <span class="text-why-2 textpres2--text"
-              ><strong>Porque queremos conectar tus viajes con los de otros y que esto
-              sea una gran experiencia para vos
+              ><strong
+                >Porque queremos conectar tus viajes con los de otros y que esto
+                sea una gran experiencia para vos
               </strong>
             </span>
           </v-flex>
@@ -670,9 +673,9 @@
             </h1>
           </v-flex>
 
-          <v-flex xs12 text-xs-center>
+          <v-flex xs12 text-xs-center mt-2>
             <img
-              width="400px"
+              width="320px"
               src="../../static/img/ilustrations/passenger-min.png"
             />
           </v-flex>

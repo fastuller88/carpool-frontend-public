@@ -1,13 +1,13 @@
 <template>
   <div class="container-sm">
     <div class="mx-auto mt-3">
-      <v-container grid-list-md class="mt-0 pt-0">
+      <v-container grid-list-md class="my-0 py-0">
         <v-layout row wrap>
           <v-flex xs12 py-1>
             <v-card max-width="520" flat class="mx-auto">
               <v-layout row wrap>
                 <v-img
-                  src="../../static/img/background/974defd5-6f52-4a31-befd-018ca36d652d.png">
+                  src="../../static/img/background/aboutus-min.png">
                   <span
                     style="font-size:20px !important; line-height:0px"
                     class="textpres--text text-xs-left general-font font-weight-regular"
@@ -24,25 +24,6 @@
     <div>
       <v-container fill-height>
         <v-layout row wrap justify-center class="container-sm">
-          <!--           <v-flex xs12 mt-5>
-            <h1 class="mx-0 px-0 textpres--text">Nosotros</h1>
-          </v-flex>
-          <v-flex xs12 class="text-xs-center">
-            <img height="250px" src="../../../static/img/ilustraciones/undraw_fans.svg"></img>
-          </v-flex>
-          <v-flex xs12>
-            <blockquote class="blockquote mx-0 textpres2--text px-0 mb-5">
-              Somos un grupo de amigos principalmente de Ecuador y Francia, para nosotros, viajar es un estilo de vida y un momento obligado para abrir la mente y conocer otras formas de ver la vida. Deseamos que los viajes sean más accesibles por todo el mundo, sin importar donde te encuentres y que lengua hables, para que puedas planificar tu viaje a tus gusto. Nos encanta tomar el canelazo porque en Cuenca, de noche, hace frío y tocar pasillo para animar cada momento cuando tenemos una guitarra cerca de las manos.
-            </blockquote>
-          </v-flex>
-
-          <v-flex xs12 mt-5>
-            <h1 class="mx-0 px-0 textpres--text">Acerca de {{APP_NAME}}</h1 >
-          </v-flex>
-          <v-flex xs12 class="text-xs-center">
-            <img height="250px" src="../../../static/img/ilustraciones/undraw_off_road_9oae.svg"></img>
-          </v-flex>
-          -->
           <v-flex xs12>
             <blockquote
               class="line-height-42 blockquote mx-0 textpres2--text

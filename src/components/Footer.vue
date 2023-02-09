@@ -1,28 +1,30 @@
 <template>
   <div id="footer">
     <div class="container-xxl">
-      <v-container grid-list-lg fluid fill-height class="footer">
+      <v-container grid-list-lg fluid fill-height class="footer my-0 pt-3">
         <v-layout row wrap mx-auto class="container-footer justify-center">
-          <v-flex xs12 sm12 md3 mb-5 pr-3>
+          <v-flex xs12 mb-5 pr-3>
             <router-link to="/" class="link-blue">
-              <!-- <Logo size="18px" :fillColor="mainColor"></Logo> -->
               <img
                 src="../../static/img/logos/kombicarvertical.svg"
                 height="104"
               />
               <br />
             </router-link>
-            © 2017 <br />
+            © 2023 <br />
             <!-- <div class="subheading highlighted color-texto">Hecho con <v-icon color='buscar'>favorite</v-icon> en Cuenca</div> -->
           </v-flex>
-          <v-flex md4 sm4 pr-3 pb-5>
+          <v-flex sm4 pr-3 pb-5>
             <span class="subheading highlighted textpres--text">{{
               APP_NAME
             }}</span>
             <ul class="mt-4">
               <li>
+                <router-link to="/we/donate">Pa las colas</router-link>
+              </li>
+              <li>
                 <router-link to="/we/about-us"
-                  >Acerca de {{ APP_NAME }}</router-link
+                  >De dónde salió todo esto</router-link
                 >
               </li>
               <li>
@@ -39,23 +41,23 @@
               <li><router-link to="/doc/">Documentación</router-link></li>
           </ul>
         </v-flex> -->
-          <v-flex md4 sm4 pr-3 pb-5>
+          <v-flex sm4 pr-3 pb-5>
             <span class="subheading highlighted textpres--text ">Usuarios</span>
             <ul class="mt-4">
               <li>
                 <router-link to="/we/more"
-                  >¿Cómo funciona Kombicar?</router-link
+                  >Explícame más</router-link
                 >
               </li>
               <!-- <li><router-link to="/infocom">Preguntas frecuentes</router-link></li>     -->
             </ul>
           </v-flex>
-          <v-flex md4 sm4 pr-3 pb-5>
+          <v-flex sm4 pr-3 pb-5>
             <span class="subheading highlighted textpres--text ">Contacto</span>
             <ul class="mt-4">
               <li>
                 <a href="https://wa.me/593967646557">
-                  <span class="primary--text highlighted"
+                  <span class="primary--text"
                     >+593967646557</span
                   > </a
                 ><br />
@@ -64,7 +66,7 @@
               </li>
               <li>
                 <a href="mailto:example@example.invalid" class="link-blue">
-                  <span class="primary--text highlighted"
+                  <span class="primary--text"
                     >example@example.invalid</span
                   >
                 </a>
@@ -115,12 +117,12 @@
 }
 
 a:hover {
-  color: #00aff5 !important;
+  /*color: #00aff5 !important;*/
   text-decoration: none;
 }
 
 a {
-  color: #586069 !important;
+  /*color: #586069 !important;*/
   text-decoration: none;
 }
 

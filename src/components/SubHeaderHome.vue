@@ -20,8 +20,8 @@
                         </v-flex>
                         <v-flex xs12 text-xs-center>
                           <img
-                            width="300px"
-                            src="../../static/img/ilustrations/passengers2-min.png"
+                            width="280px"
+                            src="../../static/img/ilustrations/passengersfinal-min.png"
                           />
                         </v-flex>
                         <v-flex xs12 text-xs-center>
@@ -85,8 +85,8 @@
                         </v-flex>
                         <v-flex xs12 text-xs-center>
                           <img
-                            width="300px"
-                            src="../../static/img/ilustrations/driver.png"
+                            width="320px"
+                            src="../../static/img/ilustrations/driverfinal-min.png"
                           />
                         </v-flex>
                         <v-flex xs12 text-xs-center>
