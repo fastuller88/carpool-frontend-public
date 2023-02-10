@@ -1,7 +1,7 @@
 <template>
   <div id="footer">
     <div class="container-xxl">
-      <v-container grid-list-lg fluid fill-height class="footer my-0 pt-3">
+      <v-container grid-list-lg fluid fill-height class="footer my-0 pt-4">
         <v-layout row wrap mx-auto class="container-footer justify-center">
           <v-flex xs12 mb-5 pr-3>
             <router-link to="/" class="link-blue">

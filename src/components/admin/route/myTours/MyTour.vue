@@ -269,8 +269,7 @@ export default {
               title: "Cancelación denegada",
               // message: "No se puede cancelar este viaje porque tienes reservas confirmadas. En este caso solo se puede cancelar un viaje con 12 horas de anticipación. Contacta con tus viajeros para informarles de la cancelación y ellos puedan buscar un nuevo viaje. ",
               message:
-                "No se puede cancelar este viaje debido a que ya tienes reservas confirmadas.",
-              type: "error",
+                "No se puede cancelar este viaje debido a que ya tienes reservas confirmadas. Por favor, comunícate con ellos a través de sus números de teléfono.", type: "error",
               duration: 20000,
               // offset: 50,
               // position: 'top-left'

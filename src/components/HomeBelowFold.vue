@@ -1,5 +1,5 @@
 <template>
-  <div class="container-sm">
+  <div class="container-562">
     <div class="mx-auto mt-3">
       <v-container grid-list-md class="mt-0 pt-0">
         <v-layout row wrap>
@@ -208,8 +208,8 @@
               </span>
               <br />
               <span class="text-why-2 textpres2--text">
-                Viajas más rápido y con menos estrés. No ir parando hasta para
-                intentar subir a un oso o a un armadillo en calzoncillo (te lo
+                Viajas más rápido y con menos estrés.<br />
+                No ir parando hasta intentar subir a un oso o a un armadillo en calzoncillo (te lo
                 imaginaste, ¿eh?), acelera tu llegada. Y claro, te resta ese
                 estrés.
               </span>
@@ -233,8 +233,8 @@
               <br />
 
               <span class="text-why-2 textpres2--text"
-                >Podrás compartir experiencias, historias… De ellas podrás
-                aprender algo. Se te puede ocurrir una idea de negocio o solo
+                >Podrás compartir experiencias, historias… <br />De ellas podrás
+                aprender algo. <br />Se te puede ocurrir una idea de negocio o solo
                 pasar un buen rato. (En fin, que tu viaje será una experiencia
                 por sí mismo). <br /><br />
               </span>
@@ -377,8 +377,8 @@
                 <div class="text-ico-head text-xs-center">
                   <!-- <v-icon large class="textpres3--text" color="primary">fas fa-couch</v-icon> -->
                   <img
-                    height="300"
-                    src="../../static/img/ilustrations/transparency.png"
+                    height="270"
+                    src="../../static/img/ilustrations/transparency2-min.png"
                   />
                   <h2 class="textpres2--text font-weight-black">
                     Transparencia
@@ -435,8 +435,8 @@
                 Además, podrás consultarnos directamente tus dudas y recibir
                 soporte por
                 <a href="https://wa.me/593967646557">
-                  <span class="primary--text">WhatsApp</span>
-                </a>.
+                  <span class="primary--text">WhatsApp</span> </a
+                >.
               </div>
             </v-card>
           </v-flex>

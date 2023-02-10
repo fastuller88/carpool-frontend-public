@@ -39,6 +39,7 @@
                             @handlerHeaderIsLoaded="handlerHeaderIsLoaded"
                           />
                         </v-flex>
+
                         <transition name="fade">
                           <v-flex xs12 v-if="headerIsLoaded">
                             <v-layout row wrap>
@@ -65,6 +66,7 @@
                             </v-layout>
                           </v-flex>
                         </transition>
+
                         <v-flex
                           xs12
                           mt-5

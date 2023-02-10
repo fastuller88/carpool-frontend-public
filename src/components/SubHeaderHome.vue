@@ -30,10 +30,10 @@
                           </span>
                           <br />
                           <span class="text-why textpres3--text">
-                            Viajas más rápido y con menos estrés. No ir parando
-                            hasta para intentar subir a un oso o a un armadillo
-                            en calzoncillo (te lo imaginaste, ¿eh?), acelera tu
-                            llegada. Y claro, te resta ese estrés.
+                            Viajas más rápido y con menos estrés.<br />
+                            No ir parando hasta intentar subir a un oso o a un
+                            armadillo en calzoncillo (te lo imaginaste, ¿eh?),
+                            acelera tu llegada. Y claro, te resta ese estrés.
                           </span>
                         </v-flex>
 
@@ -55,11 +55,11 @@
                           <br />
 
                           <span class="text-why textpres3--text"
-                            >Podrás compartir experiencias, historias… De ellas
-                            podrás aprender algo. Se te puede ocurrir una idea
-                            de negocio o solo pasar un buen rato. (En fin, que
-                            tu viaje será una experiencia por sí mismo).
-                            <br /><br />
+                            >Podrás compartir experiencias, historias…<br />De
+                            ellas podrás aprender algo. <br />Se te puede
+                            ocurrir una idea de negocio o solo pasar un buen
+                            rato. (En fin, que tu viaje será una experiencia por
+                            sí mismo). <br /><br />
                           </span>
                         </v-flex>
                         <v-flex xs12 text-xs-center mt-2>
@@ -219,7 +219,7 @@ export default {
 .subheading {
   font-weight: 500 !important;
 }
-.text-why{
+.text-why {
   font-weight: 500 !important;
   font-size: 14px;
 }

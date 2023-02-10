@@ -12,6 +12,11 @@
                       Oportunidades
                     </h1>
                   </v-flex>
+                  <v-flex xs12 v-if="tours.length === 0" mt-3>
+                    <h3 class="textpres3--text" v-if="!isLoadingNextTours">
+                      Aún no hay viajeros solicitando viajes
+                    </h3>
+                  </v-flex>
                   <v-flex xs12 v-if="isLoadingNextTours" text-xs-center>
                     <v-progress-circular
                       :size="50"

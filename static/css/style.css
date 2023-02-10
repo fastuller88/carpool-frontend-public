@@ -56,10 +56,19 @@ h1 {
 }
 
 .container-sm {
-  max-width: 600px;
+  max-width: 520px;
+  /*max-width: 600px;*/
   margin-right: auto;
   margin-left: auto;
 }
+
+.container-562{
+  max-width: 562px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+
 
 .container-md {
   max-width: 800px;

@@ -1,10 +1,10 @@
 <template>
-  <div class="container-sm">
+  <div class="container-562">
     <div class="mx-auto mt-3">
       <v-container grid-list-md class="my-0 py-0">
         <v-layout row wrap>
           <v-flex xs12 py-1>
-            <v-card max-width="520" flat class="mx-auto">
+            <v-card flat class="mx-auto">
               <v-layout row wrap>
                 <v-img
                   src="../../static/img/background/aboutus-min.png">
@@ -77,6 +77,7 @@
               Nos ayudarás a que crezca.
               <br />
               Y, sobre todo, a que se mantenga siéndote útil.
+              <br />
               <router-link
                 to="/we/donate"
                 class="third--text

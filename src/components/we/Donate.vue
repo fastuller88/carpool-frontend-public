@@ -110,7 +110,7 @@
               <br />
 
               <br />
-              Así que todos van a una.
+              Así que todos van a un mismo objetivo.
               <br />
               Porque son una comunidad, un grupo.
               <br />

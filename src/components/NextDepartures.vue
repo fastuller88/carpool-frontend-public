@@ -1,12 +1,17 @@
 <template>
   <v-layout row wrap>
     <v-flex xs12>
-      <v-flex xs12 v-if="isLoadingNextTours" text-xs-center>
+      <v-flex xs12 v-if="isLoadingNextTours" text-xs-center mb-5>
         <v-progress-circular
           :size="50"
           color="textgreen"
           indeterminate
         ></v-progress-circular>
+      </v-flex>
+      <v-flex xs12 v-if="tours.length === 0" mt-3>
+        <h3 class="textpres3--text" v-if="!isLoadingNextTours">
+          Aún no hay salidas cercanas
+        </h3>
       </v-flex>
       <v-flex v-for="tour in tours" xs12 mt-0 pt-0 :key="tour._id">
         <transition name="fade-down" mode="out-in" appear>
@@ -94,7 +99,7 @@ export default {
             easing: "easeInOutCubic",
           });
         }
-        this.tours = [];
+        /*this.tours = [];*/
         this.getNextTours(false, gotoTop);
       });
     },

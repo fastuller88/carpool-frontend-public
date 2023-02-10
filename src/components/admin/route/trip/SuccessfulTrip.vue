@@ -1,17 +1,23 @@
 <template>
   <v-content class="textgreen" style="margin-top:-10px; z-index:1">
-    <v-container fill-height>
-      <v-layout justify-center row wrap align-center fill-height>
-        <v-flex xs12 md5 text-xs-center align-center>
+    <v-container>
+      <v-layout justify-center row wrap align-center class="container-sm">
+        <v-flex xs12 text-xs-center align-center>
           <img
-            src="../../../../../static/img/ilustrations/undraw_celebration_0jvk.svg"
-            width="100%"
-          /><br />
+            v-if="isDriver"
+            src="../../../../../static/img/ilustrations/driverfinal-min.png"
+            width="350"
+          />
+          <img
+            v-else
+            src="../../../../../static/img/ilustrations/passengersfinal-min.png"
+            width="350"
+          />
         </v-flex>
-        <v-flex xs12 md7 text-xs-center>
+        <v-flex xs12 text-xs-center>
           <h2 v-if="isDriver" class="highlighted white--text">
-            ¡Tu viaje ha sido publicado! La comunidad de Kombicar ya puede
-            reservar contigo.
+            ¡Tu viaje ha sido publicado! <br /><br />
+            La comunidad de Kombicar ya puede reservar contigo.
           </h2>
           <h2 v-else class="highlighted white--text">
             ¡Tu solicitud ha sido publicada! La comunidad de Kombicar ya puede
@@ -28,7 +34,7 @@
           </h2>
           <br />
           <h3 class="white--text">
-            Tendrás que estar atento al correo o a tus mensajes de Kombicar.
+            Tendrás que estar atento al correo o a las notificaciones de Kombicar.
           </h3>
           <br /><br /><br />
           <v-btn color="button-secondary" @click="gotoWall()" dark large
@@ -43,6 +49,8 @@
   </v-content>
 </template>
 <script>
+require("../../../../../static/css/style.css");
+
 export default {
   name: "successful",
   components: {},
