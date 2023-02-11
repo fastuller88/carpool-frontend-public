@@ -47,8 +47,8 @@
           </v-flex>
           <v-flex xs12 class="text-xs-center" mt-5>
             <img
-                width ="330px"
-                src="../../../static/img/ilustrations/donate-min.png"
+              width="330px"
+              src="../../../static/img/ilustrations/donate-min.png"
             />
           </v-flex>
           <v-flex xs12>
@@ -146,6 +146,12 @@
               <h2 class="mx-0 px-0 textpres--text">
                 Hay formas de proteger este puente
               </h2>
+            </v-flex>
+            <v-flex xs12 class="text-xs-center" mt-5>
+              <img
+                width="350px"
+                src="../../../static/img/ilustrations/simplepodios-min.png"
+              />
             </v-flex>
             <blockquote
               class="line-height-42 blockquote mx-0 textpres2--text px-0 mb-5"
@@ -258,7 +264,7 @@
 </template>
 <script>
 require("../../../static/css/style.css");
-import { APP_NAME } from "../../app.config";
+import { APP_NAME, LEVEL_USER } from "../../app.config";
 import app_footer from "../Footer";
 import v_donate from "./DonateComponent.vue";
 
@@ -266,12 +272,7 @@ export default {
   components: { app_footer, v_donate },
   data() {
     return {
-      love: [
-        { text: "Conocido", color: "textpres3" },
-        { text: "Amigo", color: "yellowalg" },
-        { text: "Familia", color: "gold" },
-        { text: "Guardián", color: "guardian" },
-      ],
+      love: LEVEL_USER,
       amount: "1",
       APP_NAME: APP_NAME,
       isLoading: false,

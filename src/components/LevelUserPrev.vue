@@ -31,18 +31,14 @@
 </template>
 
 <script>
+import { LEVEL_USER } from "../app.config";
 export default {
   props: ["value", "link", "styleClass"],
   data() {
     return {
       ratingDonateRaw: 0,
       ratingDonate: 0,
-      love: [
-        { text: "Conocido", color: "textpres3" },
-        { text: "Amigo", color: "yellowalg" },
-        { text: "Familia", color: "gold" },
-        { text: "Guardián", color: "guardian" },
-      ],
+      love: LEVEL_USER,
     };
   },
   watch: {

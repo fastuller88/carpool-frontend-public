@@ -95,6 +95,18 @@
                           </v-flex>
                         </v-layout>
                       </v-flex>
+                      <v-flex xs12 v-if="!isCompleted" text-xs-center mt-5>
+                        <v-progress-circular
+                          :size="50"
+                          color="textgreen"
+                          indeterminate
+                        ></v-progress-circular>
+                      </v-flex>
+                      <v-flex xs12 v-if="comments.length === 0" mt-5>
+                        <h3 class="textpres3--text" v-if="isCompleted">
+                          Aún no ha recibido ninguna opinión
+                        </h3>
+                      </v-flex>
                       <v-flex
                         xs12
                         v-for="(item, index) in comments"
@@ -138,7 +150,9 @@
                             >
                               {{ item.text }}
                             </h4>
-                            <span class="textpres3--text">{{ item.friendlyDate }}</span>
+                            <span class="textpres3--text">{{
+                              item.friendlyDate
+                            }}</span>
                           </v-flex>
                           <v-flex xs12>
                             <div class="sc-eNQAEJ ePfNDl" aria-hidden="true">
@@ -166,6 +180,7 @@ export default {
   components: {},
   data() {
     return {
+      isCompleted: false,
       user: {},
       comments: [],
     };
@@ -186,13 +201,16 @@ export default {
       );
     },
     getCommets() {
+      this.isCompleted = false;
       let data = { company: this.$route.params.idCompany };
       HTTP.post("receivedratings", data)
         .then((response) => {
+          this.isCompleted = true;
           this.comments = response.data.data;
           console.log(this.comments);
         })
         .catch((e) => {
+          this.isCompleted = true;
           console.log(e);
           this.$Progress.fail();
         });

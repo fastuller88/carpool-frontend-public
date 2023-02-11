@@ -22,7 +22,6 @@ export default {
   bronce: "#CD7F32",
   silver : "#A6A6A6",
   gold: "#e8b923",
-  guardian: "#8E1CD4",
   // primary: '#007eff',
   // primary: '##175AE2',
   primary: "#00aff5", // logo blabla
@@ -85,4 +84,10 @@ export default {
   orangealg: "#ed5a6a",
   colorlogo: "#00aff5",
   greencompletion: "#4fab5e",
+
+  userLevel1: "#838383",
+  userLevel2: "#ECA458",
+  userLevel3: "#3E84DA",
+  userLevel4: "#9D5ECE",
+  guardian: "#8E1CD4",
 };
