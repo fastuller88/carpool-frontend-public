@@ -47,8 +47,8 @@
           </v-flex>
           <v-flex xs12 class="text-xs-center" mt-5>
             <img
-              height="200px"
-              src="../../../static/img/ilustrations/undraw_appreciation_re_q28r.svg"
+                width ="330px"
+                src="../../../static/img/ilustrations/donate-min.png"
             />
           </v-flex>
           <v-flex xs12>
