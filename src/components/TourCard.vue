@@ -327,6 +327,8 @@ export default {
         this.packages.folder = 0;
       }
 
+      console.log("this is the tour", this.tour)
+
       const defaultValuesCounters = {
         box: this.packages.box,
         folder: this.packages.folder,

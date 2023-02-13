@@ -72,8 +72,8 @@
         >
           <v-btn
             flat
-            color="primary"
-            @click="$router.push('/none/admin/routes/new/modal-meeting')"
+              color="primary"
+              @click="gotoPublishTrip"
           >
             <v-icon left>add_circle</v-icon>
             <span class="text-lowercase primary--text">Nuevo viaje</span>
@@ -196,6 +196,12 @@ export default {
     next();
   },
   methods: {
+    gotoPublishTrip() {
+      localStorage.setItem("route", {});
+      const url =
+        this.COMPANY_DOMAIN + "/admin/routes/new/modal-meeting";
+      this.$router.push(url);
+    },
     parseMessages(mess) {
       return _.map(mess, (message) => {
         // console.log(message)

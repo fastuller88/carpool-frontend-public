@@ -173,7 +173,7 @@
             </v-flex>
             <v-flex xs12 text-xs-center mt-2>
               <v-btn
-                @click="$router.push('/account/signup')"
+                @click="$router.push(linkPublishTrip)"
                 dark
                 color="btn-pri-round"
                 >Publica tu viaje</v-btn
@@ -290,12 +290,12 @@
                 round
                 outline
                 color="primary"
-                >Regístrate</v-btn
+                >Crear viaje</v-btn
               >
             </v-flex>
           </v-flex>
           <v-flex xs12 mt-5 text-xs-center>
-            <router-link to="/account/signup">
+            <router-link to="/search/options">
               <span class="bluelight--text text-why">
                 <v-icon size="20" color="primary">fas fa-search</v-icon>
                 Solicitar un aventón
@@ -310,7 +310,7 @@
             </span>
             <v-flex xs12 text-xs-center>
               <v-btn
-                @click="$router.push('/account/signup')"
+                @click="$router.push('/search/options')"
                 dark
                 round
                 outline
@@ -320,7 +320,7 @@
             </v-flex>
           </v-flex>
           <v-flex xs12 mt-5 text-xs-center>
-            <router-link to="/account/signup">
+            <router-link to="/search/options">
               <span class="bluelight--text text-why">
                 Encomiendas
               </span>
@@ -335,12 +335,12 @@
             </span>
             <v-flex xs12 text-xs-center>
               <v-btn
-                @click="$router.push('/account/signup')"
+                @click="$router.push('/search/options')"
                 dark
                 round
                 outline
                 color="primary"
-                >Enviar encomienda</v-btn
+                >Buscar un viaje</v-btn
               >
             </v-flex>
           </v-flex>
@@ -858,8 +858,8 @@ export default {
     },
   },
   created() {
-    /*this.linkPublishTrip = this.COMPANY_DOMAIN + "/admin/routes/new/departure";*/
-    this.linkPublishTrip = "/account/signup";
+    this.linkPublishTrip = this.COMPANY_DOMAIN + "/admin/routes/new/modal-meeting";
+    /*this.linkPublishTrip = "/account/signup";*/
     this.isLogin = localStorage.getItem("token") ? true : false;
   },
   mounted: function() {},

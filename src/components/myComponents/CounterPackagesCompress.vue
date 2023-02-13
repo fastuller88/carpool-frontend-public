@@ -62,12 +62,11 @@
                   outline
                   color="primary"
                   @click.native="add('folder')"
-                  :disabled="packages.folder >= max"
+                  :disabled="packages.folder >= maxFolder"
                 >
                   <v-icon
-                    color="primary"
                     large
-                    :color="packages.folder < max ? 'primary' : 'gris'"
+                    :color="packages.folder < maxFolder ? 'primary' : 'gris'"
                     >fas fa-plus</v-icon
                   >
                 </v-btn>
@@ -104,12 +103,11 @@
                   outline
                   color="primary"
                   @click.native="add('box')"
-                  :disabled="packages.box >= max"
+                  :disabled="packages.box >= maxBox"
                 >
                   <v-icon
-                    color="primary"
                     large
-                    :color="packages.box < max ? 'primary' : 'gris'"
+                    :color="packages.box < maxBox ? 'primary' : 'gris'"
                     >fas fa-plus</v-icon
                   >
                 </v-btn>
@@ -128,12 +126,13 @@
 </template>
 <script>
 export default {
-  props: ["value", "tour", "auto"],
+  props: ["value", "tour", "auto", "available"],
   data() {
     return {
       keyTextTotalPassengers: 99,
       packages: { box: 0, folder: 0 },
-      max: 5,
+      maxBox: 5,
+      maxFolder: 5,
       totalPackages: "0 Sobres, 0 Paquetes",
       description: "",
       dialog: false,
@@ -191,17 +190,19 @@ export default {
       }
     },
     add(type) {
+      console.log(type, this.packages.box, this.maxBox)
       if (type == "box") {
-        if (this.packages.box < this.max) {
+        if (this.packages.box < this.maxBox) {
           this.packages.box++;
         }
       } else {
-        if (this.packages.folder < this.max) {
+        if (this.packages.folder < this.maxBox) {
           this.packages.folder++;
         }
       }
     },
     less(type) {
+      console.log(type, this.packages.folder, this.maxFolder)
       // console.log(type)
       if (type == "box") {
         if (this.packages.box > this.min && this.packages.folder > 0) {
@@ -215,7 +216,14 @@ export default {
     },
   },
   created() {
+    if(this.available) {
+      this.maxBox  = this.available;
+      this.maxFolder = this.available;
+    }
+
     this.packages = this.value;
+
+    console.log(this.packages);
 
     if (this.auto) {
       this.openDialog();

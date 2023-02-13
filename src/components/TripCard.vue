@@ -13,7 +13,6 @@
             <v-layout justify-center align-center row wrap>
               <v-flex xs12 class="text-xs-left">
                 <v-layout row wrap>
-
                   <v-flex xs6 text mb-2>
                     <h3
                       style="color: rgb(5, 71, 82);"
@@ -24,7 +23,7 @@
                   </v-flex>
 
                   <v-flex xs6 text-xs-right mb-2>
-<!--
+                    <!--
                     <h3
                       style="color: rgb(5, 71, 82);"
                       :class="isDriver ? 'textpres2--text' : 'textpres2--text'"
@@ -282,7 +281,6 @@
                             v-model="ratingDone"
                           ></LevelUserPrev>
                         </router-link>
-
                       </v-flex>
                     </v-layout>
                   </v-flex>
@@ -602,7 +600,8 @@ export default {
   },
   created() {
     this.amountFree =
-      this.tour.amount_seats_unity - this.tour.amount_seats_booking;
+      Number(this.tour.amount_seats_unity) -
+      Number(this.tour.amount_seats_booking);
   },
   mounted() {
     // console.log(this.tour)
@@ -630,11 +629,12 @@ export default {
     // console.log(this.isPackage)
     if (this.isPackage) {
       this.amountFree =
-        this.tour.packages.box.total + this.tour.packages.folder.total;
+        Number(this.tour.packages.box.total) +
+        Number(this.tour.packages.folder.total);
     }
     // console.log(this.tour.company.logo, urlweb)
     this.keyAvatar++;
-    console.log(this.tour.company.ranking.total)
+    console.log(this.tour.company.ranking.total);
   },
 };
 </script>

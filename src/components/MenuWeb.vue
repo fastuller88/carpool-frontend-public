@@ -120,7 +120,7 @@
               </svg>
               <!-- <v-icon color="primary" @click="gotoPublishTrip">fas fa-car</v-icon> -->
               <span class="subheading primary--text ml-2"
-                >Publica tu viaje</span
+                >Nuevo viaje</span
               >
             </v-layout>
           </router-link>

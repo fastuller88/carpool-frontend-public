@@ -48,7 +48,7 @@
           <v-flex xs12 class="text-xs-center" mt-5>
             <img
               width="330px"
-              src="../../../static/img/ilustrations/donate-min.png"
+              src="../../../static/img/ilustrations/palascolas2-min.png"
             />
           </v-flex>
           <v-flex xs12>
@@ -170,7 +170,12 @@
               <strong :class="love[0].color + '--text ml-1 font-weight-bold'"
                 >Conocido</strong
               >
-              <br /><br />
+              <v-flex xs12 class="text-xs-center" my-4>
+                <img
+                  height="320px"
+                  src="../../../static/img/ilustrations/conocido-min.png"
+                />
+              </v-flex>
               Ejemplo: cuando has completado cuatro viajes y no has aportado
               nada o el aporte ha sido de $1.<br /><br />
               Eres parte de este grupo, te conocemos.<br />
@@ -184,8 +189,13 @@
               >
               <strong :class="love[1].color + '--text ml-1 font-weight-bold'"
                 >Amigo</strong
-              ><br />
-              <br />
+              >
+              <v-flex xs12 class="text-xs-center" my-4>
+                <img
+                  height="320px"
+                  src="../../../static/img/ilustrations/amigo-min.png"
+                />
+              </v-flex>
               Ejemplo: cuando has completado cuatro viajes y tu aporte ha sido
               de $2.<br />
               <br />
@@ -205,8 +215,13 @@
               >
               <strong :class="love[2].color + '--text ml-1 font-weight-bold'"
                 >Familia</strong
-              ><br />
-              <br />
+              >
+              <v-flex xs12 class="text-xs-center" my-4>
+                <img
+                  height="320px"
+                  src="../../../static/img/ilustrations/familia-min.png"
+                />
+              </v-flex>
               Ejemplo: cuando has completado cuatro viajes y tu aporte ha sido
               de $3.<br /><br />
               ¡Fascinante! Eres el pilar y el puente de esto. <br /><br />
@@ -220,15 +235,25 @@
               <strong :class="love[3].color + '--text ml-1 font-weight-bold'"
                 >Guardián de la Familia</strong
               >
-              <br />
-              <br />
+
+              <v-flex xs12 class="text-xs-center" my-4>
+                <img
+                  height="320px"
+                  src="../../../static/img/ilustrations/guardian-min.png"
+                />
+              </v-flex>
               Ejemplo: cuando has completado cuatro viajes y tu aporte ha sido
               de $4. <br /><br />
               ¡Wow! Ya lo dice el distintivo. <br /><br />
               Eres el guardián de Kombicar. <br /><br />
               Este compromiso es de gran responsabilidad. <br /><br />
-              Qué gusto haberte encontrado. <br /><br />
+              ¡Qué gusto haberte encontrado!<br /><br />
 
+              <v-flex xs12>
+                <v-divider></v-divider>
+              </v-flex>
+
+              <br />
               Podrías preguntarte ¿Qué pasa si completo un viaje y aporto con
               $20? <br />
               <br />

@@ -343,7 +343,7 @@ export default {
       let isEcomiendas = this.isPackage;
       let boxes = this.totalBox;
       let folders = this.totalFolder;
-      let amountPassengers = this.totalPassangers;
+      let amountPassengers = this.totalPassangers > 0 | 1;
       let dateDeparture = trackReq.shortdate;
       let timeDeparture = trackReq.departure;
       let placeDeparture = trackReq.lugar_origen;
@@ -401,8 +401,8 @@ export default {
       let trackReq = this.tour.route.tracks[this.idTrack];
       // console.log(trackReq)
       let isEcomiendas = this.isPackage;
-      let boxes = 0;
-      let folders = 0;
+      let boxes = this.totalBox;
+      let folders = this.totalFolder;
       let amountPassengers = this.totalPassangers;
       let dateDeparture = trackReq.shortdate;
       let timeDeparture = trackReq.departure;
@@ -420,8 +420,8 @@ export default {
       HTTP.post("/offer/match", data)
         .then((response) => {
           this.matchTours = response.data;
+          console.log("matched trips", this.matchTours);
           if (this.matchTours.length > 0) {
-            // console.log('matchtour', this.matchTours)
             if (this.isPackage) {
               this.total =
                 this.matchTours[0].tour.packages.box.price * this.totalBox +

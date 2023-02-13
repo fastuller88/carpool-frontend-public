@@ -12,6 +12,7 @@
             >{{ currency }} {{ valorTotal }}</span
           >
         </v-flex>
+            <!--
         <v-flex xs8 mt-1>
           <span class="textpres--text subheading ">{{ $t("taxes") }}: </span>
         </v-flex>
@@ -27,15 +28,19 @@
           >
         </v-flex>
         <v-flex xs12> </v-flex>
+        -->
         <v-flex xs8 mt-1>
           <span class="textpres--text subheading font-weight-bold"
             >{{ $t("total") }}:
           </span>
         </v-flex>
         <v-flex xs4 class="textpres--text text-xs-right caja-valores">
-          <span class="textpres--text subheading font-weight-bold"
-            >{{ currency }} {{ valorPagar }}</span
-          >
+          <span class="textpres--text subheading font-weight-bold">
+            <!--
+                {{ currency }} {{ valorPagar }}
+                -->
+                {{ currency }} {{ valorTotal}}
+          </span>
         </v-flex>
       </v-card-title>
     </v-card>
@@ -165,6 +170,8 @@ export default {
 
       this.fee = (totalServicieBcf + totalFeeMethod).toFixed(2);
 
+      console.log("======fee", this.fee)
+
       this.descrptionFee = `$${this.fee} incluido impuestos, por el uso de la plataforma. Este valor nos ayuda a que ${APP_NAME} siga siendo genial.`;
 
       let feeMoreTaxes = this.FEED_BCF + this.FEED_BCF * this.IVA;
@@ -181,6 +188,10 @@ export default {
 
       this.fee = Number(this.fee - this.totalValuePromotions);
       this.fee = Number(this.fee.toFixed(2));
+
+      this.fee = 0;
+
+      console.log("======fee", this.fee, this.totalValuePromotions)
 
       // this.valorPagar = this.valorPagar.toFixed(2);
 

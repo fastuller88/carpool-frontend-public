@@ -71,6 +71,7 @@ export default {
         .then((res) => {
           this.isLoadingNextTours = false;
           this.tours = res.data;
+          console.log("->", this.tours)
           this.tours = this.tours
             .map((tour) => {
               tour.isDriver = !tour.modal_tour.includes("-user");
@@ -79,6 +80,7 @@ export default {
             .filter((el) => {
               return !el.isDriver;
             });
+
 
           if (goToPosition) {
             this.$root.$emit("scrollAfterLoadData");

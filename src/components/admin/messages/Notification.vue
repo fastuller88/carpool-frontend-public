@@ -907,9 +907,13 @@ export default {
         this.notification.subtype == "TOUR_OFFER_USER" ||
         this.notification.subtype == "TOUR_OFFER_REJECT_DRIVER"
       ) {
-        if (this.tourReq.modal_tour == "packages") {
+        console.log("===>", this.tourReq);
+        if (
+          this.tourReq.modal_tour == "packages" ||
+          this.tourReq.modal_tour === "packages-user"
+        ) {
           this.$router.push(
-            `/search/trip/info/${this.chat.tour.id}/track/${this.chat.tour.track.id}/${this.tourReq.packages.box}/${this.tourReq.packages.folder}`
+            `/search/trip/info/${this.chat.tour.id}/track/${this.chat.tour.track.id}/${this.tourReq.packages.box.total}/${this.tourReq.packages.folder.total}`
           );
         } else {
           this.$router.push(

@@ -141,6 +141,7 @@
     ></Counter>
     <CounterPackages
       :auto="!autoOpenCounterSeats && showDialog"
+      :available="availablePackage"
       style="max-width:360px"
       :key="keyCounterPackages"
       v-model="packages"
@@ -183,6 +184,7 @@ export default {
   data() {
     return {
       availableSeats: 1,
+      availablePackage: 1,
       autoOpenCounterSeats: true,
       isLoadingNextTours: false,
       packages: { box: 0, folder: 0 },
@@ -238,9 +240,13 @@ export default {
     ) {
       this.tour = tour;
       this.availableSeats = amountFree;
+      //TODO: get from amoutFree for packages now is adding folders and boxes
+      this.availablePackage = amountFree;
       this.autoOpenCounterSeats = autoOpenCounterSeats;
 
       this.path = `/search/trip/info/${this.tour.idTour}/track/${this.tour.id}/${this.totalPassangers}`;
+
+      console.log("defaultValuesCounters", defaultValuesCounters);
 
       this.packages.box = defaultValuesCounters.box;
       this.packages.folder = defaultValuesCounters.folder;
