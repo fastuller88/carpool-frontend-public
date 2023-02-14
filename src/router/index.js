@@ -391,6 +391,11 @@ const routerOptions = [
     component: "account/Signup",
   },
   {
+    path: "/account/modal-user",
+    name: "modalUserApp",
+    component: "account/ModalUser",
+  },
+  {
     path: "/account/login",
     meta: "public",
     name: "login",

@@ -12,7 +12,6 @@
                       row
                       wrap
                       justify-center
-                      row
                       fill-height
                       align-center
                     >

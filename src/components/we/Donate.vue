@@ -48,7 +48,7 @@
           <v-flex xs12 class="text-xs-center" mt-5>
             <img
               width="330px"
-              src="../../../static/img/ilustrations/palascolas2-min.png"
+              src="../../../static/img/ilustrations/donate3-min.png"
             />
           </v-flex>
           <v-flex xs12>
@@ -239,7 +239,7 @@
               <v-flex xs12 class="text-xs-center" my-4>
                 <img
                   height="320px"
-                  src="../../../static/img/ilustrations/guardian-min.png"
+                  src="../../../static/img/ilustrations/guardian2-min.png"
                 />
               </v-flex>
               Ejemplo: cuando has completado cuatro viajes y tu aporte ha sido

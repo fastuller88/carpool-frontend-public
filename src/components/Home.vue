@@ -8,6 +8,7 @@
 <script>
 const MainDriver = () => import("./MainDriver.vue");
 const MainPassenger = () => import("./MainPassenger.vue");
+import store from "../store";
 
 export default {
   components: {
@@ -16,6 +17,13 @@ export default {
   },
   data() {
     return {};
+  },
+  beforeRouteEnter(to, from, next) {
+    if (store.state.isAuthenticated && store.state.isDriver === null) {
+      next("/account/modal-user");
+    } else {
+      next();
+    }
   },
   watch: {},
   methods: {},

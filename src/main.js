@@ -330,6 +330,8 @@ router.beforeEach(async function(to, from, next) {
     document.title = path.slice(1, path.length);
   }
   // window.scrollTo(0, 0)
+  //alert(to.name)
+
   let isFree =
     path == "/account/login" ||
     ///////////////////////////docs////////////////////////
@@ -416,7 +418,11 @@ router.beforeEach(async function(to, from, next) {
 
     if (isToken || isRegistrationToken) {
       //store.dispatch('fillData')
-      next();
+      if (store.state.isDriver === null && to.name !== "modalUserApp") {
+        next("/account/modal-user");
+      } else {
+        next();
+      }
     } else {
       next("/account/login?modal=email&page=" + path);
     }
