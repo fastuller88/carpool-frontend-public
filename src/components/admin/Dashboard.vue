@@ -677,7 +677,7 @@ export default {
         this.data.preferences.talk == "no"
           ? "No soy de los que hablan mucho"
           : this.data.preferences.talk == "sometimes"
-          ? "Hablo cuando me interesa el tema"
+          ? "Hablo dependiendo del tema"
           : "Me encanta hablar de cualquier tema";
     },
   },

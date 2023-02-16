@@ -6,13 +6,12 @@
           <v-flex xs12 py-1>
             <v-card flat class="mx-auto">
               <v-layout row wrap>
-                <v-img
-                  src="../../static/img/background/aboutus-min.png">
+                <v-img src="../../static/img/background/aboutus-min.png">
                   <span
                     style="font-size:20px !important; line-height:0px"
                     class="textpres--text text-xs-left general-font font-weight-regular"
                   >
-                  Un <strong>viaje</strong><br />diferente<br />
+                    Un <strong>viaje</strong><br />diferente<br />
                   </span>
                 </v-img>
               </v-layout>
@@ -70,13 +69,13 @@
               <br />
               Y si lo es.
               <br />
-              Lo usarás.
+              La usarás.
               <br />
-              Lo recomendarás.
+              La recomendarás.
               <br />
               Nos ayudarás a que crezca.
               <br />
-              Y, sobre todo, a que se mantenga siéndote útil.
+              Y, sobre todo, a que se mantenga.
               <br />
               <router-link
                 to="/we/donate"
@@ -87,19 +86,22 @@
               </router-link>
               <br />
 
-              <br />
-
-              <br />
-              Si aún no estás dentro.
-              <br />
-              <br />
-
-              <v-btn
-                @click="$router.push('/account/signup?step=0')"
-                dark
-                color="btn-pri-round"
-                >Regístrate aquí</v-btn
-              >
+              <v-flex xs12 my-5 text-xs-center>
+                <v-divider></v-divider>
+              </v-flex>
+              <v-flex xs12 text-xs-center>
+                <strong>
+                  Si aún no estás dentro
+                </strong>
+                <br />
+                <v-btn
+                  class="mt-4"
+                  @click="$router.push('/account/signup?step=0')"
+                  dark
+                  color="btn-pri-round"
+                  >Regístrate aquí</v-btn
+                >
+              </v-flex>
             </blockquote>
           </v-flex>
           <!--           <v-flex xs12>

@@ -168,7 +168,7 @@
                                     border
                                     label="sometimes"
                                     style="width:100%"
-                                    >Hablo cuando me interesa el tema</el-radio
+                                    >Hablo dependiendo del tema</el-radio
                                   >
                                 </v-flex>
                                 <v-flex xs12>

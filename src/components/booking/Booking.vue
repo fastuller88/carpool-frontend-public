@@ -383,18 +383,18 @@
         </v-layout>
       </v-card>
     </v-dialog>
-    <v-dialog v-model="isPreBooking" max-width="360" :fullscreen="true">
-      <v-card flat class="pa-4" color="textgreen">
+    <v-dialog v-model="isPreBooking" :fullscreen="true">
+      <v-card flat class="pa-4" color="textgreen" max-width="560">
         <v-layout row wrap align-center justify-center class="py-5">
           <v-flex xs12 text-xs-center>
             <img
-              src="../../../static/img/ilustrations/undraw_Letter_re_8m03.svg"
-              height="300"
+              src="../../../static/img/ilustrations/requestsent-min.png"
+              height="400"
             />
             <!-- <v-icon color="greengit" size="130px">fas fa-check-circle</v-icon> -->
           </v-flex>
           <v-flex xs12 text-xs-center py-2 mt-5>
-            <h1 class="white--text">
+            <h1 class="textpres2--text">
               Tu solicitud ha sido enviada al conductor
             </h1>
           </v-flex>

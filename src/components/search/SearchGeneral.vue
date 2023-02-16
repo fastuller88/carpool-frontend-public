@@ -9,7 +9,7 @@
       <v-tabs
         grow
         color="secondary"
-        slider-color="primary"
+        slider-color="third"
         v-model="activated"
         class="mb-3"
       >
@@ -468,5 +468,10 @@ export default {
 
 .theme--light.v-text-field--outline > .v-input__control > .v-input__slot:not {
   border: 0px solid rgba(0, 0, 0, 0.54) !important;
+}
+
+.v-tabs__slider {
+    height: 3px !important;
+
 }
 </style>

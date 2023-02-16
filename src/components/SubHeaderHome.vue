@@ -25,31 +25,32 @@
                           />
                         </v-flex>
                         <v-flex xs12 text-xs-center>
-                          <span class="bluelight--text subheading">
-                            Ahorra tiempo
+                          <span class="secondary--text subheading">
+                            Más rápido, más cómodo
                           </span>
                           <br />
                           <span class="text-why textpres3--text">
-                            Viajas más rápido y con menos estrés.<br />
-                            No ir parando hasta intentar subir a un oso o a un
-                            armadillo en calzoncillo (te lo imaginaste, ¿eh?),
-                            acelera tu llegada. Y claro, te resta ese estrés.
+                            No detenerse hasta para intentar subir a un
+                            armadillo en calzoncillo rojo (te lo imaginaste
+                            ¿eh?), acelera tu llegada.<br />
+                            El tiempo ahorrado te da
+                            comodidad y claro, te resta ese estrés.
                           </span>
                         </v-flex>
 
                         <v-flex xs12 text-xs-center mt-3>
-                          <span class="bluelight--text subheading">
+                          <span class="secondary--text subheading">
                             Equipaje seguro
                           </span>
                           <br />
                           <span class="text-why textpres3--text">
                             Tu equipaje está seguro. Si cierras los ojos, cuando
-                            los abras tus cosas estarán ahí.
+                            los abras tus cosas seguirán ahí.
                           </span>
                         </v-flex>
 
                         <v-flex xs12 text-xs-center mt-3>
-                          <span class="bluelight--text subheading">
+                          <span class="secondary--text subheading">
                             Vive la experiencia
                           </span>
                           <br />
@@ -90,7 +91,7 @@
                           />
                         </v-flex>
                         <v-flex xs12 text-xs-center>
-                          <span class="bluelight--text subheading">
+                          <span class="secondary--text subheading">
                             Ahorra
                           </span>
                           <br />
@@ -101,7 +102,7 @@
                           </span>
                         </v-flex>
                         <v-flex xs12 text-xs-center mt-3>
-                          <span class="bluelight--text subheading">
+                          <span class="secondary--text subheading">
                             Conoce gente
                           </span>
                           <br />
@@ -114,14 +115,14 @@
                         </v-flex>
 
                         <v-flex xs12 text-xs-center mt-3>
-                          <span class="bluelight--text subheading">
+                          <span class="secondary--text subheading">
                             Te pone pilas
                           </span>
                           <br />
 
                           <span class="text-why textpres3--text"
                             >Te anima a estar más atento. Eso no solo es bueno
-                            para quienes llevas, también lo es para vos y para
+                            para quienes llevas, también lo es para ti y para
                             quienes te esperan.<br /><br />
                           </span>
                         </v-flex>
@@ -137,13 +138,16 @@
                     </v-flex>
                   </v-layout>
                 </v-flex>
+                <v-flex xs12 mt-5>
+                  <v-divider></v-divider>
+                </v-flex>
                 <v-flex xs12 mt-3>
                   <v-layout>
                     <v-flex xs12>
                       <v-layout justify-center row wrap>
                         <v-flex xs12 my-4 text-xs-center>
                           <h1 class="secondary--text">
-                            ¿Te está gustando?
+                            Un viaje donde todos ganan
                           </h1>
                         </v-flex>
                         <v-flex xs12 text-xs-center>
@@ -152,13 +156,13 @@
                             src="../../static/img/ilustrations/fish-min.png"
                           />
                         </v-flex>
+                        <!--
                         <v-flex xs12 text-xs-center mt-3>
                           <span class="text-why textpres3--text">
-                            Hay mucho trabajo detrás para darte la mayor
-                            seguridad posible.
                             <br /><br />
                           </span>
                         </v-flex>
+                        -->
                         <v-flex xs12 text-xs-center mt-2>
                           <v-btn
                             @click="$router.push('/we/more')"

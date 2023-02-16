@@ -14,12 +14,12 @@
         @click.native="donateWithPayPhone()"
         dark
         :loading="isLoading"
-        class="button-completion"
+        class="btn-third-round"
         color="third"
       >
         <v-icon left dark>volunteer_activism</v-icon>
         {{ text ? text : "Tomen unas colas" }}
-              </v-btn>
+      </v-btn>
     </v-flex>
   </v-layout>
 </template>
@@ -30,7 +30,7 @@ import {
   TOKEN_PAYPHONE,
   URL_REDIRECT_PAYMENT_PREPARE,
   RESPONSE_URL_PAYMENT_DONATE,
-  ACTIVATE_DONATE
+  ACTIVATE_DONATE,
 } from "../../app.config";
 
 const uuidv4 = require("uuid/v4");
@@ -43,7 +43,7 @@ export default {
       isLoading: false,
       localValue: "1",
       isNativeIOS: false,
-      isActiveDonate: ACTIVATE_DONATE
+      isActiveDonate: ACTIVATE_DONATE,
     };
   },
   watch: {
@@ -54,7 +54,7 @@ export default {
   methods: {
     getIsNativeIOS() {
       /*return /KombicarIOS\/[0-9\.]+$/.test(navigator.userAgent);*/
-      return localStorage.getItem("isNativeIOS") === "true"
+      return localStorage.getItem("isNativeIOS") === "true";
     },
     donateWithPayPhone() {
       this.$store.dispatch(`${actionScope}/show`);
@@ -101,7 +101,7 @@ export default {
     this.localValue = this.value;
     /*this.isNativeIOS = this.getIsNativeIOS();*/
     this.isNativeIOS = localStorage.getItem("device") === "ios";
-    console.log("is ios in donate", this.isNativeIOS)
+    console.log("is ios in donate", this.isNativeIOS);
   },
 };
 </script>

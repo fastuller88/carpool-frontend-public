@@ -42,7 +42,7 @@
           </ul>
         </v-flex> -->
           <v-flex sm4 pr-3 pb-5>
-            <span class="subheading highlighted textpres--text ">Usuarios</span>
+            <span class="subheading highlighted textpres--text ">Todos ganan</span>
             <ul class="mt-4">
               <li>
                 <router-link to="/we/more"

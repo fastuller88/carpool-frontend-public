@@ -74,6 +74,7 @@
 <script>
 require("../../../../../static/css/style.css");
 import * as _ from "underscore";
+import store from "../../../../store";
 
 export default {
   name: "create-route-arrival",
@@ -101,6 +102,11 @@ export default {
   filters: {},
   computed: {},
   beforeRouteEnter(to, from, next) {
+    if (store.state.isDriver) {
+      next();
+    } else {
+      next(`/account/change-modal-user?page=${to.path}`);
+    }
     /*localStorage.setItem("route", {});*/
     /*if (*/
     /*from.name !== "type-tour" &&*/
@@ -111,13 +117,10 @@ export default {
     /*) {*/
     /*localStorage.setItem("route", {});*/
     /*} */
-
-    next();
   },
   watch: {},
   created() {},
-  mounted() {
-  },
+  mounted() {},
   methods: {
     submit() {
       const isDriver = this.$store.state.isDriver;
@@ -145,13 +148,12 @@ export default {
 
       this.route = JSON.parse(localStorage.getItem("route"));
 
-      if(isReq){
+      if (isReq) {
         this.route.modalMeeting = this.modalMeeting;
         localStorage.setItem("route", JSON.stringify(this.route));
       }
 
-      console.log(this.route)
-
+      console.log(this.route);
     },
     setTemplateDriver() {
       let templateRoute = {

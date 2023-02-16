@@ -11,7 +11,7 @@
                     style="font-size:20px !important; line-height:0px"
                     class="textpres--text text-xs-left general-font font-weight-regular"
                   >
-                    Un <strong>viaje</strong>,<br />donde todos<br /><strong
+                    Un <strong>viaje</strong><br />donde todos<br /><strong
                       >ganan</strong
                     >
                   </span>
@@ -19,6 +19,7 @@
               </v-layout>
             </v-card>
           </v-flex>
+          <!--
           <v-flex xs12>
             <span class="text-why-2 textpres2--text">
               <strong>
@@ -36,17 +37,18 @@
           <v-flex xs12>
             <v-divider></v-divider>
           </v-flex>
+          -->
         </v-layout>
       </v-container>
     </div>
-    <section>
+    <section class="pt-3">
       <v-layout row wrap full-width justify-center>
         <v-flex xs12 class="text-xs-left">
           <div
             class="text-why-2 mx-0 textpres2--text
               px-0 container-sm"
           >
-            <strong>Todos nos movemos de un sitio a otro.</strong>
+            <strong>Todos nos movemos de un sitio a otro</strong>
             <br />
             <br />
             Algunos más seguido, otros con menos frecuencia, pero en la
@@ -106,15 +108,7 @@
 
             <br />
 
-            <strong>Ganas mucho más de lo que das.</strong>
-            <br />
-            <br />
-
-            Vamos a usar una frase (o idea) muy desgastada, pero nunca mejor
-            usada y te contamos los porqués.
-            <br />
-            <br />
-            Es un viaje donde todos ganan.
+            <strong>Es un viaje donde todos ganan</strong>
           </div>
         </v-flex>
         <v-flex xs12 text-xs-center mt-5>
@@ -138,7 +132,7 @@
               />
             </v-flex>
             <v-flex xs12 text-xs-center>
-              <span class="bluelight--text text-why">
+              <span class="secondary--text text-why-3">
                 Ahorra
               </span>
               <br />
@@ -148,8 +142,8 @@
                 pena compartir tu viaje).<br />
               </span>
             </v-flex>
-            <v-flex xs12 text-xs-center mt-4>
-              <span class="bluelight--text text-why">
+            <v-flex xs12 text-xs-center mt-5>
+              <span class="secondary--text text-why-3">
                 Conoce gente
               </span>
               <br />
@@ -160,15 +154,15 @@
               ><br />
             </v-flex>
 
-            <v-flex xs12 text-xs-center mt-4>
-              <span class="bluelight--text text-why">
+            <v-flex xs12 text-xs-center mt-5>
+              <span class="secondary--text text-why-3">
                 Te pone pilas
               </span>
               <br />
 
               <span class="text-why-2 textpres2--text"
                 >Te anima a estar más atento. Eso no solo es bueno para quienes
-                llevas, también lo es para vos y para quienes te esperan.<br /><br />
+                llevas, también lo es para ti y para quienes te esperan.<br /><br />
               </span>
             </v-flex>
             <v-flex xs12 text-xs-center mt-2>
@@ -203,40 +197,39 @@
               />
             </v-flex>
             <v-flex xs12 text-xs-center>
-              <span class="bluelight--text text-why">
-                Ahorra tiempo
+              <span class="secondary--text text-why-3">
+                Más rápido, más cómodo
               </span>
               <br />
               <span class="text-why-2 textpres2--text">
-                Viajas más rápido y con menos estrés.<br />
-                No ir parando hasta intentar subir a un oso o a un armadillo en calzoncillo (te lo
-                imaginaste, ¿eh?), acelera tu llegada. Y claro, te resta ese
-                estrés.
+                No detenerse hasta para intentar subir a un armadillo en
+                calzoncillo rojo (te lo imaginaste ¿eh?), acelera tu llegada.<br />
+                El tiempo ahorrado te da comodidad y claro, te resta ese estrés.
               </span>
             </v-flex>
 
-            <v-flex xs12 text-xs-center mt-3>
-              <span class="bluelight--text text-why">
+            <v-flex xs12 text-xs-center mt-5>
+              <span class="secondary--text text-why-3">
                 Equipaje seguro
               </span>
               <br />
               <span class="text-why-2 textpres2--text">
                 Tu equipaje está seguro. Si cierras los ojos, cuando los abras
-                tus cosas estarán ahí.
+                tus cosas seguirán ahí.
               </span>
             </v-flex>
 
-            <v-flex xs12 text-xs-center mt-3>
-              <span class="bluelight--text text-why">
+            <v-flex xs12 text-xs-center mt-5>
+              <span class="secondary--text text-why-3">
                 Vive la experiencia
               </span>
               <br />
 
               <span class="text-why-2 textpres2--text"
                 >Podrás compartir experiencias, historias… <br />De ellas podrás
-                aprender algo. <br />Se te puede ocurrir una idea de negocio o solo
-                pasar un buen rato. (En fin, que tu viaje será una experiencia
-                por sí mismo). <br /><br />
+                aprender algo. <br />Se te puede ocurrir una idea de negocio o
+                solo pasar un buen rato. (En fin, que tu viaje será una
+                experiencia por sí mismo). <br /><br />
               </span>
             </v-flex>
             <v-flex xs12 text-xs-center mt-2>
@@ -263,24 +256,23 @@
               Kombicar tiene tres usos
             </h1>
           </v-flex>
-          <v-flex xs12 text-xs-center>
+          <v-flex xs12 text-xs-center mt-4>
             <img
-              width="270px"
-              src="../../static/img/ilustrations/servicesfinal-min.png"
+              width="290px"
+              src="../../static/img/ilustrations/gift-min.png"
             />
           </v-flex>
           <v-flex xs12 mt-5 text-xs-center>
             <router-link :to="linkPublishTrip">
-              <span class="bluelight--text text-why">
-                <v-icon size="24" color="primary">add_circle_outline</v-icon>
+              <span class="textpres2--text text-why-3">
+                <v-icon size="24" color="secondary">add_circle_outline</v-icon>
                 Crear viaje
               </span>
             </router-link>
             <br /><br />
             <span class="text-why-2 textpres2--text">
               Si eres conductor y quieres compañeros de viaje o llevar una
-              encomienda o las dos. Antes debes registrarte y publicar tu viaje
-              en modo conductor.
+              encomienda o las dos, Primero debes crear tu viaje.
               <br /><br />
             </span>
             <v-flex xs12 text-xs-center>
@@ -296,16 +288,16 @@
           </v-flex>
           <v-flex xs12 mt-5 text-xs-center>
             <router-link to="/search/options">
-              <span class="bluelight--text text-why">
-                <v-icon size="20" color="primary">fas fa-search</v-icon>
+              <span class="secondary--text text-why-3">
+                <v-icon size="20" color="secondary">fas fa-search</v-icon>
                 Solicitar un aventón
               </span>
             </router-link>
             <br /><br />
             <span class="text-why-2 textpres2--text"
               >Si necesitas un aventón.<br />
-              Busca un viaje en modo pasajero.<br />
-              Y si no hay uno creado, lo puedes solicitar.<br />
+              Busca un viaje. <br />
+              Si no hay uno creado lo puedes solicitar.<br />
               <br />
             </span>
             <v-flex xs12 text-xs-center>
@@ -321,15 +313,14 @@
           </v-flex>
           <v-flex xs12 mt-5 text-xs-center>
             <router-link to="/search/options">
-              <span class="bluelight--text text-why">
+              <span class="secondary--text text-why-3">
                 Encomiendas
               </span>
             </router-link>
             <br /><br />
             <span class="text-why-2 textpres2--text"
-              >Por si quieres enviar los panes para el café de la tarde.<br />
-              Primero debes registrarte y buscar quién puede llevarla en modo
-              pasajero.<br />
+              >Por si quieres enviar los panes para el café de la tarde, primero
+              busca quién pueda llevarlos. <br />
               Y si no hay nadie, lo puedes solicitar.<br />
               <br />
             </span>
@@ -454,26 +445,32 @@
             <span class="text-why-2 textpres2--text"
               ><strong
                 >Porque queremos conectar tus viajes con los de otros y que esto
-                sea una gran experiencia para vos
+                sea una gran experiencia para ti.
               </strong>
             </span>
           </v-flex>
-          <v-flex xs12 text-xs-center my-5>
+          <v-flex xs12 text-xs-center my-5 v-if="!$store.state.isAuthenticated">
             <v-divider></v-divider>
           </v-flex>
-          <v-flex xs12 text-xs-center>
+          <v-flex xs12 text-xs-center v-if="!$store.state.isAuthenticated">
             <span class="text-why-2 textpres2--text mt-5">
               Ah, se nos olvidaba. <br />
-              Registrarse es gratis, usar la plataforma también. <br />
-              Al menos por ahora.
+              Registrarse es gratis, usar la plataforma también.
+
+              <!--
               <br />
+              <router-link to="/we/donate" class="third--text">
+                Y nos gustaría mantenerla así.
+              </router-link>
+              <br />
+              -->
             </span>
 
             <v-btn
               @click="$router.push('/account/signup?step=0')"
               dark
               color="btn-pri-round"
-              class="mt-5"
+              class="mt-4"
               >Regístrate aquí</v-btn
             >
           </v-flex>
@@ -707,14 +704,14 @@
               </strong>
               <br />
               <br />
-              Es el primer paso.<br />
-              El segundo es cumplir con requisitos de seguridad como la
-              verificación del: email, teléfono, CI, Licencia de conducir, Foto
+              Es el primer paso.<br /><br />
+              El segundo es cumplir con requisitos de seguridad como: la
+              verificación del email, teléfono, CI, licencia de conducir, foto
               de perfil y placa del vehículo.<br />
               Estos datos no serán públicos. Solo serán verificados por Kombicar
-              y en el perfil asomará que están validados, cuando lo estén.<br />
-              Cuando reserven tu viaje, los pasajeros podrán ver la placa de tu
-              carro y tu teléfono para cuadrar mejor detalles del viaje.
+              y en tu perfil asomarán que están validados.<br /><br />
+              Cuando reserven tu viaje, los pasajeros recibirán tu número de
+              teléfono para contactarte y cuadrar mejor detalles del viaje.
             </span>
           </v-flex>
 
@@ -728,8 +725,9 @@
               <br />
               Sí, totalmente.<br />
 
-              Y si te está gustando, pero sobre todo te está siendo útil,
-              colaborarnos pulsando
+              Queremos mantenerla así y tu puedes ayudar a que siga de esa
+              forma. <br />
+              ¿Cómo? Pulsando 
 
               <router-link to="/we/donate" class="third--text">
                 PA LAS COLAS
@@ -751,10 +749,10 @@
               </strong>
               <br />
               <br />
-              Seas el que conduce o el que pidió un aventón.<br />
-              Tienes que calificar el viaje y contar tu experiencia. <br />
+              Seas el que conduce o el que pidió un aventón,
+              tienes que calificar el viaje y contar tu experiencia. <br />
               Como eres parte de la comunidad, esa acción, ayuda a mantenerla
-              segura y cómoda para ti y al resto de la comunidad.
+              segura y cómoda para ti y toda la comunidad.
               <br />
               <br />
             </span>
@@ -858,7 +856,8 @@ export default {
     },
   },
   created() {
-    this.linkPublishTrip = this.COMPANY_DOMAIN + "/admin/routes/new/modal-meeting";
+    this.linkPublishTrip =
+      this.COMPANY_DOMAIN + "/admin/routes/new/modal-meeting";
     /*this.linkPublishTrip = "/account/signup";*/
     this.isLogin = localStorage.getItem("token") ? true : false;
   },
@@ -939,6 +938,12 @@ export default {
 .text-why-2 {
   font-size: 18px;
   font-weight: 300 !important;
+  line-height: 42px;
+}
+
+.text-why-3 {
+  font-size: 18px;
+  font-weight: 500 !important;
   line-height: 42px;
 }
 

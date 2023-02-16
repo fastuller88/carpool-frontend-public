@@ -170,7 +170,10 @@
           </transition>
         </v-layout>
       </v-toolbar-title>
+      <!--
       <div class="topBar-center" v-if="!$store.state.isDriver">
+      -->
+      <div class="topBar-center">
         <router-link to="/" v-if="showBackBtn">
           <transition name="fade">
             <img
@@ -182,7 +185,12 @@
         </router-link>
       </div>
       <v-spacer></v-spacer>
-      <div class="px-3" v-if="$store.state.isDriver">
+      <v-btn flat icon large v-if="$store.state.isDriver && $route.path == '/'">
+        <v-icon class="pb-1" medium color="primary" @click="refreshMyActivity"
+          >sync</v-icon
+        >
+      </v-btn>
+      <!--
         <router-link to="/" @click.native="refreshMyActivity">
           <v-layout>
             <span class="subheading primary--text ml-2">
@@ -190,7 +198,7 @@
             </span>
           </v-layout>
         </router-link>
-      </div>
+          -->
 
       <div
         class="px-3"

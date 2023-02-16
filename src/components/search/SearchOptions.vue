@@ -48,12 +48,20 @@
 </template>
 <script>
 const SearchGeneral = () => import("../search/SearchGeneral");
+import store from "../../store";
 export default {
   components: {
     SearchGeneral
   },
   data() {
     return {};
+  },
+  beforeRouteEnter(to, from, next) {
+    if (!store.state.isDriver) {
+      next();
+    } else {
+      next(`/account/change-modal-user?page=${to.path}`);
+    }
   },
   watch: {},
   methods: {},

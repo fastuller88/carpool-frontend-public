@@ -393,7 +393,12 @@ const routerOptions = [
   {
     path: "/account/modal-user",
     name: "modalUserApp",
-    component: "account/ModalUser",
+    component: "account/modalUser",
+  },
+  {
+    path: "/account/change-modal-user",
+    name: "changeModalUserApp",
+    component: "account/ChangeModalUser",
   },
   {
     path: "/account/login",
@@ -462,7 +467,6 @@ const routerElement = new Router({
       return new Promise((resolve) => {
         routerElement.app.$root.$once("scrollBeforeEnter", () => {
           let name = to.name;
-          // console.log(name)
           if (name !== "home") {
             routerElement.app.$root.$nextTick(() => resolve(savedPosition));
           }

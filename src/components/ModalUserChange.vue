@@ -46,9 +46,17 @@ export default {
           this.$store.dispatch(`${actionScope}/hide`);
           /*this.$router.go();*/
 
-          this.$router.replace("/");
-          if (this.$route.query.dialogMenu) {
-            this.$router.replace("/");
+          if (this.$route.query.page) {
+            const page = this.$route.query.page;
+            console.log(this.$route.query.page);
+            this.$router.replace(page);
+          } else {
+
+            if (this.$route.query.dialogMenu) {
+              this.$router.replace("/");
+            }
+
+            /*this.$router.replace("/");*/
           }
         })
         .catch((e) => {

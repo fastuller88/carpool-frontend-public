@@ -48,7 +48,7 @@
           <v-flex xs12 class="text-xs-center" mt-5>
             <img
               width="330px"
-              src="../../../static/img/ilustrations/donate3-min.png"
+              src="../../../static/img/ilustrations/donate4-min.png"
             />
           </v-flex>
           <v-flex xs12>
@@ -105,7 +105,7 @@
               Saben que si lo descuidan no solo se caerá, también ya no podrán
               intercambiar productos.
               <br />
-              Y, además, tampoco podrán disfrutar cómodamente del gran café con
+              Y, además, tampoco podrán disfrutar cómodamente del delicioso café con
               pan de la tarde.
               <br />
 
@@ -118,7 +118,7 @@
               <br />
               <br />
               Así mismo, puedes hacer que este puente que Kombicar hizo para
-              vos, no desaparezca y siga siendo de entrada y uso libre (sin
+              ti, no desaparezca y siga siendo de entrada y uso libre (sin
               costo).
               <br />
 
@@ -127,8 +127,8 @@
               creando experiencias…
               <br />
               <br />
-              …Y una de ellas puede ser que disfrutes del café con pan de la
-              tarde del lugar a donde vayas.
+              …Y una de ellas podría ser el disfrutar del café con pan de la
+              tarde del lugar al que vayas.
             </blockquote>
           </v-flex>
 
@@ -156,11 +156,12 @@
             <blockquote
               class="line-height-42 blockquote mx-0 textpres2--text px-0 mb-5"
             >
-              Y estas son las insignias de protector que podrías tener y la
+              Estas son las insignias de protector que podrías tener y la
               forma de mantenerlas.<br /><br />
               Son proporcionales en cuanto a viajes completados y valor
               aportado. <br /><br />
-              Además, la insignia que adquieras estará en tu perfil.
+              Además, la insignia que adquieras estará en tu perfil y podrás
+              presumir de ella.
               <br />
               <br />
               <br />
@@ -179,7 +180,7 @@
               Ejemplo: cuando has completado cuatro viajes y no has aportado
               nada o el aporte ha sido de $1.<br /><br />
               Eres parte de este grupo, te conocemos.<br />
-              Sin embargo, queremos una amistad con vos. <br /><br />
+              Sin embargo, queremos una amistad contigo. <br /><br />
               Porque esto nos permitirá seguir con el puente firme.<br />
               Para que lo cruces cada vez que te haga falta.
               <br />
