@@ -5,44 +5,47 @@
         <v-flex xs12 text-xs-center align-center>
           <img
             v-if="isDriver"
-            src="../../../../../static/img/ilustrations/driverfinal-min.png"
-            width="350"
+            src="../../../../../static/img/ilustrations/tourcreated-min.png"
+            height="280"
           />
           <img
             v-else
-            src="../../../../../static/img/ilustrations/passengersfinal-min.png"
-            width="350"
+            src="../../../../../static/img/ilustrations/tourcreatedpassenger-min.png"
+            heigth="280"
           />
         </v-flex>
         <v-flex xs12 text-xs-center>
-          <h2 v-if="isDriver" class="highlighted white--text">
+          <h2 v-if="isDriver" class="highlighted secondary--text">
             ¡Tu viaje ha sido publicado! <br /><br />
             La comunidad de Kombicar ya puede reservar contigo.
           </h2>
-          <h2 v-else class="highlighted white--text">
-            ¡Tu solicitud ha sido publicada! La comunidad de Kombicar ya puede
+          <h2 v-else class="highlighted secondary--text">
+            ¡Tu solicitud ha sido publicada!<br /><br />
+            La comunidad de Kombicar ya puede
             enviarte invitaciones.
           </h2>
 
           <br />
 
-          <h2 class="white--text" v-if="isDriver">
+          <h2 class="secondary--text" v-if="isDriver">
             Así que te notificaremos cuando tengas una reserva.
           </h2>
-          <h2 class="white--text" v-else>
+          <h2 class="secondary--text" v-else>
             Así que te notificaremos cuando tengas una invitación.
           </h2>
           <br />
-          <h3 class="white--text">
-            Tendrás que estar atento al correo o a las notificaciones de Kombicar.
+          <h3 class="secondary--text">
+            Tendrás que estar atento al correo o a las notificaciones de
+            Kombicar.
           </h3>
-          <br /><br /><br />
+          <br />
+          <br />
           <v-btn color="button-secondary" @click="gotoWall()" dark large
-            >Ir al muro</v-btn
+            >Ir al inicio</v-btn
           >
-          <v-btn color="btn-pri-round" @click="click()" dark large
-            >Mis viajes</v-btn
-          >
+          <v-btn color="btn-pri-round" @click="click()" dark large>{{
+            $store.state.isDriver ? "Mis viajes" : "Mi solicitudes"
+          }}</v-btn>
         </v-flex>
       </v-layout>
     </v-container>

@@ -1,14 +1,15 @@
 <template>
   <v-content class="textgreen" style="margin-top:-10px; z-index:1">
-    <v-container fill-height>
-      <v-layout align-center justify-center row wrap fill-height>
-        <v-flex xs12 md5 text-xs-center align-center>
-          <img :src="notify.img" width="90%" /><br />
+    <v-container fill-height class="container-sm">
+      <v-layout align-center justify-center row wrap fill-height
+        class="container-sm">
+        <v-flex xs12 text-xs-center align-center>
+          <img :src="notify.img" height="300" />
         </v-flex>
 
-        <v-flex xs12 md7 text-xs-center>
+        <v-flex xs12 text-xs-center>
           <span
-            class="highlighted white--text"
+            class="highlighted secondary--text"
             style="font-size:20px"
             v-html="notify.body"
           ></span>
@@ -33,6 +34,7 @@
   </v-content>
 </template>
 <script>
+require("../../../../static/css/style.css");
 export default {
   name: "successful",
   components: {},
@@ -62,9 +64,9 @@ export default {
           /*body:*/
           /*"Gracias por evaluar. Tus opiniones son muy importantes para la Comunidad. Permite que las demás personas puedan basar su confianza en tu antigua experiencia.",*/
           body:
-            "Gracias por evaluar. Tus opiniones son muy importantes para la Comunidad.<br /><br />Si Kombicar te está siendo útil, te dejamos un enlace para que nos colabores.",
+            "¡Gracias por evaluar! <br /><br />Tus opiniones son muy importantes para la Comunidad.<br /><br />Si Kombicar te está siendo útil, te dejamos un enlace para que nos colabores.",
           link: "/admin/settings/out-comments",
-          img: "../../../../../static/img/ilustrations/undraw_for_review_eqxk.svg",
+          img: "../../../../../static/img/ilustrations/evaluatethaks-min.png",
           button: "En otro momento",
         };
         break;

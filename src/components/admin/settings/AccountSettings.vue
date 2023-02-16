@@ -7,7 +7,7 @@
             <MenuVertical active="5"></MenuVertical>
           </v-flex>
           <v-flex md9>
-            <v-layout row wrap ml-3>
+            <v-layout row wrap>
               <v-flex xs12 text-xs-center>
                 <h1 class="textpres--text">Configuración</h1>
               </v-flex>

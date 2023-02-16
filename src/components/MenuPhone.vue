@@ -23,7 +23,10 @@
         <v-spacer></v-spacer>
         <div
           class="px-3"
-          v-if="!$store.state.isDriver || !$store.state.isAuthenticated"
+          v-if="
+            (!$store.state.isDriver || !$store.state.isAuthenticated) &&
+              $route.path !== '/search/options'
+          "
         >
           <svg
             @click="gotoSearchOptions"
@@ -47,13 +50,15 @@
             </g>
           </svg>
         </div>
-        <div class="px-3" v-if="$store.state.isDriver">
+        <!--
+        <div class="px-3" v-if="$store.state.isDriver && $route.path !== '/'">
           <router-link to="/" @click.native="refreshMyActivity">
             <v-layout>
               <span class="subheading primary--text ml-2">Mi actividad</span>
             </v-layout>
           </router-link>
         </div>
+        -->
 
         <div
           class="px-3"
@@ -233,7 +238,10 @@
 
       <div
         class="px-3"
-        v-if="!$store.state.isDriver || !$store.state.isAuthenticated"
+        v-if="
+          (!$store.state.isDriver || !$store.state.isAuthenticated) &&
+            $route.path !== '/search/options'
+        "
       >
         <svg
           @click="gotoSearchOptions"

@@ -5,8 +5,8 @@
         <v-flex xs12 text-xs-center align-center>
           <img
             v-if="!finishDonate"
-            src="../../../static/img/ilustrations/undraw_happy_music_g6wc.svg"
-            width="300px"
+            src="../../../static/img/ilustrations/wait-min.png"
+            height="370px"
           />
           <img
             v-if="finishDonate && !error"
@@ -15,17 +15,19 @@
           />
           <img
             v-if="error"
-            src="../../../static/img/ilustrations/undraw_feeling_blue_-4-b7q.svg"
-            width="300px"
+            src="../../../static/img/ilustrations/error-min.png"
+            width="280px"
           />
         </v-flex>
         <v-flex xs12 text-xs-left>
-          <span
-            v-if="!finishDonate"
-            class="highlighted secondary--text"
-            style="font-size:28px"
-            >Espera por favor...</span
-          >
+          <v-flex xs12 text-xs-center>
+            <span
+              v-if="!finishDonate"
+              class="highlighted secondary--text"
+              style="font-size:28px"
+              >Espera por favor...</span
+            >
+          </v-flex>
           <span
             class="secondary--text"
             style="font-size:16px"
@@ -69,7 +71,7 @@
             v-if="finishDonate && error"
             class="highlighted secondary--text"
             style="font-size:28px"
-            >Algo salió mal</span
+            >Parece que algo salió mal y nos quedamos sin colas.</span
           >
           <br /><br />
           <v-btn
@@ -120,9 +122,9 @@ export default {
         this.finishDonate = true;
         this.$store.dispatch(`${actionScope}/hide`);
         /*vm.$notify({*/
-          /*title: "Error",*/
-          /*message: "Transacción cancelada",*/
-          /*type: "error",*/
+        /*title: "Error",*/
+        /*message: "Transacción cancelada",*/
+        /*type: "error",*/
         /*});*/
       }
 
@@ -147,9 +149,9 @@ export default {
           if (transactionStatusCode === 2) {
             vm.error = true;
             /*vm.$notify({*/
-              /*title: "Error",*/
-              /*message: "Transacción cancelada",*/
-              /*type: "error",*/
+            /*title: "Error",*/
+            /*message: "Transacción cancelada",*/
+            /*type: "error",*/
             /*});*/
           }
           if (transactionStatusCode === 3) {
@@ -163,9 +165,9 @@ export default {
           vm.error = true;
           console.log(error);
           /*vm.$notify({*/
-            /*title: "Error",*/
-            /*message: "Algo salió mal :(",*/
-            /*type: "error",*/
+          /*title: "Error",*/
+          /*message: "Algo salió mal :(",*/
+          /*type: "error",*/
           /*});*/
         });
     },
