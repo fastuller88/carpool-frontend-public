@@ -10,7 +10,7 @@
           />
           <img
             v-if="finishDonate && !error"
-            src="../../../static/img/ilustrations/undraw_appreciation_re_q28r.svg"
+            src="../../../static/img/ilustrations/successful-min.png"
             width="300px"
           />
           <img
@@ -74,12 +74,19 @@
             >Parece que algo salió mal y nos quedamos sin colas.</span
           >
           <br /><br />
+          <span
+            v-if="finishDonate && error"
+            class="highlighted textpres2--text"
+            style="font-size:20px"
+            >Puesdes volver a intentarlo.</span
+          >
+          <br /><br />
           <v-btn
             color="btn-pri-round"
             @click="$router.replace('/we/donate')"
             dark
             large
-            >Volver</v-btn
+            >Regresar</v-btn
           >
         </v-flex>
       </v-layout>

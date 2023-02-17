@@ -8,7 +8,7 @@
     >
       <v-tabs
         grow
-        color="secondary"
+        color="primary"
         slider-color="third"
         v-model="activated"
         class="mb-3"

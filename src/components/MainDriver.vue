@@ -10,11 +10,12 @@
                   <v-flex xs12>
                     <v-card max-width="520" flat class="mx-auto">
                       <v-layout column>
-                        <v-flex xs12 text-xs-center mb-3>
+                        <v-flex xs12 text-xs-center>
                           <h1 class="textpres2--text font-weight-bold">
-                            Mi actividad
+                            Tu próximo viaje
                           </h1>
                         </v-flex>
+                        <!--
                         <v-flex xs12 class="text-xs-left" mb-3>
                           <v-layout row wrap>
                             <v-flex xs12 text-xs-left>
@@ -49,6 +50,7 @@
                             </v-flex>
                           </v-layout>
                         </v-flex>
+                        -->
 
                         <v-flex xs12 mt-3>
                           <MyNextPlanTour
@@ -70,11 +72,7 @@
                    text-xs-center"
           v-if="$vuetify.breakpoint.xsOnly && !isLoadingNextTours"
         >
-          <v-btn
-            flat
-              color="primary"
-              @click="gotoPublishTrip"
-          >
+          <v-btn flat color="primary" @click="gotoPublishTrip">
             <v-icon left>add_circle</v-icon>
             <span class="text-lowercase primary--text">Nuevo viaje</span>
           </v-btn>
@@ -92,23 +90,6 @@
         </div>
       </div>
     </div>
-    <Counter
-      :auto="autoOpenCounterSeats && showDialog"
-      :seats="availableSeats"
-      style="max-width:360px"
-      :key="keyPassangers"
-      v-model="totalPassangers"
-      :path="path"
-      @click="click"
-    ></Counter>
-    <CounterPackages
-      :auto="!autoOpenCounterSeats && showDialog"
-      style="max-width:360px"
-      :key="keyCounterPackages"
-      v-model="packages"
-      :tour="tour"
-      @click="click"
-    ></CounterPackages>
   </div>
 </template>
 <script>
@@ -117,23 +98,12 @@ import moment from "moment";
 moment.locale("es");
 import { HTTPFREE, HTTP } from "../app.config";
 import ListMessagesUnReadButtons from "./myComponents/ListMessagesUnReadButtons";
-import SearchGeneral from "./search/SearchGeneral";
-
-const TripCard = () => import("./TripCard");
-
-const CounterPackages = () => import("./myComponents/CounterPackagesCompress");
-
-const Counter = () => import("./myComponents/CounterSeatsCompress");
 
 const MyNextPlanTour = () => import("./admin/route/myTours/MyNextPlanTour");
 
 export default {
   components: {
     ListMessagesUnReadButtons,
-    SearchGeneral,
-    TripCard,
-    Counter,
-    CounterPackages,
     MyNextPlanTour,
   },
   data() {
@@ -198,8 +168,7 @@ export default {
   methods: {
     gotoPublishTrip() {
       localStorage.setItem("route", {});
-      const url =
-        this.COMPANY_DOMAIN + "/admin/routes/new/modal-meeting";
+      const url = this.COMPANY_DOMAIN + "/admin/routes/new/modal-meeting";
       this.$router.push(url);
     },
     parseMessages(mess) {
@@ -399,7 +368,7 @@ export default {
         /*this.getNextTours(false);*/
         vm.refMyNextPlaTour++;
         this.messages = [];
-        this.getMessages();
+        /*this.getMessages();*/
       });
     },
     /*listenRefreshTours() {*/

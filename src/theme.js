@@ -18,7 +18,7 @@ export default {
   textyellow: "#ffca0c",
   textorange: "#f78b00",
   logovy: "#054752",
-
+  primary2: "#ADECFF",
   bronce: "#CD7F32",
   silver : "#A6A6A6",
   gold: "#e8b923",

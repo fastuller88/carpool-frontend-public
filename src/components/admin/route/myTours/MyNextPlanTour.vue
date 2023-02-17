@@ -1,14 +1,89 @@
 <template>
   <div>
-    <div v-if="!showMap" class="mt-2">
+    <div v-if="!showMap">
       <v-slide-y-transition>
         <div class="container-xxl">
           <v-layout wrap row fill-height>
+            <!--
             <div text-xs-left>
               <h2 class="textpres--text font-weight-bold">
-                Tu próximo viaje
               </h2>
+              <h1 class="textpres2--text font-weight-bold">
+                Tu próximo viaje
+              </h1>
             </div>
+            <v-flex xs12 text-xs-center v-if="tour.route">
+              <h1 class="textpres2--text font-weight-bold">
+                Tu próximo viaje
+              </h1>
+            </v-flex>
+              -->
+            <v-flex xs12 text-xs-center v-if="!tour.route">
+              <v-layout row wrap v-if="isCompleted">
+                <v-flex xs12>
+                  <img
+                    src="../../../../../static/img/ilustrations/fish-min.png"
+                    height="250"
+                  />
+                </v-flex>
+                <v-flex xs12 text-xs-center mt-3>
+                  <span class="textpres3--text subheading font-weight-bold">
+                    Aquí aparecerá tu viaje creado más cercano
+                  </span>
+                </v-flex>
+                <v-flex xs12 text-xs-left mt-4>
+                  <span class="textpres2--text title font-weight-bold">
+                    Lo mejor de compartir tu vehículo
+                  </span>
+                </v-flex>
+                <v-flex xs12 text-xs-left mt-1>
+                  <span class="secondary--text subheading">
+                    Ahorra
+                  </span>
+                  <br />
+                  <span class="text-why textpres3--text"
+                    >Reducirás los gastos del viaje. Porque podrás cobrar una
+                    cantidad por cada asiento. (Solo con esta ventaja, ya vale
+                    la pena compartir tu viaje).<br />
+                  </span>
+                </v-flex>
+                <v-flex xs12 text-xs-left mt-3>
+                  <span class="secondary--text subheading">
+                    Conoce gente
+                  </span>
+                  <br />
+
+                  <span class="text-why textpres3--text"
+                    >Tendrás compañía para viajar. A todos nos gustan las
+                    historias, pueda que tengas una que contar o haya una que
+                    escuchar.</span
+                  ><br />
+                </v-flex>
+
+                <v-flex xs12 text-xs-left mt-3>
+                  <span class="secondary--text subheading">
+                    Te pone pilas
+                  </span>
+                  <br />
+
+                  <span class="text-why textpres3--text"
+                    >Te anima a estar más atento. Eso no solo es bueno para
+                    quienes llevas, también lo es para ti y para quienes te
+                    esperan.<br /><br />
+                  </span>
+                </v-flex>
+                <v-flex xs12 text-xs-center mt-2>
+                  <v-btn
+                    @click="
+                      $router.push('/none/admin/routes/new/modal-meeting')
+                    "
+                    dark
+                    color="btn-pri-round"
+                    >Publica tu viaje</v-btn
+                  >
+                </v-flex>
+              </v-layout>
+            </v-flex>
             <v-flex xs12 text-xs-center v-if="!isCompleted">
               <v-progress-circular
                 :size="50"
@@ -89,11 +164,6 @@
                   </v-card>
                 </v-layout>
               </v-slide-y-transition>
-            </v-flex>
-            <v-flex xs12 v-else>
-              <h2 class="textpres3--text" v-if="isCompleted">
-                No tienes viajes programados
-              </h2>
             </v-flex>
           </v-layout>
         </div>
@@ -310,4 +380,5 @@ export default {
   },
 };
 </script>
+<style></style>
 <style></style>

@@ -33,11 +33,13 @@
       pb-5
     >
       <v-toolbar height="55px" class="elevation-0 " color="transparent">
+        <!--
         <v-btn flat large icon>
           <v-icon large color="grey lighten-1" @click="$router.go(-1)"
             >arrow_back_ios</v-icon
           >
         </v-btn>
+        -->
         <v-flex xs12 text-xs-left>
           <h2 class="font-weight-bold white--text pr-4">
             {{ paso == 1 ? "Reserva de viaje" : $t("booking-step-2") }}
@@ -302,16 +304,17 @@
       persistent
       :fullscreen="true"
     >
-      <v-card flat class="pa-4" color="white">
-        <v-layout row wrap align-center justify-center class="py-5">
+      <v-card flat color="white">
+        <v-layout row wrap align-center justify-center class="py-5 px-3 container-sm">
           <v-flex xs12 text-xs-center mb-4>
             <img
-              src="../../../static/img/ilustrations/undraw_instant_support_elxh.svg"
-              height="200"
+              src="../../../static/img/ilustrations/timeout-min.png"
+              height="400"
             />
           </v-flex>
-          <v-flex xs12 ml-2 class="text-xs-center px-5">
-            <h2 class="textpres--tex">{{ $t("mssg-time-finish-no-tour") }}</h2>
+          <v-flex xs12 class="text-xs-center">
+            <h2 class="textpres2--text">{{ $t("mssg-time-finish-no-tour") }}</h2>
+            <br />
             <br />
             <v-btn
               large
@@ -333,12 +336,13 @@
       <v-card flat class="pa-4" color="white">
         <v-layout row wrap align-center justify-center py-5>
           <v-flex xs12 text-xs-center mb-4>
-            <v-icon color="error" size="100px"
-              >fas fa-exclamation-triangle</v-icon
-            >
+            <img
+              src="../../../static/img/ilustrations/error-min.png"
+              height="300"
+            />
           </v-flex>
           <v-flex xs12 ml-2 class="text-xs-center px-5" mt-3>
-            <h2 class="textpres3--text">Problemas al reservar este viaje</h2>
+            <h2 class="textpres2--text">Problemas al reservar este viaje</h2>
             <br />
             <v-btn
               large
@@ -357,16 +361,16 @@
       persistent
       :fullscreen="true"
     >
-      <v-card flat class="pa-4" color="textpres2">
-        <v-layout row wrap align-center justify-center class="py-5">
+      <v-card flat class="pa-4" color="white">
+        <v-layout row wrap align-center justify-center class="py-5 container-sm">
           <v-flex xs12 text-xs-center>
             <img
-              src="../../../static/img/ilustrations/undraw_Astronaut_xkogreen.svg"
+              src="../../../static/img/ilustrations/successful-min.png"
               height="300"
             />
           </v-flex>
           <v-flex xs12 text-xs-center py-2 mt-5>
-            <h1 class="textgreen--text">
+            <h1 class="secondary--text">
               ¡Felicidades!<br />Tu reserva fue exitosa
             </h1>
           </v-flex>
@@ -970,7 +974,7 @@ export default {
         //console.log("beferodestroy")
         this.beforeLoadPage(session);
         //this.$router.replace("/timeout");
-        this.dialogTimeout = true;
+        this.dialogTimeout = true && !this.isSoldSuccess;
       }
     },
     getPaymentMethods() {
@@ -1315,7 +1319,8 @@ export default {
 }
 
 .menu-phones {
-  background: linear-gradient(302deg, #0a3741, #0a3741) !important;
+  background: #00aff5;
+  /*background: linear-gradient(302deg, #0a3741, #0a3741) !important;*/
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;

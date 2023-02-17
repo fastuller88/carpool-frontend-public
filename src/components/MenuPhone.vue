@@ -344,10 +344,6 @@ export default {
     ModalUserChange,
   },
   data() {
-    const textTypeTrip = this.$store.state.isDriver
-      ? "Mis viajes"
-      : "Mis solicitudes";
-
     return {
       data: {},
       showBackBtn: false,
@@ -371,7 +367,7 @@ export default {
           icon: "home",
         },
         {
-          text: textTypeTrip,
+          text: undefined,
           link: "/admin/tours/list-tours",
           divider: false,
           notification: false,
@@ -470,7 +466,10 @@ export default {
     "$store.state.showNofifications": function(val) {
       this.itemsListButtons[2].notification = this.$store.state.showNofifications;
     },
-    "$store.state.company": function(val) {},
+    "$store.state.isDriver": function(val) {
+      let textTypeTrip = val ? "Mis viajes" : "Mis solicitudes";
+      this.itemsListButtons[1].text = textTypeTrip;
+    },
     $route(to, from) {
       /*console.log(this.$router)*/
       this.showBackBtn = to.name !== "home" && to.name !== "thankyou";
@@ -670,6 +669,9 @@ export default {
     /*this.configPage(this.$store.state.company);*/
 
     this.itemsListButtons[2].notification = this.$store.state.showNofifications;
+    this.itemsListButtons[1].text = this.$store.state.isDriver
+      ? "Mis viajes"
+      : "Mis solicitudes";
     this.session = localStorage.getItem("token") != null;
     this.$i18n.locale = localStorage.getItem("locale") || "es";
     this.cambiarIdiomaDecrip(this.$i18n.locale);

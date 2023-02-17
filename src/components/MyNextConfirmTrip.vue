@@ -1,17 +1,18 @@
 <template>
   <v-layout align-center row wrap class="my-3 mx-2">
-    <v-flex xs12 style="background:#708c91" class="pa-0 ma-0">
+    <v-flex xs12 class="pa-0 ma-0 primary2">
       <v-progress-linear
-        background-color="textpres3"
+        background-color="primary2"
+        :indeterminate="true"
         color="greenintense"
         height="4"
         value="15"
       ></v-progress-linear>
-      <v-list class="textpres3">
+      <v-list class="primary2">
         <template>
           <v-list-tile @click="gotoReservation">
             <v-list-tile-content class="text-xs-left">
-              <span class="white--text">
+              <span class="secondary--text">
                 Tu viaje
                 {{ tour.route.stops[0].city }} -
                 {{ tour.route.stops[tour.route.stops.length - 1].city }}
@@ -32,7 +33,7 @@
               >
                 <polyline
                   fill="none"
-                  stroke="#FFF"
+                  stroke="#0a3741"
                   stroke-width="2"
                   stroke-linecap="round"
                   stroke-linejoin="round"
@@ -69,8 +70,7 @@ export default {
     convertDate(date) {
       return moment(date).format("ddd DD MMM");
     },
-    gotoReservation() {
-    },
+    gotoReservation() {},
     getNextReservation() {
       let companyId = localStorage.getItem("companyId");
       let data = {

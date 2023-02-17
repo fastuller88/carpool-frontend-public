@@ -35,7 +35,7 @@ export const MEETING_PLACE = true;
 export const DEFAULT_LEAD = 15;
 
 //tiempo para finalizar el booking
-export const MINUTES4BOOKING = 10;
+export const MINUTES4BOOKING = 1;
 
 export const OPTIONS_PLACES = optionsPlaces;
 

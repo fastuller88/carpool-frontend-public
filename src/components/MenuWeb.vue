@@ -19,6 +19,7 @@
           </router-link>
         </v-toolbar-title>
         <v-spacer></v-spacer>
+        <!--
         <div class="px-3" v-if="$store.state.isDriver">
           <router-link to="/" @click.native="refreshMyActivity">
             <v-layout>
@@ -28,6 +29,7 @@
             </v-layout>
           </router-link>
         </div>
+        -->
 
         <div class="px-3" v-if="$store.state.isDriver">
           <router-link to="/none/admin/request/tours">
@@ -350,6 +352,10 @@ export default {
     "$store.state.showNofifications": function(val) {
       console.log("showNofifications", val);
       this.itemsListButtons[2].notification = this.$store.state.showNofifications;
+    },
+    "$store.state.isDriver": function(val) {
+      let textTypeTrip = val ? "Mis viajes" : "Mis solicitudes";
+      this.itemsListButtons[1].text = textTypeTrip;
     },
     "$store.getters.isAuthenticated"(val) {
       this.session = localStorage.getItem("token") != null;
