@@ -30,7 +30,9 @@
                             </div>
                           </v-flex>
                         </transition>
-                        <MyNextConfirmTrip />
+                        <v-flex xs12>
+                          <MyNextConfirmTrip />
+                        </v-flex>
                         <v-flex xs12 v-if="!$store.state.isAuthenticated">
                           <SubHeaderHome
                             @handlerHeaderIsLoaded="handlerHeaderIsLoaded"

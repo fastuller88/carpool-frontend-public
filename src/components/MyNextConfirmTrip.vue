@@ -1,28 +1,46 @@
 <template>
-  <v-layout align-center row wrap class="my-3 mx-2">
-    <v-flex xs12 class="pa-0 ma-0 primary2">
-      <v-progress-linear
-        background-color="primary2"
-        :indeterminate="true"
-        color="greenintense"
-        height="4"
-        value="15"
-      ></v-progress-linear>
-      <v-list class="primary2">
-        <template>
-          <v-list-tile @click="gotoReservation">
-            <v-list-tile-content class="text-xs-left">
-              <span class="secondary--text">
-                Tu viaje
-                {{ tour.route.stops[0].city }} -
-                {{ tour.route.stops[tour.route.stops.length - 1].city }}
+  <router-link :to="link" class="third--text text-why" v-if="tour._id">
+    <v-layout row wrap>
+      <v-flex xs12>
+        <v-layout align-center row wrap class="primary2 secondary--text">
+          <v-flex xs12 class="pa-0 ma-0">
+            <v-progress-linear
+              background-color="primary2"
+              :indeterminate="false"
+              :color="status.class"
+              height="5"
+              value="100"
+            ></v-progress-linear>
+          </v-flex>
+          <v-flex xs11>
+            <v-layout row wrap pa-2>
+              <v-flex xs12>
+                <v-layout>
+                  <v-flex xs12 class="text-xs-right">
+                    <v-layout row wrap aling-center>
+                      <v-icon small :color="status.class" class="mr-2">{{
+                        tour.cancelled ? "fas fa-ban" : "circle"
+                      }}</v-icon
+                      ><span :class="status.class + '--text body-2'">{{
+                        status.text
+                      }}</span>
+                    </v-layout>
+                  </v-flex>
+                </v-layout>
+                <span class="text-truncate">
+                  {{ tour.route.stops[0].city }} -
+                  {{ tour.route.stops[tour.route.stops.length - 1].city }}
+                </span>
                 <br />
-                {{ convertDate(tour.date) }} a las
-                {{ tour.departure }}
-              </span>
-            </v-list-tile-content>
-            <v-spacer></v-spacer>
-            <v-list-tile-action>
+                <span>
+                  {{ convertDate(tour.date) }} a las
+                  {{ tour.departure }}
+                </span>
+              </v-flex>
+            </v-layout>
+          </v-flex>
+          <v-flex xs1 v-if="showArrow">
+            <v-layout align-center justify-center row fill-height>
               <svg
                 viewBox="0 0 24 24"
                 xmlns="http://www.w3.org/2000/svg"
@@ -41,12 +59,12 @@
                   points="9 18 15 12 9 6"
                 ></polyline>
               </svg>
-            </v-list-tile-action>
-          </v-list-tile>
-        </template>
-      </v-list>
-    </v-flex>
-  </v-layout>
+            </v-layout>
+          </v-flex>
+        </v-layout>
+      </v-flex>
+    </v-layout>
+  </router-link>
 </template>
 
 <script>
@@ -62,6 +80,14 @@ export default {
   data() {
     return {
       tour: {},
+      message: {},
+      classBox: "greenintense",
+      showArrow: false,
+      link: undefined,
+      status: {
+        text: "",
+        class: "",
+      },
     };
   },
   watch: {},
@@ -70,17 +96,57 @@ export default {
     convertDate(date) {
       return moment(date).format("ddd DD MMM");
     },
-    gotoReservation() {},
     getNextReservation() {
       let companyId = localStorage.getItem("companyId");
+
       let data = {
         companyId: companyId,
-        active: false,
-        cancelled: true,
       };
-      HTTP.post("schedule/find/tours/filter", data)
+
+      HTTP.post("tour/nextbookedtour", data)
         .then((response) => {
-          this.tour = response.data[0];
+          console.log(response);
+          this.tour = response.data;
+          if (this.tour._id) {
+            this.link =
+              "/booking/find/" +
+              this.tour.seats.booking_tracks.id_booking +
+              "/none";
+            /*this.tour.cancelled = false;*/
+
+            const bkt = this.tour.seats.booking_tracks;
+
+            if (!this.tour.cancelled && bkt.req_status === "sent") {
+              this.status = {
+                text: "Esperando aceptación del conductor",
+                class: "userLevel2",
+              };
+            }
+
+            if (!this.tour.cancelled && bkt.req_status === "reject") {
+              this.status = {
+                text: "Solicitud rechazada",
+                class: "textredintense",
+              };
+            }
+
+            if (!this.tour.cancelled && bkt.req_status === "ok") {
+              this.status = {
+                text: "Confirmado",
+                class: "greenintense",
+              };
+
+              this.showArrow = true;
+            }
+
+            if (this.tour.cancelled) {
+              this.link = "/";
+              this.status = {
+                text: "Cancelado",
+                class: "textredintense",
+              };
+            }
+          }
         })
         .catch((e) => {
           console.log(e);
@@ -102,5 +168,9 @@ export default {
 
 .v-progress-linear {
   margin: 0px !important;
+}
+
+a {
+  text-decoration-line: none;
 }
 </style>
