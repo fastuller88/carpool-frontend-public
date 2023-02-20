@@ -361,12 +361,12 @@
       persistent
       :fullscreen="true"
     >
-      <v-card flat class="pa-4" color="white">
+      <v-card flat class="pa-4" color="textgreen">
         <v-layout row wrap align-center justify-center class="py-5 container-sm">
           <v-flex xs12 text-xs-center>
             <img
-              src="../../../static/img/ilustrations/successful-min.png"
-              height="300"
+              src="../../../static/img/ilustrations/horsegirl-min.png"
+              height="330"
             />
           </v-flex>
           <v-flex xs12 text-xs-center py-2 mt-5>

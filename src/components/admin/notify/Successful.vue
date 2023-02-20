@@ -1,15 +1,14 @@
 <template>
-  <v-content class="textgreen" style="margin-top:-10px; z-index:1">
-    <v-container fill-height class="container-sm">
-      <v-layout align-center justify-center row wrap fill-height
-        class="container-sm">
+  <v-dialog v-model="show" max-width="360" persistent :fullscreen="true">
+    <v-card flat class="pa-4" color="textgreen">
+      <v-layout row wrap align-center justify-center class="py-5 container-sm">
         <v-flex xs12 text-xs-center align-center>
-          <img :src="notify.img" height="300" />
+          <img :src="notify.img" width="250" />
         </v-flex>
 
-        <v-flex xs12 text-xs-center>
+        <v-flex xs12 text-xs-center mt-3>
           <span
-            class="highlighted secondary--text"
+            class="secondary--text"
             style="font-size:20px"
             v-html="notify.body"
           ></span>
@@ -30,8 +29,8 @@
           }}</v-btn>
         </v-flex>
       </v-layout>
-    </v-container>
-  </v-content>
+    </v-card>
+  </v-dialog>
 </template>
 <script>
 require("../../../../static/css/style.css");
@@ -40,6 +39,7 @@ export default {
   components: {},
   data() {
     return {
+      show: true,
       COMPANY_DOMAIN: "/" + localStorage.getItem("domain"),
       notify: { title: "", body: "", link: "", img: "", button: "" },
       type: undefined,
@@ -47,6 +47,11 @@ export default {
   },
   methods: {
     click(link) {
+      if(link === "/") {
+        this.$router.replace(link);
+        return;
+      }
+
       if (this.$route.query.req) {
         this.$router.replace(link);
       } else {
@@ -64,7 +69,7 @@ export default {
           /*body:*/
           /*"Gracias por evaluar. Tus opiniones son muy importantes para la Comunidad. Permite que las demás personas puedan basar su confianza en tu antigua experiencia.",*/
           body:
-            "¡Gracias por evaluar! <br /><br />Tus opiniones son muy importantes para la Comunidad.<br /><br />Si Kombicar te está siendo útil, te dejamos un enlace para que nos colabores.",
+            "<strong>¡Gracias por evaluar!</strong> <br /><br />Tus opiniones son muy importantes para la Comunidad.<br /><br />Si Kombicar te está siendo útil, te dejamos un enlace para que nos colabores.",
           link: "/admin/settings/out-comments",
           img: "../../../../../static/img/ilustrations/evaluatethaks-min.png",
           button: "En otro momento",
@@ -75,10 +80,9 @@ export default {
         this.notify = {
           title: "",
           body:
-            "Ya has evaluado a este usuario. <br/> Tus opiniones son muy importantes para la Comunidad. Permite que las demás personas puedan basar su confianza en tu antigua experiencia. <br/> ¡Gracias!",
+            "<strong>Ya has evaluado a este usuario</strong> <br/> <br/> Tus opiniones son muy importantes para la Comunidad. <br /> <br /> Permite que las demás personas puedan basar su confianza en tu antigua experiencia. <br/> <br/> ¡Gracias!",
           link: "/admin/messages/list",
-          img:
-            "../../../../../static/img/ilustrations/undraw_Feeling_of_joy_re_cqko.svg",
+          img: "../../../../../static/img/ilustrations/evaluatedone-min.png",
           button: "Continuar",
         };
         break;
@@ -99,11 +103,11 @@ export default {
         this.notify = {
           title: "",
           body:
-            "¡Tu oferta de viaje ha sido enviada!<br/><br/>Mantente pendiente de las solicitudes<br/> de reserva que recibes de los viajeros",
+            "<strong>¡Tu oferta de viaje ha sido enviada!</strong><br/><br/>Mantente pendiente de las solicitudes<br/> de reserva que recibes de los viajeros.",
           link: "/",
           button: "Estupendo",
           img:
-            "../../../../../static/img/ilustrations/undraw_Email_campaign_re_m6k5.svg",
+            "../../../../../static/img/ilustrations/invitationsent-min.png",
         };
         break;
     }

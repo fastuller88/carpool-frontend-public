@@ -1,7 +1,7 @@
 <template>
-  <v-content class="textgreen" style="margin-top:-10px; z-index:1">
-    <v-container>
-      <v-layout justify-center row wrap align-center class="container-sm">
+  <v-dialog v-model="show" max-width="360" persistent :fullscreen="true">
+    <v-card flat class="pa-4" color="textgreen">
+      <v-layout row wrap align-center justify-center class="py-5 container-sm">
         <v-flex xs12 text-xs-center align-center>
           <img
             v-if="isDriver"
@@ -21,8 +21,7 @@
           </h2>
           <h2 v-else class="highlighted secondary--text">
             ¡Tu solicitud ha sido publicada!<br /><br />
-            La comunidad de Kombicar ya puede
-            enviarte invitaciones.
+            La comunidad de Kombicar ya puede enviarte invitaciones.
           </h2>
 
           <br />
@@ -48,8 +47,8 @@
           }}</v-btn>
         </v-flex>
       </v-layout>
-    </v-container>
-  </v-content>
+    </v-card>
+  </v-dialog>
 </template>
 <script>
 require("../../../../../static/css/style.css");
@@ -61,6 +60,7 @@ export default {
     return {
       COMPANY_DOMAIN: "/" + localStorage.getItem("domain"),
       isDriver: true,
+      show: true,
     };
   },
   methods: {

@@ -133,7 +133,7 @@ export default {
             if (!this.tour.cancelled && bkt.req_status === "ok") {
               this.status = {
                 text: "Confirmado",
-                class: "greenintense",
+                class: "textgreen",
               };
 
               this.showArrow = true;
