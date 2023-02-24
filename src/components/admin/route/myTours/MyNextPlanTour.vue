@@ -22,8 +22,10 @@
               <v-layout row wrap v-if="isCompleted">
                 <v-flex xs12>
                   <img
-                    src="../../../../../static/img/ilustrations/fish-min.png"
-                    height="250"
+                    position="center center"
+                    contain
+                    src="../../../../../static/img/ilustrations/maind-min.png"
+                    height="280"
                   />
                 </v-flex>
                 <v-flex xs12 text-xs-center mt-3>
@@ -43,8 +45,7 @@
                   <br />
                   <span class="text-why textpres3--text"
                     >Reducirás los gastos del viaje. Porque podrás cobrar una
-                    cantidad por cada asiento. (Solo con esta ventaja, ya vale
-                    la pena compartir tu viaje).<br />
+                    cantidad por cada asiento.
                   </span>
                 </v-flex>
                 <v-flex xs12 text-xs-left mt-3>
@@ -54,9 +55,7 @@
                   <br />
 
                   <span class="text-why textpres3--text"
-                    >Tendrás compañía para viajar. A todos nos gustan las
-                    historias, pueda que tengas una que contar o haya una que
-                    escuchar.</span
+                    >Tendrás compañía para viajar.</span
                   ><br />
                 </v-flex>
 
@@ -67,12 +66,10 @@
                   <br />
 
                   <span class="text-why textpres3--text"
-                    >Te anima a estar más atento. Eso no solo es bueno para
-                    quienes llevas, también lo es para ti y para quienes te
-                    esperan.<br /><br />
+                    >Te anima a estar más atento mientras conduces.
                   </span>
                 </v-flex>
-                <v-flex xs12 text-xs-center mt-2>
+                <v-flex xs12 text-xs-center mt-2 v-if="!$vuetify.breakpoint.xsOnly">
                   <v-btn
                     @click="
                       $router.push('/none/admin/routes/new/modal-meeting')
