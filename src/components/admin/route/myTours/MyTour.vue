@@ -175,6 +175,7 @@ import moment from "moment";
 moment.locale("es");
 import { HTTP } from "../../../../app.config";
 import store from "../../../../store";
+let isFromHome = false;
 
 export default {
   name: "plan-tour-publication",
@@ -210,6 +211,7 @@ export default {
     },
   },
   beforeRouteEnter(to, from, next) {
+    isFromHome = from.path === "/";
     if (to.query.dialog) {
       next(to.path);
     } else {
@@ -253,7 +255,12 @@ export default {
   mounted() {},
   methods: {
     gotoLisTours() {
-      this.$router.replace(`${this.COMPANY_DOMAIN}/admin/tours/list-tours`);
+      console.log(isFromHome)
+      if (isFromHome) {
+        this.$router.replace("/");
+      } else {
+        this.$router.replace(`${this.COMPANY_DOMAIN}/admin/tours/list-tours`);
+      }
     },
     cancelTour() {
       let data = {
@@ -269,7 +276,8 @@ export default {
               title: "Cancelación denegada",
               // message: "No se puede cancelar este viaje porque tienes reservas confirmadas. En este caso solo se puede cancelar un viaje con 12 horas de anticipación. Contacta con tus viajeros para informarles de la cancelación y ellos puedan buscar un nuevo viaje. ",
               message:
-                "No se puede cancelar este viaje debido a que ya tienes reservas confirmadas. Por favor, comunícate con ellos a través de sus números de teléfono.", type: "error",
+                "No se puede cancelar este viaje debido a que ya tienes reservas confirmadas. Por favor, comunícate con ellos a través de sus números de teléfono.",
+              type: "error",
               duration: 20000,
               // offset: 50,
               // position: 'top-left'

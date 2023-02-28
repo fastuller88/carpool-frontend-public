@@ -43,10 +43,11 @@
     >
       <v-card flat class="pa-4" color="textpres">
         <v-layout row wrap align-center justify-center class="py-5">
-          <v-flex xs12 text-xs-center mt-5>
-            <v-icon color="error" size="100px"
-              >fas fa-exclamation-triangle</v-icon
-            >
+          <v-flex xs12 text-xs-center >
+            <img
+              width="200"
+              src="../../../../static/img/ilustrations/error-min.png"
+            />
           </v-flex>
           <v-flex
             xs12
@@ -57,8 +58,23 @@
             style="max-width:360px"
           >
             <h1 class="white--text">
-              Estas a punto de eliminar tu cuenta con todos tus datos.
+              Estás a punto de eliminar tu cuenta con todos tus datos.
             </h1>
+            <br />
+            <br />
+            <h4 class="white--text">
+              Escribe "{{ textSecurityWord }}" para confirmar la eliminación.
+            </h4>
+            <br />
+            <br />
+            <v-text-field
+              no-resize
+              outline
+              single-line
+              hide-details
+              v-model="securityWord"
+              :placeholder="textSecurityWord"
+            ></v-text-field>
           </v-flex>
           <v-flex
             xs12
@@ -116,8 +132,10 @@ export default {
   },
   data() {
     return {
+      securityWord: "",
       showDialog: false,
       showCompleteButton: false,
+      textSecurityWord: "kombi fuera",
     };
   },
   filters: {},
@@ -127,6 +145,7 @@ export default {
     "$route.query"(val) {
       if (val.dialogcancel) this.showDialog = !this.showDialog;
       else this.showDialog = false;
+      this.securityWord = "";
     },
   },
   methods: {
@@ -136,14 +155,16 @@ export default {
         userId: localStorage.getItem("userId"),
       };
 
-      HTTP.post("admin/account/delete", data)
-        .then((response) => {
-          this.showCompleteButton = true;
-          this.logout();
-        })
-        .catch((err) => {
-          console.log(err);
-        });
+      if (this.securityWord === this.textSecurityWord) {
+        HTTP.post("admin/account/delete", data)
+          .then((response) => {
+            this.showCompleteButton = true;
+            this.logout();
+          })
+          .catch((err) => {
+            console.log(err);
+          });
+      }
     },
     showInfo(message) {
       this.$notify({

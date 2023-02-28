@@ -455,11 +455,11 @@
       :fullscreen="true"
     >
       <v-card flat class="pa-4" color="white">
-        <v-layout row wrap align-center justify-center class="py-5">
+        <v-layout row wrap align-center justify-center class="py-5 container-sm">
           <v-flex xs12 text-xs-center mb-4>
             <img
-              src="../../../static/img/ilustrations/undraw_instant_support_elxh.svg"
-              height="200"
+              src="../../../static/img/ilustrations/timeout-min.png"
+              height="400"
             />
           </v-flex>
           <v-flex xs12 ml-2 class="text-xs-center px-5">
@@ -485,9 +485,10 @@
       <v-card flat class="pa-4" color="white">
         <v-layout row wrap align-center justify-center py-5>
           <v-flex xs12 text-xs-center mb-4>
-            <v-icon color="error" size="100px"
-              >fas fa-exclamation-triangle</v-icon
-            >
+            <img
+              src="../../../static/img/ilustrations/error-min.png"
+              height="300"
+            />
           </v-flex>
           <v-flex xs12 ml-2 class="text-xs-center px-5" mt-3>
             <h2 class="textpres3--text">Problemas al reservar este viaje</h2>
@@ -509,16 +510,16 @@
       persistent
       :fullscreen="true"
     >
-      <v-card flat class="pa-4" color="textpres2">
-        <v-layout row wrap align-center justify-center class="py-5">
+      <v-card flat class="pa-4" color="textgreen">
+        <v-layout row wrap align-center justify-center class="py-5 container-sm">
           <v-flex xs12 text-xs-center>
             <img
-              src="../../../static/img/ilustrations/undraw_Astronaut_xkogreen.svg"
-              height="300"
+              src="../../../static/img/ilustrations/horsegirl-min.png"
+              height="330"
             />
           </v-flex>
           <v-flex xs12 text-xs-center py-2 mt-5>
-            <h1 class="textgreen--text">
+            <h1 class="secondary--text">
               ¡Felicidades!<br />Tu reserva fue exitosa
             </h1>
           </v-flex>
@@ -545,12 +546,12 @@
         <v-layout row wrap align-center justify-center class="py-5">
           <v-flex xs12 text-xs-center>
             <img
-              src="../../../static/img/ilustrations/undraw_Letter_re_8m03.svg"
-              height="300"
+              src="../../../static/img/ilustrations/requestsent-min.png"
+              height="400"
             />
           </v-flex>
           <v-flex xs12 text-xs-center py-2 mt-5>
-            <h1 class="white--text">
+            <h1 class="secondary--text">
               Tu solicitud ha sido enviada al conductor
             </h1>
           </v-flex>

@@ -5,15 +5,15 @@
         <v-list-tile @click="click(item)">
           <v-list-tile-content class="text-xs-left">
             <v-list-tile-title
-              class="textpres3--text text-xs-left font-weight-black"
+              class="textpres3--text text-xs-left font-weight-regular"
             >
-              <h4 class="font-weight-black">{{ getTitle(item) }}</h4>
+              <h4 :class="item.read ? 'font-weight-regular' : 'font-weight-bold'">{{ getTitle(item) }}</h4>
             </v-list-tile-title>
             <v-list-tile-sub-title>
               <!-- <v-layout row wrap align-center pl-1> -->
               <!-- <v-layout row wrap align-center pl v-if="item.booking"> -->
               <v-layout row wrap align-center v-if="showInfoTour(item)">
-                <span class="textpres3--text font-weight-bold">{{
+                <span class="textpres3--text font-weight-regular">{{
                   item.body.split("-")[0]
                 }}</span>
                 <svg
@@ -37,7 +37,7 @@
                     <path d="M22 12H2"></path>
                   </g>
                 </svg>
-                <span class="textpres3--text font-weight-bold">{{
+                <span class="textpres3--text font-weight-regular">{{
                   item.body.split("-")[1]
                 }}</span>
               </v-layout>
@@ -135,6 +135,12 @@ export default {
             break;
           case "BOOKED_DRIVER":
             title = item.sender.name + " ha reservado tu viaje";
+            break;
+          case "BOOKING_CANCELLED_DRIVER":
+            title = item.sender.name + " ha cancelado su reserva";
+            break;
+          case "CR_BOOKING_CANCELLED_DRIVER":
+            title = item.sender.name + " ha cancelado su envío de encomienda";
             break;
           case "CR_BOOKED_DRIVER":
             title = item.sender.name + " ha reservado una encomienda";

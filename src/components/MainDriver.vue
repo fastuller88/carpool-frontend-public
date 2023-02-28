@@ -10,7 +10,7 @@
                   <v-flex xs12>
                     <v-card max-width="520" flat class="mx-auto">
                       <v-layout column>
-                        <v-flex xs12 text-xs-center>
+                        <v-flex xs12 text-xs-center v-if="!isShowMap">
                           <h1 class="textpres2--text font-weight-bold">
                             Tu próximo viaje
                           </h1>
@@ -108,6 +108,7 @@ export default {
   },
   data() {
     return {
+      isShowMap: false,
       refMyNextPlaTour: 1001,
       fillingData: false,
       messages: [],
@@ -146,6 +147,8 @@ export default {
       this.path = `/search/trip/info/${this.tour.idTour}/track/${this.tour.id}/${this.totalPassangers}`;
     },
     "$route.query"(val) {
+      this.isShowMap = val.id ? true : false;
+
       if (val.dialog) {
         this.showDialog = !this.showDialog;
       } else {

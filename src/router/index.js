@@ -393,7 +393,7 @@ const routerOptions = [
   {
     path: "/account/modal-user",
     name: "modalUserApp",
-    component: "account/modalUser",
+    component: "account/ModalUser",
   },
   {
     path: "/account/change-modal-user",

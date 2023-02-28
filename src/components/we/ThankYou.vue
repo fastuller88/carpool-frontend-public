@@ -78,7 +78,7 @@
             v-if="finishDonate && error"
             class="highlighted textpres2--text"
             style="font-size:20px"
-            >Puesdes volver a intentarlo.</span
+            >Puedes volver a intentarlo.</span
           >
           <br /><br />
           <v-btn

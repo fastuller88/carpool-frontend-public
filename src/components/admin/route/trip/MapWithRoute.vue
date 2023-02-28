@@ -6,24 +6,15 @@
 <script>
 require("../../../../../static/css/style.css");
 import {
-  HTTP,
   MBOX_ACC_TOKEN,
-  PLACES_ALGOLIA_TOKEN,
-  PLACES_ALGOLIA_API_ID,
-  URL_TIMEZINEDB,
-  KEY_TIMEZONEDB
 } from "../../../../app.config";
-import store from "../../../../store";
 import * as _ from 'underscore';
 import axios from 'axios';
 // var unirest = require('unirest');
 
 const mapboxgl = require('mapbox-gl/dist/mapbox-gl.js')
-var departureMark = null
-var arrivalMark = null
 
 var mapSimple
-var myLayer
 
 export default {
   props: {
@@ -62,7 +53,8 @@ export default {
   },
   mounted() {
 
-    let route = JSON.parse(localStorage.getItem('route'));
+    /*let route = JSON.parse(localStorage.getItem('route'));*/
+
     let altura = 55;
     let vm = this;
 

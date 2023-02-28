@@ -9,7 +9,7 @@
           <v-flex md9>
             <v-layout row wrap>
               <v-flex md12>
-                <v-card flat class="box-dashboard pa-4">
+                <v-card flat class="box-dashboard pa-4" v-if="isCompleted">
                   <v-layout row wrap>
                     <v-flex xs12>
                       <v-layout row wrap>

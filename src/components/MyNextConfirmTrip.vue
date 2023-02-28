@@ -28,13 +28,13 @@
                   </v-flex>
                 </v-layout>
                 <span class="text-truncate">
-                  {{ tour.route.stops[0].city }} -
-                  {{ tour.route.stops[tour.route.stops.length - 1].city }}
+                  {{ tour.reservationData.origin }} -
+                  {{ tour.reservationData.arrival }}
                 </span>
                 <br />
                 <span>
-                  {{ convertDate(tour.date) }} a las
-                  {{ tour.departure }}
+                  {{ convertDate(tour.reservationData.departure) }} a las
+                  {{ tour.reservationData.departureTime }}
                 </span>
               </v-flex>
             </v-layout>
@@ -105,8 +105,8 @@ export default {
 
       HTTP.post("tour/nextbookedtour", data)
         .then((response) => {
-          console.log(response);
           this.tour = response.data;
+          console.log("nextbookedtour", this.tour);
           if (this.tour._id) {
             this.link =
               "/booking/find/" +

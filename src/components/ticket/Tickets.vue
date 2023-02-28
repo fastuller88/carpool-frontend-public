@@ -6,8 +6,16 @@
           <v-layout wrap justify-center row fill-height align-center>
             <v-card width="580" class="transparent" flat>
               <div v-if="show && tickets.length > 0" ref="content">
-                <v-container fluid grid-list-md>
-                  <v-layout row wrap>
+                <v-container fluid grid-list-md px-0>
+                  <v-layout row wrap px-0>
+                    <v-flex xs12 v-if="booking.status === 'cancelled'">
+                      <el-alert
+                        title="Has cancelado esta reserva"
+                        type="error"
+                        :closable="false"
+                      >
+                      </el-alert>
+                    </v-flex>
                     <v-flex xs12>
                       <v-list subheader>
                         <v-list-tile avatar>
@@ -35,8 +43,9 @@
                                 >
                                   <p>
                                     ¡Felicidades {{ user }}! <br />
-                                    Ya puedes preparar tu encomienda. Cuentas
-                                    con <strong>{{ company.name }}</strong> para
+                                    Ya puedes preparar tu encomienda. <br />
+                                    Cuentas con
+                                    <strong>{{ company.name }}</strong> para
                                     enviarla.<br /><br />Este es el número de
                                     {{ company.name }}:
                                     <a :href="getFormattUrlForWpp()">{{
@@ -49,7 +58,7 @@
                                   <p>
                                     ¡Felicidades {{ user }}! <br />
                                     Ya puedes preparar las maletas para tu
-                                    viaje.
+                                    viaje. <br /><br />
                                     <strong>{{ company.name }}</strong> cuenta
                                     contigo para viajar juntos.<br /><br />Este
                                     es el número de {{ company.name }}:
@@ -77,6 +86,7 @@
                         Tu reserva
                       </h1>
                     </v-flex>
+
                     <v-flex xs12 md12 order-xs2 order-sm2 order-md2 order-lg2>
                       <v-layout row wrap>
                         <v-flex
@@ -264,6 +274,28 @@
                         </v-flex>
                       </v-layout>
                     </v-flex>
+                    <v-flex
+                      xs12
+                      order-xs3
+                      px-2
+                      v-if="booking.status !== 'cancelled'"
+                    >
+                      <v-list>
+                        <template>
+                          <v-list-tile
+                            @click="$router.push('?dialogcancel=true')"
+                          >
+                            <v-list-tile-content class="text-xs-left">
+                              <v-list-tile-title
+                                class="primary--text font-weight-bold"
+                              >
+                                Cancelar reserva
+                              </v-list-tile-title>
+                            </v-list-tile-content>
+                          </v-list-tile>
+                        </template>
+                      </v-list>
+                    </v-flex>
                   </v-layout>
                 </v-container>
               </div>
@@ -279,6 +311,71 @@
         </div>
       </v-slide-y-transition>
     </div>
+    <v-dialog
+      v-model="showDialog"
+      transition="dialog-bottom-transition"
+      :fullscreen="true"
+    >
+      <v-card flat class="pa-4" color="textpres">
+        <v-layout row wrap align-center justify-center class="py-5">
+          <v-flex xs12 text-xs-center mt-5>
+            <!-- <img src="../../../../../static/img/ilustrations/undraw_towing_6yy4.svg" width="300" /> -->
+            <v-icon color="error" size="100px"
+              >fas fa-exclamation-triangle</v-icon
+            >
+          </v-flex>
+          <v-flex
+            xs12
+            text-xs-center
+            py-2
+            mt-5
+            v-if="!showCompleteButton"
+            style="max-width:360px"
+          >
+            <h1 class="white--text">
+              Estás a punto de cancelar tu reservación. <br />
+            </h1>
+          </v-flex>
+          <v-flex
+            xs12
+            class="text-xs-center"
+            px-3
+            mt-4
+            v-if="showCompleteButton"
+          >
+            <v-icon size="50" color="greenintense">fas fa-check-circle</v-icon
+            ><br /><br />
+            <v-btn
+              large
+              dark
+              style="height:56px;"
+              @click="gotoListMessages"
+              color="btn-pri"
+              >Continuar</v-btn
+            >
+          </v-flex>
+          <v-flex xs12 class="text-xs-center" px-3 mt-5 v-else>
+            <!-- <v-btn large style="height:56px;" dark @click="$router.go(-1)" color="btn-pri-round">No</v-btn> -->
+            <v-btn
+              @click="$router.go(-1)"
+              color="white"
+              style="height:48px; width:48px;"
+              fab
+              dark
+            >
+              <v-icon color="primary">close</v-icon>
+            </v-btn>
+            <v-btn
+              large
+              style="height:56px;"
+              @click="cancelReservation"
+              color="button-destruction"
+              >Cancelar reserva</v-btn
+            >
+          </v-flex>
+        </v-layout>
+      </v-card>
+    </v-dialog>
   </div>
 </template>
 <script>
@@ -298,6 +395,8 @@ export default {
   },
   data() {
     return {
+      showCompleteButton: false,
+      showDialog: false,
       totalTickets: 0,
       isBookingPackages: false,
       user: localStorage.getItem("name"),
@@ -325,12 +424,34 @@ export default {
   },
   watch: {
     "$route.query"(val) {
+      if (val.dialogcancel) this.showDialog = !this.showDialog;
+      else this.showDialog = false;
+
       this.showMap = val.id ? true : false;
       this.idStop = val.id;
     },
   },
   computed: {},
   methods: {
+    gotoListMessages() {
+      this.$router.replace(`/none/admin/messages/list`);
+    },
+    cancelReservation() {
+      let data = {
+        idTour: this.tour._id,
+        idBooking: this.idBooking,
+      };
+
+      console.log(data);
+
+      HTTP.post("cancelbooking", data)
+        .then((response) => {
+          this.showCompleteButton = true;
+        })
+        .catch((e) => {
+          console.log(e);
+        });
+    },
     formattPhoneNumber(number) {
       if (!number) return "";
       let phone = number.toString();
@@ -381,7 +502,6 @@ export default {
         HTTP.get("external/booking/find/" + this.idBooking)
           .then((res) => {
             this.isLoading = false;
-            //console.log(res)
             this.booking = res.data;
             if (this.booking) {
               this.show = true;

@@ -78,7 +78,7 @@ export default {
       }
     },
     fillInAddress(place) {
-      /*console.log(place);*/
+      console.log(place);
       this.response.latlng.lat = place.geometry.location.lat();
       this.response.latlng.lng = place.geometry.location.lng();
       this.response.type = "street";
@@ -121,12 +121,16 @@ export default {
         }
       }
 
+      this.response.city = this.city !== undefined ? this.city : this.response.name;
+
       this.response.street =
         this.response.city === this.response.name
           ? "Puerta"
           : this.response.name;
 
       this.response.value = `${this.response.street}, ${address1}`;
+
+      console.log("object place", this.response);
     },
   },
 };

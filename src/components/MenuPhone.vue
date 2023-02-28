@@ -471,8 +471,9 @@ export default {
       this.itemsListButtons[1].text = textTypeTrip;
     },
     $route(to, from) {
-      /*console.log(this.$router)*/
-      this.showBackBtn = to.name !== "home" && to.name !== "thankyou";
+      /*console.log(to)*/
+      this.showBackBtn = to.name !== "home" && to.name !== "thankyou" ||
+        (to.name == "home" && to.query.id);
       routeBeforeEnter = from.name;
       let isOpen = to.query.dialogMenu;
       if (isOpen !== "true") {

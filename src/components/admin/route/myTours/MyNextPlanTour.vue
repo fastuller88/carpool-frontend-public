@@ -25,12 +25,12 @@
                     position="center center"
                     contain
                     src="../../../../../static/img/ilustrations/maind-min.png"
-                    height="280"
+                    height="230"
                   />
                 </v-flex>
                 <v-flex xs12 text-xs-center mt-3>
                   <span class="textpres3--text subheading font-weight-bold">
-                    Aquí aparecerá tu viaje creado más cercano
+                    Aquí aparecerá tu próximo viaje
                   </span>
                 </v-flex>
                 <v-flex xs12 text-xs-left mt-4>
@@ -69,7 +69,12 @@
                     >Te anima a estar más atento mientras conduces.
                   </span>
                 </v-flex>
-                <v-flex xs12 text-xs-center mt-2 v-if="!$vuetify.breakpoint.xsOnly">
+                <v-flex
+                  xs12
+                  text-xs-center
+                  mt-2
+                  v-if="!$vuetify.breakpoint.xsOnly"
+                >
                   <v-btn
                     @click="
                       $router.push('/none/admin/routes/new/modal-meeting')
@@ -246,7 +251,7 @@ export default {
           return track.master_path;
         });
         this.idTrack = track[0].id;
-        this.objectListButton.link = `/admin/tours/${this.tour._id}/options`;
+        this.objectListButton.link = `/admin/tours/${this.tour._id}/options?from=home`;
         this.isDriver = !this.tour.modal_tour.includes("-user");
         // console.log(this.tour, this.idTrack)
         this.populateBookings();

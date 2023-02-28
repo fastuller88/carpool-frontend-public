@@ -945,6 +945,8 @@ export default {
         this.notification.subtype !== "TOUR_CANCELLED_USER" &&
         this.notification.subtype !== "TOUR_OFFER_DRIVER" &&
         this.notification.subtype !== "TOUR_OFFER_REJECT_DRIVER" &&
+        this.notification.subtype !== "BOOKING_CANCELLED_USER" &&
+        this.notification.subtype !== "CR_BOOKING_CANCELLED_USER" &&
         this.notification.subtype !== "CR_BOOKING_ACCEPT_DRIVER"
       ) {
         this.$router.push("/user/profile/" + idProfile);
@@ -1028,6 +1030,8 @@ export default {
         this.notification.subtype == "TOUR_CANCELLED_USER" ||
         this.notification.subtype == "TOUR_OFFER_DRIVER" ||
         this.notification.subtype == "TOUR_OFFER_REJECT_DRIVER" ||
+        this.notification.subtype == "BOOKING_CANCELLED_USER" ||
+        this.notification.subtype == "CR_BOOKING_CANCELLED_USER" ||
         this.notification.subtype == "CR_BOOKING_ACCEPT_DRIVER"
       ) {
         result = urlweb + "kombicarnotifications.svg";
