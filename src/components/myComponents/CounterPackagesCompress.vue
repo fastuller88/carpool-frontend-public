@@ -137,6 +137,8 @@ export default {
       description: "",
       dialog: false,
       min: 0,
+      minBox: 0,
+      minFolder: 0,
     };
   },
   watch: {
@@ -190,7 +192,8 @@ export default {
       }
     },
     add(type) {
-      console.log(type, this.packages.box, this.maxBox)
+      console.log(type, this.packages.box, this.maxBox);
+
       if (type == "box") {
         if (this.packages.box < this.maxBox) {
           this.packages.box++;
@@ -200,24 +203,38 @@ export default {
           this.packages.folder++;
         }
       }
+
+      this.minFolder = this.packages.box > 0 ? 0 : 1;
+      this.minBox = this.packages.folder > 0 ? 0 : 1;
     },
     less(type) {
-      console.log(type, this.packages.folder, this.maxFolder)
+      console.log(type, this.packages.folder, this.maxFolder);
+      console.log(this.minBox, this.minFolder);
+
+      this.minFolder = this.packages.box > 0 ? 0 : 1;
+      this.minBox = this.packages.folder > 0 ? 0 : 1;
+
       // console.log(type)
       if (type == "box") {
-        if (this.packages.box > this.min && this.packages.folder > 0) {
+        if (
+          this.packages.folder !== 0 ||
+          (this.packages.folder === 0 && this.packages.box > 1)
+        ) {
           this.packages.box--;
         }
       } else {
-        if (this.packages.folder > this.min && this.packages.box > 0) {
+        if (
+          this.packages.box !== 0 ||
+          (this.packages.box === 0 && this.packages.folder > 1)
+        ) {
           this.packages.folder--;
         }
       }
     },
   },
   created() {
-    if(this.available) {
-      this.maxBox  = this.available;
+    if (this.available) {
+      this.maxBox = this.available;
       this.maxFolder = this.available;
     }
 
@@ -232,5 +249,4 @@ export default {
   mounted() {},
 };
 </script>
-<style scoped>
-</style>
+<style scoped></style>

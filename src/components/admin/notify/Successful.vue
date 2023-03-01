@@ -1,35 +1,42 @@
 <template>
   <v-dialog v-model="show" max-width="360" persistent :fullscreen="true">
-    <v-card flat class="pa-4" color="textgreen">
-      <v-layout row wrap align-center justify-center class="py-5 container-sm">
-        <v-flex xs12 text-xs-center align-center>
-          <img :src="notify.img" width="250" />
-        </v-flex>
+    <v-layout
+      row
+      wrap
+      fill-height
+      align-center
+      justify-center
+      class="textgreen"
+      py-5
+      px-2
+    >
+      <v-flex xs12 text-xs-center align-center>
+        <img :src="notify.img" width="300" />
+      </v-flex>
 
-        <v-flex xs12 text-xs-center mt-3>
-          <span
-            class="secondary--text"
-            style="font-size:20px"
-            v-html="notify.body"
-          ></span>
-          <br />
-          <br />
-          <v-btn
-            v-if="type === 'evaluate'"
-            @click="$router.push('/we/donate')"
-            dark
-            class="btn-third-round"
-            color="third"
-          >
-            <v-icon left dark>favorite</v-icon>
-            Pa las colas
-          </v-btn>
-          <v-btn color="btn-pri-round" dark @click="click(notify.link)" large>{{
-            notify.button
-          }}</v-btn>
-        </v-flex>
-      </v-layout>
-    </v-card>
+      <v-flex xs12 text-xs-center mt-3>
+        <span
+          class="secondary--text"
+          style="font-size:20px"
+          v-html="notify.body"
+        ></span>
+        <br />
+        <br />
+        <v-btn
+          v-if="type === 'evaluate'"
+          @click="$router.push('/we/donate')"
+          dark
+          class="btn-third-round"
+          color="third"
+        >
+          <v-icon left dark>favorite</v-icon>
+          Pa las colas
+        </v-btn>
+        <v-btn color="btn-pri-round" dark @click="click(notify.link)" large>{{
+          notify.button
+        }}</v-btn>
+      </v-flex>
+    </v-layout>
   </v-dialog>
 </template>
 <script>
@@ -47,7 +54,7 @@ export default {
   },
   methods: {
     click(link) {
-      if(link === "/") {
+      if (link === "/") {
         this.$router.replace(link);
         return;
       }
@@ -106,8 +113,7 @@ export default {
             "<strong>¡Tu oferta de viaje ha sido enviada!</strong><br/><br/>Mantente pendiente de las solicitudes<br/> de reserva que recibes de los viajeros.",
           link: "/",
           button: "Estupendo",
-          img:
-            "../../../../../static/img/ilustrations/invitationsent-min.png",
+          img: "../../../../../static/img/ilustrations/invitationsent-min.png",
         };
         break;
     }

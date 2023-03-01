@@ -304,28 +304,35 @@
       persistent
       :fullscreen="true"
     >
-      <v-card flat color="white">
-        <v-layout row wrap align-center justify-center class="py-5 px-3 container-sm">
-          <v-flex xs12 text-xs-center mb-4>
-            <img
-              src="../../../static/img/ilustrations/timeout-min.png"
-              height="400"
-            />
-          </v-flex>
-          <v-flex xs12 class="text-xs-center">
-            <h2 class="textpres2--text">{{ $t("mssg-time-finish-no-tour") }}</h2>
-            <br />
-            <br />
-            <v-btn
-              large
-              dark
-              @click="$router.replace('/search/car/passenger')"
-              color="btn-pri-round"
-              >{{ $t("back") }}</v-btn
-            >
-          </v-flex>
-        </v-layout>
-      </v-card>
+      <v-layout
+        row
+        wrap
+        align-center
+        fill-height
+        justify-center
+        class="py-5 px-3 white"
+      >
+        <v-flex xs12 text-xs-center mb-4>
+          <img
+            src="../../../static/img/ilustrations/timeout-min.png"
+            height="400"
+          />
+        </v-flex>
+        <v-flex xs12 class="text-xs-center">
+          <h1 class="textpres2--text">
+            {{ $t("mssg-time-finish-no-tour") }}
+          </h1>
+          <br />
+          <br />
+          <v-btn
+            large
+            dark
+            @click="$router.replace('/search/car/passenger')"
+            color="btn-pri-round"
+            >{{ $t("back") }}</v-btn
+          >
+        </v-flex>
+      </v-layout>
     </v-dialog>
     <v-dialog
       v-model="dialogError"
@@ -333,102 +340,112 @@
       persistent
       :fullscreen="true"
     >
-      <v-card flat class="pa-4" color="white">
-        <v-layout row wrap align-center justify-center py-5>
-          <v-flex xs12 text-xs-center mb-4>
-            <img
-              src="../../../static/img/ilustrations/error-min.png"
-              height="300"
-            />
-          </v-flex>
-          <v-flex xs12 ml-2 class="text-xs-center px-5" mt-3>
-            <h2 class="textpres2--text">Problemas al reservar este viaje</h2>
-            <br />
-            <v-btn
-              large
-              dark
-              @click="$router.replace('/search/car/passenger')"
-              color="btn-pri-round"
-              >{{ $t("back") }}</v-btn
-            >
-          </v-flex>
-        </v-layout>
-      </v-card>
+      <v-layout
+        row
+        wrap
+        align-center
+        justify-center
+        py-5
+        fill-height
+        class="white"
+      >
+        <v-flex xs12 text-xs-center mb-4>
+          <img
+            src="../../../static/img/ilustrations/error-min.png"
+            height="300"
+          />
+        </v-flex>
+        <v-flex xs12 ml-2 class="text-xs-center px-5" mt-3>
+          <h1 class="textpres2--text">Problemas al reservar este viaje</h1>
+          <br />
+          <v-btn
+            large
+            dark
+            @click="$router.replace('/search/car/passenger')"
+            color="btn-pri-round"
+            >{{ $t("back") }}</v-btn
+          >
+        </v-flex>
+      </v-layout>
     </v-dialog>
     <v-dialog
       v-model="isSoldSuccess"
-      max-width="360"
+      max-width="400"
       persistent
       :fullscreen="true"
     >
-      <v-card flat class="pa-4" color="textgreen">
-        <v-layout row wrap align-center justify-center class="py-5 container-sm">
-          <v-flex xs12 text-xs-center>
-            <img
-              src="../../../static/img/ilustrations/horsegirl-min.png"
-              height="330"
-            />
-          </v-flex>
-          <v-flex xs12 text-xs-center py-2 mt-5>
-            <h1 class="secondary--text">
-              ¡Felicidades!<br />Tu reserva fue exitosa
-            </h1>
-          </v-flex>
-          <v-flex xs12 class="text-xs-center" px-3 mt-4>
-            <v-btn
-              large
-              dark
-              style="height:56px;"
-              @click="goToTickets"
-              color="btn-pri-round"
-              >{{ $t("menu-print") }}</v-btn
-            >
-          </v-flex>
-        </v-layout>
-      </v-card>
+      <v-layout
+        row
+        wrap
+        align-center
+        fill-height
+        justify-center
+        class="py-5 textgreen"
+      >
+        <v-flex xs12 text-xs-center>
+          <img
+            src="../../../static/img/ilustrations/horsegirl-min.png"
+            height="330"
+          />
+        </v-flex>
+        <v-flex xs12 text-xs-center py-2 mt-5>
+          <h1 class="secondary--text">
+            ¡Felicidades!<br />Tu reserva fue exitosa
+          </h1>
+        </v-flex>
+        <v-flex xs12 class="text-xs-center" px-3 mt-4>
+          <v-btn
+            large
+            dark
+            style="height:56px;"
+            @click="goToTickets"
+            color="btn-pri-round"
+            >{{ $t("menu-print") }}</v-btn
+          >
+        </v-flex>
+      </v-layout>
     </v-dialog>
     <v-dialog v-model="isPreBooking" :fullscreen="true">
-      <v-card flat class="pa-4" color="textgreen" max-width="560">
-        <v-layout row wrap align-center justify-center class="py-5">
-          <v-flex xs12 text-xs-center>
-            <img
-              src="../../../static/img/ilustrations/requestsent-min.png"
-              height="400"
-            />
-            <!-- <v-icon color="greengit" size="130px">fas fa-check-circle</v-icon> -->
-          </v-flex>
-          <v-flex xs12 text-xs-center py-2 mt-5>
-            <h1 class="textpres2--text">
-              Tu solicitud ha sido enviada al conductor
-            </h1>
-          </v-flex>
-          <v-flex xs12 class="text-xs-center" px-3 mt-4>
-            <v-btn
-              large
-              style="height:56px;"
-              dark
-              @click="gotoMessages"
-              color="btn-pri-round"
-              >Estupendo</v-btn
-            >
-          </v-flex>
-        </v-layout>
-      </v-card>
+      <v-layout
+        fill-height
+        row
+        wrap
+        align-center
+        justify-center
+        class="py-5 textgreen"
+      >
+        <v-flex xs12 text-xs-center>
+          <img
+            src="../../../static/img/ilustrations/requestsent-min.png"
+            height="400"
+          />
+          <!-- <v-icon color="greengit" size="130px">fas fa-check-circle</v-icon> -->
+        </v-flex>
+        <v-flex xs12 text-xs-center py-2 mt-5>
+          <h1 class="textpres2--text">
+            Tu solicitud ha sido enviada al conductor
+          </h1>
+        </v-flex>
+        <v-flex xs12 class="text-xs-center" px-3 mt-4>
+          <v-btn
+            large
+            style="height:56px;"
+            dark
+            @click="gotoMessages"
+            color="btn-pri-round"
+            >Estupendo</v-btn
+          >
+        </v-flex>
+      </v-layout>
     </v-dialog>
   </div>
 </template>
 <script>
 require("../../../static/css/style.css");
 import io from "socket.io-client";
-import {
-  URLWEB,
-  HTTP,
-  APIENDPOINT,
-  MINUTES4BOOKING,
-} from "../../app.config";
+import { URLWEB, HTTP, APIENDPOINT, MINUTES4BOOKING } from "../../app.config";
 import axios from "axios";
 import SummaryTrip from "./SummaryTrip";
-
 
 const SummaryPricesTrip = () =>
   import(
@@ -1023,7 +1040,7 @@ export default {
           this.asientos = response.data.seats;
           this.tramo = response.data.tramo;
           this.horario = response.data.track;
-          console.log("esto", this.horario)
+          console.log("esto", this.horario);
           this.driverId = response.data.track.company._id;
           this.isOwner =
             this.horario.company._id == localStorage.getItem("companyId");

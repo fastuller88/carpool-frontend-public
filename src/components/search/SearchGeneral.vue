@@ -14,10 +14,10 @@
         class="mb-3"
       >
         <v-tab>
-          <span class="white--text">Asientos</span>
+          <span class="white--text title">Asientos</span>
         </v-tab>
         <v-tab>
-          <span class="white--text"> Encomiendas</span>
+          <span class="white--text title">Encomiendas</span>
         </v-tab>
       </v-tabs>
       <v-form v-model="valid" ref="form" lazy-validation>

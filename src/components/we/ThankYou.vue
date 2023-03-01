@@ -21,11 +21,10 @@
         </v-flex>
         <v-flex xs12 text-xs-left>
           <v-flex xs12 text-xs-center>
-            <span
+            <h1
               v-if="!finishDonate"
-              class="highlighted secondary--text"
-              style="font-size:28px"
-              >Espera por favor...</span
+              class="secondary--text"
+              >Espera por favor...</h1
             >
           </v-flex>
           <span
@@ -67,18 +66,16 @@
           >
         </v-flex>
         <v-flex xs12 v-if="error && finishDonate" text-xs-center>
-          <span
+          <h1
             v-if="finishDonate && error"
-            class="highlighted secondary--text"
-            style="font-size:28px"
-            >Parece que algo salió mal y nos quedamos sin colas.</span
+            class="secondary--text"
+            >Parece que algo salió mal y nos quedamos sin colas.</h1
           >
           <br /><br />
-          <span
+          <h2
             v-if="finishDonate && error"
-            class="highlighted textpres2--text"
-            style="font-size:20px"
-            >Puedes volver a intentarlo.</span
+            class="textpres2--text"
+            >Puedes volver a intentarlo.</h2
           >
           <br /><br />
           <v-btn

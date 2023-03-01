@@ -454,27 +454,32 @@
       persistent
       :fullscreen="true"
     >
-      <v-card flat class="pa-4" color="white">
-        <v-layout row wrap align-center justify-center class="py-5 container-sm">
-          <v-flex xs12 text-xs-center mb-4>
-            <img
-              src="../../../static/img/ilustrations/timeout-min.png"
-              height="400"
-            />
-          </v-flex>
-          <v-flex xs12 ml-2 class="text-xs-center px-5">
-            <h2 class="textpres--tex">{{ $t("mssg-time-finish-no-tour") }}</h2>
-            <br />
-            <v-btn
-              large
-              dark
-              @click="$router.replace('/search/car/package')"
-              color="btn-pri-round"
-              >{{ $t("back") }}</v-btn
-            >
-          </v-flex>
-        </v-layout>
-      </v-card>
+      <v-layout
+        row
+        wrap
+        fill-height
+        align-center
+        justify-center
+        class="py-5 white"
+      >
+        <v-flex xs12 text-xs-center mb-4>
+          <img
+            src="../../../static/img/ilustrations/timeout-min.png"
+            height="400"
+          />
+        </v-flex>
+        <v-flex xs12 ml-2 class="text-xs-center px-5">
+          <h2 class="textpres--tex">{{ $t("mssg-time-finish-no-tour") }}</h2>
+          <br />
+          <v-btn
+            large
+            dark
+            @click="$router.replace('/search/car/package')"
+            color="btn-pri-round"
+            >{{ $t("back") }}</v-btn
+          >
+        </v-flex>
+      </v-layout>
     </v-dialog>
     <v-dialog
       v-model="dialogError"
@@ -510,31 +515,36 @@
       persistent
       :fullscreen="true"
     >
-      <v-card flat class="pa-4" color="textgreen">
-        <v-layout row wrap align-center justify-center class="py-5 container-sm">
-          <v-flex xs12 text-xs-center>
-            <img
-              src="../../../static/img/ilustrations/horsegirl-min.png"
-              height="330"
-            />
-          </v-flex>
-          <v-flex xs12 text-xs-center py-2 mt-5>
-            <h1 class="secondary--text">
-              ¡Felicidades!<br />Tu reserva fue exitosa
-            </h1>
-          </v-flex>
-          <v-flex xs12 class="text-xs-center" px-3 mt-4>
-            <v-btn
-              large
-              dark
-              style="height:56px;"
-              @click="goToTickets"
-              color="btn-pri-round"
-              >{{ $t("menu-print") }}</v-btn
-            >
-          </v-flex>
-        </v-layout>
-      </v-card>
+      <v-layout
+        row
+        wrap
+        align-center
+        fill-height
+        justify-center
+        class="py-5 textgreen"
+      >
+        <v-flex xs12 text-xs-center>
+          <img
+            src="../../../static/img/ilustrations/horsegirl-min.png"
+            height="330"
+          />
+        </v-flex>
+        <v-flex xs12 text-xs-center py-2 mt-5>
+          <h1 class="secondary--text">
+            ¡Felicidades!<br />Tu reserva fue exitosa
+          </h1>
+        </v-flex>
+        <v-flex xs12 class="text-xs-center" px-3 mt-4>
+          <v-btn
+            large
+            dark
+            style="height:56px;"
+            @click="goToTickets"
+            color="btn-pri-round"
+            >{{ $t("menu-print") }}</v-btn
+          >
+        </v-flex>
+      </v-layout>
     </v-dialog>
     <v-dialog
       v-model="isPreBooking"
@@ -542,53 +552,52 @@
       persistent
       :fullscreen="true"
     >
-      <v-card flat class="pa-4" color="textgreen">
-        <v-layout row wrap align-center justify-center class="py-5">
-          <v-flex xs12 text-xs-center>
-            <img
-              src="../../../static/img/ilustrations/requestsent-min.png"
-              height="400"
-            />
-          </v-flex>
-          <v-flex xs12 text-xs-center py-2 mt-5>
-            <h1 class="secondary--text">
-              Tu solicitud ha sido enviada al conductor
-            </h1>
-          </v-flex>
-          <v-flex xs12 class="text-xs-center" px-3 mt-4>
-            <v-btn
-              large
-              style="height:56px;"
-              dark
-              @click="gotoMessages"
-              color="btn-pri-round"
-              >Estupendo</v-btn
-            >
-          </v-flex>
-        </v-layout>
-      </v-card>
+      <v-layout
+        fill-height
+        row
+        wrap
+        align-center
+        justify-center
+        class="py-5 textgreen"
+      >
+        <v-flex xs12 text-xs-center>
+          <img
+            src="../../../static/img/ilustrations/requestsent-min.png"
+            height="400"
+          />
+          <!-- <v-icon color="greengit" size="130px">fas fa-check-circle</v-icon> -->
+        </v-flex>
+        <v-flex xs12 text-xs-center py-2 mt-5>
+          <h1 class="secondary--text">
+            Tu solicitud ha sido enviada al conductor
+          </h1>
+        </v-flex>
+        <v-flex xs12 class="text-xs-center" px-3 mt-4>
+          <v-btn
+            large
+            style="height:56px;"
+            dark
+            @click="gotoMessages"
+            color="btn-pri-round"
+            >Estupendo</v-btn
+          >
+        </v-flex>
+      </v-layout>
     </v-dialog>
   </div>
 </template>
 <script>
-import {
-  URLWEB,
-  HTTP,
-  APIENDPOINT,
-  MINUTES4BOOKING,
-} from "../../app.config";
+import { URLWEB, HTTP, APIENDPOINT, MINUTES4BOOKING } from "../../app.config";
 import axios from "axios";
 import SummaryTrip from "./SummaryTrip";
 import VueTimers from "vue-timers/mixin";
 import * as _ from "underscore";
-
 
 const SummaryPricesTrip = () =>
   import(
     /* webpackChunkName: "SummaryPricesTrip" */
     "./SummaryPricesTrip"
   );
-
 
 export default {
   components: {

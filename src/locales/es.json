@@ -69,7 +69,7 @@
     "number-booking" : "Número de reserva",
     "mssg-no-resullt-tickets" : "Lo sentimos, no se han encontrado reservas para los datos ingresados",
     "mssg-time-finish" : "Tiempo de espera terminado. Es posible que los asientos ya no estén disponibles",
-    "mssg-time-finish-no-tour" : "El tiempo de espera ha terminado o es posible que este viaje ya no este disponible",
+    "mssg-time-finish-no-tour" : "El tiempo de espera ha terminado.",
     "back" : "Regresar",
     "refresh" : "Refrescar",    
     "goto-home" : "Ir al inicio",   

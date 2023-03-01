@@ -43,7 +43,7 @@
     >
       <v-card flat class="pa-4" color="textpres">
         <v-layout row wrap align-center justify-center class="py-5">
-          <v-flex xs12 text-xs-center >
+          <v-flex xs12 text-xs-center>
             <img
               width="200"
               src="../../../../static/img/ilustrations/error-min.png"
@@ -163,6 +163,13 @@ export default {
           })
           .catch((err) => {
             console.log(err);
+            this.$notify({
+              title: "Problemas al eliminar",
+              message:
+                "No se puede eliminar tu cuenta con todos tus datos, debido a que cuentas con viajes o reservas activas, por favor cancela los viajes, reservas y solicitudes e inténalo nuevamente",
+              type: "error",
+              duration: 10000,
+            });
           });
       }
     },
