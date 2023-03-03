@@ -494,7 +494,11 @@ export default {
       if (this.$route.name === "donate" && routeBeforeEnter !== "more-app") {
         this.$router.replace("/");
       } else {
-        history.back();
+        if(window.history.length === 0) {
+          this.$router.push("/");
+        }else {
+          history.back();
+        }
       }
     },
     gotoHome() {
@@ -668,6 +672,7 @@ export default {
   created() {
     // console.log(this.$store.getters.isAuthenticated)
     /*this.configPage(this.$store.state.company);*/
+
 
     this.itemsListButtons[2].notification = this.$store.state.showNofifications;
     this.itemsListButtons[1].text = this.$store.state.isDriver

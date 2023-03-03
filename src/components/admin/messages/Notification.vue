@@ -278,6 +278,7 @@
                 text-xs-center
               >
                 <el-alert
+                  v-if="isCompletedActionButtons"
                   :title="titleResponse"
                   :type="typeAlert"
                   :closable="false"
@@ -455,6 +456,7 @@ export default {
   components: {},
   data() {
     return {
+      isCompletedActionButtons: false,
       diffTime: "",
       tourReq: {},
       loadingStatusOffer: false,
@@ -620,6 +622,7 @@ export default {
         });
     },
     checkreqstatusbooking() {
+      this.isCompletedActionButtons = false;
       // let isOwner = this.actualCompany  == this.messages.receiver ? true : false;
       let data = {
         idTour: this.notification.tour.id,
@@ -627,6 +630,7 @@ export default {
       };
       HTTP.post("external/checkreqstatusbooking", data)
         .then((response) => {
+          this.isCompletedActionButtons = true;
           this.showButtonsResponse =
             response.data.status == "unresponsed" ? true : false;
           this.titleResponse =
@@ -638,6 +642,7 @@ export default {
         .catch((e) => {
           console.log(e);
           console.log("fail checkreqstatusbooking " + e);
+          this.isCompletedActionButtons = true;
           this.showButtonsResponse = false;
         });
     },
