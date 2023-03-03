@@ -17,7 +17,7 @@
       <v-flex xs12 text-xs-center mt-3>
         <span
           class="secondary--text"
-          style="font-size:20px"
+          style="font-size:18px"
           v-html="notify.body"
         ></span>
         <br />
@@ -76,7 +76,7 @@ export default {
           /*body:*/
           /*"Gracias por evaluar. Tus opiniones son muy importantes para la Comunidad. Permite que las demás personas puedan basar su confianza en tu antigua experiencia.",*/
           body:
-            "<strong>¡Gracias por evaluar!</strong> <br /><br />Tus opiniones son muy importantes para la Comunidad.<br /><br />Si Kombicar te está siendo útil, te dejamos un enlace para que nos colabores.",
+            "<h1>¡Gracias por evaluar!</h1> <br />Tus opiniones son muy importantes para la Comunidad.<br /><br /><span>Si Kombicar te está siendo útil, te dejamos un enlace para que nos colabores.</span>",
           link: "/admin/settings/out-comments",
           img: "../../../../../static/img/ilustrations/evaluatethaks-min.png",
           button: "En otro momento",
@@ -87,7 +87,7 @@ export default {
         this.notify = {
           title: "",
           body:
-            "<strong>Ya has evaluado a este usuario</strong> <br/> <br/> Tus opiniones son muy importantes para la Comunidad. <br /> <br /> Permite que las demás personas puedan basar su confianza en tu antigua experiencia. <br/> <br/> ¡Gracias!",
+            "<h1>Ya has evaluado a este usuario</h1> <br/>Tus opiniones son muy importantes para la Comunidad. Permite que las demás personas puedan basar su confianza en tu antigua experiencia. <br/> <br/> ¡Gracias!",
           link: "/admin/messages/list",
           img: "../../../../../static/img/ilustrations/evaluatedone-min.png",
           button: "Continuar",

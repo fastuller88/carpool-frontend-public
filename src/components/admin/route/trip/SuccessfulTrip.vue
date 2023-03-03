@@ -22,10 +22,10 @@
       </v-flex>
       <v-flex xs12 text-xs-center>
         <h1 v-if="isDriver" class="secondary--text">
-          ¡Tu viaje ha sido publicado! <br /><br />
+          ¡Viaje publicado!<br /><br />
         </h1>
         <h1 v-else class="secondary--text">
-          ¡Tu solicitud ha sido publicada!<br /><br />
+          ¡Solicitud publicada!<br /><br />
         </h1>
         <span class="title secondary--text" v-if="isDriver">
           La comunidad de Kombicar ya puede reservar contigo. <br/><br />
@@ -36,7 +36,7 @@
           Así que te notificaremos cuando tengas una invitación.
         </span>
         <br />
-        <span class="subheading secondary--text">
+        <span class="body secondary--text">
           <br />
           Tendrás que estar atento al correo o a las notificaciones de Kombicar.
         </span>
