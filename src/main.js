@@ -413,6 +413,15 @@ router.beforeEach(async function(to, from, next) {
     const isToken =
       token !== null && token !== undefined && token !== "null" && token !== "";
 
+    if(store.state.isInitialNavigation === true){
+      store.state.isInitialNavigation = false;
+    }
+
+    if(store.state.isInitialNavigation === undefined){
+      store.state.isInitialNavigation = true;
+    }
+
+
     //console.log(token, registrationToken);
     //console.log(isToken, isRegistrationToken);
 

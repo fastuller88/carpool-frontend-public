@@ -494,7 +494,7 @@ export default {
       if (this.$route.name === "donate" && routeBeforeEnter !== "more-app") {
         this.$router.replace("/");
       } else {
-        if(window.history.length === 0) {
+        if(this.$store.state.isInitialNavigation) {
           this.$router.push("/");
         }else {
           history.back();

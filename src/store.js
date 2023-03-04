@@ -25,8 +25,12 @@ export default new Vuex.Store({
     codeView: null,
     locale: null,
     company: null,
+    isInitialNavigation: undefined,
   },
   mutations: {
+    setInitialNavigation(state, value) {
+      state.isInitialNavigation = value;
+    },
     setIsDriver(state, isDriver) {
       state.isDriver = isDriver;
     },

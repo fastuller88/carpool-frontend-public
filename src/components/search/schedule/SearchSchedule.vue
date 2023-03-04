@@ -217,8 +217,8 @@
               >
                 <v-flex xs12 text-xs-center mt-4>
                   <img
-                    src="../../../../static/img/ilustrations/undraw_towing_re_wesa.svg"
-                    height="120px"
+                    src="../../../../static/img/ilustrations/cricri-min.png"
+                    height="250px"
                   />
                   <!-- <v-icon size='40' color="textpres3"> sentiment_very_dissatisfied</v-icon> -->
                 </v-flex>

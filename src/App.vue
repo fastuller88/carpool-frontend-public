@@ -43,7 +43,8 @@ export default {
   computed: {
     ...mapState("loader", ["loading"]),
   },
-  watch: {},
+  watch: {
+  },
 
   methods: {
     swipe(direction) {
