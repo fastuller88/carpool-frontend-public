@@ -11,7 +11,12 @@
               id="divContent"
               color="fff"
             >
-              <v-flex xs12>
+              <v-flex xs12 class="box-messg" ma-2>
+                <span class="font-weight-regular">
+                  Usa el chat para acordar algunos detalles del viaje. Cuando
+                  estés listo, reserva para recibir el número de teléfono del
+                  conductor.
+                </span>
                 <!--     <v-alert
       :value="true"
       color="textpres3"
@@ -21,14 +26,21 @@
       Por seguridad {{APP_NAME}} no permite el envío de número de teléfonos. Para los datos del viajero/conductor lo recibirás al email cuando se finalice la reserva.
     </v-alert>   -->
 
+    <!--
                 <el-alert
                   title="Usa el chat para acordar algunos detalles del viaje. Cuando estés listo, reserva para recibir el número de teléfono del conductor."
                   type="info"
                   :closable="false"
                 >
                 </el-alert>
+                -->
               </v-flex>
-              <v-flex xs12 class="messaging-thread-header" px-0>
+              <v-flex
+                xs12
+                class="messaging-thread-header"
+                px-0
+                v-if="isCompleted"
+              >
                 <v-list>
                   <v-list-tile @click="gotoPlanTrip">
                     <v-list-tile-content class="text-xs-left">
@@ -78,59 +90,24 @@
                   </v-list-tile>
                 </v-list>
               </v-flex>
-              <v-layout row wrap pb-5>
-                <v-flex xs12 v-for="(message, index) in chat.messages.content">
-                  <v-flex xs12 v-if="changeDate(message, index)">
-                    <span class="textpres3--text font-weight-bold">{{
-                      convertDate(message.date)
-                    }}</span>
-                  </v-flex>
-                  <div row wrap v-if="message.sender.id == actualCompany">
-                    <ol>
-                      <li>
-                        <div class="kirk-message kirk-active sc-kafWEX kPJDpo">
-                          <div class="kirk-message-content">
-                            <blockquote>
-                              <div class="kirk-label">
-                                <p>{{ message.body }}</p>
-                              </div>
-                            </blockquote>
-                          </div>
-                          <span
-                            class="kirk-text kirk-text-caption sc-ifAKCX cxprdv kirk-message-annotation"
-                            >Enviado - {{ getTime(message.date) }}</span
-                          >
-                          <div
-                            class="sc-dnqmqq dlUgHq"
-                            aria-hidden="true"
-                          ></div>
-                        </div>
-                      </li>
-                    </ol>
-                  </div>
-                  <v-layout row wrap v-else>
-                    <v-flex xs12>
-                      <v-list subheader>
-                        <v-list-tile
-                          avatar
-                          @click="gotoProfile(message.sender.id)"
-                        >
-                          <v-list-tile-avatar>
-                            <img
-                              size="44px"
-                              :src="avatar(message.sender.avatar)"
-                            />
-                          </v-list-tile-avatar>
-                          <v-list-tile-content>
-                            <v-list-tile-title>{{
-                              message.sender.name
-                            }}</v-list-tile-title>
-                          </v-list-tile-content>
-                        </v-list-tile>
-                      </v-list>
+              <transition name="fade">
+                <v-layout row wrap pb-5 v-show="isCompleted">
+                  <v-flex
+                    :key="message._id"
+                    xs12
+                    v-for="(message, index) in chat.messages.content"
+                  >
+                    <v-flex xs12 v-if="changeDate(message, index)">
+                      <span class="textpres3--text font-weight-bold">{{
+                        convertDate(message.date)
+                      }}</span>
+                    </v-flex>
+                    <div row wrap v-if="message.sender.id == actualCompany">
                       <ol>
                         <li>
-                          <div class="kirk-message sc-kafWEX kPJDpo">
+                          <div
+                            class="kirk-message kirk-active sc-kafWEX kPJDpo"
+                          >
                             <div class="kirk-message-content">
                               <blockquote>
                                 <div class="kirk-label">
@@ -140,7 +117,7 @@
                             </div>
                             <span
                               class="kirk-text kirk-text-caption sc-ifAKCX cxprdv kirk-message-annotation"
-                              >{{ getTime(message.date) }}</span
+                              >Enviado - {{ getTime(message.date) }}</span
                             >
                             <div
                               class="sc-dnqmqq dlUgHq"
@@ -149,10 +126,60 @@
                           </div>
                         </li>
                       </ol>
-                    </v-flex>
-                  </v-layout>
-                </v-flex>
-              </v-layout>
+                    </div>
+                    <v-layout row wrap v-else>
+                      <v-flex xs12>
+                        <v-list subheader>
+                          <v-list-tile
+                            avatar
+                            @click="gotoProfile(message.sender.id)"
+                          >
+                            <v-list-tile-avatar>
+                              <img
+                                size="44px"
+                                :src="avatar(message.sender.avatar)"
+                              />
+                            </v-list-tile-avatar>
+                            <v-list-tile-content>
+                              <v-list-tile-title>{{
+                                message.sender.name
+                              }}</v-list-tile-title>
+                            </v-list-tile-content>
+                          </v-list-tile>
+                        </v-list>
+                        <ol>
+                          <li>
+                            <div class="kirk-message sc-kafWEX kPJDpo">
+                              <div class="kirk-message-content">
+                                <blockquote>
+                                  <div class="kirk-label">
+                                    <p>{{ message.body }}</p>
+                                  </div>
+                                </blockquote>
+                              </div>
+                              <span
+                                class="kirk-text kirk-text-caption sc-ifAKCX cxprdv kirk-message-annotation"
+                                >{{ getTime(message.date) }}</span
+                              >
+                              <div
+                                class="sc-dnqmqq dlUgHq"
+                                aria-hidden="true"
+                              ></div>
+                            </div>
+                          </li>
+                        </ol>
+                      </v-flex>
+                    </v-layout>
+                  </v-flex>
+                </v-layout>
+              </transition>
+              <v-flex xs12 v-if="!isCompleted" text-xs-center>
+                <v-progress-circular
+                  :size="50"
+                  color="textgreen"
+                  indeterminate
+                ></v-progress-circular>
+              </v-flex>
               <v-flex
                 xs12
                 class="messaging-thread-footer"
@@ -198,6 +225,7 @@ export default {
     return {
       APP_NAME: APP_NAME,
       explicitNumberContent: "(número confidencial)",
+      isCompleted: false,
       idTrack: "",
       idTour: "",
       idMesage: "",
@@ -314,6 +342,7 @@ export default {
       });
     },
     loadChats() {
+      this.isCompleted = false;
       this.chat._id = this.idMesage;
       HTTP.post("message", {
         id: this.idMesage,
@@ -348,8 +377,11 @@ export default {
             offset: 0,
             easing: "easeInOutCubic",
           });
+
+          this.isCompleted = true;
         })
         .catch((e) => {
+          this.isCompleted = true;
           console.log(e);
         });
     },
@@ -439,11 +471,14 @@ export default {
 };
 </script>
 <style scoped>
-.el-alert--info {
+.box-messg {
   background-color: #f4f4f5 !important;
   color: #909399 !important;
   padding: 12px 12px 12px !important;
-  border: none;
+  border: #f4f4f5 !important;
+  font-size: 12px;
+  line-height: 15px;
+  border-radius: 3px;
 }
 
 .messaging-thread-header {
@@ -590,4 +625,25 @@ ul {
 .iNbrRr {
   padding-top: 8px;
 }
+.fade-enter-active {
+  transition: opacity 1s ease-in-out;
+}
+
+.fade-enter-to {
+  opacity: 1;
+}
+
+.fade-enter {
+  opacity: 0;
+}
+
+/*.theme--light.v-text-field--outline > .v-input__control > .v-input__slot {*/
+/*border: 0px solid rgba(0, 0, 0, 0.54) !important;*/
+/*}*/
+
+/*.theme--light.v-text-field--outline:not(.v-input--is-focused):not(.v-input--has-state)*/
+/*> .v-input__control*/
+/*> .v-input__slot:hover {*/
+/*border: 0px solid rgba(0, 0, 0, 0.54) !important;*/
+/*}*/
 </style>

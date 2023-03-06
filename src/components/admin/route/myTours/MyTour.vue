@@ -58,6 +58,12 @@
                         <v-flex xs12 my-3>
                           <v-divider></v-divider>
                         </v-flex>
+                        <v-flex xs12>
+                          <ListButtons :items="itemsListButtons"></ListButtons>
+                        </v-flex>
+                        <v-flex xs12 my-3>
+                          <v-divider></v-divider>
+                        </v-flex>
                         <v-flex xs12 mt-3 v-if="!tour.cancelled && tour.active">
                           <v-list>
                             <template>
@@ -69,8 +75,8 @@
                                     class="primary--text font-weight-bold"
                                     >{{
                                       isDriver
-                                        ? "Cancelar viaje"
-                                        : "Cancelar solicitud"
+                                        ? "Cancelar tu viaje"
+                                        : "Cancelar tu solicitud"
                                     }}</v-list-tile-title
                                   >
                                 </v-list-tile-content>
@@ -184,6 +190,7 @@ export default {
   },
   data() {
     return {
+      itemsListButtons: [],
       isDriver: true,
       showCompleteButton: false,
       showError: false,
@@ -246,6 +253,21 @@ export default {
         // this.objectListButton.link += this.idTour + '/track/' + this.idTrack + '/1';
         // console.log(this.tour, this.idTrack)
         this.isCompleted = true;
+
+        console.log(this.tour)
+
+        const amountFree = this.tour.unity.seats[0].number;
+
+        this.itemsListButtons = [
+          {
+            text: "Asientos",
+            link: `/admin/tours/${this.idTour}/edit/seats/${amountFree}`,
+          },
+          /*{*/
+          /*text: "Encomiendas",*/
+          /*link: `/admin/tours/${this.idTour}/edit/packages`,*/
+          /*},*/
+        ];
       })
       .catch((e) => {
         console.log(e);
@@ -255,7 +277,7 @@ export default {
   mounted() {},
   methods: {
     gotoLisTours() {
-      console.log(isFromHome)
+      console.log(isFromHome);
       if (isFromHome) {
         this.$router.replace("/");
       } else {

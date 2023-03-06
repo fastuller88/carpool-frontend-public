@@ -71,6 +71,7 @@
                         </v-flex>
                         <v-flex
                           xs12
+                          :key="index"
                           v-if="!item.master_path && item.tramo_secuencial"
                           v-for="(item, index) in routesList"
                         >

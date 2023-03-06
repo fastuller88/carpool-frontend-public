@@ -269,6 +269,11 @@ const routerOptions = [
     component: "admin/route/myTours/PlanTour",
   },
   {
+    path: "/:company/admin/tours/:idTour/edit/seats/:number",
+    name: "edit-seats-tours",
+    component: "admin/route/trip/edit/EditSeats",
+  },
+  {
     path: "/:company/admin/tours/:idTour/options",
     name: "my-tour",
     meta: "ptivate",
@@ -295,6 +300,11 @@ const routerOptions = [
     meta: "both",
     name: "search-options",
     component: "search/SearchOptions",
+  },
+  {
+    path: "/:company/search/request",
+    name: "search-request",
+    component: "search/SearchRequest",
   },
   {
     path: "/:company/booking/tour/:idTour/track/:idTrack",

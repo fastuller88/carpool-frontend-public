@@ -11,7 +11,7 @@
             <v-layout justify-center align-center row wrap>
               <v-flex xs12 class="text-xs-left">
                 <v-layout row wrap>
-                  <v-flex xs6 text-xs-left d-flex align-center py-0>
+                  <v-flex xs10 text-xs-left d-flex align-center py-0>
                     <ul class="kirk-itinerary--highlightRoad">
                       <li
                         class="kirk-itineraryLocation kirk-itineraryLocation--withTime sc-gzVnrw lgOTzR"
@@ -98,7 +98,7 @@
                       </li>
                     </ul>
                   </v-flex>
-                  <v-flex xs6 class="text-xs-right" py-0 align-center>
+                  <v-flex xs2 class="text-xs-right" py-0 align-center>
                     <h2 class="font-weight-bold textpres--text">
                       {{ currency }}
                       {{

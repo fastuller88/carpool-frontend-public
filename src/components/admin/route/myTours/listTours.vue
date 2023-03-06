@@ -73,15 +73,31 @@
                 </v-flex>
                 <v-flex xs12 mt-3 v-else text-xs-center>
                   <h2 class="textpres3--text" v-if="isCompleted">
-                    No tienes viajes activos
+                    {{
+                      $store.state.isDriver
+                        ? "No tienes viajes activos"
+                        : "No tienes solicitudes activas"
+                    }}
                   </h2>
                 </v-flex>
-                <v-flex xs12 mt-3>
+                <v-flex xs12 my-3>
                   <ListButtons
                     :items="[
                       {
                         text: 'Historial',
                         link: '/admin/tours/history/list',
+                      },
+                    ]"
+                  ></ListButtons>
+                </v-flex>
+                <v-flex xs12 my-3 v-if="!$store.state.isDriver">
+                  <ListButtons
+                    color="primary"
+                    icon="add_circle_outline"
+                    :items="[
+                      {
+                        text: 'Nueva solicitud',
+                        link: '/search/request',
                       },
                     ]"
                   ></ListButtons>
@@ -157,7 +173,6 @@ export default {
               if (this.$store.state.isDriver) {
                 return !tour.modal_tour.includes("-user");
               }
-
             });
           }
           // console.log(this.tours)
@@ -179,5 +194,9 @@ export default {
 .radius-15 {
   border-radius: 15px !important;
   margin-top: 3px !important;
+}
+
+a {
+  text-decoration: none !important;
 }
 </style>

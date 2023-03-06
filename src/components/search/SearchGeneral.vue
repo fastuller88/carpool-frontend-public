@@ -81,7 +81,7 @@
                 style="height:35px;"
                 round
                 class="btn-pri-round"
-                >Buscar viajes</v-btn
+                >{{isRequest ? "Buscar viajes" : "Buscar viajes"}}</v-btn
               >
             </v-flex>
             <!--
@@ -143,7 +143,7 @@ export default {
     Counter,
     CounterPackages,
   },
-  props: ["origen", "destino", "fechaSalida", "isFlat"],
+  props: ["origen", "destino", "fechaSalida", "isFlat", "isRequest"],
   data() {
     return {
       modalPackage: false,

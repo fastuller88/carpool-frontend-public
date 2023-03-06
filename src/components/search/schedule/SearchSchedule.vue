@@ -215,10 +215,10 @@
                 row
                 wrap
               >
-                <v-flex xs12 text-xs-center mt-4>
+                <v-flex xs12 text-xs-center>
                   <img
                     src="../../../../static/img/ilustrations/cricri-min.png"
-                    height="250px"
+                    height="150px"
                   />
                   <!-- <v-icon size='40' color="textpres3"> sentiment_very_dissatisfied</v-icon> -->
                 </v-flex>
@@ -274,17 +274,16 @@
                   >
                 </v-flex>
                 <v-flex xs12 px-2 text-xs-center mt-4>
-                  <h2 class="textpres3--text font-weight-black general-font">
+                  <h2 class="secondary--text general-font">
                     ¿No encuentras el viaje que buscas?
                   </h2>
                   <br />
-                  <h3
-                    class="textpres3--text  font-weight-bold
-                    general-font"
+                  <span
+                    class="textpres3--text general-font"
                   >
                     Solicita a la comunidad<br />tu viaje, así animas a que
                     alguien comparta su vehículo.
-                  </h3>
+                  </span>
                 </v-flex>
                 <v-flex xs12 px2 text-xs-center>
                   <v-btn @click="gotoOptionsReq" dark color="btn-pri-round"
@@ -528,6 +527,7 @@ import store from "../../../store";
 // import HTTP from 'HTTP';
 // import SelectForPhones from '../../myComponents/SelectForPhones'
 // import CalendarForPhones from '../../myComponents/CalendarForPhones'
+
 import {
   HTTP,
   MBOX_ACC_TOKEN,
@@ -665,6 +665,8 @@ export default {
       if (to.query.departure && from.fullPath != "/search?dialog=true")
         this.buscar();
       else this.clear();
+
+
     },
     valorWidth(val) {
       //console.log("val")

@@ -11,13 +11,13 @@
       px-2
     >
       <v-flex xs12 text-xs-center align-center>
-        <img :src="notify.img" width="300" />
+        <img :src="notify.img" width="270" />
       </v-flex>
 
       <v-flex xs12 text-xs-center mt-3>
         <span
           class="secondary--text"
-          style="font-size:18px"
+          style="font-size:16px"
           v-html="notify.body"
         ></span>
         <br />
@@ -87,8 +87,7 @@ export default {
         this.notify = {
           title: "",
           body:
-            "<h1>Ya has evaluado a este usuario</h1> <br/>Tus opiniones son muy importantes para la Comunidad. Permite que las demás personas puedan basar su confianza en tu antigua experiencia. <br/> <br/> ¡Gracias!",
-          link: "/admin/messages/list",
+            "<h1>Ya has evaluado a este usuario</h1> <br/>Tus opiniones son muy importantes para la Comunidad.<br /> Permite que las demás personas puedan basar su confianza en tu antigua experiencia. <br/> <br/> ¡Gracias!", link: "/admin/messages/list",
           img: "../../../../../static/img/ilustrations/evaluatedone-min.png",
           button: "Continuar",
         };

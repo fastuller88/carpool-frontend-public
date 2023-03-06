@@ -161,7 +161,7 @@
       <v-toolbar-title>
         <v-layout row wrap align-center>
           <v-btn flat icon class="ma-0" v-if="showBackBtn">
-            <v-icon large color="gris" @click="goBack">arrow_back_ios</v-icon>
+            <v-icon color="gris" @click="goBack">arrow_back_ios</v-icon>
           </v-btn>
 
           <transition name="fade">
