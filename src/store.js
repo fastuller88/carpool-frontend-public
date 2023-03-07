@@ -267,9 +267,29 @@ export default new Vuex.Store({
           ? localStorage.getItem("token")
           : null;
 
-        const registrationToken = localStorage.getItem("registrationToken")
+        const registrationTokenLocalStorage = localStorage.getItem(
+          "registrationToken"
+        )
           ? localStorage.getItem("registrationToken")
           : null;
+
+        console.log(
+          "Try auto login registrationTokenLocalStorage",
+          registrationTokenLocalStorage
+        );
+
+        const urlParams = new URLSearchParams(window.location.search);
+
+        const registrationTokenFromUrl = urlParams.get("registrationToken");
+
+        const registrationToken = registrationTokenLocalStorage
+          ? registrationTokenLocalStorage
+          : registrationTokenFromUrl;
+
+        console.log(
+          "Try auto login registrationTokenFromUrl",
+          registrationTokenFromUrl
+        );
 
         console.log(
           `trying auto login with token: ${token} and registrationToken: ${registrationToken}`
@@ -571,7 +591,6 @@ export default new Vuex.Store({
           router.go(`/?registrationToken=${registrationToken}`);
         })
         .catch((error) => console.log(error));
-
     },
     storeUser({ commit, state }, userData) {
       if (!state.idToken) {
