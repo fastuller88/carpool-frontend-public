@@ -5,10 +5,8 @@
         <h1 class=" textpres2--text font-weight-bold">Nueva solicitud</h1>
       </div>
       <v-layout row wrap class="mt-3">
-        <v-flex xs12 px-2>
-          <el-alert type="info" :closable="false">
-            Primero buscaremos si alguien viaja en tu ruta
-          </el-alert>
+        <v-flex xs12 px-2 class="box-messg" mx-2>
+          Primero buscaremos si alguien viaja en tu ruta en la fecha indicada.
         </v-flex>
         <v-flex mt-3>
           <div>
@@ -117,4 +115,15 @@ export default {
   created() {},
 };
 </script>
-<style></style>
+<style>
+.box-messg {
+  background-color: #f4f4f5 !important;
+  color: #909399 !important;
+  padding: 12px 12px 12px !important;
+  border: #f4f4f5 !important;
+  font-size: 12px;
+  line-height: 15px;
+  border-radius: 3px;
+}
+
+</style>

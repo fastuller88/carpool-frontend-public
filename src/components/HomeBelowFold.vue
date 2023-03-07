@@ -404,6 +404,11 @@
               <div class="pt-0 textpres2--text text-xs-center text-why-2">
                 Podrás calificar el viaje para dar información valiosa a la
                 comunidad.
+                <br />
+                <br />
+
+                También podrás ver la calificación del conductor. Esto como tal,
+                ya es un filtro de fiabilidad.
               </div>
             </v-card>
           </v-flex>
@@ -707,11 +712,11 @@
               Es el primer paso.<br /><br />
               El segundo es cumplir con requisitos de seguridad como: la
               verificación del email, teléfono, CI, licencia de conducir, foto
-              de perfil y placa del vehículo.<br />
+              de perfil.<br />
               Estos datos no serán públicos. Solo serán verificados por Kombicar
-              y en tu perfil asomarán que están validados.<br /><br />
+              y en tu perfil aparecerán que están validados.<br /><br />
               Cuando reserven tu viaje, los pasajeros recibirán tu número de
-              teléfono para contactarte y cuadrar mejor detalles del viaje.
+              teléfono para contactarte y acordar mejor los detalles del viaje.
             </span>
           </v-flex>
 
@@ -727,7 +732,7 @@
 
               Queremos mantenerla así y tu puedes ayudar a que siga de esa
               forma. <br />
-              ¿Cómo? Pulsando 
+              ¿Cómo? Pulsando
 
               <router-link to="/we/donate" class="third--text">
                 PA LAS COLAS
@@ -749,8 +754,8 @@
               </strong>
               <br />
               <br />
-              Seas el que conduce o el que pidió un aventón,
-              tienes que calificar el viaje y contar tu experiencia. <br />
+              Seas el que conduce o el que pidió un aventón, tienes que
+              calificar el viaje y contar tu experiencia. <br />
               Como eres parte de la comunidad, esa acción, ayuda a mantenerla
               segura y cómoda para ti y toda la comunidad.
               <br />
