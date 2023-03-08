@@ -164,8 +164,8 @@ export default new Vuex.Store({
             registrationToken
         )
           .then((res) => {
-            // console.log("si encuentra al usuario")
-            // console.log(res)
+            console.log("login user founded", res);
+
             const now = new Date();
             const expirationDate = new Date(res.data.expiresIn * 1000);
             localStorage.setItem("token", res.data.idToken);
@@ -221,6 +221,7 @@ export default new Vuex.Store({
               })
               .catch((e) => {
                 console.log(e);
+                reject(e);
               });
 
             dispatch("setLogoutTimer", res.data.expiresIn);
@@ -232,7 +233,6 @@ export default new Vuex.Store({
               router.replace(page);
             }
             initialise();
-            resolve();
           })
           .catch((error) => {
             console.log(error);
