@@ -298,15 +298,22 @@ export default {
         socket.emit("SEND_CHAT", { room: this.chat._id, message: message });
       }
       this.text = "";
-      this.$vuetify.goTo(999999, {
+
+      const gotoNumber = this.chat.messages.content.length === 1 ? 0 : 999999;
+
+      this.$vuetify.goTo(gotoNumber, {
         duration: 0,
         offset: 0,
         easing: "easeInOutCubic",
       });
+
     },
     justAddMessage(message) {
       this.chat.messages.content.push(message);
-      this.$vuetify.goTo(999999, {
+
+      const gotoNumber = this.chat.messages.content.length === 1 ? 0 : 999999;
+
+      this.$vuetify.goTo(gotoNumber, {
         duration: 0,
         offset: 0,
         easing: "easeInOutCubic",
@@ -453,10 +460,17 @@ export default {
         this.pushNewText(false);
       }
     },
+    onFocus(){
+      setTimeout(()=>{
+        console.log("resize on focus");
+        /*this.onResize();*/
+      }, 300)
+    },
     onResize() {
       try {
         var divContent = document.getElementById("divContent").offsetWidth;
         this.styleWidth = "width: " + divContent + "px";
+        console.log("resize to", this.styleWidth);
       } catch (err) {
         console.log(err);
       }

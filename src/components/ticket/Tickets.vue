@@ -10,7 +10,7 @@
                   <v-layout row wrap px-0>
                     <v-flex xs12 v-if="booking.status === 'cancelled'">
                       <el-alert
-                        title="Has cancelado esta reserva"
+                        title="Reserva cancelada"
                         type="error"
                         :closable="false"
                       >
