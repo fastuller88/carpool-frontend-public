@@ -345,6 +345,9 @@ export default new Vuex.Store({
         HTTP.get(`user/token/${token}/${registrationToken}`)
           .then((response) => {
             let res = response.data.data;
+
+            console.log("response user/token", res);
+
             if (res) {
               Vue.prototype.$http.defaults.headers.common["Authorization"] =
                 "Bearer " + res.idToken;
@@ -366,30 +369,21 @@ export default new Vuex.Store({
                 JSON.stringify(res.accounting)
               );
 
-              //commit("authUser", {
-              //token: res.idToken,
-              //userId: res.localId,
-              //companyId: res.companyId,
-              //domain: res.domain,
-              //role: res.role,
-              //logo: res.logo,
-              //private: res.private,
-              //isAuthenticated: true,
-              //isDriver: res.data.isDriver,
-              //});
-
               if (router.history.current.meta == "public") {
                 router.replace("/" + res.domain + "/dashboard");
               }
 
               HTTP.get("admin/company/" + res.companyId)
                 .then((response) => {
-                  //console.log("get compartan", response)
+                  console.log("company got", response);
+
                   commit(
                     "setShowNotifications",
                     response.data.company.messages
                   );
+
                   commit("setCompany", response.data.company);
+
                   commit("authUser", {
                     token: res.idToken,
                     userId: res.localId,
@@ -401,10 +395,12 @@ export default new Vuex.Store({
                     isAuthenticated: true,
                     isDriver: response.data.company.is_driver,
                   });
+
                   resolve();
                 })
-                .catch((e) => {
+                .catch((err) => {
                   console.log(e);
+                  reject(err);
                 });
             } else {
               commit("clearAuthData");
@@ -433,7 +429,7 @@ export default new Vuex.Store({
               reject();
             }
           })
-          .catch((e) => {
+          .catch((err) => {
             //console.log(e.message);
             commit("clearAuthData");
             localStorage.removeItem("expirationDate");
@@ -452,11 +448,9 @@ export default new Vuex.Store({
             // localStorage.removeItem('seleccionado_lugar_desde', '')
             // localStorage.removeItem('seleccionado_lugar_hasta', '')
             delete Vue.prototype.$http.defaults.headers.common["Authorization"];
-            reject();
+
+            reject(err);
           });
-      }).catch((error) => {
-        console.log(error);
-        reject();
       });
     },
     fillData({ commit }) {
