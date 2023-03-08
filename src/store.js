@@ -207,6 +207,7 @@ export default new Vuex.Store({
               .then((response) => {
                 //console.log("login", resonse.data)
                 console.log("get compartan", response.data);
+
                 commit("authUser", {
                   token: res.data.idToken,
                   userId: res.data.localId,
@@ -216,27 +217,30 @@ export default new Vuex.Store({
                   isAuthenticated: true,
                   isDriver: response.data.company.is_driver,
                 });
+
                 commit("setCompany", response.data.company);
-                resolve();
+
+                dispatch("setLogoutTimer", res.data.expiresIn);
+                // router.go('/' + res.data.domain + '/dashboard')
+                if (authData.page == "none") {
+                  router.replace("/");
+                } else {
+                  let page = authData.page.replace("null", res.data.domain);
+                  router.replace(page);
+                }
+                initialise();
+
+                return resolve();
               })
               .catch((e) => {
-                console.log(e);
-                reject(e);
+                console.log("Error trying to get company", e);
+                dispatch("logout");
+                return reject(e);
               });
-
-            dispatch("setLogoutTimer", res.data.expiresIn);
-            // router.go('/' + res.data.domain + '/dashboard')
-            if (authData.page == "none") {
-              router.replace("/");
-            } else {
-              let page = authData.page.replace("null", res.data.domain);
-              router.replace(page);
-            }
-            initialise();
           })
-          .catch((error) => {
-            console.log(error);
-            reject();
+          .catch((e) => {
+            console.log("Error trying to get company", e);
+            return reject();
           });
       });
     },
