@@ -33,7 +33,7 @@
               <v-list-tile @click="goto('android')">
                 <v-list-tile-action>
                   <img
-                    src="../../static/img/ilustraciones/icons8-android-24.png"
+                    src="../../static/img/ilustraciones/android-white.png"
                     height="24"
                   />
                 </v-list-tile-action>
@@ -48,7 +48,7 @@
               <v-list-tile @click="goto('ios')">
                 <v-list-tile-action>
                   <img
-                    src="../../static/img/ilustraciones/mac-os.svg"
+                    src="../../static/img/ilustraciones/ios-white.png"
                     height="24"
                   />
                 </v-list-tile-action>
@@ -63,7 +63,7 @@
               <v-list-tile @click="goto('web')">
                 <v-list-tile-action>
                   <img
-                    src="../../static/img/ilustraciones/internet.png"
+                    src="../../static/img/ilustraciones/internet-white.png"
                     height="24"
                   />
                 </v-list-tile-action>
