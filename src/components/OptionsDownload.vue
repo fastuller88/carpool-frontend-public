@@ -22,7 +22,7 @@
           <img src="../../static/img/logos/splashlogo.png" width="200" />
         </v-flex>
         <v-flex xs12 px-0 text-xs-center>
-          <span class="textpres2--text title"
+          <span class="white--text title"
             >Conectamos personas que viajan en su auto y tienen asientos libres,
             con aquellas que viajan al mismo lugar y necesitan esos asientos.
           </span>
@@ -33,47 +33,47 @@
               <v-list-tile @click="goto('android')">
                 <v-list-tile-action>
                   <img
-                    src="../../static/img/ilustraciones/google-play-5.svg"
-                    height="25"
+                    src="../../static/img/ilustraciones/icons8-android-24.png"
+                    height="24"
                   />
                 </v-list-tile-action>
                 <v-list-tile-content class="text-xs-left">
-                  <v-list-tile-title class="secondary--text"
+                  <v-list-tile-title class="white--text"
                     >Descarga la App en Android</v-list-tile-title
                   >
                 </v-list-tile-content>
                 <v-spacer></v-spacer>
-                <v-icon color="secondary">fas fa-angle-right</v-icon>
+                <v-icon color="textgreen">fas fa-angle-right</v-icon>
               </v-list-tile>
               <v-list-tile @click="goto('ios')">
                 <v-list-tile-action>
                   <img
                     src="../../static/img/ilustraciones/mac-os.svg"
-                    height="25"
+                    height="24"
                   />
                 </v-list-tile-action>
                 <v-list-tile-content class="text-xs-left">
-                  <v-list-tile-title class="secondary--text"
+                  <v-list-tile-title class="white--text"
                     >Descarga la App en iOS</v-list-tile-title
                   >
                 </v-list-tile-content>
                 <v-spacer></v-spacer>
-                <v-icon color="secondary">fas fa-angle-right</v-icon>
+                <v-icon color="textgreen">fas fa-angle-right</v-icon>
               </v-list-tile>
               <v-list-tile @click="goto('web')">
                 <v-list-tile-action>
                   <img
                     src="../../static/img/ilustraciones/internet.png"
-                    height="25"
+                    height="24"
                   />
                 </v-list-tile-action>
                 <v-list-tile-content class="text-xs-left">
-                  <v-list-tile-title class="secondary--text"
+                  <v-list-tile-title class="white--text"
                     >Ir al sitio web</v-list-tile-title
                   >
                 </v-list-tile-content>
                 <v-spacer></v-spacer>
-                <v-icon color="secondary">fas fa-angle-right</v-icon>
+                <v-icon color="textgreen">fas fa-angle-right</v-icon>
               </v-list-tile>
             </template>
           </v-list>
