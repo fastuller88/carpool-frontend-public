@@ -331,7 +331,6 @@ router.beforeEach(async function(to, from, next) {
   }
   // window.scrollTo(0, 0)
   //alert(to.name)
-
   let isFree =
     path == "/account/login" ||
     path == "/options-access" ||
