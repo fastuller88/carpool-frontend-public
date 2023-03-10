@@ -103,15 +103,19 @@ export default {
 
     const isOnlyShowOptions = /options-access/.test(currentUrl);
 
-    if (device === "web" && !isOnlyShowOptions) return;
+    console.log("isOnlyShowOptions", isOnlyShowOptions);
 
-    if (!this.isNativeAndroid() && !this.isNativeIOS()) {
+    if (!this.isNativeAndroid() && !this.isNativeIOS() && !isOnlyShowOptions) {
       try {
         if (isAndroid && isMobile) {
+          console.log("isAndroid && isMobile");
+
           window.location.href = `intent:#Intent;action=com.kombicar;category=android.intent.category.DEFAULT;category=android.intent.category.BROWSABLE;S.url=${currentUrl};end`;
         }
 
         if (isIOS && isMobile) {
+          console.log("isIOS && isMobile");
+
           window.location.href = `kombicar://?url=${currentUrl}`;
         }
       } catch (err) {
