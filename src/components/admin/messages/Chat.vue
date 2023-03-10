@@ -196,6 +196,7 @@
                   single-line
                   v-model="text"
                   label="Tu mensaje"
+                  :key="textarea"
                 >
                 </v-textarea>
               </v-flex>
@@ -223,6 +224,7 @@ export default {
   components: {},
   data() {
     return {
+      textarea: 9999,
       APP_NAME: APP_NAME,
       explicitNumberContent: "(número confidencial)",
       isCompleted: false,
@@ -451,6 +453,7 @@ export default {
           .then((response) => {
             // console.log("mensaje enviado")
             // console.log(response)
+            this.textarea++;
             this.pushNewText();
           })
           .catch((e) => {

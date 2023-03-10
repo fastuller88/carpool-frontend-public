@@ -11,7 +11,6 @@
           </v-list-tile-content>
           <v-spacer></v-spacer>
           <v-icon v-if="icon == 'none'" :color="color">fas fa-angle-right</v-icon>
-          </v-layout>
         </v-list-tile>
       </template>
     </v-list>

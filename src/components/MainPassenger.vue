@@ -17,7 +17,7 @@
                         </v-flex>
 
                         <transition name="fade">
-                          <v-flex v-show="headerIsLoaded">
+                          <v-flex v-if="headerIsLoaded">
                             <div>
                               <v-layout justify-center row wrap>
                                 <v-flex>
@@ -150,10 +150,10 @@
   </div>
 </template>
 <script>
-/*const SearchGeneral = () => import("./search/SearchGeneral");*/
+const SearchGeneral = () => import("./search/SearchGeneral");
 /*const HeaderHome = () => import("./HeaderHome");*/
 
-import SearchGeneral from "./search/SearchGeneral.vue";
+/*import SearchGeneral from "./search/SearchGeneral.vue";*/
 
 import HeaderHome from "./HeaderHome";
 

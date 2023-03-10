@@ -43,8 +43,7 @@ export default {
   computed: {
     ...mapState("loader", ["loading"]),
   },
-  watch: {
-  },
+  watch: {},
 
   methods: {
     swipe(direction) {
@@ -75,7 +74,6 @@ export default {
 
     const registrationToken = urlParams.get("registrationToken");
 
-    const device = urlParams.get("device");
 
     console.log(
       "this is the registrationToken received in url",
@@ -100,6 +98,12 @@ export default {
     localStorage.setItem("device", device);
 
     console.log(device);
+
+    const device = urlParams.get("device");
+
+    const isOnlyShowOptions = /options-access/.test(currentUrl);
+
+    if (device === "web" && !isOnlyShowOptions) return;
 
     if (!this.isNativeAndroid() && !this.isNativeIOS()) {
       try {

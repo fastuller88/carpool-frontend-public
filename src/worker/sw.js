@@ -9,7 +9,7 @@ self.addEventListener("push", e => {
   let body = data.body;
   self.registration.showNotification(data.title, {
     body: body,
-    icon: "/static/img/email/simplelogo.jpg",
+    icon: "/static/img/logos/redondo.png",
   });
 });
 

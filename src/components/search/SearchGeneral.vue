@@ -13,10 +13,10 @@
         v-model="activated"
         class="mb-3"
       >
-        <v-tab>
+        <v-tab key="seatsTab">
           <span class="white--text title">Asientos</span>
         </v-tab>
-        <v-tab>
+        <v-tab key="packagesTab">
           <span class="white--text title">Encomiendas</span>
         </v-tab>
       </v-tabs>
@@ -81,7 +81,7 @@
                 style="height:35px;"
                 round
                 class="btn-pri-round"
-                >{{isRequest ? "Buscar viajes" : "Buscar viajes"}}</v-btn
+                >{{ isRequest ? "Buscar viajes" : "Buscar viajes" }}</v-btn
               >
             </v-flex>
             <!--
@@ -433,6 +433,7 @@ export default {
     this.dateVueltaFormatted = moment()
       .add(this.diasRangoInicial, "days")
       .format("ddd D MMM");
+
   },
 };
 </script>
@@ -471,7 +472,6 @@ export default {
 }
 
 .v-tabs__slider {
-    height: 3px !important;
-
+  height: 3px !important;
 }
 </style>

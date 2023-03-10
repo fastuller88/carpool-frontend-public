@@ -334,6 +334,7 @@ router.beforeEach(async function(to, from, next) {
 
   let isFree =
     path == "/account/login" ||
+    path == "/options-access" ||
     ///////////////////////////docs////////////////////////
     path == "/doc/" ||
     path == "/doc/places" ||

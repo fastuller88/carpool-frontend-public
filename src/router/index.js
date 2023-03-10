@@ -19,6 +19,12 @@ const routerOptions = [
     component: "RequestTours",
   },
   {
+    path: "/options-access",
+    meta: "both",
+    name: "options-download",
+    component: "OptionsDownload",
+  },
+  {
     path: "/we/more",
     meta: "both",
     name: "more-app",
