@@ -22,10 +22,22 @@
           <img src="../../static/img/logos/splashlogo.png" width="200" />
         </v-flex>
         <v-flex xs12 px-0 text-xs-center>
+          <!--
           <span class="white--text title"
             >Conectamos personas que viajan en su auto y tienen asientos libres,
             con aquellas que viajan al mismo lugar y necesitan esos asientos.
           </span>
+          -->
+
+        <span
+          style="font-size:20px !important; line-height:0px"
+          class="white--text text-xs-left general-font font-weight-regular"
+        >
+          Conectando
+          <strong>viajes</strong>,<br />creando<br /><strong
+            >experiencias</strong
+          >
+        </span>
         </v-flex>
         <v-flex xs12>
           <v-list class="primary">
