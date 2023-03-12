@@ -150,10 +150,10 @@
   </div>
 </template>
 <script>
-const SearchGeneral = () => import("./search/SearchGeneral");
+/*const SearchGeneral = () => import("./search/SearchGeneral");*/
 /*const HeaderHome = () => import("./HeaderHome");*/
 
-/*import SearchGeneral from "./search/SearchGeneral.vue";*/
+import SearchGeneral from "./search/SearchGeneral.vue";
 
 import HeaderHome from "./HeaderHome";
 
