@@ -74,7 +74,6 @@ export default {
 
     const registrationToken = urlParams.get("registrationToken");
 
-
     console.log(
       "this is the registrationToken received in url",
       registrationToken
@@ -104,6 +103,13 @@ export default {
     const isOnlyShowOptions = /options-access/.test(currentUrl);
 
     console.log("isOnlyShowOptions", isOnlyShowOptions);
+
+    console.log("isNativeAndroid", this.isNativeAndroid());
+    console.log("isNativeIOS", this.isNativeIOS());
+
+    const isWeb = !this.isNativeAndroid() && !this.isNativeIOS();
+
+    localStorage.setItem("isWeb", isWeb);
 
     if (!this.isNativeAndroid() && !this.isNativeIOS() && !isOnlyShowOptions) {
       try {
