@@ -62,6 +62,7 @@ export default {
     },
     refresh() {},
     isNativeIOS() {
+      console.log(navigator.userAgent)
       return /KombicarIOS\/[0-9\.]+$/.test(navigator.userAgent);
     },
 
@@ -105,6 +106,7 @@ export default {
     console.log("isOnlyShowOptions", isOnlyShowOptions);
 
     console.log("isNativeAndroid", this.isNativeAndroid());
+
     console.log("isNativeIOS", this.isNativeIOS());
 
     const isWeb = !this.isNativeAndroid() && !this.isNativeIOS();
