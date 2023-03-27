@@ -29,13 +29,14 @@
                 <v-layout justify-center row wrap>
                   <v-flex xs12>
                     <span class="textpres2--text text-xs-left"
-                          >Conectamos personas que viajan en su <strong>auto</strong>
-                          <br /> y tienen <strong>asientos libres</strong>, 
-                          <br /> con aquellas que <strong>viajan</strong> mismo lugar<br />y
+                      >Conectamos personas que viajan en su
+                      <strong>auto</strong> <br />
+                      y tienen <strong>asientos libres</strong>, <br />
+                      con aquellas que <strong>viajan</strong> mismo lugar<br />y
                       necesitan esos <strong>asientos</strong>.
                     </span>
                   </v-flex>
-                  <v-flex xs12 text-xs-right mt-3>
+                  <v-flex xs12 text-xs-right mt-3 v-if="isWeb">
                     <span class="secondary--text">
                       Descarga la App
                     </span>
@@ -60,6 +61,9 @@
                         height="38"
                       />
                     </a>
+                  </v-flex>
+                  <v-flex xs12 mt-4>
+                    <v-divider></v-divider>
                   </v-flex>
                 </v-layout>
               </v-flex>
@@ -98,6 +102,7 @@ export default {
       this.visibleIcon = true;
     }, 300);
 
+    /*this.isWeb = localStorage.getItem("isWeb") === "true";*/
     this.isWeb = localStorage.getItem("isWeb") === "true";
 
     console.log("isWeb ==>", this.isWeb);
