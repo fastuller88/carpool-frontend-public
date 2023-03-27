@@ -88,10 +88,16 @@ export default {
     },
   },
   created() {
+
     setTimeout(() => {
       this.visibleIcon = true;
-      this.isWeb = localStorage.getItem("isWeb");
     }, 300);
+
+    this.isWeb = localStorage.getItem("isWeb") === "true";
+
+  
+    console.log("isWeb ==>", this.isWeb);
+
   },
 };
 </script>

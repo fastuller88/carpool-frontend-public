@@ -93,13 +93,13 @@ export default {
 
     const currentUrl = window.location.href;
 
+    const device = urlParams.get("device");
+
     localStorage.setItem("isNativeIOS", this.isNativeIOS());
 
     localStorage.setItem("device", device);
 
     console.log(device);
-
-    const device = urlParams.get("device");
 
     const isOnlyShowOptions = /options-access/.test(currentUrl);
 
@@ -109,7 +109,7 @@ export default {
 
     console.log("isNativeIOS", this.isNativeIOS());
 
-    const isWeb = !this.isNativeAndroid() && !this.isNativeIOS();
+    const isWeb = device !== "ios" && device !== "android";
 
     localStorage.setItem("isWeb", isWeb);
 
