@@ -103,7 +103,7 @@ export default {
 
     const isOnlyShowOptions = /options-access/.test(currentUrl);
 
-    const isNativeAndroid = device === "android";
+    const isNativeAndroid = device === "android" || this.isNativeAndroid();
 
     const isNativeIOS = device === "ios";
 
