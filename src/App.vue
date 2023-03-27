@@ -103,17 +103,21 @@ export default {
 
     const isOnlyShowOptions = /options-access/.test(currentUrl);
 
+    const isNativeAndroid = device === "android";
+
+    const isNativeIOS = device === "ios";
+
     console.log("isOnlyShowOptions", isOnlyShowOptions);
 
-    console.log("isNativeAndroid", this.isNativeAndroid());
+    console.log("isNativeAndroid", isNativeAndroid) 
 
-    console.log("isNativeIOS", this.isNativeIOS());
+    console.log("isNativeIOS", isNativeIOS);
 
-    const isWeb = device !== "ios" && device !== "android";
+    const isWeb = !isNativeAndroid &&  !isNativeIOS; 
 
     localStorage.setItem("isWeb", isWeb);
 
-    if (!this.isNativeAndroid() && !this.isNativeIOS() && !isOnlyShowOptions) {
+    if (!isNativeAndroid && !isNativeIOS && !isOnlyShowOptions) {
       try {
         if (isAndroid && isMobile) {
           console.log("isAndroid && isMobile");
