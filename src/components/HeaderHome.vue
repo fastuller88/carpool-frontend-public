@@ -22,19 +22,25 @@
     </transition>
     <transition name="fade">
       <v-card-text v-show="show && textLoaded">
-        <v-flex xs12 style="margin-top:-10px; z-index:1; margin-bottom: -20px;">
+        <v-flex xs12 style="margin-top:-10px; z-index:1;">
           <v-container fill-height fluid class="px-0">
             <v-layout fill-height>
               <v-flex xs12 align-end flexbox class="px-0">
                 <v-layout justify-center row wrap>
-                  <v-flex xs12 px-0>
-                    <span class="textpres3--text text-why text-xs-left"
-                      >Conectamos personas que viajan en su auto y tienen
-                      asientos libres, con aquellas que viajan al mismo lugar y
-                      necesitan esos asientos.
+                  <v-flex xs12>
+                    <span class="textpres2--text text-xs-left"
+                          >Conectamos personas que viajan en su <strong>auto</strong>
+                          <br /> y tienen <strong>asientos libres</strong>, 
+                          <br /> con aquellas que <strong>viajan</strong> mismo lugar<br />y
+                      necesitan esos <strong>asientos</strong>.
                     </span>
                   </v-flex>
-                  <v-flex xs12 text-xs-right mt-3 v-if="isWeb">
+                  <v-flex xs12 text-xs-right mt-3>
+                    <span class="secondary--text">
+                      Descarga la App
+                    </span>
+                  </v-flex>
+                  <v-flex xs12 text-xs-right v-if="isWeb">
                     <a
                       target="_blank"
                       href="https://play.google.com/store/apps/details?id=com.kombicar"
@@ -88,16 +94,13 @@ export default {
     },
   },
   created() {
-
     setTimeout(() => {
       this.visibleIcon = true;
     }, 300);
 
     this.isWeb = localStorage.getItem("isWeb") === "true";
 
-  
     console.log("isWeb ==>", this.isWeb);
-
   },
 };
 </script>
