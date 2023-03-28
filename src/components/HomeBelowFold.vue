@@ -111,11 +111,14 @@
             <strong>Es un viaje donde todos ganan</strong>
           </div>
         </v-flex>
+        <!--
         <v-flex xs12 text-xs-center mt-5>
           <v-divider></v-divider>
         </v-flex>
+        -->
       </v-layout>
     </section>
+    <!--
     <section>
       <v-layout row wrap>
         <v-flex xs12>
@@ -244,13 +247,16 @@
         </v-flex>
       </v-layout>
     </section>
+    -->
 
     <section>
       <div :class="styleBlockSmall">
         <v-layout row wrap full-width justify-center class="text-xs-left">
+          <!--
           <v-flex xs12 text-xs-center mb-5>
             <v-divider></v-divider>
           </v-flex>
+          -->
           <v-flex xs12 text-xs-center mb-3>
             <h1 class="textpres2--text">
               Kombicar tiene tres usos

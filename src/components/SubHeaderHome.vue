@@ -25,11 +25,11 @@
                           />
                         </v-flex>
                         <v-flex xs12 text-xs-center>
-                          <span class="secondary--text subheading">
+                          <span class="primary--text subheading">
                             Más rápido, más cómodo
                           </span>
                           <br />
-                          <span class="text-why textpres3--text">
+                          <span class="textpres2--text">
                             No detenerse hasta para intentar subir a un
                             armadillo en calzoncillo rojo (te lo imaginaste
                             ¿eh?), acelera tu llegada.<br />
@@ -39,23 +39,23 @@
                         </v-flex>
 
                         <v-flex xs12 text-xs-center mt-3>
-                          <span class="secondary--text subheading">
+                          <span class="primary--text subheading">
                             Equipaje seguro
                           </span>
                           <br />
-                          <span class="text-why textpres3--text">
+                          <span class="textpres2--text">
                             Tu equipaje está seguro. Si cierras los ojos, cuando
                             los abras tus cosas seguirán ahí.
                           </span>
                         </v-flex>
 
                         <v-flex xs12 text-xs-center mt-3>
-                          <span class="secondary--text subheading">
+                          <span class="primary--text subheading">
                             Vive la experiencia
                           </span>
                           <br />
 
-                          <span class="text-why textpres3--text"
+                          <span class="textpres2--text"
                             >Podrás compartir experiencias, historias…<br />De
                             ellas podrás aprender algo. <br />Se te puede
                             ocurrir una idea de negocio o solo pasar un buen
@@ -91,23 +91,23 @@
                           />
                         </v-flex>
                         <v-flex xs12 text-xs-center>
-                          <span class="secondary--text subheading">
+                          <span class="primary--text subheading">
                             Ahorra
                           </span>
                           <br />
-                          <span class="text-why textpres3--text"
+                          <span class="textpres2--text"
                             >Reducirás los gastos del viaje. Porque podrás
                             cobrar una cantidad por cada asiento. (Solo con esta
                             ventaja, ya vale la pena compartir tu viaje).<br />
                           </span>
                         </v-flex>
                         <v-flex xs12 text-xs-center mt-3>
-                          <span class="secondary--text subheading">
+                          <span class="primary--text subheading">
                             Conoce gente
                           </span>
                           <br />
 
-                          <span class="text-why textpres3--text"
+                          <span class="textpres2--text"
                             >Tendrás compañía para viajar. A todos nos gustan
                             las historias, pueda que tengas una que contar o
                             haya una que escuchar.</span
@@ -115,12 +115,12 @@
                         </v-flex>
 
                         <v-flex xs12 text-xs-center mt-3>
-                          <span class="secondary--text subheading">
+                          <span class="primary--text subheading">
                             Te pone pilas
                           </span>
                           <br />
 
-                          <span class="text-why textpres3--text"
+                          <span class="textpres2--text"
                             >Te anima a estar más atento. Eso no solo es bueno
                             para quienes llevas, también lo es para ti y para
                             quienes te esperan.<br /><br />
