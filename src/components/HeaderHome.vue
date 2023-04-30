@@ -32,7 +32,7 @@
                       >Conectamos personas que viajan en su
                       <strong>auto</strong> <br />
                       y tienen <strong>asientos libres</strong>, <br />
-                      con aquellas que <strong>viajan</strong> mismo lugar<br />y
+                      con aquellas que <strong>viajan</strong> al mismo lugar<br />y
                       necesitan esos <strong>asientos</strong>.
                     </span>
                   </v-flex>
