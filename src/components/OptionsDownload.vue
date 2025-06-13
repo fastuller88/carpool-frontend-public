@@ -33,10 +33,8 @@
           style="font-size:20px !important; line-height:0px"
           class="white--text text-xs-left general-font font-weight-regular"
         >
-          Conectando
-          <strong>viajes</strong>,<br />creando<br /><strong
-            >experiencias</strong
-          >
+          Comparte tu <strong>auto</strong>,<br />viaja con
+          <strong>seguridad</strong>
         </span>
         </v-flex>
         <v-flex xs12>

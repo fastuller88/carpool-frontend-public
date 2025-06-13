@@ -323,7 +323,7 @@ router.beforeEach(async function(to, from, next) {
   let resolved = router.resolve(path);
   // document.title = to.meta.title(to);
   if (to.name === "home") {
-    document.title = "Conectando viajes, creando experiencias";
+    document.title = "Comparte tu auto, viaja seguro";
   }
 
   if (to.name !== "home") {

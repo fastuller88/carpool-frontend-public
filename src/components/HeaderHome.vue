@@ -12,10 +12,8 @@
             class="textpres--text general-font font-weight-regular
           text-xs-center"
           >
-            Conectando
-            <strong>viajes</strong>,<br />creando<br /><strong
-              >experiencias</strong
-            >
+          Comparte tu <strong>auto</strong>,<br />viaja con
+          <strong>seguridad</strong>
           </span>
         </v-flex>
       </v-img>
@@ -29,11 +27,11 @@
                 <v-layout justify-center row wrap>
                   <v-flex xs12>
                     <span class="textpres2--text text-xs-left"
-                      >Conectamos personas que viajan en su
-                      <strong>auto</strong> <br />
-                      y tienen <strong>asientos libres</strong>, <br />
-                      con aquellas que <strong>viajan</strong> al mismo lugar<br />y
-                      necesitan esos <strong>asientos</strong>.
+                      >Conduce seguro y ahorra en cada viaje.<br />
+                      Invita a otros a reservar tus asientos.<br />
+                      Menos autos vacíos, más personas conectadas.<br />
+                      Viajes flexibles para todos: súbete cuando quieras,
+                      comparte si puedes.
                     </span>
                   </v-flex>
                   <v-flex xs12 text-xs-right mt-3 v-if="isWeb">
