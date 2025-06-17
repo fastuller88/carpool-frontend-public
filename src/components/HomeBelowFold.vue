@@ -204,9 +204,8 @@
               </span>
               <br />
               <span class="text-why-2 textpres2--text">
-                No detenerse hasta para intentar subir a un armadillo en
-                calzoncillo rojo (te lo imaginaste ¿eh?), acelera tu llegada.<br />
-                El tiempo ahorrado te da comodidad y claro, te resta ese estrés.
+                Llega a tu destino en menos tiempo y con mayor confort.<br />
+                Aprovecha el tiempo que ahorras para lo que realmente importa.
               </span>
             </v-flex>
 
