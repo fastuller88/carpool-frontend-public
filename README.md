@@ -4,7 +4,7 @@
 
 ## Build Setup
 
-This project requires **Node.js 14** or later.
+This project requires **Node.js 14.20.0** or later.
 
 ``` bash
 # install dependencies
