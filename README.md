@@ -4,6 +4,8 @@
 
 ## Build Setup
 
+This project requires **Node.js 18** or later. Use [nvm](https://github.com/nvm-sh/nvm) to install it if needed.
+
 ``` bash
 # install dependencies
 npm install
