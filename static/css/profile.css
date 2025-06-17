@@ -1,0 +1,18 @@
+.avatar--image {
+  object-fit: cover;
+  border-radius: 50%;
+}
+.avatar-verified {
+  position: relative;
+  display: inline-block;
+}
+.avatar-verified .avatar--image {
+  border: 3px solid #1EB858;
+}
+.avatar-verified .verified-check {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: #fff;
+  border-radius: 50%;
+}

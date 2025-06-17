@@ -10,12 +10,22 @@
                   <v-card width="650" class="transparent px-2" flat>
                     <v-layout row wrap>
                       <v-flex xs12 text-xs-center>
-                        <img
-                          width="100"
-                          height="100"
-                          class="avatar--image"
-                          :src="user.avatar"
-                        />
+                        <div
+                          :class="['avatar-wrapper', { 'avatar-verified': user.certifications && user.certifications.verified }]"
+                        >
+                          <img
+                            width="100"
+                            height="100"
+                            class="avatar--image"
+                            :src="user.avatar"
+                          />
+                          <v-icon
+                            v-if="user.certifications && user.certifications.verified"
+                            small
+                            class="verified-check"
+                            color="greenintense"
+                          >fas fa-check-circle</v-icon>
+                        </div>
                       </v-flex>
                       <v-flex xs12 text-xs-center>
                         <LevelUser
@@ -200,6 +210,7 @@
 </template>
 <script>
 require("../../../static/css/style.css");
+require("../../../static/css/profile.css");
 import LevelUser from "../LevelUser.vue";
 import Preferences from "./Preferences.vue";
 import { HTTP } from "../../app.config";
@@ -239,9 +250,3 @@ export default {
   },
 };
 </script>
-<style>
-.avatar--image {
-  object-fit: cover;
-  border-radius: 50%;
-}
-</style>
