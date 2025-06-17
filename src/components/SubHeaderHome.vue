@@ -30,11 +30,10 @@
                           </span>
                           <br />
                           <span class="textpres2--text">
-                            No detenerse hasta para intentar subir a un
-                            armadillo en calzoncillo rojo (te lo imaginaste
-                            ¿eh?), acelera tu llegada.<br />
-                            El tiempo ahorrado te da
-                            comodidad y claro, te resta ese estrés.
+                            Sin paradas innecesarias llegarás antes y podrás
+                            relajarte.<br />
+                            Disfruta de un viaje cómodo pensado para tu
+                            bienestar.
                           </span>
                         </v-flex>
 
