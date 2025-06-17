@@ -34,11 +34,15 @@ exports.cssLoaders = function (options) {
     const loaders = options.usePostCSS ? [cssLoader, postcssLoader] : [cssLoader]
 
     if (loader) {
+      const opts = Object.assign({}, loaderOptions, {
+        sourceMap: options.sourceMap
+      })
+      if (loader === 'sass') {
+        opts.implementation = require('sass')
+      }
       loaders.push({
         loader: loader + '-loader',
-        options: Object.assign({}, loaderOptions, {
-          sourceMap: options.sourceMap
-        })
+        options: opts
       })
     }
 
