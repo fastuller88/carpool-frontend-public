@@ -39,7 +39,7 @@
           </v-flex> -->
           <v-flex xs12 mt-3>
             <h2 class="mx-0 px-0 textpres--text">
-              Selecciona la cantidad con la que acolas
+              Selecciona la cantidad con la que apoyas
             </h2>
           </v-flex>
           <v-flex xs12 mt-3>
@@ -60,81 +60,15 @@
             <blockquote
               class="line-height-42 blockquote mx-0 textpres2--text px-0 mb-5"
             >
-              Es ley de vida.
+              Imagina dos comunidades separadas por un río. Un puente las conecta para compartir lo mejor de cada una: el café de un lado y el pan del otro. Ese puente requiere mantenimiento para seguir siendo útil.<br />
               <br />
-              <br />
-              Imagina esto.
-              <br />
-              <br />
-              Hay dos lugares separados por un río.
-
-              <br />
-              Los productos que produce el uno, el otro no lo hace.
-              <br />
-              El uno tiene un delicioso café.
-              <br />
-              En el otro hay un pan buenísimo, que solo verlo se te hace agua la
-              boca.
-              <br />
-              Gran ironía, dos manjares en diferentes sitios con incómodo
-              acceso.
-              <br />
-              <br />
-
-              Pero un día, una persona estudió y aprendió a hacer puentes.
-
-              <br />
-              Se las arregla y consigue hacer uno que conecta a estos dos
-              lugares.
-
-              <br />
-              Así, pueden intercambiar y disfrutar de muchas cosas.
-
-              <br />
-              Sobre todo, de un buen café con pan al atardecer.
-
-              <br />
-              <br />
-              El que construyó el puente cumplió su objetivo.
-
-              <br />
-              <br />
-              Y como la gente de ambos lugares son muy observadores, saben que
-              ese puente necesita mantenimiento.
-              <br />
-              Saben que si lo descuidan no solo se caerá, también ya no podrán
-              intercambiar productos.
-              <br />
-              Y, además, tampoco podrán disfrutar cómodamente del delicioso café con
-              pan de la tarde.
-              <br />
-
-              <br />
-              Así que todos van a un mismo objetivo.
-              <br />
-              Porque son una comunidad, un grupo.
-              <br />
-              Porque todos quieren seguir disfrutando de las nuevas ventajas.
-              <br />
-              <br />
-              Así mismo, puedes hacer que este puente que Kombicar hizo para
-              ti, no desaparezca y siga siendo de entrada y uso libre (sin
-              costo).
-              <br />
-
-              <br />
-              Tu aporte ayudará a que Kombicar pueda seguir conectando viajes y
-              creando experiencias…
-              <br />
-              <br />
-              …Y una de ellas podría ser el disfrutar del café con pan de la
-              tarde del lugar al que vayas.
+              Kombicar es ese puente que conecta viajes y experiencias. Con tu apoyo podemos mantenerlo abierto y gratuito para todos.
             </blockquote>
           </v-flex>
 
           <v-flex xs12 mt-2>
             <h2 class="mx-0 px-0 textpres--text">
-              Selecciona la cantidad con la que acolas
+              Selecciona la cantidad con la que apoyas
             </h2>
           </v-flex>
           <v-flex xs12 mt-3>
