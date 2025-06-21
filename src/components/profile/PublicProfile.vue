@@ -10,12 +10,28 @@
                   <v-card width="650" class="transparent px-2" flat>
                     <v-layout row wrap>
                       <v-flex xs12 text-xs-center>
-                        <img
-                          width="100"
-                          height="100"
-                          class="avatar--image"
-                          :src="user.avatar"
-                        />
+                        <div
+                          :class="['avatar-container', { 'avatar-verified': user.verified }]"
+                        >
+                          <img
+                            width="100"
+                            height="100"
+                            class="avatar--image"
+                            :src="user.avatar"
+                          />
+                          <div
+                            v-if="user.verified"
+                            class="badge"
+                          >
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="#00aaff"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path d="M12 2C11.7 2 11.4 2.1 11.2 2.3L5.2 5.8C4.5 6.2 4 6.9 4 7.7V13.3C4 17.2 7.2 20.6 11 21V22C11 22.6 11.4 23 12 23C12.6 23 13 22.6 13 22V21C16.8 20.6 20 17.2 20 13.3V7.7C20 6.9 19.5 6.2 18.8 5.8L12.8 2.3C12.6 2.1 12.3 2 12 2ZM10.3 14.7L7.7 12.1C7.3 11.7 7.3 11.1 7.7 10.7C8.1 10.3 8.7 10.3 9.1 10.7L11 12.6L14.9 8.7C15.3 8.3 15.9 8.3 16.3 8.7C16.7 9.1 16.7 9.7 16.3 10.1L11.7 14.7C11.3 15.1 10.7 15.1 10.3 14.7Z"/>
+                            </svg>
+                          </div>
+                        </div>
                       </v-flex>
                       <v-flex xs12 text-xs-center>
                         <LevelUser
@@ -200,6 +216,7 @@
 </template>
 <script>
 require("../../../static/css/style.css");
+require("../../../static/css/profile.css");
 import LevelUser from "../LevelUser.vue";
 import Preferences from "./Preferences.vue";
 import { HTTP } from "../../app.config";
@@ -239,9 +256,3 @@ export default {
   },
 };
 </script>
-<style>
-.avatar--image {
-  object-fit: cover;
-  border-radius: 50%;
-}
-</style>
