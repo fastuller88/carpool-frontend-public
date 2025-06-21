@@ -11,7 +11,7 @@
                     <v-layout row wrap>
                       <v-flex xs12 text-xs-center>
                         <div
-                          :class="['avatar-container', { 'avatar-verified': user.certifications && user.certifications.verified }]"
+                          :class="['avatar-container', { 'avatar-verified': user.verified }]"
                         >
                           <img
                             width="100"
@@ -20,7 +20,7 @@
                             :src="user.avatar"
                           />
                           <div
-                            v-if="user.certifications && user.certifications.verified"
+                            v-if="user.verified"
                             class="badge"
                           >
                             <svg
