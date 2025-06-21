@@ -19,12 +19,15 @@
                             class="avatar--image"
                             :src="user.avatar"
                           />
-                          <v-icon
+                          <svg
                             v-if="user.certifications && user.certifications.verified"
-                            small
-                            class="verified-check"
-                            color="greenintense"
-                          >fas fa-check-circle</v-icon>
+                            class="avatar-badge"
+                            viewBox="0 0 100 100"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <circle cx="50" cy="50" r="48" />
+                            <path d="M34 52 l12 12 24-24" />
+                          </svg>
                         </div>
                       </v-flex>
                       <v-flex xs12 text-xs-center>
