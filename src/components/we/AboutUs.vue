@@ -82,7 +82,7 @@
                 class="third--text
                 font-weight-regular"
               >
-                PA LAS COLAS
+                Haz una donación
               </router-link>
               <br />
 

@@ -31,7 +31,7 @@
               En este link tu respuesta.
             </span>
             <router-link to="/we/donate" class="third--text text-why">
-              PA LAS COLAS
+              Haz una donación
             </router-link>
           </v-flex>
           <v-flex xs12>
@@ -736,13 +736,13 @@
               ¿Cómo? Pulsando
 
               <router-link to="/we/donate" class="third--text">
-                PA LAS COLAS
+                Haz una donación
               </router-link>
               <br />
               La cantidad es irrelevante, tu acolite es lo que te hace chévere.
               <br />
               <router-link to="/we/donate" class="third--text">
-                PA LAS COLAS
+                Haz una donación
               </router-link>
             </span>
           </v-flex>
