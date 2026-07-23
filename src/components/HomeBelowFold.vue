@@ -95,8 +95,13 @@
             </strong>
             <br />
             <br />
-            Conectamos personas que viajan en carro y tienen asientos libres,
-            con aquellas que viajan al mismo lugar y necesitan esos asientos.
+            Conduce seguro y ahorra en cada viaje.
+            <br />
+            Invita a otros a reservar tus asientos.
+            <br />
+            Menos autos vacíos, más personas conectadas.
+            <br />
+            Viajes flexibles para todos: súbete cuando quieras, comparte si puedes.
             <br />
             <br />
 
