@@ -109,6 +109,7 @@ The documents below explain the original product beyond this overview, including
 - [Component diagrams and communication boundaries](docs/component-architecture.md)
 - [End-to-end workflow sequence diagrams](docs/workflow-sequences.md)
 - [External integrations and exchanged information](docs/integrations.md)
+- [Build and deployment automation](docs/deployment.md)
 
 ## Technology
 
@@ -121,6 +122,21 @@ The repository defines `npm run dev`, `npm run build`, and `npm run lint`. A rep
 Android and iOS companion applications provide WebView access to the web product. The web frontend and backend contain the business workflows described here.
 
 This README describes the original implementation. A future AI-assisted modernization will be documented separately, preserving the distinction between the original product and subsequent engineering work.
+
+## Build and deployment automation
+
+The original delivery workflow uses **GitHub Actions and a self-hosted runner** to install dependencies, compile the Vue application with Webpack, and publish the generated files to an **Nginx** directory.
+
+```mermaid
+flowchart LR
+    Push["Push to main"] --> Runner["GitHub Actions: self-hosted runner"]
+    Runner --> Build["Install dependencies and build with Webpack"]
+    Build --> Deploy["Publish dist to Nginx directory"]
+```
+
+[Deployment architecture and execution sequence](docs/deployment.md) · [GitHub Actions workflow](.github/workflows/node.js.yml) · [Deployment script](package.json)
+
+The guide explains the existing steps, host prerequisites, and configuration boundaries. Actions is disabled in this public publication copy. The preserved workflow documents historical deployment automation; it does not run automated tests.
 
 ## Configuration
 
