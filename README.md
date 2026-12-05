@@ -101,6 +101,10 @@ The documents below explain the original product beyond this overview, including
 - [Screen and workflow map](docs/screen-map.md)
 - [Behavior baseline for future modernization](docs/verification-plan.md)
 
+- [Component diagrams and communication boundaries](docs/component-architecture.md)
+- [End-to-end workflow sequence diagrams](docs/workflow-sequences.md)
+- [External integrations and exchanged information](docs/integrations.md)
+
 ## Technology
 
 Vue 2 · Vue Router 3 · Vuex 3 · Vuetify 1 · Axios · Socket.IO Client 2 · Mapbox GL · Webpack 3
