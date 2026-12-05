@@ -1,21 +1,114 @@
-# lomodeboa
+<p align="center">
+  <img src="docs/assets/kombicar-logo.png" alt="Kombicar" width="360">
+</p>
 
-> Aplicacion para horarios de transporte
+# Carpool Frontend
 
-## Build Setup
+**The web experience for shared journeys, parcel delivery, and communication between travelers.**
 
-``` bash
-# install dependencies
-npm install
+Carpool, branded **Kombicar** in the application, brings together drivers publishing journeys and people looking for a ride or a way to send a parcel. It covers trip planning, route discovery, booking requests, participant conversations, and reputation within one web application.
 
-# serve with hot reload at localhost:8080
-npm run dev
+Built by **Johnatan Astudillo**, this project is part of an evolving transport product portfolio.
 
-# build for production with minification
-npm run build
+[Transport Platform](https://github.com/fastuller88/transport-platform) · [Backend](https://github.com/fastuller88/carpool-backend)
 
-# build for production and view the bundle analyzer report
-npm run build --report
+## From Tururuta to Carpool
+
+Carpool grew out of **Tururuta**, a transport management system organized around journeys, timetables, route segments, and reservations. I reused that foundation and adapted its business logic to shared travel: individual drivers could publish trips, passengers could publish travel requests, and participants could coordinate rides and parcel deliveries.
+
+This evolution involved more than changing the interface. It introduced driver proposals, automatic or approval-based bookings, participant profiles, chat, and reputation. The original vocabulary remains visible in the source: `company` also represents a participant profile, while `tour` and `track` describe a journey and a bookable segment.
+
+## Product experience
+
+| Journey | What the interface provides |
+| --- | --- |
+| Publish a trip | Choose departure and arrival locations, intermediate stops, date, time, capacity, prices, meeting arrangements, and booking preferences. |
+| Find a ride | Search by route and date, inspect available segments, and filter results. |
+| Request a journey | Publish a travel need and receive proposals from drivers with matching journeys. |
+| Book places | Select available places and submit an automatic booking or a request requiring the driver's response. |
+| Send parcels | Use a dedicated booking flow for boxes and document envelopes, with their own capacity and pricing. |
+| Coordinate with participants | Exchange chat messages and receive booking-related notifications. |
+| Build a profile | Manage preferences, verification requests, and ratings from other participants. |
+| Contribute | Access a separate donation flow integrated with PayPhone. |
+
+## How the components connect
+
+```mermaid
+flowchart LR
+    People[Drivers and passengers] --> Web[Carpool web application]
+    Web -->|HTTP requests| API[Carpool backend]
+    API --> DB[(MongoDB)]
+    Web <-->|Trip and chat events| Socket[Socket.IO on the backend]
+    Web --> Maps[Maps and route services]
+    Web --> Donations[PayPhone donation flow]
 ```
 
-For a detailed explanation on how things work, check out the [guide](http://vuejs-templates.github.io/webpack/) and [docs for vue-loader](http://vuejs.github.io/vue-loader).
+The interface uses Vue components for the screens, Vue Router for navigation, Vuex for shared state, and Axios for API calls. Trip construction also happens in the client: the publishing assistant assembles stops, route combinations, durations, and pricing data before submitting the journey to the backend.
+
+The frontend and backend should therefore be read together to understand the original business behavior.
+
+## Chat and real-time availability
+
+Chat is a core part of participant coordination. The interface sends conversation updates to the backend over HTTP, then uses Socket.IO to notify the corresponding conversation room. Messages are persisted by the backend; socket events provide the live update channel.
+
+Availability uses a separate real-time flow. Participants viewing the same journey join its room and receive seat-change events so the interface can refresh the shared view. Reservation state is maintained through the API and stored in the backend.
+
+## Booking journey
+
+```mermaid
+sequenceDiagram
+    participant P as Passenger
+    participant W as Web application
+    participant A as Backend
+    participant D as Driver
+    P->>W: Choose journey and places
+    W->>A: Read availability and select places
+    A-->>W: Reservation state
+    W->>A: Submit booking details
+    alt Automatic booking
+        A-->>W: Valid booking
+    else Driver approval required
+        A-->>D: Booking request notification
+        D->>A: Accept or reject through the interface
+        A-->>W: Updated booking status
+    end
+```
+
+Seat occupancy, the driver's response, and financial records are separate concepts in the original model. The donation integration is also separate from the journey-booking flow.
+
+## Source guide
+
+| Location | Responsibility |
+| --- | --- |
+| [`src/router/index.js`](src/router/index.js) | Screen routes and navigation structure. |
+| [`src/store.js`](src/store.js) | Shared application state and actions. |
+| [`src/components/admin/route`](src/components/admin/route) | Journey publication and management. |
+| [`src/components/search`](src/components/search) | Discovery, requests, and search results. |
+| [`src/components/booking`](src/components/booking) | Passenger and parcel booking interfaces. |
+| [`src/components`](src/components) | Participant profiles, conversations, notifications, and other product screens. |
+| [`src/main.js`](src/main.js) | Application initialization and shared integrations. |
+
+## Detailed documentation
+
+The documents below explain the original product beyond this overview, including rules assembled by the frontend and the adapted transport model.
+
+- [Domain evolution and inherited vocabulary](docs/domain-evolution.md)
+- [Participant workflows](docs/participant-workflows.md)
+- [How the publishing assistant builds a journey](docs/journey-construction.md)
+- [Frontend architecture and responsibility boundaries](docs/architecture.md)
+- [Chat, notifications, and live availability](docs/realtime.md)
+- [API consumption by source location](docs/api-consumption.md)
+- [Screen and workflow map](docs/screen-map.md)
+- [Behavior baseline for future modernization](docs/verification-plan.md)
+
+## Technology
+
+Vue 2 · Vue Router 3 · Vuex 3 · Vuetify 1 · Axios · Socket.IO Client 2 · Mapbox GL · Webpack 3
+
+The repository defines `npm run dev`, `npm run build`, and `npm run lint`. A reproducible local setup is not yet documented or verified for this historical version.
+
+## Place in the ecosystem
+
+Android and iOS companion applications provide WebView access to the web product. The web frontend and backend contain the business workflows described here.
+
+This README describes the original implementation. A future AI-assisted modernization will be documented separately, preserving the distinction between the original product and subsequent engineering work.
