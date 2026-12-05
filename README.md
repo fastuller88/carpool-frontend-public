@@ -8,15 +8,20 @@
 
 Carpool, branded **Kombicar** in the application, brings together drivers publishing journeys and people looking for a ride or a way to send a parcel. It covers trip planning, route discovery, booking requests, participant conversations, and reputation within one web application.
 
-Built by **Johnatan Astudillo**, this project is part of an evolving transport product portfolio.
+Built by **Johnatan Astudillo** as part of his work creating and evolving transport products.
 
-[Transport Platform](https://github.com/fastuller88/transport-platform) · [Backend](https://github.com/fastuller88/carpool-backend-public)
+[Backend](https://github.com/fastuller88/carpool-backend-public)
 
-## From Tururuta to Carpool
+## Origins and product evolution
 
-Carpool grew out of **Tururuta**, a transport management system organized around journeys, timetables, route segments, and reservations. I reused that foundation and adapted its business logic to shared travel: individual drivers could publish trips, passengers could publish travel requests, and participants could coordinate rides and parcel deliveries.
+Carpool is an independent shared-travel and parcel-delivery product. It evolved from the transport foundation I developed for **Tururuta**. Both products needed to represent journeys, route segments, schedules, capacity, and reservations, so I reused those existing capabilities while adapting the business workflows to a different operating model.
 
-This evolution involved more than changing the interface. It introduced driver proposals, automatic or approval-based bookings, participant profiles, chat, and reputation. The original vocabulary remains visible in the source: `company` also represents a participant profile, while `tour` and `track` describe a journey and a bookable segment.
+That foundation provided a starting point for a product centered on coordination between drivers and passengers: individual trip offers, passenger travel requests, driver proposals, automatic or approval-based bookings, chat, and reputation. The connection to Tururuta explains the product's origins and reused concepts; it does not place Carpool inside the Tururuta–BuscarFly platform.
+
+For context on that earlier system, see [Transport Platform](https://github.com/fastuller88/transport-platform).
+
+The original vocabulary remains visible in the source: `company` also represents a participant profile, while `tour` and `track` describe a journey and a bookable segment.
+
 
 ## Product experience
 
