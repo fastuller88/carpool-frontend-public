@@ -45,7 +45,7 @@ These guides do not reproduce the original provider configuration. The private p
 
 ## Source anchors
 
-[Donation interface](../src/components/we/DonateComponent.vue) · [Donation return flow](../src/components/we/ThankYou.vue) · [Journey components](../src/components/admin/route/trip) · [Registration](../src/components/account/Signup.vue) · [Backend integration guide](https://github.com/fastuller88/carpool-backend/blob/docs/carpool-product-and-domain-guide/docs/integrations.md)
+[Donation interface](../src/components/we/DonateComponent.vue) · [Donation return flow](../src/components/we/ThankYou.vue) · [Journey components](../src/components/admin/route/trip) · [Registration](../src/components/account/Signup.vue) · [Backend integration guide](https://github.com/fastuller88/carpool-backend-public/blob/main/docs/integrations.md)
 
 ## Reading the diagrams
 

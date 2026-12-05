@@ -59,7 +59,7 @@ The coordinator's internal HTTP destination is assembled from `url_service` in t
 
 ## Where to read the implementation
 
-[Router](../src/router/index.js) · [Application initialization](../src/main.js) · [Shared state](../src/store.js) · [HTTP loading interceptors](../src/httpInterceptors.js) · [Backend component documentation](https://github.com/fastuller88/carpool-backend/blob/docs/carpool-product-and-domain-guide/docs/component-architecture.md)
+[Router](../src/router/index.js) · [Application initialization](../src/main.js) · [Shared state](../src/store.js) · [HTTP loading interceptors](../src/httpInterceptors.js) · [Backend component documentation](https://github.com/fastuller88/carpool-backend-public/blob/main/docs/component-architecture.md)
 
 The backend guide contains the server's internal component view. Cross-repository links currently target the documentation review branch and can move to the default branch after merge.
 

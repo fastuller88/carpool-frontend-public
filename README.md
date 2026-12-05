@@ -10,7 +10,7 @@ Carpool, branded **Kombicar** in the application, brings together drivers publis
 
 Built by **Johnatan Astudillo**, this project is part of an evolving transport product portfolio.
 
-[Transport Platform](https://github.com/fastuller88/transport-platform) · [Backend](https://github.com/fastuller88/carpool-backend)
+[Transport Platform](https://github.com/fastuller88/transport-platform) · [Backend](https://github.com/fastuller88/carpool-backend-public)
 
 ## From Tururuta to Carpool
 
@@ -116,3 +116,7 @@ The repository defines `npm run dev`, `npm run build`, and `npm run lint`. A rep
 Android and iOS companion applications provide WebView access to the web product. The web frontend and backend contain the business workflows described here.
 
 This README describes the original implementation. A future AI-assisted modernization will be documented separately, preserving the distinction between the original product and subsequent engineering work.
+
+## Configuration
+
+See [isolated environment configuration](docs/configuration.md). This historical publication copy contains no working provider credentials.

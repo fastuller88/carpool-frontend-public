@@ -7,3 +7,14 @@ dist/
 .DS_Store?
 .idea/
 #.package-lock.json
+
+# Private runtime configuration and exports
+.env
+.env.*
+!.env.example
+*.local.json
+*firebase-adminsdk*.json
+backup/
+*.bson
+*.pem
+*.key

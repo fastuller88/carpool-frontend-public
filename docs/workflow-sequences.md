@@ -185,7 +185,7 @@ The persisted chat and room-event sequence is documented in [Chat and real-time 
 - [Search](../src/components/search/schedule/SearchSchedule.vue)
 - [Passenger booking](../src/components/booking/Booking.vue)
 - [Parcel booking](../src/components/booking/BookingPackages.vue)
-- [Backend sequence sources](https://github.com/fastuller88/carpool-backend/blob/docs/carpool-product-and-domain-guide/docs/workflow-sequences.md)
+- [Backend sequence sources](https://github.com/fastuller88/carpool-backend-public/blob/main/docs/workflow-sequences.md)
 
 ## Reading the diagrams
 
